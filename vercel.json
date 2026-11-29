@@ -39,6 +39,7 @@
     { "source": "/api/public/team", "destination": "https://portal.arquitectochile.com/api/public/team" },
     { "source": "/api/public/team/:id/photo", "destination": "https://portal.arquitectochile.com/api/public/team/:id/photo" },
     { "source": "/api/office/:path*", "destination": "https://portal.arquitectochile.com/api/office/:path*" },
+    { "source": "/api/admin/:path*", "destination": "https://portal.arquitectochile.com/api/admin/:path*" },
     { "source": "/colaboradores/:slug", "destination": "/spa-shell.html" },
     { "source": "/formulario/(.*)", "destination": "/spa-shell.html" },
     { "source": "/antes-de-construir/agenda", "destination": "/spa-shell.html" },
