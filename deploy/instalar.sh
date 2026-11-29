@@ -35,7 +35,7 @@ ok "Código descargado (rama $BRANCH)"
 # 4. Claves (.env): se generan las secretas; el resto lo completa usted
 if [ ! -f "$BASE/.env" ]; then
   cp "$BASE/app/deploy/env.ejemplo" "$BASE/.env"
-  for k in SESSION_SECRET CSRF_SECRET FILES_SIGNING_SECRET OFFICE_CRON_SECRET; do
+  for k in SESSION_SECRET CSRF_SECRET FILES_SIGNING_SECRET OFFICE_CRON_SECRET WEBHOOK_SECRET N8N_WEBHOOK_TOKEN MAKE_WEBHOOK_TOKEN WEBHOOK_AUTH_TOKEN; do
     sed -i "s|^$k=\$|$k=$(openssl rand -hex 32)|" "$BASE/.env"
   done
 fi
