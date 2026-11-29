@@ -1,0 +1,10 @@
+
+# --- Portal ArquitectoChile (agregado por deploy/instalar.sh) ---
+portal.arquitectochile.com {
+	encode gzip
+	request_body {
+		max_size 210MB
+	}
+	reverse_proxy 127.0.0.1:5100
+}
+# --- fin portal ---

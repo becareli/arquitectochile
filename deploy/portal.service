@@ -1,0 +1,26 @@
+# Servicio del portal de clientes + oficina digital (ArquitectoChile.com) en el VPS.
+# Arranca solo al encender el servidor y se reinicia si se cae. Independiente del CRM de WhatsApp.
+[Unit]
+Description=Portal y Oficina digital ArquitectoChile
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=portal
+Group=portal
+WorkingDirectory=/opt/portal/app
+EnvironmentFile=/opt/portal/.env
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+ExecStart=/opt/portal/node/bin/node dist/index.js
+Restart=always
+RestartSec=5
+# Protección: solo puede escribir en su carpeta de archivos
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/portal/archivos
+
+[Install]
+WantedBy=multi-user.target

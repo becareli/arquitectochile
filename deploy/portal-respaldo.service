@@ -1,0 +1,6 @@
+[Unit]
+Description=Respaldo diario de archivos del portal
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /opt/portal/app/deploy/respaldo.sh

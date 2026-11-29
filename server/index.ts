@@ -7,6 +7,7 @@ import rateLimit from "express-rate-limit";
 import cookieParser from "cookie-parser";
 import { csrfTokenMiddleware, provideCsrfToken } from "./csrf";
 import cors from "cors";
+import { registerDiskFileRoutes } from "./objectStorage";
 
 const app = express();
 
@@ -17,6 +18,7 @@ app.use(cors({
       /^https:\/\/.*\.vercel\.app$/,
       /^https:\/\/arquitectochile\.com$/,
       /^https:\/\/www\.arquitectochile\.com$/,
+      /^https:\/\/portal\.arquitectochile\.com$/,
       /^https:\/\/.*\.picard\.replit\.dev$/,
       /^http:\/\/localhost:\d+$/,
       /^http:\/\/127\.0\.0\.1:\d+$/,
@@ -94,6 +96,7 @@ app.use('/api/webhooks', express.raw({ type: 'application/json' }), (req, res, n
   next();
 });
 
+registerDiskFileRoutes(app); // subidas firmadas al disco del VPS: antes de express.json y del control CSRF
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: false, limit: "10mb" }));
 app.use(cookieParser());
@@ -163,10 +166,10 @@ app.use((req, res, next) => {
   // ALWAYS serve the app on port 5000
   // this serves both the API and the client.
   // It is the only port that is not firewalled.
-  const port = 5000;
+  const port = Number(process.env.PORT) || 5000;
   server.listen({
     port,
-    host: "0.0.0.0",
+    host: process.env.HOST || "0.0.0.0",
     reusePort: true,
   }, () => {
     log(`serving on port ${port}`);
