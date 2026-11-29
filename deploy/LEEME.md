@@ -4,7 +4,7 @@
 Visitante ──► arquitectochile.com (Vercel, gratis) ──puente /api/portal, /api/office──►
           portal.arquitectochile.com (VPS: Caddy HTTPS ► servicio "portal", puerto 5100)
                      │                          │
-               Neon (base de datos)     /opt/portal/archivos (planos, CV, boletas)
+               PostgreSQL en el mismo VPS     /opt/portal/archivos (planos, CV, boletas)
                                         + respaldo diario 03:30 (14 días)
 El CRM de WhatsApp (crm.arquitectochile.com) sigue aparte, sin cambios.
 ```
