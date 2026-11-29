@@ -31,7 +31,7 @@ import { upsertSystemeIoContact, buildTags } from "./systeme-io";
 import { upsertHubSpotContact } from "./hubspot";
 
 // Admin API password — loaded from environment secret, never hardcoded in source
-const ADMIN_API_PASSWORD = process.env.ADMIN_PASSWORD || "";
+const ADMIN_API_PASSWORD = (process.env.ADMIN_PASSWORD || "").trim();
 
 const isAdminApiKey: RequestHandler = (req, res, next) => {
   // Fail closed: reject if the server password is unconfigured OR if no credential was submitted
@@ -333,7 +333,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       loginAttempts.set(ip, { count: 1, resetAt: now + windowMs });
     }
     const { password } = req.body as { password?: string };
-    if (password === ADMIN_API_PASSWORD) {
+    if (typeof password === "string" && password.trim() === ADMIN_API_PASSWORD) {
       loginAttempts.delete(ip); // reset on success
       // Preserve Passport identity across session ID rotation to prevent fixation
       const passportUser = (req as any).session.passport;

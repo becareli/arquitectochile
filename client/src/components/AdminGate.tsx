@@ -61,6 +61,10 @@ export default function AdminGate({ children }: AdminGateProps) {
     e.preventDefault();
     setError("");
     try {
+      // La página la sirve Vercel: si aún no hay cookie CSRF del servidor, se pide una antes de enviar la clave
+      if (!document.cookie.includes("csrf-token=")) {
+        await fetch("/api/admin/session/verify", { credentials: "include" }).catch(() => {});
+      }
       const res = await fetch("/api/admin/session", {
         method: "POST",
         headers: csrfHeaders("application/json"),
@@ -70,6 +74,10 @@ export default function AdminGate({ children }: AdminGateProps) {
       if (res.ok) {
         setCachedAuth();
         setAuthenticated(true);
+      } else if (res.status === 429) {
+        setError("Demasiados intentos. Espere 15 minutos e intente de nuevo.");
+      } else if (res.status === 503) {
+        setError("El acceso de administrador no está configurado en el servidor.");
       } else {
         setError("Contraseña incorrecta. Intente nuevamente.");
       }
