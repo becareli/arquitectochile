@@ -11,7 +11,7 @@ import Navigation from "@/components/navigation";
 import Footer from "@/components/footer";
 import Chatbot from "@/components/chatbot";
 import architectPhoto from "@assets/1651766771115_1783822611665.jpeg";
-import { useLocation } from "wouter";
+import { Link, useLocation } from "wouter";
 
 const faqs = [
   {
@@ -160,6 +160,13 @@ export default function AsesoriaArquitectonicaTerreno() {
 
           <p className="text-white/50 text-sm mt-4">
             * Precio base desde La Florida. Puede variar según distancia.
+          </p>
+
+          <p className="text-white/80 text-base mt-6">
+            ¿No sabe si necesita la visita?{" "}
+            <Link href="/antes-de-construir" className="text-[#f97316] font-semibold underline underline-offset-4 hover:text-orange-300">
+              Haga el test «Antes de construir» (1 minuto) →
+            </Link>
           </p>
         </div>
       </section>

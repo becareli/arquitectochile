@@ -88,3 +88,5 @@ Pero no se equivoque: la IA no puede pararse en su terreno, sentir de dónde vie
 Así que este es mi consejo, de arquitecto a quien está por construir su casa: use la inteligencia artificial todo lo que quiera, pero no la deje reemplazar al arquitecto. Ni a mí ni a ninguno de mis colegas.
 
 La IA le puede mostrar una casa. Darle vida sigue siendo trabajo de un arquitecto.
+
+> **¿Está por construir o ampliar su casa?** Antes de diseñar, con o sin IA, [haga el test «Antes de construir»](/antes-de-construir): 6 preguntas, 1 minuto, y sabrá si le conviene una evaluación con un arquitecto en su propio terreno.

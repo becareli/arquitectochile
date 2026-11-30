@@ -90,6 +90,8 @@ Al final del trámite de aprobación: cuando la DOM revisó el proyecto y está 
 
 Si quiere tramitar su permiso con alguien que conoce la DOM por dentro, le explico cómo trabajo en [Permiso de Edificación y Recepción Final](/permiso-edificacion-recepcion-final). Y si todavía no sabe si su obra lo necesita, revise primero [qué obras no requieren Permiso de Edificación](/blog/obras-que-no-requieren-permiso-de-edificacion).
 
+> **Antes de cotizar, revise si tiene todo claro.** Cambiar algo cuando el proyecto ya está en el permiso sale caro. [Haga el test «Antes de construir»](/antes-de-construir): en 1 minuto sabrá si le conviene resolver sus dudas antes.
+
 ## Preguntas frecuentes
 
 **¿Cuánto cuesta el permiso de edificación en la municipalidad?**

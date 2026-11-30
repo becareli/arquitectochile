@@ -74,6 +74,8 @@ Si su obra sí necesita permiso, le explico cómo se tramita en [Permiso de Edif
 
 Y si está diseñando su casa con inteligencia artificial, le dejo [mi opinión sincera sobre las casas diseñadas con IA](/blog/casa-disenada-con-inteligencia-artificial).
 
+> **¿Va a ampliar o remodelar?** [Haga el test «Antes de construir»](/antes-de-construir): en 1 minuto sabrá qué tiene claro y qué no, antes de llamar al maestro.
+
 ## Preguntas frecuentes
 
 **¿Necesito permiso para construir un quincho?**
