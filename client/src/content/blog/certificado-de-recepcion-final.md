@@ -59,6 +59,8 @@ En ese caso, el propietario y el arquitecto ingresan la solicitud de recepción 
 
 Ojo con esto: certificados a nombre de otro propietario, o que no coinciden con lo que está construido, son de las causas más comunes de observaciones.
 
+Y si todavía no tiene permiso, vea [cuánto vale un Permiso de Edificación](/blog/cuanto-vale-un-permiso-de-edificacion-en-chile).
+
 ## En resumen
 
 - Si su casa **ya fue recibida**, pedir la copia es fácil y barato. Solo hágalo con tiempo.

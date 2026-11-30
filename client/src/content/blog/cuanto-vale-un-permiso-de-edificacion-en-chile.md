@@ -1,0 +1,96 @@
+---
+title: "¿Cuánto vale un Permiso de Edificación en Chile? (y lo que nadie le suma)"
+seoTitle: "¿Cuánto vale un Permiso de Edificación en Chile? (2026)"
+description: "Derechos municipales (1,5% del presupuesto), honorarios y especialidades: cuánto vale un Permiso de Edificación en Chile, con un ejemplo de cálculo real."
+date: 2026-11-30
+author: "Patricio Becar, arquitecto"
+category: "Permiso de Edificación"
+cta: "/permiso-edificacion-recepcion-final"
+image: "/blog/cuanto-vale-un-permiso-de-edificacion-en-chile.png"
+imageAlt: "Plano estilo blueprint de una casa con su cota de 120 m² y una calculadora destacada en naranja, ilustrando el costo de un Permiso de Edificación"
+---
+
+*Por <a href="https://www.linkedin.com/in/patriciobecar/" rel="author noopener" target="_blank">Patricio Becar Elissegaray</a>, arquitecto de la Universidad de Chile desde 1999.*
+
+Un **Permiso de Edificación** para una casa en Chile cuesta, en derechos municipales, el **1,5% del presupuesto de la obra** (artículo 130 de la Ley General de Urbanismo y Construcciones). Para una casa de 120 m² eso ronda los $700.000. Pero ese es solo el cobro de la municipalidad: el permiso completo incluye también los honorarios del arquitecto y de los especialistas, y eso es lo que casi nadie suma.
+
+No le voy a mentir: la pregunta *"¿cuánto sale el permiso?"* casi siempre viene con una expectativa equivocada. La gente piensa en el papel que entrega la DOM. Y el papel es lo barato. Le explico de qué se compone el precio real, para que no se lleve sorpresas a mitad de camino.
+
+## ¿Cuánto cobra la municipalidad por un permiso de edificación?
+
+Lo fija la ley, no el alcalde. El artículo 130 de la LGUC establece los derechos municipales como un porcentaje del presupuesto de la obra:
+
+| Tipo de obra | Derechos municipales |
+| --- | --- |
+| Obra nueva y ampliación | 1,5% del presupuesto |
+| Alteraciones, reparaciones, obras menores y obras provisorias | 1,0% |
+| Reconstrucción | 1,0% |
+| Modificación de proyecto | 0,75% |
+| Archivo de declaración jurada | 0,75% |
+| Demolición | 0,5% |
+| Subdivisión y loteo | 2,0% del avalúo fiscal del terreno |
+
+## ¿Cómo se calcula el presupuesto de la obra?
+
+Aquí está el detalle que pocos conocen. El presupuesto no es lo que usted le va a pagar a la constructora. La DOM lo calcula con una **tabla oficial de costos unitarios por m²** que publica el MINVU y que se reajusta cada trimestre. El valor depende de la **clase** de construcción (hormigón, albañilería, madera, acero) y de su **calidad** (de 1 a 5).
+
+O sea: dos casas del mismo tamaño pueden pagar derechos distintos, según de qué están hechas y su nivel de terminaciones.
+
+## Un ejemplo con números
+
+Supongamos una casa nueva de **120 m²**, de albañilería, con terminaciones normales. Para el ejemplo uso un valor redondo; el exacto sale de la tabla vigente para su clase y calidad:
+
+1. Valor de la tabla para su clase y calidad: unos **$400.000 por m²**.
+2. Presupuesto: 120 m² × $400.000 = **$48.000.000**.
+3. Derechos municipales: 1,5% de $48.000.000 = **$720.000**.
+
+En una ampliación de 30 m² con el mismo valor, los derechos serían unos $180.000. Ojo con esto: en una ampliación, los derechos se cobran sobre lo nuevo, pero si lo antiguo no está en regla, primero hay que ordenarlo.
+
+## ¿Qué más tiene que pagar además de los derechos?
+
+Esto es lo que casi nadie le suma al presupuesto:
+
+| Ítem | Quién lo cobra | Rango orientativo |
+| --- | --- | --- |
+| Proyecto de arquitectura y tramitación del permiso | Arquitecto | 1 a 2,5 UF por m² en obra nueva |
+| Cálculo estructural | Ingeniero calculista | Se cotiza aparte, según superficie y complejidad |
+| Proyecto sanitario (agua y alcantarillado) | Proyectista sanitario | Se cotiza aparte, según superficie y complejidad |
+| Certificado de Informaciones Previas y otros certificados | Municipalidad | Montos bajos, varían según la comuna |
+| Derechos municipales | Municipalidad | 1,5% del presupuesto (obra nueva) |
+
+El precio de los profesionales depende de la superficie, del tipo de trámite, de la complejidad del terreno y del estado de los papeles de la propiedad. En una obra chica, el m² sale más caro, porque el expediente cuesta casi lo mismo para 20 que para 80 m².
+
+## ¿Se pueden pagar menos derechos municipales?
+
+Sí, hay un camino legal. Si el proyecto lo revisa un [Revisor Independiente](/revisor-independiente-de-arquitectura), los derechos municipales tienen una rebaja del **30%** y la DOM tiene plazos más cortos para responder. En proyectos grandes, el ahorro en derechos puede pagar buena parte de los honorarios del revisor.
+
+Lo que no recomiendo es ahorrar en el proyecto. Lo veo seguido en la DOM: expedientes baratos que vuelven con observaciones una, dos, tres veces. Cada vuelta es tiempo, y a veces más plata de la que se ahorró.
+
+## ¿Cuándo se pagan los derechos?
+
+Al final del trámite de aprobación: cuando la DOM revisó el proyecto y está lista para otorgar el permiso, le entrega el giro para pagar. Sin ese pago, no hay permiso. Y sin permiso, no puede empezar la obra.
+
+## Mi consejo antes de pedir cotizaciones
+
+1. **Pida un presupuesto total**, no solo el precio del arquitecto: proyecto, especialidades, derechos y certificados.
+2. **Pregunte si incluye la Recepción Final.** Un permiso sin **Recepción Final** es una obra a medio camino.
+3. **Revise antes si su obra necesita permiso.** Hay obras que no lo requieren, y otras que la gente cree que no, pero sí.
+
+Si quiere tramitar su permiso con alguien que conoce la DOM por dentro, le explico cómo trabajo en [Permiso de Edificación y Recepción Final](/permiso-edificacion-recepcion-final). Y si todavía no sabe si su obra lo necesita, revise primero [qué obras no requieren Permiso de Edificación](/blog/obras-que-no-requieren-permiso-de-edificacion).
+
+## Preguntas frecuentes
+
+**¿Cuánto cuesta el permiso de edificación en la municipalidad?**
+El 1,5% del presupuesto de la obra en obra nueva o ampliación, calculado con la tabla de costos unitarios del MINVU (art. 130 LGUC).
+
+**¿Cuánto cuesta un permiso para una ampliación de 30 m²?**
+En derechos municipales, del orden de $180.000, según la tabla vigente para su tipo de construcción, más los honorarios del arquitecto y del calculista.
+
+**¿El precio del arquitecto incluye los derechos municipales?**
+No. Los derechos se pagan aparte, directamente a la municipalidad.
+
+**¿Se pueden rebajar los derechos?**
+Sí: con un **Revisor Independiente**, los derechos bajan un 30%.
+
+**¿Qué pasa si construyo sin permiso para ahorrarme los derechos?**
+Lo construido no existe para los papeles y le aparece al vender o pedir un crédito. Regularizar después sale más caro. Lo explico en [qué pasa si una propiedad no tiene Recepción Final](/blog/que-pasa-si-una-propiedad-no-tiene-recepcion-final).
