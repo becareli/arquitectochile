@@ -15,7 +15,8 @@ const millones = (n: number) => (n >= 1_000_000 ? `$${(n / 1_000_000).toLocaleSt
 
 /** Inicio del panel de administración: lo importante arriba y en grande, lo secundario abajo. */
 export default function AdminInicio({ go }: { go: (tab: string) => void }) {
-  const { data } = useQuery({ queryKey: ["office-dashboard"], queryFn: async () => { const r = await fetch("/api/office/admin/dashboard", { credentials: "include" }); if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Dash>; }, refetchInterval: 60_000 });
+  const { data, isError } = useQuery({ queryKey: ["office-dashboard"], queryFn: async () => { const r = await fetch("/api/office/admin/dashboard", { credentials: "include" }); if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Dash>; }, refetchInterval: 60_000 });
+  if (isError) return <Panel title="No se pudo cargar el resumen"><p className="m-0 text-[15px] text-[#5B6573]">El servidor no respondió. Si acaba de publicar cambios, actualice el servidor y recargue esta página.</p></Panel>;
   if (!data) return <p className="text-[#5B6573]">Cargando el resumen...</p>;
   const k = data.kpis;
   const n = data.attention.length;

@@ -38,7 +38,7 @@ export function BrandHeader({ nav, active, onNav, badge, initials, avatarColor =
   return (
     <header className="bg-white border-b border-[#E3E8EE] sticky top-0 z-30">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-8 py-3 flex items-center gap-4 sm:gap-7 flex-wrap">
-        <a href="/" aria-label="Ir al sitio de ArquitectoChile.com"><img src={logoImg} alt="ArquitectoChile.com" className="h-9 sm:h-10 w-auto" /></a>
+        <a href="/" aria-label="Ir al sitio de ArquitectoChile.com"><img src={logoImg} alt="ArquitectoChile.com" className="h-11 sm:h-12 w-auto" /></a>
         {badge && <span className="hidden sm:inline text-[13px] font-semibold text-[#155E9A] bg-[#E8F2FA] px-2.5 py-1 rounded-full">{badge}</span>}
         {nav && (
           <nav data-tour={navTour} className="flex gap-1 flex-wrap order-3 sm:order-none w-full sm:w-auto" aria-label="Secciones">
