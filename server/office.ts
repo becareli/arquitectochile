@@ -20,6 +20,7 @@ import { sendEmail, emailShell, escapeHtml, parseId, PORTAL_BASE_URL } from "./p
 import { backfillProjectCodes, nextDocVersion } from "./classification";
 import { recordLedger, ADMIN_NAME } from "./ledger";
 import { roleByCode } from "@shared/roles";
+import { OAuth2Client } from "google-auth-library";
 import { DISCIPLINE_CODES, DOC_KIND_CODES, extensionOf, slugify, stdFileName } from "@shared/classification";
 
 /**
@@ -361,6 +362,27 @@ export function registerOfficeRoutes(app: Express, isAdmin: RequestHandler) {
     }
   });
 
+  // Ingreso con Google: solo para colaboradores ya registrados (mismo correo)
+  const GOOGLE_ID = process.env.GOOGLE_CLIENT_ID || "";
+  const google = GOOGLE_ID ? new OAuth2Client(GOOGLE_ID) : null;
+  app.post("/api/office/auth/google", loginLimiter, async (req, res) => {
+    if (!google) return res.status(501).json({ error: "El ingreso con Google aún no está activo." });
+    const parsed = z.object({ credential: z.string().min(20).max(4096) }).safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ error: "Datos inválidos." });
+    try {
+      const ticket = await google.verifyIdToken({ idToken: parsed.data.credential, audience: GOOGLE_ID });
+      const p = ticket.getPayload();
+      if (!p?.email || !p.email_verified) return res.status(401).json({ error: "Su cuenta de Google no tiene el correo verificado." });
+      const [collab] = await db.select().from(collaborators).where(eq(collaborators.email, normalizeEmail(p.email))).limit(1);
+      if (!collab || !collab.active) return res.status(403).json({ error: "not_registered" });
+      await startOfficeSession(req, collab.id);
+      return res.json({ ok: true, name: collab.name });
+    } catch (err) {
+      console.error("office google error:", (err as Error).message);
+      return res.status(401).json({ error: "No pudimos validar su cuenta de Google." });
+    }
+  });
+
   app.post("/api/office/auth/logout", (req, res) => {
     const s = getSession(req);
     if (s) delete s.officeCollaboratorId;
@@ -373,6 +395,19 @@ export function registerOfficeRoutes(app: Express, isAdmin: RequestHandler) {
     const collab = (req as any).collaborator;
     const tasks = await db.select().from(officeTasks).where(eq(officeTasks.collaboratorId, collab.id)).orderBy(asc(officeTasks.dueDate), desc(officeTasks.createdAt));
     const names = await projectNames(tasks.map((t) => t.projectId));
+    const pids = Array.from(new Set(tasks.map((t) => t.projectId).filter((i): i is number => i !== null)));
+    const codes = new Map((pids.length ? await db.select({ id: clientProjects.id, code: clientProjects.code }).from(clientProjects).where(inArray(clientProjects.id, pids)) : []).map((r) => [r.id, r.code]));
+    const tids = tasks.map((t) => t.id);
+    const tfiles = tids.length
+      ? await db.select({ taskId: officeTaskFiles.taskId, returnedNote: officeTaskFiles.returnedNote, approvedAt: officeTaskFiles.approvedAt, kind: officeTaskFiles.kind, uploadedAt: officeTaskFiles.uploadedAt }).from(officeTaskFiles).where(inArray(officeTaskFiles.taskId, tids)).orderBy(desc(officeTaskFiles.uploadedAt))
+      : [];
+    const lastNote = new Map<number, string | null>();
+    const fileCount = new Map<number, number>();
+    for (const f of tfiles) {
+      if (f.kind === "invoice") continue;
+      fileCount.set(f.taskId, (fileCount.get(f.taskId) ?? 0) + 1);
+      if (!lastNote.has(f.taskId)) lastNote.set(f.taskId, f.returnedNote && !f.approvedAt ? f.returnedNote : null);
+    }
     const fees = tasks.filter((t) => t.fee !== null);
     const sum = (rows: typeof tasks) => rows.reduce((a, t) => a + Number(t.fee ?? 0), 0);
     res.json({
@@ -391,9 +426,20 @@ export function registerOfficeRoutes(app: Express, isAdmin: RequestHandler) {
         titleVerified: Boolean(collab.titleVerifiedAt),
         hasPhoto: Boolean(collab.profileImage),
         publishConsent: collab.publishConsent,
+        memberSince: collab.createdAt,
       },
       tasks: tasks.map((t) => ({
         id: t.id,
+        projectCode: t.projectId ? codes.get(t.projectId) ?? null : null,
+        createdAt: t.createdAt,
+        completedAt: t.completedAt,
+        kickoffRequired: t.kickoffRequired,
+        acceptedAt: t.acceptedAt,
+        advancePercent: t.advancePercent,
+        advancePaidAt: t.advancePaidAt,
+        kickoffDoneAt: t.kickoffDoneAt,
+        returnedNote: lastNote.get(t.id) ?? null,
+        files: fileCount.get(t.id) ?? 0,
         deliverableFormat: t.deliverableFormat,
         revision: t.revision,
         title: t.title,

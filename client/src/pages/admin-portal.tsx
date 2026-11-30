@@ -1,3 +1,6 @@
+import { BrandHeader } from "@/components/BrandUI";
+import AdminInicio from "@/pages/admin-inicio";
+import { logoutAdmin } from "@/components/AdminGate";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -434,25 +437,26 @@ function MeetingsTab() {
   );
 }
 
+const ADMIN_TABS = [
+  { key: "inicio", label: "Inicio" }, { key: "clientes", label: "Clientes" }, { key: "oficina", label: "Oficina" }, { key: "reuniones", label: "Reuniones" },
+  { key: "archivo", label: "Archivo" }, { key: "referidos", label: "Referidos" }, { key: "opiniones", label: "Opiniones" },
+];
+
 export default function AdminPortal() {
-  useSEO({ title: "Portal de clientes (admin) | ArquitectoChile.com", description: "Administración del portal de clientes.", path: "/admin/portal", noindex: true });
-  const [tab, setTab] = useState<"clientes" | "reuniones" | "oficina" | "archivo" | "referidos" | "opiniones">("clientes");
+  useSEO({ title: "Panel de administración | ArquitectoChile.com", description: "Administración del portal de clientes y la oficina digital.", path: "/admin/portal", noindex: true });
+  const [tab, setTab] = useState<string>("inicio");
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="max-w-6xl mx-auto px-4 py-6 space-y-4">
-        <h1 className="text-2xl font-bold text-gray-900">Portal de clientes</h1>
-        <div className="flex gap-2">
-          {(["clientes", "reuniones", "oficina", "archivo", "referidos", "opiniones"] as const).map((t) => (
-            <Button key={t} size="sm" variant={tab === t ? "default" : "outline"} onClick={() => setTab(t)}>{t[0].toUpperCase() + t.slice(1)}</Button>
-          ))}
-        </div>
+    <div className="min-h-screen bg-[#F4F7FA] text-[#263238]">
+      <BrandHeader nav={ADMIN_TABS} active={tab} onNav={setTab} badge="Administración" initials="AC" onLogout={logoutAdmin} />
+      <main className="max-w-[1280px] mx-auto px-4 sm:px-8 pt-7 pb-14 space-y-4">
+        {tab === "inicio" && <AdminInicio go={setTab} />}
         {tab === "clientes" && <ClientsTab />}
         {tab === "reuniones" && <MeetingsTab />}
         {tab === "oficina" && <OfficeTab />}
         {tab === "archivo" && <ArchiveTab />}
         {tab === "referidos" && <ReferralsTab />}
         {tab === "opiniones" && <FeedbackTab />}
-      </div>
+      </main>
     </div>
   );
 }

@@ -147,3 +147,7 @@
 .prose a[rel~="author"]:hover {
   color: #F97015;
 }
+
+/* Paneles (portal, oficina, administración) */
+@keyframes slidein { from { transform: translateX(24px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes fadeup { from { transform: translateY(8px); opacity: 0 } to { transform: none; opacity: 1 } }

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowLeft, Mail, CheckCircle } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
+import { AccessLayout, PrimaryButton } from "@/components/BrandUI";
 import { apiRequest } from "@/lib/queryClient";
 
 export default function PortalClienteLogin() {
@@ -43,7 +44,7 @@ export default function PortalClienteLogin() {
                 setLocation(data.welcomeSeen ? "/portal-cliente/mi-proyecto" : "/portal-cliente/bienvenida");
               } catch (err) {
                 const msg = String(err).includes("403")
-                  ? "Ese correo de Google no está registrado como cliente. Escríbenos y te invitamos."
+                  ? "Ese correo de Google no está registrado como cliente. Escríbanos y lo invitamos."
                   : "No pudimos entrar con Google. Prueba con el enlace por correo.";
                 setGoogleError(msg);
               }
@@ -69,64 +70,28 @@ export default function PortalClienteLogin() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-green-50 flex flex-col">
-      <nav className="bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center py-4">
-            <button onClick={() => setLocation("/")} className="text-xl sm:text-2xl font-display font-semibold hover:opacity-80 transition-opacity">
-              <span className="text-primary">ArquitectoChile</span>
-              <span className="text-secondary">.com</span>
-            </button>
-            <Button variant="outline" onClick={() => setLocation("/portal-cliente")}>
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Volver
-            </Button>
-          </div>
+    <AccessLayout title="Portal del cliente" intro="Revise el avance de su proyecto, sus planos y sus pagos. Ingrese con Google o con un enlace a su correo, sin contraseñas.">
+      {status === "sent" ? (
+        <div className="rounded-2xl bg-[#F4F7FA] p-6 text-center space-y-2">
+          <CheckCircle className="w-10 h-10 text-[#15803D] mx-auto" aria-hidden="true" />
+          <p className="font-semibold text-[#1D2530]">Revise su correo</p>
+          <p className="text-sm text-[#5B6573]">Si {email} está registrado, le enviamos un botón para entrar. Vence en 20 minutos y funciona una sola vez.</p>
         </div>
-      </nav>
-
-      <div className="flex-1 flex items-center justify-center p-4">
-        <Card className="w-full max-w-md">
-          <CardHeader className="text-center">
-            <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-              {status === "sent" ? <CheckCircle className="w-8 h-8 text-green-600" /> : <Mail className="w-8 h-8 text-blue-600" />}
-            </div>
-            <CardTitle className="text-2xl">{status === "sent" ? "Revisa tu correo" : "Accede a tu portal"}</CardTitle>
-            <p className="text-gray-600 mt-2">
-              {status === "sent"
-                ? "Si tu correo está registrado, te enviamos un enlace de acceso. Vence en 20 minutos y funciona una sola vez."
-                : "Escribe el correo con el que te invitamos y te enviaremos un enlace para entrar. Sin contraseñas."}
-            </p>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {status !== "sent" && (
-              <form onSubmit={submit} className="space-y-4">
-                <Input
-                  type="email"
-                  required
-                  autoComplete="email"
-                  placeholder="tu@correo.cl"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-                {status === "error" && (
-                  <p className="text-sm text-red-600">No pudimos enviar la solicitud. Inténtalo de nuevo en unos minutos.</p>
-                )}
-                <Button type="submit" className="w-full" disabled={status === "sending"}>
-                  {status === "sending" ? "Enviando..." : "Enviarme el enlace"}
-                </Button>
-              </form>
-            )}
-            <div className="flex flex-col items-center gap-2">
-              <div ref={googleBtn} />
-              {googleError && <p className="text-sm text-red-600 text-center">{googleError}</p>}
-            </div>
-            <Button variant="outline" onClick={() => setLocation("/contacto")} className="w-full">
-              ¿Aún no eres cliente? Escríbenos
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
-    </div>
+      ) : (
+        <>
+          <div ref={googleBtn} className="min-h-[44px]" />
+          {googleError && <p className="text-sm text-[#991B1B]">{googleError}</p>}
+          <div className="flex items-center gap-3 text-[13px] text-[#8A94A1]"><span className="flex-1 h-px bg-[#E3E8EE]" />o con su correo<span className="flex-1 h-px bg-[#E3E8EE]" /></div>
+          <form onSubmit={submit} className="flex flex-col gap-3">
+            <label htmlFor="correo-cliente" className="text-sm font-semibold text-[#1D2530]">Correo electrónico</label>
+            <input id="correo-cliente" type="email" required autoComplete="email" placeholder="nombre@correo.cl" value={email} onChange={(e) => setEmail(e.target.value)}
+              className="h-[50px] rounded-[10px] border-[1.5px] border-[#D5DCE4] px-3.5 text-base text-[#1D2530] focus:outline-none focus:border-[#1D2530]" />
+            {status === "error" && <p className="text-sm text-[#991B1B] m-0">No pudimos enviar la solicitud. Inténtelo de nuevo en unos minutos.</p>}
+            <PrimaryButton type="submit" disabled={status === "sending"} className="h-[52px]">{status === "sending" ? "Enviando..." : "Enviarme el enlace de ingreso"}</PrimaryButton>
+          </form>
+          <button type="button" onClick={() => setLocation("/contacto")} className="text-sm font-semibold text-[#C2410C] text-left">¿Aún no es cliente? Escríbanos</button>
+        </>
+      )}
+    </AccessLayout>
   );
 }

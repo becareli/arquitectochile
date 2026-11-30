@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Calendar, CheckCircle, Clock, CreditCard, Download, FileText, Home, Loader2, LogOut, Mail, MessagesSquare, Receipt, Share2, Sparkles, Star } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
+import { BrandHeader, C, FileGlyph, Panel, PrimaryButton, PulseDot, StageBars, blueprintBg, iniciales } from "@/components/BrandUI";
 import { apiRequest } from "@/lib/queryClient";
 
 type Project = {
@@ -88,7 +89,7 @@ async function getJson<T>(url: string): Promise<T | null> {
   return res.json();
 }
 
-type TabKey = "documentos" | "pagos" | "timeline" | "reuniones" | "mensajes" | "opinion" | "recomienda" | "servicios";
+type TabKey = "resumen" | "documentos" | "pagos" | "timeline" | "reuniones" | "mensajes" | "opinion" | "recomienda" | "servicios";
 type RefData = { code: string; link: string; referrals: { id: number; name: string; need: string | null; status: string; createdAt: string }[] };
 type Meeting = { id: number; title: string; heldAt: string; minuteText: string | null; agreements: { id: number; description: string; owner: string; status: string }[] };
 const plain = (t: string | null) => (t ?? "").replace(/^#+\s*/gm, "").replace(/\*\*/g, "");
@@ -103,7 +104,7 @@ export default function PortalClienteMiProyecto() {
   });
 
   const [, setLocation] = useLocation();
-  const [tab, setTab] = useState<TabKey>("documentos");
+  const [tab, setTab] = useState<TabKey>("resumen");
   const [selected, setSelected] = useState<number | null>(null);
   const qc = useQueryClient();
   const [fb, setFb] = useState({ rating: 5, comment: "", canPublish: true, referralName: "", referralContact: "" });
@@ -198,99 +199,143 @@ export default function PortalClienteMiProyecto() {
     { key: "servicios", label: "Para ti", icon: Sparkles },
   ];
 
-  return (
-    <div className="min-h-screen bg-gray-50">
-      <nav className="bg-white shadow-sm border-b sticky top-0 z-50">
-        <div className="max-w-5xl mx-auto px-4 flex justify-between items-center py-3">
-          <div className="flex items-center gap-3">
-            <Home className="w-6 h-6 text-primary" />
-            <div>
-              <h1 className="text-lg font-bold text-gray-900">ArquitectoChile</h1>
-              <p className="text-xs text-gray-500">Hola, {me.data.client.name}</p>
-            </div>
-          </div>
-          <Button variant="outline" size="sm" onClick={logout}>
-            <LogOut className="w-4 h-4 mr-1" /> Salir
-          </Button>
-        </div>
-      </nav>
+  const nav = [{ key: "resumen", label: "Mi proyecto" }, ...tabs.map((t) => ({ key: t.key, label: t.label }))];
+  const steps = d ? d.timeline.map((t) => ({ label: t.title, date: fecha(t.date) })) : [];
+  const curStep = d ? Math.max(0, d.timeline.findIndex((t) => t.status !== "completed")) : 0;
+  const pct = d ? (d.project.progress ?? (d.timeline.length ? Math.round((d.timeline.filter((t) => t.status === "completed").length / d.timeline.length) * 100) : 0)) : 0;
+  const overdue = d ? d.payments.filter((p) => p.status === "overdue") : [];
+  const nextPay = d ? d.payments.filter((p) => p.status === "pending").sort((x, y) => x.dueDate.localeCompare(y.dueDate))[0] : undefined;
+  const paidPct = d && d.paymentSummary.totalContract > 0 ? Math.round((d.paymentSummary.totalPaid / d.paymentSummary.totalContract) * 100) : 0;
+  const isNew = (iso: string) => Date.now() - new Date(iso).getTime() < 7 * 86_400_000;
+  const docTiles = d ? [...d.documents].sort((x, y) => y.uploadDate.localeCompare(x.uploadDate)) : [];
 
-      <div className="max-w-5xl mx-auto px-4 py-6 space-y-6">
+  return (
+    <div className="min-h-screen bg-[#F4F7FA] text-[#263238]">
+      <BrandHeader nav={nav} active={tab} onNav={(k) => setTab(k as TabKey)} badge="Portal del cliente" initials={iniciales(me.data.client.name)} avatarColor={C.orange} onLogout={logout} />
+
+      <main className="max-w-[1280px] mx-auto px-4 sm:px-8 pt-7 pb-14 space-y-6">
         {me.data.projects.length === 0 && (
-          <Card><CardContent className="pt-6 text-gray-600">Aún no tienes proyectos asociados a tu cuenta. Si crees que es un error, escríbenos.</CardContent></Card>
+          <Panel title="Aún no hay proyectos en su cuenta"><p className="m-0 text-[15px] text-[#5B6573]">Si cree que es un error, escríbanos por WhatsApp y lo revisamos.</p></Panel>
         )}
 
         {me.data.projects.length > 1 && (
           <div className="flex flex-wrap gap-2">
             {me.data.projects.map((p) => (
-              <Button key={p.id} size="sm" variant={p.id === projectId ? "default" : "outline"} onClick={() => setSelected(p.id)}>
-                {p.name}
-              </Button>
+              <button key={p.id} type="button" onClick={() => setSelected(p.id)} className={`px-4 py-2 rounded-full text-sm font-semibold border-[1.5px] ${p.id === projectId ? "bg-[#1D2530] text-white border-[#1D2530]" : "bg-white text-[#1D2530] border-[#D5DCE4]"}`}>{p.name}</button>
             ))}
           </div>
         )}
 
-        {data.isLoading && <Loader2 className="w-6 h-6 animate-spin text-blue-600" />}
+        {data.isLoading && <p className="text-[#5B6573]">Cargando su proyecto...</p>}
 
         {d && (
           <>
-            <Card>
-              <CardContent className="pt-6 space-y-4">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <h2 className="text-2xl font-bold text-gray-900">{d.project.name}</h2>
-                    {d.project.description && <p className="text-gray-600">{d.project.description}</p>}
-                    <p className="text-sm text-gray-500 mt-1">
-                      Inicio: {fecha(d.project.startDate)} · Entrega estimada: {fecha(d.project.estimatedCompletion)}
-                    </p>
-                  </div>
-                  <Badge>{STATUS_LABEL[d.project.status] ?? d.project.status}</Badge>
-                </div>
+            <section className="rounded-2xl text-white px-7 sm:px-9 py-8 flex flex-col gap-6" style={blueprintBg()}>
+              <div className="flex flex-wrap gap-4 items-end justify-between">
                 <div>
-                  <div className="flex justify-between text-sm text-gray-600 mb-1">
-                    <span>Avance</span>
-                    <span>{d.project.progress ?? 0}%</span>
-                  </div>
-                  <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
-                    <div className="h-full bg-blue-600" style={{ width: `${d.project.progress ?? 0}%` }} />
-                  </div>
+                  <div className="text-[15px] text-[#D6E4F2]">{d.project.permitFileNumber ? `Expediente N° ${d.project.permitFileNumber}` : STATUS_LABEL[d.project.status] ?? "Su proyecto"}</div>
+                  <h1 className="m-0 mt-1.5 text-[28px] sm:text-[34px] font-extrabold tracking-tight">{d.project.name}</h1>
+                  {d.project.description && <div className="text-[15px] text-[#D6E4F2] mt-1.5 max-w-[640px]">{d.project.description}</div>}
                 </div>
-              </CardContent>
-            </Card>
+                <div className="text-right">
+                  <div className="text-5xl font-extrabold leading-none tabular-nums" style={{ color: C.orange }}>{pct}%</div>
+                  <div className="text-sm text-[#D6E4F2] mt-1">del camino recorrido</div>
+                </div>
+              </div>
+              {steps.length > 0 ? <StageBars stages={steps} current={curStep} dark /> : (
+                <div className="h-2 rounded bg-white/25 overflow-hidden"><div className="h-full bg-[#F97015]" style={{ width: `${pct}%` }} /></div>
+              )}
+            </section>
 
-            <div className="flex gap-2 overflow-x-auto">
-              {tabs.map(({ key, label, icon: Icon }) => (
-                <Button key={key} variant={tab === key ? "default" : "outline"} size="sm" onClick={() => setTab(key)}>
-                  <Icon className="w-4 h-4 mr-1" /> {label}
-                </Button>
-              ))}
-            </div>
+            {tab === "resumen" && (
+              <div className="flex flex-wrap gap-6 items-start">
+                <div className="flex-[999_1_560px] min-w-0 flex flex-col gap-6">
+                  {overdue.length > 0 ? (
+                    <section className="bg-white rounded-2xl border-2 border-[#F97015] px-6 py-5 flex gap-4 items-center flex-wrap">
+                      <PulseDot />
+                      <div className="flex-1 min-w-[240px]"><div className="text-[17px] font-bold text-[#1D2530]">Tiene {overdue.length === 1 ? "un pago atrasado" : `${overdue.length} pagos atrasados`}</div><div className="text-sm text-[#5B6573] mt-1">{overdue[0].description}, {clp(overdue[0].amount)}. Sin él no podemos avanzar a la siguiente etapa.</div></div>
+                      <PrimaryButton onClick={() => setTab("pagos")}>Ver pagos</PrimaryButton>
+                    </section>
+                  ) : d.timeline[curStep] && d.timeline[curStep].status !== "completed" ? (
+                    <section className="bg-white rounded-2xl border-2 border-[#F97015] px-6 py-5 flex gap-4 items-center flex-wrap">
+                      <PulseDot color={C.orange} />
+                      <div className="flex-1 min-w-[240px]"><div className="text-[17px] font-bold text-[#1D2530]">Ahora estamos en: {d.timeline[curStep].title}</div><div className="text-sm text-[#5B6573] mt-1">{d.timeline[curStep].description ?? "Le avisaremos por correo cuando haya algo que usted deba hacer."}</div></div>
+                    </section>
+                  ) : null}
+
+                  <Panel title="Planos y documentos" aside={<span className="text-[13px] text-[#5B6573]">Siempre la versión vigente</span>}>
+                    {docTiles.length === 0 && <p className="m-0 text-[15px] text-[#5B6573]">Aquí aparecerán sus planos, especificaciones y renders en cuanto los publiquemos.</p>}
+                    <div className="grid gap-3.5" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(min(100%,170px),1fr))" }}>
+                      {docTiles.slice(0, 8).map((doc) => (
+                        <a key={doc.id} href={`/api/portal/documents/${doc.id}/download`} className="border border-[#E3E8EE] rounded-xl overflow-hidden hover:border-[#1D2530] bg-white">
+                          <div className="h-[104px] bg-[#F4F7FA] flex items-center justify-center relative">
+                            <FileGlyph name={doc.name} size="lg" />
+                            {isNew(doc.uploadDate) && <span className="absolute top-2 left-2 text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#F97015] text-[#1D2530]">Nuevo</span>}
+                          </div>
+                          <div className="px-3 py-2.5"><div className="text-sm font-semibold text-[#1D2530] line-clamp-2">{doc.name}</div><div className="text-xs text-[#5B6573]">{DOC_LABEL[doc.type] ?? doc.type} · versión {doc.version}</div></div>
+                        </a>
+                      ))}
+                    </div>
+                    {docTiles.length > 8 && <button type="button" onClick={() => setTab("documentos")} className="mt-4 text-sm font-bold text-[#C2410C]">Ver los {docTiles.length} documentos</button>}
+                  </Panel>
+                </div>
+
+                <aside className="flex-[1_1_340px] min-w-0 flex flex-col gap-5">
+                  <Panel title="Pagos">
+                    {d.paymentSummary.totalContract === 0 ? <p className="m-0 text-sm text-[#5B6573]">Aún no hay pagos registrados.</p> : (
+                      <div className="flex items-center gap-5">
+                        <div className="w-[88px] h-[88px] rounded-full flex items-center justify-center flex-none" style={{ background: `conic-gradient(${C.navy} 0 ${paidPct}%, ${C.line} ${paidPct}% 100%)` }} role="img" aria-label={`${paidPct}% pagado`}>
+                          <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center text-[17px] font-extrabold text-[#1D2530]">{paidPct}%</div>
+                        </div>
+                        <div className="text-sm leading-7">
+                          <div><span className="text-[#5B6573]">Pagado</span> <b className="text-[#1D2530]">{clp(d.paymentSummary.totalPaid)}</b></div>
+                          <div><span className="text-[#5B6573]">Pendiente</span> <b className="text-[#1D2530]">{clp(d.paymentSummary.totalPending)}</b></div>
+                          {nextPay && <div className="text-[13px] text-[#5B6573] leading-snug">Próximo: {nextPay.description}, {fecha(nextPay.dueDate)}</div>}
+                        </div>
+                      </div>
+                    )}
+                    <button type="button" onClick={() => setTab("pagos")} className="mt-4 text-sm font-bold text-[#C2410C]">Ver pagos y boletas</button>
+                  </Panel>
+                  <Panel title="Últimas novedades">
+                    {d.messages.length === 0 && <p className="m-0 text-sm text-[#5B6573]">Aquí verá los avisos y comprobantes que le enviemos.</p>}
+                    <div className="flex flex-col gap-3.5">
+                      {d.messages.slice(0, 4).map((m, i) => (
+                        <button key={m.id} type="button" onClick={() => setTab("mensajes")} className="flex gap-3 text-left">
+                          <span className="w-2 h-2 rounded-full mt-[7px] flex-none" style={{ background: i === 0 ? C.orange : C.blue }} />
+                          <span><b className="text-sm text-[#1D2530]">{m.subject}</b><span className="block text-[13px] text-[#5B6573]">{fecha(m.createdAt)} · {MSG_LABEL[m.kind]}</span></span>
+                        </button>
+                      ))}
+                    </div>
+                  </Panel>
+                  <section className="bg-[#E8F2FA] rounded-2xl p-5">
+                    <div className="text-sm font-bold text-[#1D2530]">¿Tiene una duda?</div>
+                    <div className="text-sm text-[#263238] mt-1">Escríbanos y el equipo de ArquitectoChile.com le responde en el día.</div>
+                    <a href="https://wa.me/56950286387" target="_blank" rel="noreferrer" className="inline-block mt-2.5 text-sm font-bold text-[#C2410C]">Escribir por WhatsApp</a>
+                  </section>
+                </aside>
+              </div>
+            )}
 
             {tab === "documentos" && (
-              <Card>
-                <CardHeader><CardTitle className="text-lg">Documentos y planos</CardTitle></CardHeader>
-                <CardContent className="divide-y">
-                  {d.documents.length === 0 && <p className="text-gray-500">Todavía no hay documentos publicados.</p>}
-                  {[...d.documents].sort((a, b) => DOC_ORDER.indexOf(a.type) - DOC_ORDER.indexOf(b.type)).map((doc, i, arr) => (
-                    <div key={doc.id}>
-                      {(i === 0 || arr[i - 1].type !== doc.type) && (
-                        <p className="pt-3 text-xs font-semibold uppercase tracking-wide text-blue-700">{DOC_LABEL[doc.type] ?? doc.type}</p>
-                      )}
-                    <div className="flex items-center justify-between gap-3 py-3">
-                      <div className="min-w-0">
-                        <p className="font-medium text-gray-900 truncate">{doc.name}</p>
-                        <p className="text-xs text-gray-500">
-                          {DOC_LABEL[doc.type] ?? doc.type} · v{doc.version} · {fecha(doc.uploadDate)} {size(doc.fileSize) && `· ${size(doc.fileSize)}`}
-                        </p>
-                      </div>
-                      <Button asChild size="sm" variant="outline">
-                        <a href={`/api/portal/documents/${doc.id}/download`}><Download className="w-4 h-4 mr-1" /> Descargar</a>
-                      </Button>
+              <Panel title="Planos y documentos" aside={<span className="text-[13px] text-[#5B6573]">Siempre la versión vigente</span>}>
+                {d.documents.length === 0 && <p className="m-0 text-[15px] text-[#5B6573]">Todavía no hay documentos publicados.</p>}
+                {DOC_ORDER.filter((tp) => d.documents.some((x) => x.type === tp) || (tp === "other" && d.documents.some((x) => !DOC_ORDER.includes(x.type)))).map((tp) => (
+                  <div key={tp} className="mb-6 last:mb-0">
+                    <h3 className="text-base font-bold text-[#1D2530] mb-3 mt-0">{DOC_LABEL[tp]}</h3>
+                    <div className="grid gap-3.5" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(min(100%,180px),1fr))" }}>
+                      {d.documents.filter((x) => x.type === tp || (tp === "other" && !DOC_ORDER.includes(x.type))).map((doc) => (
+                        <a key={doc.id} href={`/api/portal/documents/${doc.id}/download`} className="border border-[#E3E8EE] rounded-xl overflow-hidden hover:border-[#1D2530] bg-white">
+                          <div className="h-[104px] bg-[#F4F7FA] flex items-center justify-center relative">
+                            <FileGlyph name={doc.name} size="lg" />
+                            {isNew(doc.uploadDate) && <span className="absolute top-2 left-2 text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#F97015] text-[#1D2530]">Nuevo</span>}
+                          </div>
+                          <div className="px-3 py-2.5"><div className="text-sm font-semibold text-[#1D2530] line-clamp-2">{doc.name}</div><div className="text-xs text-[#5B6573]">Versión {doc.version} · {fecha(doc.uploadDate)}{size(doc.fileSize) ? ` · ${size(doc.fileSize)}` : ""}</div></div>
+                        </a>
+                      ))}
                     </div>
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
+                  </div>
+                ))}
+              </Panel>
             )}
 
             {tab === "pagos" && (
@@ -478,7 +523,7 @@ export default function PortalClienteMiProyecto() {
                 <Card>
                   <CardHeader><CardTitle className="text-lg">Recomienda a alguien que lo necesite</CardTitle></CardHeader>
                   <CardContent className="space-y-3">
-                    <p className="text-sm text-gray-600">Si conoces a alguien que quiera regularizar, ampliar o construir, comparte tu enlace personal. Yo me encargo de contactarlo.</p>
+                    <p className="text-sm text-gray-600">Si conoces a alguien que quiera regularizar, ampliar o construir, comparte tu enlace personal. Nosotros nos encargamos de contactarlo.</p>
                     {refs.data && (
                       <div className="flex flex-wrap gap-2 items-center">
                         <code className="text-xs bg-gray-100 rounded px-2 py-1 break-all">{refs.data.link}</code>
@@ -486,7 +531,7 @@ export default function PortalClienteMiProyecto() {
                           {copied ? "¡Copiado!" : "Copiar enlace"}
                         </Button>
                         <Button asChild size="sm">
-                          <a href={`https://wa.me/?text=${encodeURIComponent(`Te recomiendo al arquitecto Patricio Becar. Cuéntale qué necesitas aquí: ${refs.data.link}`)}`} target="_blank" rel="noreferrer">Compartir por WhatsApp</a>
+                          <a href={`https://wa.me/?text=${encodeURIComponent(`Te recomiendo ArquitectoChile.com. Cuéntales qué necesitas aquí: ${refs.data.link}`)}`} target="_blank" rel="noreferrer">Compartir por WhatsApp</a>
                         </Button>
                       </div>
                     )}
@@ -500,7 +545,7 @@ export default function PortalClienteMiProyecto() {
                       <input className="border rounded-md p-2 text-sm" placeholder="Teléfono o correo" value={refForm.contact} onChange={(e) => setRefForm({ ...refForm, contact: e.target.value })} />
                       <input className="border rounded-md p-2 text-sm" placeholder="¿Qué necesita? (opcional)" value={refForm.need} onChange={(e) => setRefForm({ ...refForm, need: e.target.value })} />
                     </div>
-                    {refState === "done" && <p className="text-sm text-green-700">¡Gracias! Lo contactaré pronto.</p>}
+                    {refState === "done" && <p className="text-sm text-green-700">¡Gracias! Lo contactaremos pronto.</p>}
                     {refState === "error" && <p className="text-sm text-red-600">Revisa el nombre y el contacto.</p>}
                     <Button size="sm" onClick={sendReferral} disabled={refState === "sending" || refForm.name.trim().length < 2 || refForm.contact.trim().length < 6}>Enviar recomendación</Button>
                   </CardContent>
@@ -536,7 +581,7 @@ export default function PortalClienteMiProyecto() {
             )}
           </>
         )}
-      </div>
+      </main>
     </div>
   );
 }
