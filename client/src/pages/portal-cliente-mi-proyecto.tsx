@@ -234,7 +234,7 @@ export default function PortalClienteMiProyecto() {
               <div className="flex flex-wrap gap-4 items-end justify-between">
                 <div>
                   <div className="text-[15px] text-[#D6E4F2]">{d.project.permitFileNumber ? `Expediente N° ${d.project.permitFileNumber}` : STATUS_LABEL[d.project.status] ?? "Su proyecto"}</div>
-                  <h1 className="m-0 mt-1.5 text-[28px] sm:text-[34px] font-extrabold tracking-tight">{d.project.name}</h1>
+                  <h1 className="text-white m-0 mt-1.5 text-[28px] sm:text-[34px] font-extrabold tracking-tight">{d.project.name}</h1>
                   {d.project.description && <div className="text-[15px] text-[#D6E4F2] mt-1.5 max-w-[640px]">{d.project.description}</div>}
                 </div>
                 <div className="text-right">

@@ -20,6 +20,7 @@ export default function PortalClienteLogin() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [googleError, setGoogleError] = useState<string | null>(null);
+  const [gReady, setGReady] = useState(false);
   const googleBtn = useRef<HTMLDivElement>(null);
 
   // Botón "Continuar con Google": solo aparece si el servidor tiene el acceso con Google activo
@@ -51,6 +52,7 @@ export default function PortalClienteLogin() {
             },
           });
           g.renderButton(googleBtn.current, { theme: "outline", size: "large", width: 320, text: "continue_with", locale: "es" });
+          setGReady(true);
         };
         document.head.appendChild(script);
       })
@@ -79,9 +81,9 @@ export default function PortalClienteLogin() {
         </div>
       ) : (
         <>
-          <div ref={googleBtn} className="min-h-[44px]" />
+          <div ref={googleBtn} />
           {googleError && <p className="text-sm text-[#991B1B]">{googleError}</p>}
-          <div className="flex items-center gap-3 text-[13px] text-[#8A94A1]"><span className="flex-1 h-px bg-[#E3E8EE]" />o con su correo<span className="flex-1 h-px bg-[#E3E8EE]" /></div>
+          {gReady && <div className="flex items-center gap-3 text-[13px] text-[#8A94A1]"><span className="flex-1 h-px bg-[#E3E8EE]" />o con su correo<span className="flex-1 h-px bg-[#E3E8EE]" /></div>}
           <form onSubmit={submit} className="flex flex-col gap-3">
             <label htmlFor="correo-cliente" className="text-sm font-semibold text-[#1D2530]">Correo electrónico</label>
             <input id="correo-cliente" type="email" required autoComplete="email" placeholder="nombre@correo.cl" value={email} onChange={(e) => setEmail(e.target.value)}

@@ -265,7 +265,7 @@ export function GuidedTour({ steps, onFinish, finishLabel = "Comenzar" }: { step
 }
 
 /** Botón de Google (Google Identity Services). Solo aparece si el servidor tiene el ID de Google configurado. */
-export function GoogleButton({ endpoint, onSuccess, onError }: { endpoint: string; onSuccess: (data: any) => void; onError: (status: number) => void }) {
+export function GoogleButton({ endpoint, onSuccess, onError, onReady }: { endpoint: string; onSuccess: (data: any) => void; onError: (status: number) => void; onReady?: () => void }) {
   const box = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   useEffect(() => {
@@ -285,6 +285,7 @@ export function GoogleButton({ endpoint, onSuccess, onError }: { endpoint: strin
         });
         g.renderButton(box.current, { theme: "outline", size: "large", width: Math.min(400, box.current.clientWidth || 360), text: "continue_with", locale: "es", shape: "rectangular" });
         setReady(true);
+        onReady?.();
       };
       if ((window as any).google?.accounts?.id) return boot();
       const s = document.createElement("script");
@@ -292,7 +293,7 @@ export function GoogleButton({ endpoint, onSuccess, onError }: { endpoint: strin
       document.head.appendChild(s);
     }).catch(() => undefined);
     return () => { cancelled = true; };
-  }, [endpoint, onSuccess, onError]);
+  }, [endpoint, onSuccess, onError, onReady]);
   return <div ref={box} className={ready ? "min-h-[44px]" : ""} />;
 }
 
@@ -326,13 +327,13 @@ export function AccessLayout({ title, intro, children }: { title: string; intro:
       <section className="flex-[1_1_520px] min-h-[380px] text-white px-8 sm:px-16 py-12 flex flex-col justify-between gap-10" style={blueprintBg(24)}>
         <BlueprintHouse />
         <div className="max-w-[520px]">
-          <h1 className="m-0 text-[34px] sm:text-[44px] leading-[1.08] font-extrabold tracking-tight">Todo su proyecto, en un solo plano.</h1>
+          <h1 className="text-white m-0 text-[34px] sm:text-[44px] leading-[1.08] font-extrabold tracking-tight">Todo su proyecto, en un solo plano.</h1>
           <p className="mt-4 text-[17px] leading-relaxed text-[#D6E4F2]">Planos, plazos, pagos y equipo de trabajo, al día y a la vista. Para clientes, colaboradores y la administración de ArquitectoChile.com.</p>
         </div>
       </section>
       <section className="flex-[1_1_440px] flex items-center justify-center px-6 sm:px-8 py-12">
         <div className="w-full max-w-[400px] flex flex-col gap-5">
-          <img src={logoImg} alt="ArquitectoChile.com" className="h-14 w-auto self-start" />
+          <img src={logoImg} alt="ArquitectoChile.com" className="h-20 w-auto self-start -ml-1" />
           <div>
             <h2 className="m-0 text-[28px] font-extrabold text-[#1D2530] tracking-tight">{title}</h2>
             <p className="mt-2 text-[15px] leading-relaxed text-[#5B6573]">{intro}</p>

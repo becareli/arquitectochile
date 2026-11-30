@@ -25,7 +25,7 @@ export default function AdminInicio({ go }: { go: (tab: string) => void }) {
       <section className="rounded-2xl text-white px-7 sm:px-8 py-7 flex flex-wrap gap-6 items-center justify-between" style={blueprintBg()}>
         <div>
           <div className="text-[15px] text-[#D6E4F2] first-letter:uppercase">{new Date().toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "long" })}</div>
-          <h1 className="m-0 mt-1.5 text-[28px] sm:text-[32px] font-extrabold tracking-tight">{saludo()}. {n === 0 ? "No hay acciones pendientes." : `Hoy tiene ${n} acci${n === 1 ? "ón pendiente" : "ones pendientes"}.`}</h1>
+          <h1 className="text-white m-0 mt-1.5 text-[28px] sm:text-[32px] font-extrabold tracking-tight">{saludo()}. {n === 0 ? "No hay acciones pendientes." : `Hoy tiene ${n} acci${n === 1 ? "ón pendiente" : "ones pendientes"}.`}</h1>
         </div>
         {n > 0 && <PrimaryButton onClick={() => go(first.tab)} className="motion-safe:animate-pulse">Revisar ahora</PrimaryButton>}
       </section>

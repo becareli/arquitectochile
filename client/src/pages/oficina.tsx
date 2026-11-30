@@ -44,6 +44,8 @@ function Login() {
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const [gErr, setGErr] = useState<string | null>(null);
+  const [gReady, setGReady] = useState(false);
+  const ready = useCallback(() => setGReady(true), []);
   const qc = useQueryClient();
   const ok = useCallback(() => { qc.invalidateQueries({ queryKey: ["office-me"] }); }, [qc]);
   const fail = useCallback((s: number) => setGErr(s === 403 ? "Ese correo de Google no está registrado en la red de colaboradores. Ingrese con el correo con que fue invitado." : "No pudimos entrar con Google. Use el enlace por correo."), []);
@@ -63,9 +65,9 @@ function Login() {
         </div>
       ) : (
         <>
-          <GoogleButton endpoint="/api/office/auth/google" onSuccess={ok} onError={fail} />
+          <GoogleButton endpoint="/api/office/auth/google" onSuccess={ok} onError={fail} onReady={ready} />
           {gErr && <p className="text-sm text-[#991B1B]">{gErr}</p>}
-          <div className="flex items-center gap-3 text-[13px] text-[#8A94A1]"><span className="flex-1 h-px bg-[#E3E8EE]" />o con su correo<span className="flex-1 h-px bg-[#E3E8EE]" /></div>
+          {gReady && <div className="flex items-center gap-3 text-[13px] text-[#8A94A1]"><span className="flex-1 h-px bg-[#E3E8EE]" />o con su correo<span className="flex-1 h-px bg-[#E3E8EE]" /></div>}
           <form onSubmit={submit} className="flex flex-col gap-3">
             <label htmlFor="correo" className="text-sm font-semibold text-[#1D2530]">Correo electrónico</label>
             <input id="correo" type="email" required placeholder="nombre@correo.cl" value={email} onChange={(e) => setEmail(e.target.value)}
@@ -408,7 +410,7 @@ function MisProyectos({ data, rfqs, openTask, openRfq }: { data: Me; rfqs: RfqIt
       <section className="-mx-4 sm:-mx-8 -mt-7 px-4 sm:px-8 py-10 text-white" style={blueprintBg()}>
         <div className="flex flex-wrap gap-10 items-end justify-between">
           <div className="max-w-[560px]">
-            <h1 className="m-0 text-[32px] sm:text-[40px] leading-tight font-extrabold tracking-tight">{c.name}</h1>
+            <h1 className="text-white m-0 text-[32px] sm:text-[40px] leading-tight font-extrabold tracking-tight">{c.name}</h1>
             <p className="mt-2 text-[17px] text-[#D6E4F2]">{c.specialty}. Parte de la red de ArquitectoChile.com desde {fecha(c.memberSince, { month: "long", year: "numeric" })}.</p>
           </div>
           <div className="flex gap-11 flex-wrap">
@@ -624,7 +626,7 @@ function Compromisos({ me, onDone }: { me: Collab; onDone: () => void }) {
       <div className="bg-white rounded-2xl w-full max-w-[560px] max-h-[90vh] overflow-y-auto shadow-2xl">
         <div className="p-6 text-white rounded-t-2xl" style={blueprintBg(24)}>
           <div className="text-sm text-[#D6E4F2]">Último paso</div>
-          <h2 className="m-0 mt-1 text-2xl font-extrabold">Bienvenido a la red, {me.name.split(" ")[0]}</h2>
+          <h2 className="text-white m-0 mt-1 text-2xl font-extrabold">Bienvenido a la red, {me.name.split(" ")[0]}</h2>
         </div>
         <div className="p-6 space-y-5">
           <div className="grid sm:grid-cols-2 gap-3">
