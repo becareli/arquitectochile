@@ -47,6 +47,8 @@ Entonces el trámite cambia por completo. Ya no se trata de pedir una copia, sin
 
 Es un trámite más largo, no le voy a mentir. Pero tiene solución, y es mucho mejor enterarse ahora que el día que está sentado en la notaría. Le explico las opciones en [Regularización de viviendas](/regularizacion-inmuebles).
 
+Si está por vender o pedir un crédito, le explico [qué pasa si una propiedad no tiene Recepción Final](/blog/que-pasa-si-una-propiedad-no-tiene-recepcion-final).
+
 ## Si la obra está terminada pero nunca se recibió
 
 En ese caso, el propietario y el arquitecto ingresan la solicitud de recepción ante la DOM (artículo 5.2.6 de la Ordenanza General). La DOM revisa que lo construido coincida con el permiso y visita la obra. Los certificados que casi siempre le van a pedir son:

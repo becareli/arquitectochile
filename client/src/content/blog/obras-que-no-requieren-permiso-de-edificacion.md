@@ -62,7 +62,7 @@ O sea, el sistema cambió y hay que mirarlo caso a caso.
 
 Lo que construye sin permiso **no existe para los papeles**. Y eso le aparece justo cuando menos lo espera: cuando vende, cuando pide un crédito hipotecario o cuando necesita el [certificado de Recepción Final](/blog/certificado-de-recepcion-final). Ahí descubre que la casa que se recibió no es la casa que usted tiene.
 
-Tiene solución: la **Regularización**. Pero sale más cara, y más lenta, que haberlo hecho bien desde el principio.
+Tiene solución: la **Regularización**. Pero sale más cara, y más lenta, que haberlo hecho bien desde el principio. Le cuento en detalle [qué pasa cuando una propiedad no tiene Recepción Final](/blog/que-pasa-si-una-propiedad-no-tiene-recepcion-final).
 
 ## Mi consejo antes de construir
 
