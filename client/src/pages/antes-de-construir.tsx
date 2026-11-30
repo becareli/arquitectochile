@@ -468,7 +468,7 @@ export function AntesDeConstruirAgenda() {
             )}
             <p style={{ fontSize: 14, lineHeight: "22px", color: INK }}><strong>Pago:</strong> el día de la visita, en efectivo o transferencia.</p>
             <p style={{ fontSize: 13, lineHeight: "20px", color: MUTED }}>
-              Horarios: lunes a viernes 10:00 y 17:00, sábados 10:00. Reserve con al menos 24 horas de anticipación. Si por fuerza mayor no puedo asistir, usted elige: reagendar sin costo o la devolución del 100% de lo pagado.
+              Horarios: lunes a viernes 10:00 y 17:00, sábados 10:00. Reserve con al menos 24 horas de anticipación. Si por fuerza mayor no puedo asistir, reagendamos la visita sin costo para usted.
             </p>
           </div>
           <aside className="flex flex-col gap-6 items-center" style={{ flex: "1 1 340px", minWidth: 0, background: SURFACE, borderRadius: 16, padding: "32px 24px" }}>
