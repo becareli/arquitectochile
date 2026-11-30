@@ -282,8 +282,8 @@ function Curvas() {
         <path d="M70 352C380 352 560 82 940 74" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
         <circle cx="150" cy="350" r="14" fill={ORANGE} />
       </svg>
-      <div className="grid grid-cols-5 gap-2 text-center" style={{ fontSize: 14, fontWeight: 600, color: NAVY }}>
-        <span>1. Necesidades</span><span>2. Anteproyecto</span><span>3. Proyecto</span><span>4. Permiso</span><span>5. Obra</span>
+      <div className="grid grid-cols-5 gap-2 text-center" style={{ fontSize: 13, lineHeight: "18px", fontWeight: 600, color: NAVY }}>
+        <span>1. Evaluación de necesidades y opciones</span><span>2. Concepto de diseño</span><span>3. Documentación de la construcción</span><span>4. Licitación y negociación</span><span>5. Construcción</span>
       </div>
       <div className="flex flex-wrap gap-6" style={{ fontSize: 14, color: INK }}>
         <span className="flex items-center gap-2"><svg aria-hidden="true" width="32" height="8"><path d="M2 4H30" stroke="#1E4E86" strokeWidth="4" strokeLinecap="round" /></svg>Costo de hacer un cambio</span>
@@ -291,7 +291,7 @@ function Curvas() {
         <span className="flex items-center gap-2"><svg aria-hidden="true" width="16" height="16"><circle cx="8" cy="8" r="7" fill={ORANGE} /></svg>Aquí entra la asesoría a domicilio</span>
       </div>
       <p style={{ fontSize: 16, lineHeight: "26px", color: MUTED, maxWidth: 760 }}>
-        La asesoría a domicilio es el primer paso, a bajo costo. Si después decide seguir, avanzamos juntos con el anteproyecto, el proyecto y el permiso.
+        La asesoría a domicilio es el primer paso, a bajo costo. Es la etapa 1, la evaluación de necesidades y opciones. Si después decide seguir, avanzamos juntos con el diseño, la documentación y la construcción.
       </p>
     </div>
   );
