@@ -12,7 +12,7 @@ imageAlt: "Plano estilo blueprint de una casa con su cota de 120 m² y una calcu
 
 *Por <a href="https://www.linkedin.com/in/patriciobecar/" rel="author noopener" target="_blank">Patricio Becar Elissegaray</a>, arquitecto de la Universidad de Chile desde 1999.*
 
-Un **Permiso de Edificación** para una casa en Chile cuesta, en derechos municipales, el **1,5% del presupuesto de la obra** (artículo 130 de la Ley General de Urbanismo y Construcciones). Para una casa de 120 m² eso ronda los $700.000. Pero ese es solo el cobro de la municipalidad: el permiso completo incluye también los honorarios del arquitecto y de los especialistas, y eso es lo que casi nadie suma.
+Un **Permiso de Edificación** para una casa en Chile cuesta, en derechos municipales, el **1,5% del presupuesto de la obra** (artículo 130 de la Ley General de Urbanismo y Construcciones). Para una casa nueva de 120 m² de albañilería, con terminaciones medianas, eso da unos $480.000. Pero ese es solo el cobro de la municipalidad: el permiso completo incluye también los honorarios del arquitecto y de los especialistas, y eso es lo que casi nadie suma.
 
 No le voy a mentir: la pregunta *"¿cuánto sale el permiso?"* casi siempre viene con una expectativa equivocada. La gente piensa en el papel que entrega la DOM. Y el papel es lo barato. Le explico de qué se compone el precio real, para que no se lleve sorpresas a mitad de camino.
 
@@ -32,19 +32,31 @@ Lo fija la ley, no el alcalde. El artículo 130 de la LGUC establece los derecho
 
 ## ¿Cómo se calcula el presupuesto de la obra?
 
-Aquí está el detalle que pocos conocen. El presupuesto no es lo que usted le va a pagar a la constructora. La DOM lo calcula con una **tabla oficial de costos unitarios por m²** que publica el MINVU y que se reajusta cada trimestre. El valor depende de la **clase** de construcción (hormigón, albañilería, madera, acero) y de su **calidad** (de 1 a 5).
+Aquí está el detalle que pocos conocen, y es muy importante: el presupuesto **no es el valor comercial** de la obra, ni lo que usted le va a pagar a la constructora. La DOM lo calcula con una **tabla oficial de costos unitarios por m²** que publica el MINVU y que se reajusta cada trimestre. El valor depende de la **clase** de construcción (A y B hormigón o acero, C albañilería, E madera, entre otras) y de su **calidad** (de 1, superior, a 5, deficiente).
+
+Y esa tabla va bastante por debajo del precio de mercado. Por ejemplo, para el 4° trimestre de 2026 la albañilería (clase C) queda así:
+
+| Clase C – albañilería | Valor por m² |
+| --- | --- |
+| Calidad 1 (superior) | $490.463 |
+| Calidad 2 (buena) | $364.046 |
+| Calidad 3 (mediana) | $268.231 |
+| Calidad 4 (regular) | $191.560 |
+| Calidad 5 (deficiente) | $103.445 |
+
+Construir una casa de albañilería hoy cuesta bastante más que $268.231 el m². Pero para los derechos municipales, lo que manda es la tabla.
 
 O sea: dos casas del mismo tamaño pueden pagar derechos distintos, según de qué están hechas y su nivel de terminaciones.
 
 ## Un ejemplo con números
 
-Supongamos una casa nueva de **120 m²**, de albañilería, con terminaciones normales. Para el ejemplo uso un valor redondo; el exacto sale de la tabla vigente para su clase y calidad:
+Supongamos una casa nueva de **120 m²**, de albañilería, con terminaciones medianas (clase C, calidad 3):
 
-1. Valor de la tabla para su clase y calidad: unos **$400.000 por m²**.
-2. Presupuesto: 120 m² × $400.000 = **$48.000.000**.
-3. Derechos municipales: 1,5% de $48.000.000 = **$720.000**.
+1. Valor de la tabla MINVU para C3 (4° trimestre 2026): **$268.231 por m²**.
+2. Presupuesto: 120 m² × $268.231 = **$32.187.720**.
+3. Derechos municipales: 1,5% de $32.187.720 = **$482.816**.
 
-En una ampliación de 30 m² con el mismo valor, los derechos serían unos $180.000. Ojo con esto: en una ampliación, los derechos se cobran sobre lo nuevo, pero si lo antiguo no está en regla, primero hay que ordenarlo.
+En una ampliación de 30 m² con el mismo valor, los derechos serían unos **$120.000** (30 m² × $268.231 × 1,5%). Ojo con esto: en una ampliación, los derechos se cobran sobre lo nuevo, pero si lo antiguo no está en regla, primero hay que ordenarlo.
 
 ## ¿Qué más tiene que pagar además de los derechos?
 
@@ -81,10 +93,10 @@ Si quiere tramitar su permiso con alguien que conoce la DOM por dentro, le expli
 ## Preguntas frecuentes
 
 **¿Cuánto cuesta el permiso de edificación en la municipalidad?**
-El 1,5% del presupuesto de la obra en obra nueva o ampliación, calculado con la tabla de costos unitarios del MINVU (art. 130 LGUC).
+El 1,5% del presupuesto de la obra en obra nueva o ampliación, calculado con la tabla de costos unitarios del MINVU, no con el valor comercial (art. 130 LGUC). Para una casa de 120 m² de albañilería mediana, unos $480.000.
 
 **¿Cuánto cuesta un permiso para una ampliación de 30 m²?**
-En derechos municipales, del orden de $180.000, según la tabla vigente para su tipo de construcción, más los honorarios del arquitecto y del calculista.
+En derechos municipales, unos $120.000 si es de albañilería con terminaciones medianas, según la tabla vigente, más los honorarios del arquitecto y del calculista.
 
 **¿El precio del arquitecto incluye los derechos municipales?**
 No. Los derechos se pagan aparte, directamente a la municipalidad.
