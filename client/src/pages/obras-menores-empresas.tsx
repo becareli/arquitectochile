@@ -13,7 +13,7 @@ export default function ObrasMenoresEmpresas() {
   return (
     <div className="bg-gray-50 text-gray-900 font-sans leading-relaxed">
       <Navigation />
-      <header className="bg-[#0f172a] text-white py-20 px-6">
+      <header className="bg-[#1D2530] text-white py-20 px-6">
         <div className="max-w-5xl mx-auto text-center">
           <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-6 tracking-tight">
             Proteja su Continuidad Operativa y Asegure el Cumplimiento Normativo de sus Instalaciones.
@@ -22,10 +22,10 @@ export default function ObrasMenoresEmpresas() {
             Gestión integral de Obras Menores y Regularizaciones para Grandes Empresas, Transnacionales y Retail.
           </p>
           <div className="flex flex-col md:flex-row justify-center gap-4">
-            <a href="#contacto" className="bg-[#f97316] hover:bg-orange-600 text-white font-bold py-4 px-8 rounded-lg shadow-lg transition duration-300">
+            <a href="#contacto" className="bg-[#F97015] hover:bg-orange-600 text-navy font-bold py-4 px-8 rounded-lg shadow-lg transition duration-300">
               Agendar Diagnóstico Online Gratis
             </a>
-            <a href="#visita" className="bg-white text-[#0f172a] hover:bg-gray-100 font-bold py-4 px-8 rounded-lg shadow-lg transition duration-300">
+            <a href="#visita" className="bg-white text-[#1D2530] hover:bg-gray-100 font-bold py-4 px-8 rounded-lg shadow-lg transition duration-300">
               Solicitar Visita Técnica a Terreno
             </a>
           </div>
@@ -45,7 +45,7 @@ export default function ObrasMenoresEmpresas() {
       </section>
 
       <section className="py-20 px-6 max-w-4xl mx-auto">
-        <h2 className="text-3xl font-bold mb-8 text-[#0f172a] border-l-4 border-[#f97316] pl-4">Donde la Eficiencia no es Negociable</h2>
+        <h2 className="text-3xl font-bold mb-8 text-[#1D2530] border-l-4 border-[#F97015] pl-4">Donde la Eficiencia no es Negociable</h2>
         <p className="text-lg mb-6">
           Para una gran empresa, una instalación que no cumple con la normativa o un espacio mal optimizado no es solo un detalle estético; <strong>es un riesgo patrimonial.</strong> Las multas de la DOM, las posibles clausuras y la pérdida de productividad por infraestructuras deficientes son costos que su balance no debe asumir.
         </p>
@@ -55,12 +55,12 @@ export default function ObrasMenoresEmpresas() {
 
         <div className="grid md:grid-cols-2 gap-8">
           <div className="bg-white p-8 rounded-xl shadow-md border border-gray-200">
-            <Cpu className="text-[#0f172a] w-8 h-8 mb-4" />
+            <Cpu className="text-[#1D2530] w-8 h-8 mb-4" />
             <h3 className="font-bold text-xl mb-2">Visualización de Vanguardia</h3>
             <p className="text-[#64748b]">Elimine la incertidumbre. Utilizamos tecnología de renderizado hiper-realista para que visualice el resultado final antes de la primera palada. Cero sorpresas.</p>
           </div>
           <div className="bg-white p-8 rounded-xl shadow-md border border-gray-200">
-            <Gavel className="text-[#0f172a] w-8 h-8 mb-4" />
+            <Gavel className="text-[#1D2530] w-8 h-8 mb-4" />
             <h3 className="font-bold text-xl mb-2">Respaldo Normativo</h3>
             <p className="text-[#64748b]">Bajo la dirección de Patricio Becar (U. de Chile, MBA y Revisor Independiente MINVU), cada obra nace alineada con la LGUC para asegurar su Recepción Final.</p>
           </div>
@@ -88,23 +88,23 @@ export default function ObrasMenoresEmpresas() {
       </section>
 
       <section id="contacto" className="py-24 px-6 bg-white">
-        <div className="max-w-4xl mx-auto bg-[#0f172a] rounded-3xl p-10 md:p-16 text-center text-white shadow-2xl">
+        <div className="max-w-4xl mx-auto bg-[#1D2530] rounded-3xl p-10 md:p-16 text-center text-white shadow-2xl">
           <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">¿Hablamos de su próximo proyecto?</h2>
           <p className="text-xl text-gray-300 mb-12 italic">Seleccione el nivel de asesoría que su empresa requiere hoy:</p>
 
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:border-[#f97316] transition cursor-pointer">
+            <div className="bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:border-[#F97015] transition cursor-pointer">
               <h3 className="text-2xl font-bold mb-4 text-white">Diagnóstico Estratégico</h3>
               <p className="text-gray-300 text-sm mb-6 uppercase tracking-wider font-bold">Sin Costo - 15 Minutos Online</p>
               <p className="text-gray-400 mb-8">Revisión preliminar de objetivos, normativa aplicable y factibilidad técnica vía Meet/Zoom.</p>
-              <a href="https://tidycal.com/arquitectopatriciobecar/" target="_blank" rel="noopener noreferrer" className="block w-full bg-[#f97316] py-3 rounded-lg font-bold hover:bg-orange-600 transition text-white">Agendar Videollamada</a>
+              <a href="https://tidycal.com/arquitectopatriciobecar/" target="_blank" rel="noopener noreferrer" className="block w-full bg-[#F97015] py-3 rounded-lg font-bold hover:bg-orange-600 transition text-navy">Agendar Videollamada</a>
             </div>
 
-            <div id="visita" className="bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:border-[#f97316] transition cursor-pointer">
+            <div id="visita" className="bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:border-[#F97015] transition cursor-pointer">
               <h3 className="text-2xl font-bold mb-4">Visita Técnica In Situ</h3>
-              <p className="text-[#f97316] text-sm mb-6 uppercase tracking-wider font-bold">Inversión Profesional Reembolsable</p>
+              <p className="text-[#F97015] text-sm mb-6 uppercase tracking-wider font-bold">Inversión Profesional Reembolsable</p>
               <p className="text-gray-400 mb-8">Inspección técnica detallada y levantamiento en terreno. El valor de la visita se abona al presupuesto final de obra.</p>
-              <Link href="/contacto" className="block w-full bg-[#f97316] py-3 rounded-lg font-bold hover:bg-orange-600 transition text-center">Solicitar Visita Presencial</Link>
+              <Link href="/contacto" className="block w-full bg-[#F97015] py-3 rounded-lg font-bold hover:bg-orange-600 transition text-center">Solicitar Visita Presencial</Link>
             </div>
           </div>
 

@@ -66,10 +66,10 @@ export default function Services() {
     <section id="servicios" className="bg-blueprint section-padding">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#f97316] mb-3">
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#F97015] mb-3">
             Oficina Técnica de Arquitectura
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold text-[#0f172a] mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-[#1D2530] mb-4">
             Nuestros Servicios
           </h2>
           <p className="text-base text-gray-500 max-w-xl mx-auto">
@@ -87,13 +87,13 @@ export default function Services() {
               >
                 <div className="mb-6">
                   <div className="w-16 h-16 rounded-lg border border-gray-200 flex items-center justify-center mb-5">
-                    <PillarIcon className="w-8 h-8 text-[#0f172a]" strokeWidth={1.5} />
+                    <PillarIcon className="w-8 h-8 text-[#1D2530]" strokeWidth={1.5} />
                   </div>
-                  <h3 className="text-xl font-bold text-[#0f172a] mb-2">
+                  <h3 className="text-xl font-bold text-[#1D2530] mb-2">
                     {pillar.title}
                   </h3>
                   {pillar.badge && (
-                    <span className="inline-block bg-orange-50 text-[#f97316] text-[10px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider mb-2">
+                    <span className="inline-block bg-orange-50 text-[#F97015] text-[10px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider mb-2">
                       {pillar.badge}
                     </span>
                   )}
@@ -113,12 +113,12 @@ export default function Services() {
                         >
                           <SvcIcon className="w-4 h-4 flex-shrink-0 text-gray-400" strokeWidth={1.5} />
                           <div className="flex-1 min-w-0">
-                            <span className="text-sm font-medium text-[#0f172a] group-hover:text-[#f97316] block leading-tight transition-colors">
+                            <span className="text-sm font-medium text-[#1D2530] group-hover:text-[#F97015] block leading-tight transition-colors">
                               {svc.title}
                             </span>
                             <span className="text-xs text-gray-400 mt-0.5 block">{svc.price}</span>
                           </div>
-                          <ArrowRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-[#f97316] flex-shrink-0 transition-colors" strokeWidth={1.5} />
+                          <ArrowRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-[#F97015] flex-shrink-0 transition-colors" strokeWidth={1.5} />
                         </button>
                         {idx < pillar.services.length - 1 && <div className="border-b border-gray-100" />}
                       </li>
@@ -128,7 +128,7 @@ export default function Services() {
 
                 <button
                   onClick={() => setLocation("/contacto")}
-                  className="mt-6 text-sm font-medium text-[#f97316] hover:text-orange-600 transition-colors text-left flex items-center gap-1.5"
+                  className="mt-6 text-sm font-medium text-[#F97015] hover:text-orange-600 transition-colors text-left flex items-center gap-1.5"
                 >
                   Ver más detalles
                   <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />

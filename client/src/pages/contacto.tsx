@@ -28,14 +28,14 @@ const MAX_MB = 15;
 type Estado = "editando" | "enviando" | "listo" | "error";
 
 const inputCls =
-  "w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-base text-[#0f172a] focus:border-[#f97316] focus:outline-none focus:ring-2 focus:ring-[#f97316]/30";
-const labelCls = "block text-sm font-semibold text-[#0f172a] mb-1.5";
+  "w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-base text-[#1D2530] focus:border-[#F97015] focus:outline-none focus:ring-2 focus:ring-[#F97015]/30";
+const labelCls = "block text-sm font-semibold text-[#1D2530] mb-1.5";
 
 function Opcion({ name, value, required }: { name: string; value: string; required?: boolean }) {
   return (
-    <label className="flex items-center gap-3 rounded-lg border border-gray-200 px-3 py-2.5 cursor-pointer hover:border-[#f97316] has-[:checked]:border-[#f97316] has-[:checked]:bg-orange-50">
-      <input type="radio" name={name} value={value} required={required} className="accent-[#f97316]" />
-      <span className="text-sm text-[#0f172a]">{value}</span>
+    <label className="flex items-center gap-3 rounded-lg border border-gray-200 px-3 py-2.5 cursor-pointer hover:border-[#F97015] has-[:checked]:border-[#F97015] has-[:checked]:bg-orange-50">
+      <input type="radio" name={name} value={value} required={required} className="accent-[#F97015]" />
+      <span className="text-sm text-[#1D2530]">{value}</span>
     </label>
   );
 }
@@ -127,8 +127,8 @@ export default function Contacto() {
       <main className="max-w-2xl mx-auto px-4 py-8 sm:py-12">
         {estado === "listo" ? (
           <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-10 text-center">
-            <CheckCircle2 className="w-16 h-16 text-[#f97316] mx-auto mb-4" />
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#0f172a] mb-3">¡Solicitud recibida!</h1>
+            <CheckCircle2 className="w-16 h-16 text-[#F97015] mx-auto mb-4" />
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#1D2530] mb-3">¡Solicitud recibida!</h1>
             <p className="text-gray-600 mb-6">
               Revisaré tus antecedentes y te responderé por correo o WhatsApp a la brevedad.
             </p>
@@ -148,7 +148,7 @@ export default function Contacto() {
           </div>
         ) : (
           <>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#0f172a] mb-2">Cuéntame de tu proyecto</h1>
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#1D2530] mb-2">Cuéntame de tu proyecto</h1>
             <p className="text-gray-600 mb-8">
               Respondo personalmente cada solicitud. Mientras más antecedentes me envíes, más precisa será mi respuesta.
             </p>
@@ -215,14 +215,14 @@ export default function Contacto() {
               {/* Antecedentes: opcionales, pero son la clave para evaluar el proyecto */}
               <div className="rounded-xl bg-blue-50/60 border border-blue-100 p-4 space-y-4">
                 <div>
-                  <p className="text-sm font-semibold text-[#0f172a]">9. Antecedentes (opcional, pero me ayudan mucho)</p>
+                  <p className="text-sm font-semibold text-[#1D2530]">9. Antecedentes (opcional, pero me ayudan mucho)</p>
                   <p className="text-sm text-gray-600 mt-1">
                     Con el Certificado de Informaciones Previas (CIP) y un plano o fotos de la construcción puedo darte una
                     respuesta mucho más precisa, sobre todo si es una ampliación o una Regularización.
                   </p>
                 </div>
                 <fieldset>
-                  <legend className="text-sm text-[#0f172a] mb-2">¿Tienes el CIP de la propiedad?</legend>
+                  <legend className="text-sm text-[#1D2530] mb-2">¿Tienes el CIP de la propiedad?</legend>
                   <div className="grid sm:grid-cols-3 gap-2" onChange={(e) => setCip((e.target as HTMLInputElement).value)}>
                     {CIP_OPCIONES.map((c) => (
                       <Opcion key={c} name="cip" value={c} />
@@ -235,7 +235,7 @@ export default function Contacto() {
                   )}
                 </fieldset>
                 <div>
-                  <label htmlFor="adjuntos" className="flex items-center gap-2 text-sm font-semibold text-[#0f172a] mb-1.5">
+                  <label htmlFor="adjuntos" className="flex items-center gap-2 text-sm font-semibold text-[#1D2530] mb-1.5">
                     <Paperclip className="w-4 h-4" /> CIP, planos o fotos (PDF, JPG o PNG)
                   </label>
                   <input
@@ -245,11 +245,11 @@ export default function Contacto() {
                     multiple
                     accept=".pdf,image/*"
                     onChange={(e) => elegirArchivos(e.target.files)}
-                    className="block w-full text-sm text-gray-600 file:mr-3 file:rounded-lg file:border-0 file:bg-[#0f172a] file:px-4 file:py-2 file:text-white"
+                    className="block w-full text-sm text-gray-600 file:mr-3 file:rounded-lg file:border-0 file:bg-[#1D2530] file:px-4 file:py-2 file:text-white"
                   />
                   <p className="text-xs text-gray-500 mt-1">Hasta {MAX_FILES} archivos de {MAX_MB} MB cada uno. Puedes sacar las fotos con el celular.</p>
                   {archivos.length > 0 && (
-                    <ul className="mt-2 text-sm text-[#0f172a] space-y-1">
+                    <ul className="mt-2 text-sm text-[#1D2530] space-y-1">
                       {archivos.map((f, i) => (
                         <li key={i} className="flex justify-between gap-2">
                           <span className="truncate">{f.name}</span>
@@ -280,7 +280,7 @@ export default function Contacto() {
               </div>
 
               <label className="flex items-start gap-3 text-sm text-gray-600">
-                <input type="checkbox" name="acepta" value="sí" required className="mt-1 accent-[#f97316]" />
+                <input type="checkbox" name="acepta" value="sí" required className="mt-1 accent-[#F97015]" />
                 <span>
                   Acepto que mis datos se usen para responder esta solicitud, según la{" "}
                   <a href="/politica-privacidad" className="underline">política de privacidad</a>.
@@ -298,7 +298,7 @@ export default function Contacto() {
               <button
                 type="submit"
                 disabled={estado === "enviando"}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#f97316] px-5 py-3.5 text-base font-bold text-white hover:bg-orange-600 disabled:opacity-70"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#F97015] px-5 py-3.5 text-base font-bold text-navy hover:bg-orange-600 disabled:opacity-70"
               >
                 {estado === "enviando" ? (
                   <>
@@ -312,9 +312,9 @@ export default function Contacto() {
 
             <p className="text-center text-sm text-gray-600 mt-6">
               ¿Prefieres hablar directo?{" "}
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#0f172a] underline">WhatsApp</a>{" "}
-              · <a href={`tel:${CONTACT.phoneE164}`} className="font-semibold text-[#0f172a] underline">{CONTACT.phoneDisplay}</a>{" "}
-              · <a href={`mailto:${CONTACT.email}`} className="font-semibold text-[#0f172a] underline">{CONTACT.email}</a>
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#1D2530] underline">WhatsApp</a>{" "}
+              · <a href={`tel:${CONTACT.phoneE164}`} className="font-semibold text-[#1D2530] underline">{CONTACT.phoneDisplay}</a>{" "}
+              · <a href={`mailto:${CONTACT.email}`} className="font-semibold text-[#1D2530] underline">{CONTACT.email}</a>
             </p>
           </>
         )}

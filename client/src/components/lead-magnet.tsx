@@ -17,7 +17,7 @@ export default function LeadMagnet() {
           </div>
 
           <div className="space-y-6">
-            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#f97316]">
+            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#F97015]">
               Recurso Gratuito
             </p>
             <h2 className="text-3xl md:text-4xl font-bold text-white leading-tight">
@@ -34,7 +34,7 @@ export default function LeadMagnet() {
                 "Errores frecuentes y cómo evitarlos",
               ].map((item) => (
                 <div key={item} className="flex items-center gap-3">
-                  <CheckCircle className="w-4 h-4 text-[#f97316] flex-shrink-0" strokeWidth={1.5} />
+                  <CheckCircle className="w-4 h-4 text-[#F97015] flex-shrink-0" strokeWidth={1.5} />
                   <p className="text-sm text-gray-300">{item}</p>
                 </div>
               ))}
@@ -44,7 +44,7 @@ export default function LeadMagnet() {
               href="https://www.arquitectochile.cl/ebook"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#f97316] text-white px-6 py-3.5 rounded-lg text-sm font-semibold hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/20"
+              className="inline-flex items-center gap-2 bg-[#F97015] text-navy px-6 py-3.5 rounded-lg text-sm font-semibold hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/20"
             >
               <Download className="w-4 h-4" strokeWidth={1.5} />
               Descargar Ebook Gratis

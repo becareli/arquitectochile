@@ -93,8 +93,8 @@ export default function EnergyCalculator() {
 
   const barItems = result
     ? [
-        { label: "Muros", value: result.muros, color: "bg-[#f97316]" },
-        { label: "Ventanas", value: result.ventanas, color: "bg-[#0f172a]" },
+        { label: "Muros", value: result.muros, color: "bg-[#F97015]" },
+        { label: "Ventanas", value: result.ventanas, color: "bg-[#1D2530]" },
         { label: "Techo", value: result.techo, color: "bg-[#64748b]" },
         { label: "Piso", value: result.piso, color: "bg-gray-400" },
       ]
@@ -104,9 +104,9 @@ export default function EnergyCalculator() {
     <Card className="bg-white rounded-xl shadow-lg border border-gray-200">
       <CardHeader className="text-center pb-4">
         <div className="bg-gray-50 w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-3">
-          <Thermometer className="w-7 h-7 text-[#f97316]" />
+          <Thermometer className="w-7 h-7 text-[#F97015]" />
         </div>
-        <CardTitle className="text-xl font-bold text-[#0f172a]">
+        <CardTitle className="text-xl font-bold text-[#1D2530]">
           Simulador de Confort Térmico
         </CardTitle>
         <p className="text-sm text-gray-500">Evalúe las pérdidas energéticas de su vivienda</p>
@@ -151,7 +151,7 @@ export default function EnergyCalculator() {
         <Button
           onClick={handleCalculate}
           disabled={!comuna || !material || !ventanas}
-          className="w-full bg-[#f97316] text-white hover:bg-orange-600 font-semibold"
+          className="w-full bg-[#F97015] text-navy hover:bg-orange-600 font-semibold"
         >
           Evaluar Pérdida Energética
         </Button>
@@ -159,7 +159,7 @@ export default function EnergyCalculator() {
         {showResult && result && (
           <div className="space-y-5 pt-2">
             <div className="bg-gray-50 border border-gray-200 rounded-xl p-5">
-              <h4 className="text-sm font-bold text-[#0f172a] mb-4 uppercase tracking-wide">Distribución de Pérdida Energética</h4>
+              <h4 className="text-sm font-bold text-[#1D2530] mb-4 uppercase tracking-wide">Distribución de Pérdida Energética</h4>
               <div className="space-y-3">
                 {barItems.map((item) => (
                   <div key={item.label}>
@@ -177,15 +177,15 @@ export default function EnergyCalculator() {
                 ))}
               </div>
               <div className="mt-4 pt-3 border-t border-gray-200 flex justify-between items-center">
-                <span className="text-sm font-semibold text-[#0f172a]">Pérdida total estimada</span>
-                <span className={`text-lg font-bold ${totalLoss > 60 ? "text-[#f97316]" : "text-[#0f172a]"}`}>
+                <span className="text-sm font-semibold text-[#1D2530]">Pérdida total estimada</span>
+                <span className={`text-lg font-bold ${totalLoss > 60 ? "text-[#F97015]" : "text-[#1D2530]"}`}>
                   {totalLoss}%
                 </span>
               </div>
             </div>
 
             <div className="bg-gray-50 border border-gray-200 rounded-xl p-5 text-center">
-              <p className="text-sm font-bold text-[#0f172a] mb-1">
+              <p className="text-sm font-bold text-[#1D2530] mb-1">
                 Reduzca hasta un 35% con nuestro sistema EIFS
               </p>
               <p className="text-xs text-[#64748b] mb-4">
@@ -193,7 +193,7 @@ export default function EnergyCalculator() {
               </p>
               <Button
                 onClick={() => setLocation("/contacto")}
-                className="bg-[#f97316] text-white hover:bg-orange-600 font-semibold"
+                className="bg-[#F97015] text-navy hover:bg-orange-600 font-semibold"
               >
                 Agendar Asesoría — $45.000
               </Button>

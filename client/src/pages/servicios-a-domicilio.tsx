@@ -80,7 +80,7 @@ export default function ServiciosADomicilio() {
       <Navigation />
       
       {/* Hero Section */}
-      <section className="pt-20 pb-12 bg-[#0f172a] text-white">
+      <section className="pt-20 pb-12 bg-[#1D2530] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-5xl md:text-6xl font-bold text-white mb-6">
             Servicios de Arquitectura a Domicilio
@@ -98,14 +98,14 @@ export default function ServiciosADomicilio() {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-[#0f172a] mb-4">
+            <h2 className="text-4xl font-bold text-[#1D2530] mb-4">
               🎯 ¿Tienes un Proyecto en Mente?
             </h2>
             <p className="text-xl text-[#64748b] mb-4">
               <strong>Mira este video de 3 minutos</strong> y descubre cómo el Arquitecto Patricio Becar 
               puede ayudarte desde la comodidad de tu hogar
             </p>
-            <div className="inline-flex items-center px-4 py-2 bg-gray-50 text-[#0f172a] rounded-full text-sm font-semibold">
+            <div className="inline-flex items-center px-4 py-2 bg-gray-50 text-[#1D2530] rounded-full text-sm font-semibold">
               ⏱️ Solo 3 minutos que pueden cambiar tu proyecto
             </div>
           </div>
@@ -129,7 +129,7 @@ export default function ServiciosADomicilio() {
             <div className="text-center mt-8">
               <div className="bg-gray-50 rounded-xl p-8 mb-6">
 
-                <h3 className="text-2xl font-bold text-[#0f172a] mb-3">
+                <h3 className="text-2xl font-bold text-[#1D2530] mb-3">
                   ¿Te Convenció lo que Viste?
                 </h3>
                 <p className="text-[#64748b] max-w-3xl mx-auto mb-6 text-lg">
@@ -141,17 +141,17 @@ export default function ServiciosADomicilio() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
                   <div className="bg-white p-4 rounded-lg shadow-sm">
                     <div className="text-2xl mb-2">🏠</div>
-                    <div className="font-semibold text-[#0f172a]">Comodidad Total</div>
+                    <div className="font-semibold text-[#1D2530]">Comodidad Total</div>
                     <div className="text-sm text-[#64748b]">El arquitecto va a tu casa</div>
                   </div>
                   <div className="bg-white p-4 rounded-lg shadow-sm">
                     <div className="text-2xl mb-2">📊</div>
-                    <div className="font-semibold text-[#0f172a]">Análisis Experto</div>
+                    <div className="font-semibold text-[#1D2530]">Análisis Experto</div>
                     <div className="text-sm text-[#64748b]">27+ años de experiencia</div>
                   </div>
                   <div className="bg-white p-4 rounded-lg shadow-sm">
                     <div className="text-2xl mb-2">💰</div>
-                    <div className="font-semibold text-[#0f172a]">Presupuesto Real</div>
+                    <div className="font-semibold text-[#1D2530]">Presupuesto Real</div>
                     <div className="text-sm text-[#64748b]">Sin sorpresas posteriores</div>
                   </div>
                 </div>
@@ -162,13 +162,13 @@ export default function ServiciosADomicilio() {
                   href="https://wa.me/56979316827?text=Hola%20Patricio,%20vi%20tu%20VSL%20y%20quiero%20reservar%20una%20asesoría%20de%20arquitectura%20a%20domicilio"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center px-8 py-4 bg-[#f97316] text-white rounded-lg hover:bg-orange-600 transition-colors duration-300 font-bold text-lg shadow-lg hover:shadow-xl transform hover:scale-105"
+                  className="inline-flex items-center px-8 py-4 bg-[#F97015] text-navy rounded-lg hover:bg-orange-600 transition-colors duration-300 font-bold text-lg shadow-lg hover:shadow-xl transform hover:scale-105"
                 >
                   💬 RESERVAR VISITA AHORA
                 </a>
                 <a
                   href="tel:+56979316827"
-                  className="inline-flex items-center px-8 py-4 bg-[#0f172a] text-white rounded-lg hover:bg-[#1e293b] transition-colors duration-300 font-bold text-lg shadow-lg hover:shadow-xl transform hover:scale-105"
+                  className="inline-flex items-center px-8 py-4 bg-[#1D2530] text-white rounded-lg hover:bg-[#1e293b] transition-colors duration-300 font-bold text-lg shadow-lg hover:shadow-xl transform hover:scale-105"
                 >
                   📞 LLAMAR +56979316827
                 </a>
@@ -176,7 +176,7 @@ export default function ServiciosADomicilio() {
               
               <div className="mt-6 text-sm text-[#64748b]">
                 <p className="mb-2">⭐ Más de 500 asesorías realizadas | 🏆 Arquitecto Universidad de Chile desde 1999</p>
-                <p className="font-medium text-[#0f172a]">📍 Cobertura: Santiago y alrededores</p>
+                <p className="font-medium text-[#1D2530]">📍 Cobertura: Santiago y alrededores</p>
               </div>
             </div>
           </div>
@@ -191,7 +191,7 @@ export default function ServiciosADomicilio() {
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-[#0f172a] mb-4">
+            <h2 className="text-3xl font-bold text-[#1D2530] mb-4">
               Después de la asesoría, accede a todos nuestros servicios
             </h2>
             <p className="text-lg text-[#64748b]">
@@ -204,7 +204,7 @@ export default function ServiciosADomicilio() {
               <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-2xl">🏗️</span>
               </div>
-              <h3 className="text-xl font-bold text-[#0f172a] mb-2">Proyectos Completos</h3>
+              <h3 className="text-xl font-bold text-[#1D2530] mb-2">Proyectos Completos</h3>
               <p className="text-[#64748b]">Ampliaciones, remodelaciones y obra nueva con planos ejecutivos</p>
             </div>
             
@@ -212,7 +212,7 @@ export default function ServiciosADomicilio() {
               <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-2xl">📋</span>
               </div>
-              <h3 className="text-xl font-bold text-[#0f172a] mb-2">Gestión de Permisos</h3>
+              <h3 className="text-xl font-bold text-[#1D2530] mb-2">Gestión de Permisos</h3>
               <p className="text-[#64748b]">Tramitación completa ante DOM y otros organismos</p>
             </div>
             
@@ -220,7 +220,7 @@ export default function ServiciosADomicilio() {
               <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-2xl">🏡</span>
               </div>
-              <h3 className="text-xl font-bold text-[#0f172a] mb-2">Regularización</h3>
+              <h3 className="text-xl font-bold text-[#1D2530] mb-2">Regularización</h3>
               <p className="text-[#64748b]">Ley del Mono - Permiso y Recepción Final simultáneos</p>
             </div>
           </div>
@@ -228,7 +228,7 @@ export default function ServiciosADomicilio() {
           <div className="text-center mt-12">
             <a
               href="/#servicios"
-              className="inline-flex items-center px-8 py-4 bg-[#f97316] text-white rounded-lg hover:bg-orange-600 transition-colors font-semibold"
+              className="inline-flex items-center px-8 py-4 bg-[#F97015] text-navy rounded-lg hover:bg-orange-600 transition-colors font-semibold"
             >
               Ver Todos los Servicios
             </a>

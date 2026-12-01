@@ -121,12 +121,12 @@ export default function AsesoriaArquitectonicaTerreno() {
           
           <h1 className="text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
             Asesoría Arquitectónica<br />
-            <span className="text-[#f97316]">en Tu Terreno</span>
+            <span className="text-[#F97015]">en Tu Terreno</span>
           </h1>
           
           <p className="text-2xl lg:text-3xl font-semibold mb-4 text-white/90">
             El arquitecto va a tu casa por solo{" "}
-            <span className="text-[#f97316] font-extrabold">$45.000</span>
+            <span className="text-[#F97015] font-extrabold">$45.000</span>
           </p>
 
           <p className="text-lg text-white/70 mb-8 max-w-2xl mx-auto">
@@ -135,15 +135,15 @@ export default function AsesoriaArquitectonicaTerreno() {
           
           <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8">
             <div className="flex items-center gap-2 text-white/80 text-sm">
-              <CheckCircle className="h-4 w-4 text-[#f97316]" />
+              <CheckCircle className="h-4 w-4 text-[#F97015]" />
               Sin compromiso de contratación
             </div>
             <div className="flex items-center gap-2 text-white/80 text-sm">
-              <CheckCircle className="h-4 w-4 text-[#f97316]" />
+              <CheckCircle className="h-4 w-4 text-[#F97015]" />
               Presupuesto incluido
             </div>
             <div className="flex items-center gap-2 text-white/80 text-sm">
-              <CheckCircle className="h-4 w-4 text-[#f97316]" />
+              <CheckCircle className="h-4 w-4 text-[#F97015]" />
               27 años de experiencia
             </div>
           </div>
@@ -151,7 +151,7 @@ export default function AsesoriaArquitectonicaTerreno() {
           <Button 
             onClick={openTidyCal}
             size="lg" 
-            className="bg-[#f97316] hover:bg-orange-600 text-white text-xl px-10 py-6 font-bold shadow-lg shadow-orange-500/30 rounded-lg"
+            className="bg-[#F97015] hover:bg-orange-600 text-navy text-xl px-10 py-6 font-bold shadow-lg shadow-orange-500/30 rounded-lg"
             data-testid="button-agendar-visita-hero"
           >
             <Calendar className="mr-3 h-6 w-6" />
@@ -164,7 +164,7 @@ export default function AsesoriaArquitectonicaTerreno() {
 
           <p className="text-white/80 text-base mt-6">
             ¿No sabe si necesita la visita?{" "}
-            <Link href="/antes-de-construir" className="text-[#f97316] font-semibold underline underline-offset-4 hover:text-orange-300">
+            <Link href="/antes-de-construir" className="text-[#F97015] font-semibold underline underline-offset-4 hover:text-orange-300">
               Haga el test «Antes de construir» (1 minuto) →
             </Link>
           </p>
@@ -175,8 +175,8 @@ export default function AsesoriaArquitectonicaTerreno() {
       <section className="py-20 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
-            <p className="text-sm font-semibold text-[#f97316] uppercase tracking-[0.2em] mb-3">Lo que incluye</p>
-            <h2 className="text-4xl font-bold text-[#0f172a] mb-4">
+            <p className="text-sm font-semibold text-[#F97015] uppercase tracking-[0.2em] mb-3">Lo que incluye</p>
+            <h2 className="text-4xl font-bold text-[#1D2530] mb-4">
               Todo lo que obtienes por $45.000
             </h2>
             <p className="text-lg text-[#64748b] max-w-2xl mx-auto">
@@ -187,10 +187,10 @@ export default function AsesoriaArquitectonicaTerreno() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <Card className="border border-gray-200 hover:shadow-lg transition-all duration-300 p-2">
               <CardHeader className="pb-4">
-                <div className="w-14 h-14 bg-[#f97316]/10 rounded-lg flex items-center justify-center mb-4">
-                  <MapPin className="text-[#f97316] w-7 h-7" />
+                <div className="w-14 h-14 bg-[#F97015]/10 rounded-lg flex items-center justify-center mb-4">
+                  <MapPin className="text-[#F97015] w-7 h-7" />
                 </div>
-                <CardTitle className="text-xl font-bold text-[#0f172a]">
+                <CardTitle className="text-xl font-bold text-[#1D2530]">
                   Análisis profesional in situ
                 </CardTitle>
               </CardHeader>
@@ -205,10 +205,10 @@ export default function AsesoriaArquitectonicaTerreno() {
 
             <Card className="border border-gray-200 hover:shadow-lg transition-all duration-300 p-2">
               <CardHeader className="pb-4">
-                <div className="w-14 h-14 bg-[#0f172a]/10 rounded-lg flex items-center justify-center mb-4">
-                  <Eye className="text-[#0f172a] w-7 h-7" />
+                <div className="w-14 h-14 bg-[#1D2530]/10 rounded-lg flex items-center justify-center mb-4">
+                  <Eye className="text-[#1D2530] w-7 h-7" />
                 </div>
-                <CardTitle className="text-xl font-bold text-[#0f172a]">
+                <CardTitle className="text-xl font-bold text-[#1D2530]">
                   Evaluación del potencial real
                 </CardTitle>
               </CardHeader>
@@ -223,10 +223,10 @@ export default function AsesoriaArquitectonicaTerreno() {
 
             <Card className="border border-gray-200 hover:shadow-lg transition-all duration-300 p-2">
               <CardHeader className="pb-4">
-                <div className="w-14 h-14 bg-[#f97316]/10 rounded-lg flex items-center justify-center mb-4">
-                  <Lightbulb className="text-[#f97316] w-7 h-7" />
+                <div className="w-14 h-14 bg-[#F97015]/10 rounded-lg flex items-center justify-center mb-4">
+                  <Lightbulb className="text-[#F97015] w-7 h-7" />
                 </div>
-                <CardTitle className="text-xl font-bold text-[#0f172a]">
+                <CardTitle className="text-xl font-bold text-[#1D2530]">
                   Recomendaciones personalizadas
                 </CardTitle>
               </CardHeader>
@@ -241,10 +241,10 @@ export default function AsesoriaArquitectonicaTerreno() {
 
             <Card className="border border-gray-200 hover:shadow-lg transition-all duration-300 p-2">
               <CardHeader className="pb-4">
-                <div className="w-14 h-14 bg-[#0f172a]/10 rounded-lg flex items-center justify-center mb-4">
-                  <FileText className="text-[#0f172a] w-7 h-7" />
+                <div className="w-14 h-14 bg-[#1D2530]/10 rounded-lg flex items-center justify-center mb-4">
+                  <FileText className="text-[#1D2530] w-7 h-7" />
                 </div>
-                <CardTitle className="text-xl font-bold text-[#0f172a]">
+                <CardTitle className="text-xl font-bold text-[#1D2530]">
                   Presupuesto de arquitectura
                 </CardTitle>
               </CardHeader>
@@ -264,8 +264,8 @@ export default function AsesoriaArquitectonicaTerreno() {
       <section className="py-20 bg-gray-50">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
-            <p className="text-sm font-semibold text-[#f97316] uppercase tracking-[0.2em] mb-3">Cómo funciona</p>
-            <h2 className="text-4xl font-bold text-[#0f172a] mb-4">
+            <p className="text-sm font-semibold text-[#F97015] uppercase tracking-[0.2em] mb-3">Cómo funciona</p>
+            <h2 className="text-4xl font-bold text-[#1D2530] mb-4">
               De cero a claridad total en 4 pasos
             </h2>
             <p className="text-lg text-[#64748b] max-w-2xl mx-auto">
@@ -277,25 +277,25 @@ export default function AsesoriaArquitectonicaTerreno() {
             {[
               {
                 step: "01",
-                icon: <Calendar className="w-7 h-7 text-[#f97316]" />,
+                icon: <Calendar className="w-7 h-7 text-[#F97015]" />,
                 title: "Agendas en línea",
                 desc: "Elige el día y hora que más te acomode. Solo toma 5 minutos."
               },
               {
                 step: "02",
-                icon: <MapPin className="w-7 h-7 text-[#0f172a]" />,
+                icon: <MapPin className="w-7 h-7 text-[#1D2530]" />,
                 title: "El arquitecto llega",
                 desc: "Patricio va directamente a tu terreno o propiedad en la fecha acordada."
               },
               {
                 step: "03",
-                icon: <Eye className="w-7 h-7 text-[#f97316]" />,
+                icon: <Eye className="w-7 h-7 text-[#F97015]" />,
                 title: "Análisis conjunto",
                 desc: "Revisamos juntos las posibilidades reales, resolvemos todas tus dudas."
               },
               {
                 step: "04",
-                icon: <FileText className="w-7 h-7 text-[#0f172a]" />,
+                icon: <FileText className="w-7 h-7 text-[#1D2530]" />,
                 title: "Recibes el presupuesto",
                 desc: "Te entregamos el presupuesto de servicios detallado antes de irte."
               }
@@ -307,8 +307,8 @@ export default function AsesoriaArquitectonicaTerreno() {
                 <div className="relative z-10 w-16 h-16 bg-white border-2 border-gray-200 rounded-full flex items-center justify-center mb-4 shadow-sm">
                   {item.icon}
                 </div>
-                <span className="text-xs font-bold text-[#f97316] tracking-widest mb-2">{item.step}</span>
-                <h3 className="text-base font-bold text-[#0f172a] mb-2">{item.title}</h3>
+                <span className="text-xs font-bold text-[#F97015] tracking-widest mb-2">{item.step}</span>
+                <h3 className="text-base font-bold text-[#1D2530] mb-2">{item.title}</h3>
                 <p className="text-sm text-[#64748b] leading-relaxed">{item.desc}</p>
               </div>
             ))}
@@ -320,8 +320,8 @@ export default function AsesoriaArquitectonicaTerreno() {
       <section className="py-20 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <p className="text-sm font-semibold text-[#f97316] uppercase tracking-[0.2em] mb-3">Propuesta de valor</p>
-            <h2 className="text-4xl font-bold text-[#0f172a] mb-4">
+            <p className="text-sm font-semibold text-[#F97015] uppercase tracking-[0.2em] mb-3">Propuesta de valor</p>
+            <h2 className="text-4xl font-bold text-[#1D2530] mb-4">
               ¿Vale la pena invertir $45.000?
             </h2>
             <p className="text-lg text-[#64748b] max-w-2xl mx-auto">
@@ -332,9 +332,9 @@ export default function AsesoriaArquitectonicaTerreno() {
           <div className="overflow-hidden rounded-xl border border-gray-200 shadow-sm">
             <table className="w-full">
               <thead>
-                <tr className="bg-[#0f172a] text-white">
+                <tr className="bg-[#1D2530] text-white">
                   <th className="py-4 px-6 text-left font-semibold text-sm">Situación</th>
-                  <th className="py-4 px-6 text-center font-semibold text-sm text-[#f97316]">Con Asesoría</th>
+                  <th className="py-4 px-6 text-center font-semibold text-sm text-[#F97015]">Con Asesoría</th>
                   <th className="py-4 px-6 text-center font-semibold text-sm text-white/60">Sin Asesoría</th>
                 </tr>
               </thead>
@@ -347,10 +347,10 @@ export default function AsesoriaArquitectonicaTerreno() {
                   ["Tiempo hasta comenzar la obra", "Rápido — con plan claro desde el inicio", "Lento — correcciones sobre la marcha"],
                 ].map(([label, pro, con], i) => (
                   <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-gray-50"}>
-                    <td className="py-4 px-6 text-[#0f172a] font-medium text-sm">{label}</td>
+                    <td className="py-4 px-6 text-[#1D2530] font-medium text-sm">{label}</td>
                     <td className="py-4 px-6 text-center">
-                      <span className="inline-flex items-center gap-1.5 text-sm text-[#0f172a]">
-                        <CheckCircle className="h-4 w-4 text-[#f97316] flex-shrink-0" />
+                      <span className="inline-flex items-center gap-1.5 text-sm text-[#1D2530]">
+                        <CheckCircle className="h-4 w-4 text-[#F97015] flex-shrink-0" />
                         {pro}
                       </span>
                     </td>
@@ -361,10 +361,10 @@ export default function AsesoriaArquitectonicaTerreno() {
             </table>
           </div>
 
-          <div className="mt-8 bg-[#f97316]/5 border border-[#f97316]/20 rounded-xl p-6">
+          <div className="mt-8 bg-[#F97015]/5 border border-[#F97015]/20 rounded-xl p-6">
             <div className="flex items-start gap-3">
-              <TrendingUp className="text-[#f97316] w-6 h-6 flex-shrink-0 mt-0.5" />
-              <p className="text-[#0f172a] text-base">
+              <TrendingUp className="text-[#F97015] w-6 h-6 flex-shrink-0 mt-0.5" />
+              <p className="text-[#1D2530] text-base">
                 <strong>Piénsalo así:</strong> un error en la etapa de planificación de una ampliación puede costar 
                 entre $500.000 y $3.000.000 en correcciones. La asesoría en terreno es la inversión 
                 más inteligente que puedes hacer antes de comenzar.
@@ -378,20 +378,20 @@ export default function AsesoriaArquitectonicaTerreno() {
       <section className="py-20 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <p className="text-sm font-semibold text-[#f97316] uppercase tracking-[0.2em] mb-3">Tu arquitecto</p>
-            <h2 className="text-4xl font-bold text-[#0f172a] mb-4">
+            <p className="text-sm font-semibold text-[#F97015] uppercase tracking-[0.2em] mb-3">Tu arquitecto</p>
+            <h2 className="text-4xl font-bold text-[#1D2530] mb-4">
               Quién realiza la visita
             </h2>
           </div>
 
           <div className="bg-white border border-gray-200 rounded-xl p-8 shadow-sm">
             <div className="flex flex-col md:flex-row gap-8 items-start">
-              <div className="w-24 h-24 rounded-full overflow-hidden flex-shrink-0 mx-auto md:mx-0 ring-[3px] ring-[#f97316] ring-offset-[3px] ring-offset-white shadow-lg shadow-[#f97316]/10">
+              <div className="w-24 h-24 rounded-full overflow-hidden flex-shrink-0 mx-auto md:mx-0 ring-[3px] ring-[#F97015] ring-offset-[3px] ring-offset-white shadow-lg shadow-[#F97015]/10">
                 <img src={architectPhoto} alt="Patricio Becar Elissegaray — Arquitecto" className="w-full h-full object-cover" />
               </div>
               <div className="flex-1 text-center md:text-left">
-                <h3 className="text-2xl font-bold text-[#0f172a] mb-1">Patricio Becar Elissegaray</h3>
-                <p className="text-[#f97316] font-semibold mb-4">Arquitecto — Universidad de Chile</p>
+                <h3 className="text-2xl font-bold text-[#1D2530] mb-1">Patricio Becar Elissegaray</h3>
+                <p className="text-[#F97015] font-semibold mb-4">Arquitecto — Universidad de Chile</p>
                 <p className="text-[#64748b] leading-relaxed mb-6">
                   Con más de 27 años de experiencia en proyectos residenciales a lo largo de Chile, 
                   me especializo en viviendas familiares, ampliaciones y Regularizaciones. 
@@ -401,23 +401,23 @@ export default function AsesoriaArquitectonicaTerreno() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="flex items-start gap-3">
-                    <Award className="text-[#f97316] w-5 h-5 flex-shrink-0 mt-0.5" />
+                    <Award className="text-[#F97015] w-5 h-5 flex-shrink-0 mt-0.5" />
                     <div>
-                      <p className="font-semibold text-[#0f172a] text-sm">27+ años</p>
+                      <p className="font-semibold text-[#1D2530] text-sm">27+ años</p>
                       <p className="text-[#64748b] text-xs">de experiencia</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Home className="text-[#f97316] w-5 h-5 flex-shrink-0 mt-0.5" />
+                    <Home className="text-[#F97015] w-5 h-5 flex-shrink-0 mt-0.5" />
                     <div>
-                      <p className="font-semibold text-[#0f172a] text-sm">Especialista</p>
+                      <p className="font-semibold text-[#1D2530] text-sm">Especialista</p>
                       <p className="text-[#64748b] text-xs">en vivienda familiar</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Shield className="text-[#f97316] w-5 h-5 flex-shrink-0 mt-0.5" />
+                    <Shield className="text-[#F97015] w-5 h-5 flex-shrink-0 mt-0.5" />
                     <div>
-                      <p className="font-semibold text-[#0f172a] text-sm">Proceso colaborativo</p>
+                      <p className="font-semibold text-[#1D2530] text-sm">Proceso colaborativo</p>
                       <p className="text-[#64748b] text-xs">adaptado a tu presupuesto</p>
                     </div>
                   </div>
@@ -432,12 +432,12 @@ export default function AsesoriaArquitectonicaTerreno() {
       <section className="py-10 bg-white border-t border-gray-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-start gap-4 bg-gray-50 border border-gray-200 rounded-xl p-6">
-            <MapPin className="text-[#f97316] w-6 h-6 flex-shrink-0 mt-1" />
+            <MapPin className="text-[#F97015] w-6 h-6 flex-shrink-0 mt-1" />
             <div>
-              <h3 className="font-bold text-[#0f172a] mb-1">Importante: precio según distancia</h3>
+              <h3 className="font-bold text-[#1D2530] mb-1">Importante: precio según distancia</h3>
               <p className="text-[#64748b] text-sm leading-relaxed">
-                El precio base de <strong className="text-[#0f172a]">$45.000</strong> aplica para sectores 
-                cercanos a <strong className="text-[#0f172a]">Vicuña Mackenna Poniente 7730, La Florida</strong>. 
+                El precio base de <strong className="text-[#1D2530]">$45.000</strong> aplica para sectores 
+                cercanos a <strong className="text-[#1D2530]">Vicuña Mackenna Poniente 7730, La Florida</strong>. 
                 Para otras comunas o regiones el precio puede variar. Te confirmamos el valor exacto al agendar.
               </p>
             </div>
@@ -449,8 +449,8 @@ export default function AsesoriaArquitectonicaTerreno() {
       <section className="py-20 bg-gray-50">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <p className="text-sm font-semibold text-[#f97316] uppercase tracking-[0.2em] mb-3">Preguntas frecuentes</p>
-            <h2 className="text-4xl font-bold text-[#0f172a] mb-4">
+            <p className="text-sm font-semibold text-[#F97015] uppercase tracking-[0.2em] mb-3">Preguntas frecuentes</p>
+            <h2 className="text-4xl font-bold text-[#1D2530] mb-4">
               Todo lo que necesitas saber
             </h2>
           </div>
@@ -462,9 +462,9 @@ export default function AsesoriaArquitectonicaTerreno() {
                   className="w-full flex items-center justify-between gap-4 p-6 text-left hover:bg-gray-50 transition-colors"
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
                 >
-                  <span className="font-semibold text-[#0f172a]">{faq.question}</span>
+                  <span className="font-semibold text-[#1D2530]">{faq.question}</span>
                   {openFaq === i 
-                    ? <ChevronUp className="w-5 h-5 text-[#f97316] flex-shrink-0" />
+                    ? <ChevronUp className="w-5 h-5 text-[#F97015] flex-shrink-0" />
                     : <ChevronDown className="w-5 h-5 text-[#64748b] flex-shrink-0" />
                   }
                 </button>
@@ -482,7 +482,7 @@ export default function AsesoriaArquitectonicaTerreno() {
       {/* CTA Final — navy blueprint */}
       <section className="py-20 bg-blueprint-dark text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-sm font-semibold text-[#f97316] uppercase tracking-[0.2em] mb-4">Da el primer paso</p>
+          <p className="text-sm font-semibold text-[#F97015] uppercase tracking-[0.2em] mb-4">Da el primer paso</p>
           <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6">
             ¿Listo para eliminar<br />la incertidumbre?
           </h2>
@@ -494,7 +494,7 @@ export default function AsesoriaArquitectonicaTerreno() {
           <Button 
             onClick={openTidyCal}
             size="lg" 
-            className="bg-[#f97316] hover:bg-orange-600 text-white text-xl px-10 py-6 font-bold rounded-lg shadow-lg shadow-orange-500/30"
+            className="bg-[#F97015] hover:bg-orange-600 text-navy text-xl px-10 py-6 font-bold rounded-lg shadow-lg shadow-orange-500/30"
             data-testid="button-agendar-visita-final"
           >
             <Calendar className="mr-3 h-6 w-6" />
@@ -503,15 +503,15 @@ export default function AsesoriaArquitectonicaTerreno() {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
             <div className="flex items-center gap-2 text-white/60 text-sm">
-              <CheckCircle className="h-4 w-4 text-[#f97316]" />
+              <CheckCircle className="h-4 w-4 text-[#F97015]" />
               Sin compromiso de contratación
             </div>
             <div className="flex items-center gap-2 text-white/60 text-sm">
-              <CheckCircle className="h-4 w-4 text-[#f97316]" />
+              <CheckCircle className="h-4 w-4 text-[#F97015]" />
               Presupuesto incluido
             </div>
             <div className="flex items-center gap-2 text-white/60 text-sm">
-              <Clock className="h-4 w-4 text-[#f97316]" />
+              <Clock className="h-4 w-4 text-[#F97015]" />
               Duración aprox. 1 hora
             </div>
           </div>

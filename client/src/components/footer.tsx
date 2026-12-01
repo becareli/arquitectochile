@@ -144,7 +144,7 @@ export default function Footer() {
                 href="https://maps.app.goo.gl/2xs5GE5gcr3R5ouf9"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs text-[#f97316] hover:text-orange-400 transition-colors font-medium"
+                className="inline-flex items-center gap-1.5 text-xs text-[#F97015] hover:text-orange-400 transition-colors font-medium"
               >
                 Ver en Google Maps
                 <ArrowRight className="w-3 h-3" strokeWidth={1.5} />
@@ -154,7 +154,7 @@ export default function Footer() {
             <div className="mt-8">
               <a
                 href="/contacto"
-                className="inline-flex items-center gap-2 bg-[#f97316] text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-orange-600 transition-colors"
+                className="inline-flex items-center gap-2 bg-[#F97015] text-navy px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-orange-600 transition-colors"
               >
                 Solicitar Asesoría
                 <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />

@@ -35,14 +35,14 @@ export default function ServicePillar({
     <section className={`${background === "blueprint" ? "bg-blueprint" : "bg-white"} section-padding`}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#f97316] mb-3">
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#F97015] mb-3">
             {sectionLabel}
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold text-[#0f172a] mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-[#1D2530] mb-4">
             {title}
           </h2>
           {badge && (
-            <span className="inline-block bg-gray-100 text-[#0f172a] text-[10px] font-bold px-3 py-1 rounded-md uppercase tracking-wider mb-3">
+            <span className="inline-block bg-gray-100 text-[#1D2530] text-[10px] font-bold px-3 py-1 rounded-md uppercase tracking-wider mb-3">
               {badge}
             </span>
           )}
@@ -62,15 +62,15 @@ export default function ServicePillar({
                   className="w-full flex items-center gap-4 p-5 text-left group hover:bg-gray-50 transition-colors first:rounded-t-md last:rounded-b-md"
                 >
                   <div className="w-10 h-10 rounded-lg border border-gray-200 flex items-center justify-center flex-shrink-0">
-                    <SvcIcon className="w-5 h-5 text-[#0f172a]" strokeWidth={1.5} />
+                    <SvcIcon className="w-5 h-5 text-[#1D2530]" strokeWidth={1.5} />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <span className="text-sm font-semibold text-[#0f172a] group-hover:text-[#f97316] block leading-tight transition-colors">
+                    <span className="text-sm font-semibold text-[#1D2530] group-hover:text-[#F97015] block leading-tight transition-colors">
                       {svc.title}
                     </span>
                     <span className="text-xs text-gray-400 mt-0.5 block">{svc.price}</span>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-gray-300 group-hover:text-[#f97316] flex-shrink-0 transition-colors" strokeWidth={1.5} />
+                  <ArrowRight className="w-4 h-4 text-gray-300 group-hover:text-[#F97015] flex-shrink-0 transition-colors" strokeWidth={1.5} />
                 </button>
               );
             })}

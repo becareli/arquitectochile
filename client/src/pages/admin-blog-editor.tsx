@@ -166,7 +166,7 @@ export default function AdminBlogEditor() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <div className="bg-[#0f172a] text-white px-6 py-4 flex items-center gap-4">
+      <div className="bg-[#1D2530] text-white px-6 py-4 flex items-center gap-4">
         <button onClick={() => setLocation("/admin/blog")} className="text-gray-400 hover:text-white">
           <ArrowLeft className="w-5 h-5" />
         </button>
@@ -213,7 +213,7 @@ export default function AdminBlogEditor() {
             onChange={(e) => setExcerpt(e.target.value)}
             placeholder="Resumen del artículo (aparece en la lista del blog y redes sociales)"
             rows={3}
-            className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#f97316] focus:border-transparent resize-none"
+            className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97015] focus:border-transparent resize-none"
             required
           />
         </div>
@@ -226,7 +226,7 @@ export default function AdminBlogEditor() {
             onChange={(e) => setContent(e.target.value)}
             placeholder="Escribe el contenido completo del artículo aquí..."
             rows={18}
-            className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#f97316] focus:border-transparent resize-y font-mono"
+            className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97015] focus:border-transparent resize-y font-mono"
             required
           />
           <p className="text-xs text-gray-400 mt-1">El salto de línea se respeta en la vista pública.</p>
@@ -285,7 +285,7 @@ export default function AdminBlogEditor() {
             id="published"
             checked={published}
             onChange={(e) => setPublished(e.target.checked)}
-            className="w-4 h-4 accent-[#f97316]"
+            className="w-4 h-4 accent-[#F97015]"
           />
           <label htmlFor="published" className="text-sm font-semibold text-gray-700 cursor-pointer">
             Publicar artículo
@@ -304,7 +304,7 @@ export default function AdminBlogEditor() {
           <Button
             type="submit"
             disabled={saveMutation.isPending || uploading}
-            className="bg-[#f97316] hover:bg-orange-600 text-white px-8"
+            className="bg-[#F97015] hover:bg-orange-600 text-navy px-8"
           >
             {saveMutation.isPending ? (
               <><Loader2 className="w-4 h-4 animate-spin mr-2" /> Guardando...</>

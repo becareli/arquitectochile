@@ -79,7 +79,7 @@ function TopBar() {
 function MiniFooter() {
   const l: CSSProperties = { color: "#CBD5E1", textDecoration: "none" };
   return (
-    <footer style={{ background: "#0F172A", color: "#CBD5E1" }}>
+    <footer style={{ background: "#1D2530", color: "#CBD5E1" }}>
       <div className="max-w-[1120px] mx-auto px-6 py-7 flex flex-wrap gap-x-8 gap-y-4 justify-between" style={{ fontSize: 13 }}>
         <span>© {new Date().getFullYear()} ArquitectoChile.com · Arq. Patricio Becar Elissegaray</span>
         <span className="flex flex-wrap gap-5">

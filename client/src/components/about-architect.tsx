@@ -62,7 +62,7 @@ export default function AboutArchitect() {
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <Button 
-                className="bg-[#0f172a] text-white hover:bg-[#0f172a]/90 rounded-lg transition-colors"
+                className="bg-[#1D2530] text-white hover:bg-[#1D2530]/90 rounded-lg transition-colors"
                 onClick={() => window.open('https://www.linkedin.com/in/patriciobecar/', '_blank')}
               >
                 <ExternalLink className="w-4 h-4 mr-2" />
@@ -89,7 +89,7 @@ export default function AboutArchitect() {
               <CardContent>
                 <div className="space-y-4">
                   <div className="flex items-start space-x-3">
-                    <CheckCircle className="w-5 h-5 text-[#0f172a] mt-1" />
+                    <CheckCircle className="w-5 h-5 text-[#1D2530] mt-1" />
                     <div>
                       <p className="font-semibold text-dark">Arquitecto Universidad de Chile</p>
                       <p className="text-gray-600">Titulado con distinción en 1999 • MBA Universidad de Chile (2008-2009) • Global MBA University of Macquarie, Australia (2009)</p>
@@ -97,7 +97,7 @@ export default function AboutArchitect() {
                   </div>
                   
                   <div className="flex items-start space-x-3">
-                    <Shield className="w-5 h-5 text-[#0f172a] mt-1" />
+                    <Shield className="w-5 h-5 text-[#1D2530] mt-1" />
                     <div>
                       <p className="font-semibold text-dark">Arquitecto Revisor Independiente</p>
                       <p className="text-gray-600">Reconocido por el MINVU • Especialista en normativas DFL2 y OGUC</p>
@@ -113,7 +113,7 @@ export default function AboutArchitect() {
                   </div>
                   
                   <div className="flex items-start space-x-3">
-                    <Building2 className="w-5 h-5 text-[#f97316] mt-1" />
+                    <Building2 className="w-5 h-5 text-[#F97015] mt-1" />
                     <div>
                       <p className="font-semibold text-dark">Experto en Regularización de Inmuebles</p>
                       <p className="text-gray-600">Especialista en Ley del Mono - Permiso + Recepción simultáneos</p>

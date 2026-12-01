@@ -16,6 +16,15 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       colors: {
+        navy: "var(--navy)",
+        brand: {
+          orange: "var(--orange)",
+          "orange-dark": "var(--orange-dark)",
+          blue: "var(--logo-blue)",
+          ink: "var(--ink)",
+          "ink-muted": "var(--ink-muted)",
+          surface: "var(--surface)",
+        },
         background: "var(--background)",
         foreground: "var(--foreground)",
         card: {

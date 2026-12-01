@@ -32,10 +32,10 @@ export default function SalesMechanism() {
     <section className="bg-white section-padding">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#f97316] mb-3">
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#F97015] mb-3">
             Cómo Trabajamos
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold text-[#0f172a] mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-[#1D2530] mb-4">
             Método ArquitectoChile: Diseño con Certeza Técnica
           </h2>
           <p className="text-base text-gray-500 max-w-xl mx-auto">
@@ -49,12 +49,12 @@ export default function SalesMechanism() {
             return (
               <div key={item.step} className="text-center">
                 <div className="w-16 h-16 mx-auto mb-5 rounded-lg border border-gray-200 flex items-center justify-center">
-                  <Icon className="w-8 h-8 text-[#0f172a]" strokeWidth={1.5} />
+                  <Icon className="w-8 h-8 text-[#1D2530]" strokeWidth={1.5} />
                 </div>
-                <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#f97316] mb-2">
+                <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#F97015] mb-2">
                   Paso {item.step}
                 </p>
-                <h4 className="text-base font-bold text-[#0f172a] mb-2">{item.title}</h4>
+                <h4 className="text-base font-bold text-[#1D2530] mb-2">{item.title}</h4>
                 <p className="text-sm text-gray-500 leading-relaxed">{item.description}</p>
               </div>
             );
@@ -64,7 +64,7 @@ export default function SalesMechanism() {
         <div className="mt-16 text-center">
           <div className="inline-block bg-blueprint border border-gray-200 rounded-md px-8 py-6">
             <p className="text-sm text-gray-500 mb-1">
-              El primer paso es un <span className="font-semibold text-[#0f172a]">Diagnóstico Técnico</span> en terreno.
+              El primer paso es un <span className="font-semibold text-[#1D2530]">Diagnóstico Técnico</span> en terreno.
             </p>
             <p className="text-xs text-gray-400">
               Presupuestos personalizados tras la visita de diagnóstico.

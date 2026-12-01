@@ -19,8 +19,8 @@ export default function GraciasPage() {
           {/* Success Icon */}
           <div className="flex justify-center mb-8">
             <div className="relative">
-              <div className="absolute inset-0 bg-[#f97316]/20 dark:bg-[#f97316]/10 rounded-full blur-2xl" />
-              <CheckCircle2 className="w-24 h-24 text-[#f97316] dark:text-[#f97316] relative" />
+              <div className="absolute inset-0 bg-[#F97015]/20 dark:bg-[#F97015]/10 rounded-full blur-2xl" />
+              <CheckCircle2 className="w-24 h-24 text-[#F97015] dark:text-[#F97015] relative" />
             </div>
           </div>
 

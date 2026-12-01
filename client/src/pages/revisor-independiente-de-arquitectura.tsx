@@ -180,7 +180,7 @@ const trustItems = [
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="mb-8 text-3xl font-bold leading-tight text-[#0f172a] sm:text-4xl">
+    <h2 className="mb-8 text-3xl font-bold leading-tight text-[#1D2530] sm:text-4xl">
       {children}
     </h2>
   );
@@ -191,7 +191,7 @@ function ContactButton({ children = "Quiero que revisen mi expediente" }: { chil
   return (
     <Button
       onClick={() => setLocation("/formulario/revisor-independiente")}
-      className="min-h-12 bg-[#f97316] px-6 text-base font-bold text-white hover:bg-orange-600"
+      className="min-h-12 bg-[#F97015] px-6 text-base font-bold text-navy hover:bg-orange-600"
     >
       {children}
     </Button>
@@ -214,9 +214,9 @@ export default function RevisorIndependienteDeArquitectura() {
       <Navigation />
 
       <main>
-        <section className="bg-[#0f172a] py-16 text-white sm:py-20">
+        <section className="bg-[#1D2530] py-16 text-white sm:py-20">
           <div className="mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
-            <p className="mb-4 inline-flex rounded-full bg-[#f97316] px-4 py-2 text-sm font-bold">
+            <p className="mb-4 inline-flex rounded-full bg-[#F97015] px-4 py-2 text-sm font-bold">
               Para arquitectos que necesitan informe favorable de Revisor Independiente
             </p>
             <h1 className="mx-auto mb-6 max-w-5xl text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
@@ -237,7 +237,7 @@ export default function RevisorIndependienteDeArquitectura() {
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-slate-200">
               {trustItems.map(({ label, icon: Icon }) => (
                 <span key={label} className="inline-flex items-center gap-2">
-                  <Icon className="h-4 w-4 text-[#f97316]" aria-hidden="true" />
+                  <Icon className="h-4 w-4 text-[#F97015]" aria-hidden="true" />
                   {label}
                 </span>
               ))}
@@ -319,7 +319,7 @@ export default function RevisorIndependienteDeArquitectura() {
                       aria-hidden="true"
                       className="absolute inset-0 flex items-center justify-center bg-black/20 transition-colors group-hover:bg-black/35"
                     >
-                      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#f97316] text-white shadow-lg ring-4 ring-white/80 transition-transform group-hover:scale-105">
+                      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#F97015] text-navy shadow-lg ring-4 ring-white/80 transition-transform group-hover:scale-105">
                         <Play className="ml-1 h-8 w-8 fill-current" />
                       </span>
                     </span>
@@ -341,12 +341,12 @@ export default function RevisorIndependienteDeArquitectura() {
                 <Card key={title} className="relative h-full border-slate-200 shadow-sm">
                   <CardHeader>
                     <div className="flex items-center gap-4">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0f172a] text-lg font-bold text-white">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1D2530] text-lg font-bold text-white">
                         {index + 1}
                       </span>
-                      <Icon className="h-6 w-6 text-[#f97316]" aria-hidden="true" />
+                      <Icon className="h-6 w-6 text-[#F97015]" aria-hidden="true" />
                     </div>
-                    <CardTitle className="pt-3 text-lg text-[#0f172a]">{title}</CardTitle>
+                    <CardTitle className="pt-3 text-lg text-[#1D2530]">{title}</CardTitle>
                   </CardHeader>
                   <CardContent className="leading-relaxed text-slate-600">{description}</CardContent>
                 </Card>
@@ -361,7 +361,7 @@ export default function RevisorIndependienteDeArquitectura() {
             <p className="mb-6 text-lg leading-relaxed text-slate-700">
               Un caso reciente: la revisión de un permiso de ampliación mayor a 100 m² en la Región Metropolitana. En la primera revisión detecté, entre otras cosas:
             </p>
-            <ul className="mb-7 list-disc space-y-3 pl-6 text-lg leading-relaxed text-slate-700 marker:text-[#f97316]">
+            <ul className="mb-7 list-disc space-y-3 pl-6 text-lg leading-relaxed text-slate-700 marker:text-[#F97015]">
               <li>Un canal que atraviesa el predio en una zona que el CIP declara de riesgo por napa freática e inundación, sin el área de riesgo graficada en el emplazamiento.</li>
               <li>Dos roles de avalúo mezclados entre planos y documentos.</li>
               <li>Una superficie de ampliación declarada que no coincidía con la suma de los recintos.</li>
@@ -384,7 +384,7 @@ export default function RevisorIndependienteDeArquitectura() {
             </div>
             <div>
               <SectionTitle>Quién va a firmar junto a usted</SectionTitle>
-              <p className="mb-5 text-xl font-bold text-[#0f172a]">Patricio Becar Elissegaray, arquitecto.</p>
+              <p className="mb-5 text-xl font-bold text-[#1D2530]">Patricio Becar Elissegaray, arquitecto.</p>
               <ul className="mb-6 space-y-3 leading-relaxed text-slate-700">
                 <li>Arquitecto titulado en la Universidad de Chile (1999), aprobado con distinción.</li>
                 <li>Revisor Independiente inscrito en el Registro Nacional del MINVU desde 2013: Rol 237, Tercera Categoría, Región Metropolitana.</li>
@@ -409,7 +409,7 @@ export default function RevisorIndependienteDeArquitectura() {
             <SectionTitle>Lo que incluye la revisión</SectionTitle>
             <div className="hidden overflow-hidden rounded-xl border border-slate-200 bg-white md:block">
               <table className="w-full border-collapse text-left">
-                <thead className="bg-[#0f172a] text-white">
+                <thead className="bg-[#1D2530] text-white">
                   <tr>
                     <th className="px-6 py-4 font-semibold">Incluye</th>
                     <th className="px-6 py-4 font-semibold">Para qué le sirve</th>
@@ -428,7 +428,7 @@ export default function RevisorIndependienteDeArquitectura() {
             <div className="grid gap-4 md:hidden">
               {includedItems.map(([item, benefit]) => (
                 <Card key={item}>
-                  <CardHeader><CardTitle className="text-base text-[#0f172a]">{item}</CardTitle></CardHeader>
+                  <CardHeader><CardTitle className="text-base text-[#1D2530]">{item}</CardTitle></CardHeader>
                   <CardContent className="text-slate-600">{benefit}</CardContent>
                 </Card>
               ))}
@@ -444,9 +444,9 @@ export default function RevisorIndependienteDeArquitectura() {
 
         <section className="py-16 sm:py-20">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <Card className="border-l-4 border-l-[#f97316] shadow-md">
+            <Card className="border-l-4 border-l-[#F97015] shadow-md">
               <CardHeader>
-                <CardTitle className="text-2xl text-[#0f172a]">Mi compromiso con su expediente</CardTitle>
+                <CardTitle className="text-2xl text-[#1D2530]">Mi compromiso con su expediente</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4 text-lg leading-relaxed text-slate-700">
                 <p>
@@ -463,7 +463,7 @@ export default function RevisorIndependienteDeArquitectura() {
             <SectionTitle>¿Es para usted?</SectionTitle>
             <div className="grid gap-6 md:grid-cols-2">
               <Card className="border-t-4 border-t-emerald-600">
-                <CardHeader><CardTitle className="text-2xl text-[#0f172a]">Sí, si…</CardTitle></CardHeader>
+                <CardHeader><CardTitle className="text-2xl text-[#1D2530]">Sí, si…</CardTitle></CardHeader>
                 <CardContent>
                   <ul className="space-y-4">
                     <li>Es arquitecto y necesita informe favorable para un Permiso de Edificación, ampliación o recepción definitiva.</li>
@@ -473,8 +473,8 @@ export default function RevisorIndependienteDeArquitectura() {
                   </ul>
                 </CardContent>
               </Card>
-              <Card className="border-t-4 border-t-[#f97316]">
-                <CardHeader><CardTitle className="text-2xl text-[#0f172a]">No, si…</CardTitle></CardHeader>
+              <Card className="border-t-4 border-t-[#F97015]">
+                <CardHeader><CardTitle className="text-2xl text-[#1D2530]">No, si…</CardTitle></CardHeader>
                 <CardContent>
                   <ul className="space-y-4">
                     <li>Solo busca a alguien que firme rápido sin revisar. La ley hoy me hace responsable junto a usted, y no firmo lo que no he revisado.</li>
@@ -490,10 +490,10 @@ export default function RevisorIndependienteDeArquitectura() {
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <SectionTitle>Cómo trabajamos, en 4 pasos</SectionTitle>
             <ol className="mb-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              <li className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#0f172a] font-bold text-white">1</span><strong>Me envía el expediente</strong><p className="mt-2 text-slate-600">(CIP, planos, formularios y documentos) por correo o enlace.</p></li>
-              <li className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#0f172a] font-bold text-white">2</span><strong>Le cotizo</strong><p className="mt-2 text-slate-600">Según superficie, destino y estado del expediente.</p></li>
-              <li className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#0f172a] font-bold text-white">3</span><strong>Recibe el informe de observaciones</strong><p className="mt-2 text-slate-600">Con prioridades y normas.</p></li>
-              <li className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#0f172a] font-bold text-white">4</span><strong>Corrige, responde y cerramos</strong><p className="mt-2 text-slate-600">Con el Informe Favorable en el formato oficial.</p></li>
+              <li className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#1D2530] font-bold text-white">1</span><strong>Me envía el expediente</strong><p className="mt-2 text-slate-600">(CIP, planos, formularios y documentos) por correo o enlace.</p></li>
+              <li className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#1D2530] font-bold text-white">2</span><strong>Le cotizo</strong><p className="mt-2 text-slate-600">Según superficie, destino y estado del expediente.</p></li>
+              <li className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#1D2530] font-bold text-white">3</span><strong>Recibe el informe de observaciones</strong><p className="mt-2 text-slate-600">Con prioridades y normas.</p></li>
+              <li className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#1D2530] font-bold text-white">4</span><strong>Corrige, responde y cerramos</strong><p className="mt-2 text-slate-600">Con el Informe Favorable en el formato oficial.</p></li>
             </ol>
             <ContactButton>Enviar mi expediente para cotizar</ContactButton>
           </div>
@@ -513,7 +513,7 @@ export default function RevisorIndependienteDeArquitectura() {
           </div>
         </section>
 
-        <section className="bg-[#0f172a] py-16 text-white sm:py-20">
+        <section className="bg-[#1D2530] py-16 text-white sm:py-20">
           <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
             <SectionTitle>
               <span className="text-white">Su próximo expediente puede entrar a la DOM ya revisado</span>

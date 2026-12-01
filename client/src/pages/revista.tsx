@@ -10,7 +10,7 @@ function YouTubeThumbnail({ videoId, alt, className }: { videoId: string; alt: s
   if (!videoId || hasError) {
     return (
       <div className={`${className} bg-gray-100 flex items-center justify-center border border-gray-200`}>
-        <div className="text-center text-[#0f172a]">
+        <div className="text-center text-[#1D2530]">
           <Play className="w-8 h-8 mx-auto mb-1" strokeWidth={1.5} />
           <div className="text-xs font-semibold">Video Disponible</div>
         </div>
@@ -104,7 +104,7 @@ export default function Revista() {
 
       <section className="bg-blueprint-dark section-padding">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#f97316] mb-4">
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#F97015] mb-4">
             Canal de YouTube
           </p>
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
@@ -134,13 +134,13 @@ export default function Revista() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                     <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center">
-                      <div className="w-14 h-14 bg-[#0f172a]/80 rounded-full flex items-center justify-center group-hover:scale-110 group-hover:bg-[#f97316] transition-all duration-300">
+                      <div className="w-14 h-14 bg-[#1D2530]/80 rounded-full flex items-center justify-center group-hover:scale-110 group-hover:bg-[#F97015] transition-all duration-300">
                         <Play className="w-6 h-6 text-white ml-0.5" fill="white" strokeWidth={0} />
                       </div>
                     </div>
                   </div>
                   <div className="p-5">
-                    <h3 className="font-semibold text-[#0f172a] mb-1.5 text-sm leading-tight line-clamp-2">
+                    <h3 className="font-semibold text-[#1D2530] mb-1.5 text-sm leading-tight line-clamp-2">
                       {video.title}
                     </h3>
                     <p className="text-xs text-gray-400 line-clamp-2">
@@ -159,7 +159,7 @@ export default function Revista() {
           <div className="relative bg-white rounded-lg max-w-4xl w-full" onClick={(e) => e.stopPropagation()}>
             <button
               onClick={closeVideo}
-              className="absolute -top-3 -right-3 w-8 h-8 bg-[#0f172a] text-white rounded-full flex items-center justify-center hover:bg-gray-800 transition-colors z-10 text-sm font-bold"
+              className="absolute -top-3 -right-3 w-8 h-8 bg-[#1D2530] text-white rounded-full flex items-center justify-center hover:bg-gray-800 transition-colors z-10 text-sm font-bold"
             >
               X
             </button>
@@ -181,10 +181,10 @@ export default function Revista() {
 
       <section className="bg-white section-padding">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#f97316] mb-3">
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#F97015] mb-3">
             Siguiente Paso
           </p>
-          <h2 className="text-3xl font-bold text-[#0f172a] mb-4">
+          <h2 className="text-3xl font-bold text-[#1D2530] mb-4">
             Solicite su Diagnóstico Técnico
           </h2>
           <p className="text-base text-gray-500 mb-8 max-w-xl mx-auto">
@@ -192,7 +192,7 @@ export default function Revista() {
           </p>
           <a
             href="/contacto"
-            className="inline-flex items-center gap-2 bg-[#f97316] text-white font-bold rounded-lg hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/20"
+            className="inline-flex items-center gap-2 bg-[#F97015] text-navy font-bold rounded-lg hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/20"
             style={{ padding: "16px 32px" }}
           >
             Diagnóstico Técnico — $45.000

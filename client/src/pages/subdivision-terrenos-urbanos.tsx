@@ -83,16 +83,16 @@ export default function SubdivisionTerrenosUrbanos() {
       <Navigation />
       
       {/* Hero Section */}
-      <section className="bg-[#0f172a] text-white py-20">
+      <section className="bg-[#1D2530] text-white py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="mb-8">
-            <Badge className="bg-[#f97316] text-white mb-4 text-sm font-bold px-4 py-2">
+            <Badge className="bg-[#F97015] text-navy mb-4 text-sm font-bold px-4 py-2">
               MULTIPLICACIÓN PATRIMONIAL
             </Badge>
             
             <div className="relative w-20 h-20 mx-auto mb-6">
               <MapPin className="w-20 h-20 text-gray-300" />
-              <DollarSign className="w-8 h-8 text-[#f97316] absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
+              <DollarSign className="w-8 h-8 text-[#F97015] absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
             </div>
             
             <div className="mb-8">
@@ -118,7 +118,7 @@ export default function SubdivisionTerrenosUrbanos() {
                   alt="Vista aérea de subdivisión de terreno urbano"
                   className="rounded-lg shadow-xl"
                 />
-                <div className="absolute -bottom-4 -right-4 bg-[#f97316] text-white p-3 rounded-lg font-bold text-sm">
+                <div className="absolute -bottom-4 -right-4 bg-[#F97015] text-navy p-3 rounded-lg font-bold text-sm">
                   MULTIPLIQUE SU PATRIMONIO
                 </div>
               </div>
@@ -131,7 +131,7 @@ export default function SubdivisionTerrenosUrbanos() {
       <section className="py-16 bg-orange-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-[#0f172a] mb-6">
+            <h2 className="text-4xl font-bold text-[#1D2530] mb-6">
               SU TERRENO ES "CAPITAL DORMIDO"<br/>
               Y ESTÁ PERDIENDO VALOR CADA DÍA
             </h2>
@@ -146,24 +146,24 @@ export default function SubdivisionTerrenosUrbanos() {
             <Card className="border-orange-200 bg-white">
               <CardContent className="p-6">
                 <div className="flex items-center mb-4">
-                  <AlertTriangle className="w-8 h-8 text-[#f97316] mr-3" />
-                  <h3 className="text-lg font-bold text-[#0f172a]">Riesgos de Hacerlo Solo</h3>
+                  <AlertTriangle className="w-8 h-8 text-[#F97015] mr-3" />
+                  <h3 className="text-lg font-bold text-[#1D2530]">Riesgos de Hacerlo Solo</h3>
                 </div>
                 <ul className="space-y-3 text-gray-700">
                   <li className="flex items-start">
-                    <span className="text-[#f97316] mr-2">❌</span>
+                    <span className="text-[#F97015] mr-2">❌</span>
                     <span>Perder meses en trámites rechazados por la Dirección de Obras</span>
                   </li>
                   <li className="flex items-start">
-                    <span className="text-[#f97316] mr-2">❌</span>
+                    <span className="text-[#F97015] mr-2">❌</span>
                     <span>Diseñar una subdivisión que NO maximiza el valor de los lotes</span>
                   </li>
                   <li className="flex items-start">
-                    <span className="text-[#f97316] mr-2">❌</span>
+                    <span className="text-[#F97015] mr-2">❌</span>
                     <span>Enfrentar costos inesperados de subdivisión "afecta a utilidad pública"</span>
                   </li>
                   <li className="flex items-start">
-                    <span className="text-[#f97316] mr-2">❌</span>
+                    <span className="text-[#F97015] mr-2">❌</span>
                     <span>Conflictos familiares en herencias por falta de plan claro</span>
                   </li>
                 </ul>
@@ -173,24 +173,24 @@ export default function SubdivisionTerrenosUrbanos() {
             <Card className="border-gray-200 bg-gray-50">
               <CardContent className="p-6">
                 <div className="flex items-center mb-4">
-                  <TrendingUp className="w-8 h-8 text-[#0f172a] mr-3" />
-                  <h3 className="text-lg font-bold text-[#0f172a]">El Costo de No Actuar</h3>
+                  <TrendingUp className="w-8 h-8 text-[#1D2530] mr-3" />
+                  <h3 className="text-lg font-bold text-[#1D2530]">El Costo de No Actuar</h3>
                 </div>
                 <ul className="space-y-3 text-gray-700">
                   <li className="flex items-start">
-                    <span className="text-[#f97316] mr-2">⏰</span>
+                    <span className="text-[#F97015] mr-2">⏰</span>
                     <span>Cada mes de retraso = Oportunidades de venta perdidas</span>
                   </li>
                   <li className="flex items-start">
-                    <span className="text-[#f97316] mr-2">📈</span>
+                    <span className="text-[#F97015] mr-2">📈</span>
                     <span>Plusvalía congelada mientras el mercado sube</span>
                   </li>
                   <li className="flex items-start">
-                    <span className="text-[#f97316] mr-2">+</span>
+                    <span className="text-[#F97015] mr-2">+</span>
                     <span>Herencia mal planificada genera conflictos familiares</span>
                   </li>
                   <li className="flex items-start">
-                    <span className="text-[#f97316] mr-2">💸</span>
+                    <span className="text-[#F97015] mr-2">💸</span>
                     <span>Impuestos territoriales altos por un terreno grande y único</span>
                   </li>
                 </ul>
@@ -204,7 +204,7 @@ export default function SubdivisionTerrenosUrbanos() {
       <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-[#0f172a] mb-6">
+            <h2 className="text-4xl font-bold text-[#1D2530] mb-6">
               💡 LA SOLUCIÓN: SU ARQUITECTO COMO GUÍA EXPERTO
             </h2>
             
@@ -217,7 +217,7 @@ export default function SubdivisionTerrenosUrbanos() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             <Card className="text-center">
               <CardContent className="p-6">
-                <Building2 className="w-16 h-16 text-[#0f172a] mx-auto mb-4" />
+                <Building2 className="w-16 h-16 text-[#1D2530] mx-auto mb-4" />
                 <h3 className="text-lg font-bold mb-2">Estado Actual</h3>
                 <p className="text-[#64748b]">1 terreno grande<br/>Potencial bloqueado<br/>Capital dormido</p>
               </CardContent>
@@ -225,15 +225,15 @@ export default function SubdivisionTerrenosUrbanos() {
 
             <Card className="text-center bg-gray-50 border-gray-200">
               <CardContent className="p-6">
-                <ArrowRight className="w-16 h-16 text-[#f97316] mx-auto mb-4" />
-                <h3 className="text-lg font-bold mb-2 text-[#0f172a]">Nuestro Proceso</h3>
+                <ArrowRight className="w-16 h-16 text-[#F97015] mx-auto mb-4" />
+                <h3 className="text-lg font-bold mb-2 text-[#1D2530]">Nuestro Proceso</h3>
                 <p className="text-gray-600">Análisis experto<br/>Diseño estratégico<br/>Gestión municipal</p>
               </CardContent>
             </Card>
 
             <Card className="text-center">
               <CardContent className="p-6">
-                <Home className="w-16 h-16 text-[#f97316] mx-auto mb-4" />
+                <Home className="w-16 h-16 text-[#F97015] mx-auto mb-4" />
                 <h3 className="text-lg font-bold mb-2">Estado Deseado</h3>
                 <p className="text-[#64748b]">2+ propiedades<br/>Patrimonio multiplicado<br/>Capital liberado</p>
               </CardContent>
@@ -246,19 +246,19 @@ export default function SubdivisionTerrenosUrbanos() {
               <div>
                 <h4 className="font-bold text-lg mb-3">Lo Que SÍ Obtiene Con Nosotros:</h4>
                 <ul className="space-y-2">
-                  <li className="flex items-center"><CheckCircle className="w-5 h-5 text-[#0f172a] mr-2" />Análisis de máximo aprovechamiento del terreno</li>
-                  <li className="flex items-center"><CheckCircle className="w-5 h-5 text-[#0f172a] mr-2" />Diseño que maximiza el valor de cada lote</li>
-                  <li className="flex items-center"><CheckCircle className="w-5 h-5 text-[#0f172a] mr-2" />Gestión municipal especializada</li>
-                  <li className="flex items-center"><CheckCircle className="w-5 h-5 text-[#0f172a] mr-2" />Acompañamiento hasta la inscripción final</li>
+                  <li className="flex items-center"><CheckCircle className="w-5 h-5 text-[#1D2530] mr-2" />Análisis de máximo aprovechamiento del terreno</li>
+                  <li className="flex items-center"><CheckCircle className="w-5 h-5 text-[#1D2530] mr-2" />Diseño que maximiza el valor de cada lote</li>
+                  <li className="flex items-center"><CheckCircle className="w-5 h-5 text-[#1D2530] mr-2" />Gestión municipal especializada</li>
+                  <li className="flex items-center"><CheckCircle className="w-5 h-5 text-[#1D2530] mr-2" />Acompañamiento hasta la inscripción final</li>
                 </ul>
               </div>
               <div>
                 <h4 className="font-bold text-lg mb-3">Especialización Técnica:</h4>
                 <ul className="space-y-2">
-                  <li className="flex items-center"><Star className="w-5 h-5 text-[#f97316] mr-2" />Manejo de CIP y superficie predial mínima</li>
-                  <li className="flex items-center"><Star className="w-5 h-5 text-[#f97316] mr-2" />Subdivisiones normales y afectas a utilidad pública</li>
-                  <li className="flex items-center"><Star className="w-5 h-5 text-[#f97316] mr-2" />Soluciones especializadas para herencias</li>
-                  <li className="flex items-center"><Star className="w-5 h-5 text-[#f97316] mr-2" />Optimización de costos municipales</li>
+                  <li className="flex items-center"><Star className="w-5 h-5 text-[#F97015] mr-2" />Manejo de CIP y superficie predial mínima</li>
+                  <li className="flex items-center"><Star className="w-5 h-5 text-[#F97015] mr-2" />Subdivisiones normales y afectas a utilidad pública</li>
+                  <li className="flex items-center"><Star className="w-5 h-5 text-[#F97015] mr-2" />Soluciones especializadas para herencias</li>
+                  <li className="flex items-center"><Star className="w-5 h-5 text-[#F97015] mr-2" />Optimización de costos municipales</li>
                 </ul>
               </div>
               <div className="flex flex-col items-center">
@@ -280,7 +280,7 @@ export default function SubdivisionTerrenosUrbanos() {
       <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-[#0f172a] mb-6">
+            <h2 className="text-4xl font-bold text-[#1D2530] mb-6">
               LOS DOS CAMINOS DE LA SUBDIVISIÓN
             </h2>
             <p className="text-xl text-[#64748b]">
@@ -291,14 +291,14 @@ export default function SubdivisionTerrenosUrbanos() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <Card className="border-gray-200">
               <CardHeader className="bg-gray-50">
-                <CardTitle className="text-center text-[#0f172a]">
+                <CardTitle className="text-center text-[#1D2530]">
                   <Calculator className="w-8 h-8 mx-auto mb-2" />
                   SUBDIVISIÓN NORMAL
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-6">
                 <div className="mb-4">
-                  <h4 className="font-bold text-[#0f172a] mb-2">Ideal Para:</h4>
+                  <h4 className="font-bold text-[#1D2530] mb-2">Ideal Para:</h4>
                   <ul className="space-y-1 text-sm">
                     <li>• Terrenos con acceso a servicios básicos</li>
                     <li>• Proyectos de hasta 4-5 lotes</li>
@@ -306,7 +306,7 @@ export default function SubdivisionTerrenosUrbanos() {
                   </ul>
                 </div>
                 <div className="mb-4">
-                  <h4 className="font-bold text-[#0f172a] mb-2">Proceso:</h4>
+                  <h4 className="font-bold text-[#1D2530] mb-2">Proceso:</h4>
                   <ul className="space-y-1 text-sm">
                     <li>• Diseño según CIP municipal</li>
                     <li>• Aprobación en Dirección de Obras</li>
@@ -314,21 +314,21 @@ export default function SubdivisionTerrenosUrbanos() {
                   </ul>
                 </div>
                 <div className="bg-gray-100 p-3 rounded">
-                  <p className="text-sm font-bold text-[#0f172a]">⚡ Proceso más rápido y económico</p>
+                  <p className="text-sm font-bold text-[#1D2530]">⚡ Proceso más rápido y económico</p>
                 </div>
               </CardContent>
             </Card>
 
             <Card className="border-orange-200">
               <CardHeader className="bg-orange-50">
-                <CardTitle className="text-center text-[#0f172a]">
+                <CardTitle className="text-center text-[#1D2530]">
                   <Building2 className="w-8 h-8 mx-auto mb-2" />
                   SUBDIVISIÓN AFECTA A UTILIDAD PÚBLICA
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-6">
                 <div className="mb-4">
-                  <h4 className="font-bold text-[#0f172a] mb-2">Ideal Para:</h4>
+                  <h4 className="font-bold text-[#1D2530] mb-2">Ideal Para:</h4>
                   <ul className="space-y-1 text-sm">
                     <li>• Terrenos grandes (5+ lotes)</li>
                     <li>• Proyectos inmobiliarios complejos</li>
@@ -336,7 +336,7 @@ export default function SubdivisionTerrenosUrbanos() {
                   </ul>
                 </div>
                 <div className="mb-4">
-                  <h4 className="font-bold text-[#f97316] mb-2">Proceso:</h4>
+                  <h4 className="font-bold text-[#F97015] mb-2">Proceso:</h4>
                   <ul className="space-y-1 text-sm">
                     <li>• Proyecto de urbanización completo</li>
                     <li>• Cesión de terrenos para áreas verdes</li>
@@ -344,7 +344,7 @@ export default function SubdivisionTerrenosUrbanos() {
                   </ul>
                 </div>
                 <div className="bg-orange-100 p-3 rounded">
-                  <p className="text-sm font-bold text-[#0f172a]">⚡ Mayor inversión, mayor rentabilidad</p>
+                  <p className="text-sm font-bold text-[#1D2530]">⚡ Mayor inversión, mayor rentabilidad</p>
                 </div>
               </CardContent>
             </Card>
@@ -353,7 +353,7 @@ export default function SubdivisionTerrenosUrbanos() {
           <div className="text-center mt-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
               <div className="bg-orange-50 border border-orange-200 rounded-lg p-6">
-                <h3 className="font-bold text-lg text-[#0f172a] mb-2">
+                <h3 className="font-bold text-lg text-[#1D2530] mb-2">
                   Nuestra Ventaja Competitiva
                 </h3>
                 <p className="text-[#64748b]">
@@ -367,7 +367,7 @@ export default function SubdivisionTerrenosUrbanos() {
                   alt="Comparación antes y después de subdivisión"
                   className="rounded-lg shadow-lg"
                 />
-                <div className="absolute -top-3 -left-3 bg-[#0f172a] text-white p-2 rounded-lg font-bold text-xs">
+                <div className="absolute -top-3 -left-3 bg-[#1D2530] text-white p-2 rounded-lg font-bold text-xs">
                   ANTES → DESPUÉS
                 </div>
               </div>
@@ -380,7 +380,7 @@ export default function SubdivisionTerrenosUrbanos() {
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-[#0f172a] mb-6">
+            <h2 className="text-4xl font-bold text-[#1D2530] mb-6">
               NUESTRO PROCESO PASO A PASO
             </h2>
             <p className="text-xl text-[#64748b]">
@@ -390,11 +390,11 @@ export default function SubdivisionTerrenosUrbanos() {
 
           <div className="space-y-8">
             <div className="flex items-start">
-              <div className="flex-shrink-0 w-12 h-12 bg-[#0f172a] text-white rounded-full flex items-center justify-center font-bold text-xl mr-6">
+              <div className="flex-shrink-0 w-12 h-12 bg-[#1D2530] text-white rounded-full flex items-center justify-center font-bold text-xl mr-6">
                 1
               </div>
               <div className="flex-grow">
-                <h3 className="text-xl font-bold text-[#0f172a] mb-2">
+                <h3 className="text-xl font-bold text-[#1D2530] mb-2">
                   <FileText className="inline w-6 h-6 mr-2" />
                   Diagnóstico y Estudio de Cabida
                 </h3>
@@ -403,7 +403,7 @@ export default function SubdivisionTerrenosUrbanos() {
                   respetando la superficie predial mínima.
                 </p>
                 <div className="bg-gray-50 p-3 rounded">
-                  <p className="text-sm font-bold text-[#0f172a]">
+                  <p className="text-sm font-bold text-[#1D2530]">
                     📄 Documentos necesarios: Plano del terreno + CIP vigente
                   </p>
                 </div>
@@ -411,11 +411,11 @@ export default function SubdivisionTerrenosUrbanos() {
             </div>
 
             <div className="flex items-start">
-              <div className="flex-shrink-0 w-12 h-12 bg-[#0f172a] text-white rounded-full flex items-center justify-center font-bold text-xl mr-6">
+              <div className="flex-shrink-0 w-12 h-12 bg-[#1D2530] text-white rounded-full flex items-center justify-center font-bold text-xl mr-6">
                 2
               </div>
               <div className="flex-grow">
-                <h3 className="text-xl font-bold text-[#0f172a] mb-2">
+                <h3 className="text-xl font-bold text-[#1D2530] mb-2">
                   <Target className="inline w-6 h-6 mr-2" />
                   Diseño del Proyecto de Subdivisión
                 </h3>
@@ -424,7 +424,7 @@ export default function SubdivisionTerrenosUrbanos() {
                   todas las normativas municipales.
                 </p>
                 <div className="bg-gray-50 p-3 rounded">
-                  <p className="text-sm font-bold text-[#0f172a]">
+                  <p className="text-sm font-bold text-[#1D2530]">
                     Incluye: Planos técnicos + Memoria de cálculo + Especificaciones
                   </p>
                 </div>
@@ -432,11 +432,11 @@ export default function SubdivisionTerrenosUrbanos() {
             </div>
 
             <div className="flex items-start">
-              <div className="flex-shrink-0 w-12 h-12 bg-[#f97316] text-white rounded-full flex items-center justify-center font-bold text-xl mr-6">
+              <div className="flex-shrink-0 w-12 h-12 bg-[#F97015] text-navy rounded-full flex items-center justify-center font-bold text-xl mr-6">
                 3
               </div>
               <div className="flex-grow">
-                <h3 className="text-xl font-bold text-[#0f172a] mb-2">
+                <h3 className="text-xl font-bold text-[#1D2530] mb-2">
                   <Building2 className="inline w-6 h-6 mr-2" />
                   Gestión Municipal Especializada
                 </h3>
@@ -445,7 +445,7 @@ export default function SubdivisionTerrenosUrbanos() {
                   hasta obtener la aprobación final.
                 </p>
                 <div className="bg-orange-50 p-3 rounded">
-                  <p className="text-sm font-bold text-[#0f172a]">
+                  <p className="text-sm font-bold text-[#1D2530]">
                     ⚡ Seguimiento semanal + Resolución de observaciones técnicas
                   </p>
                 </div>
@@ -453,11 +453,11 @@ export default function SubdivisionTerrenosUrbanos() {
             </div>
 
             <div className="flex items-start">
-              <div className="flex-shrink-0 w-12 h-12 bg-[#0f172a] text-white rounded-full flex items-center justify-center font-bold text-xl mr-6">
+              <div className="flex-shrink-0 w-12 h-12 bg-[#1D2530] text-white rounded-full flex items-center justify-center font-bold text-xl mr-6">
                 4
               </div>
               <div className="flex-grow">
-                <h3 className="text-xl font-bold text-[#0f172a] mb-2">
+                <h3 className="text-xl font-bold text-[#1D2530] mb-2">
                   <CheckCircle className="inline w-6 h-6 mr-2" />
                   Aprobación y Trámites Finales
                 </h3>
@@ -466,7 +466,7 @@ export default function SubdivisionTerrenosUrbanos() {
                   para materializar las nuevas propiedades.
                 </p>
                 <div className="bg-gray-50 p-3 rounded">
-                  <p className="text-sm font-bold text-[#0f172a]">
+                  <p className="text-sm font-bold text-[#1D2530]">
                     Resultado: Nuevos roles de propiedad listos para venta o construcción
                   </p>
                 </div>
@@ -476,7 +476,7 @@ export default function SubdivisionTerrenosUrbanos() {
 
           <div className="text-center mt-12">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-              <div className="bg-[#0f172a] text-white rounded-lg p-8">
+              <div className="bg-[#1D2530] text-white rounded-lg p-8">
                 <h3 className="text-2xl font-bold mb-4 text-white">
                   ⏰ Tiempo Total del Proceso
                 </h3>
@@ -497,7 +497,7 @@ export default function SubdivisionTerrenosUrbanos() {
                   alt="Proceso de aprobación municipal de permisos"
                   className="rounded-lg shadow-lg"
                 />
-                <div className="absolute -bottom-3 -right-3 bg-[#f97316] text-white p-2 rounded-lg font-bold text-xs">
+                <div className="absolute -bottom-3 -right-3 bg-[#F97015] text-navy p-2 rounded-lg font-bold text-xs">
                   GESTIÓN MUNICIPAL
                 </div>
               </div>
@@ -510,7 +510,7 @@ export default function SubdivisionTerrenosUrbanos() {
       <section className="py-16 bg-amber-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8">
-            <h2 className="text-3xl font-bold text-[#0f172a] mb-4">
+            <h2 className="text-3xl font-bold text-[#1D2530] mb-4">
               SOLUCIONES ESPECIALES PARA HERENCIAS
             </h2>
           </div>
@@ -521,7 +521,7 @@ export default function SubdivisionTerrenosUrbanos() {
                 <div className="flex items-start">
                   <Users className="w-12 h-12 text-amber-600 mr-4 flex-shrink-0" />
                   <div>
-                    <h3 className="text-xl font-bold text-[#0f172a] mb-3">
+                    <h3 className="text-xl font-bold text-[#1D2530] mb-3">
                       Entendemos que Gestionar una Herencia es Complejo
                     </h3>
                     <p className="text-gray-700 text-lg leading-relaxed">
@@ -545,36 +545,36 @@ export default function SubdivisionTerrenosUrbanos() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="bg-amber-50 p-6 rounded-lg">
-                  <h4 className="font-bold text-[#0f172a] mb-3">Facilitamos el Acuerdo Familiar</h4>
+                  <h4 className="font-bold text-[#1D2530] mb-3">Facilitamos el Acuerdo Familiar</h4>
                   <ul className="space-y-2 text-sm">
                     <li className="flex items-start">
-                      <CheckCircle className="w-4 h-4 text-[#0f172a] mr-2 mt-0.5" />
+                      <CheckCircle className="w-4 h-4 text-[#1D2530] mr-2 mt-0.5" />
                       Reunión familiar para explicar el proceso técnico
                     </li>
                     <li className="flex items-start">
-                      <CheckCircle className="w-4 h-4 text-[#0f172a] mr-2 mt-0.5" />
+                      <CheckCircle className="w-4 h-4 text-[#1D2530] mr-2 mt-0.5" />
                       Asesoría para designación de representante legal
                     </li>
                     <li className="flex items-start">
-                      <CheckCircle className="w-4 h-4 text-[#0f172a] mr-2 mt-0.5" />
+                      <CheckCircle className="w-4 h-4 text-[#1D2530] mr-2 mt-0.5" />
                       Propuesta de división que beneficie a todos
                     </li>
                   </ul>
                 </div>
 
                 <div className="bg-gray-50 p-6 rounded-lg">
-                  <h4 className="font-bold text-[#0f172a] mb-3">Requisitos Especiales</h4>
+                  <h4 className="font-bold text-[#1D2530] mb-3">Requisitos Especiales</h4>
                   <ul className="space-y-2 text-sm">
                     <li className="flex items-start">
-                      <FileText className="w-4 h-4 text-[#0f172a] mr-2 mt-0.5" />
+                      <FileText className="w-4 h-4 text-[#1D2530] mr-2 mt-0.5" />
                       Posesión efectiva al día
                     </li>
                     <li className="flex items-start">
-                      <FileText className="w-4 h-4 text-[#0f172a] mr-2 mt-0.5" />
+                      <FileText className="w-4 h-4 text-[#1D2530] mr-2 mt-0.5" />
                       Mandato firmado por todos los herederos
                     </li>
                     <li className="flex items-start">
-                      <FileText className="w-4 h-4 text-[#0f172a] mr-2 mt-0.5" />
+                      <FileText className="w-4 h-4 text-[#1D2530] mr-2 mt-0.5" />
                       Acuerdo sobre el representante técnico
                     </li>
                   </ul>
@@ -582,7 +582,7 @@ export default function SubdivisionTerrenosUrbanos() {
               </div>
 
               <div className="mt-6 p-4 bg-gray-100 border border-gray-200 rounded-lg">
-                <p className="text-[#0f172a] font-bold text-center">
+                <p className="text-[#1D2530] font-bold text-center">
                   💡 "Transformamos conflictos familiares en oportunidades de crecimiento patrimonial conjunto"
                 </p>
               </div>
@@ -592,7 +592,7 @@ export default function SubdivisionTerrenosUrbanos() {
       </section>
 
       {/* Llamada a la Acción Principal */}
-      <section className="py-16 bg-[#0f172a] text-white">
+      <section className="py-16 bg-[#1D2530] text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-4xl font-bold text-white mb-6">
             🚀 SOLICITE SU ESTUDIO DE SUBDIVISIÓN
@@ -604,10 +604,10 @@ export default function SubdivisionTerrenosUrbanos() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
             <Card className="bg-white text-gray-800">
               <CardContent className="p-6 text-center">
-                <Phone className="w-12 h-12 text-[#f97316] mx-auto mb-4" />
+                <Phone className="w-12 h-12 text-[#F97015] mx-auto mb-4" />
                 <h3 className="font-bold text-lg mb-2 text-white">Consulta Inmediata</h3>
                 <p className="text-sm mb-4">Hable directamente con el arquitecto</p>
-                <Button onClick={openWhatsApp} className="w-full bg-[#f97316] hover:bg-orange-600 rounded-lg">
+                <Button onClick={openWhatsApp} className="w-full bg-[#F97015] hover:bg-orange-600 rounded-lg">
                   <Phone className="mr-2 h-4 w-4" />
                   WhatsApp: +56 9 7931 6827
                 </Button>
@@ -616,7 +616,7 @@ export default function SubdivisionTerrenosUrbanos() {
 
             <Card className="bg-white text-gray-800">
               <CardContent className="p-6 text-center">
-                <Mail className="w-12 h-12 text-[#0f172a] mx-auto mb-4" />
+                <Mail className="w-12 h-12 text-[#1D2530] mx-auto mb-4" />
                 <h3 className="font-bold text-lg mb-2 text-white">Consulta Detallada</h3>
                 <p className="text-sm mb-4">Formulario completo en página principal</p>
                 <Button onClick={scrollToContact} variant="outline" className="w-full rounded-lg">
@@ -653,7 +653,7 @@ export default function SubdivisionTerrenosUrbanos() {
                 alt="Familia feliz con proyecto de subdivisión exitoso"
                 className="rounded-lg shadow-lg"
               />
-              <div className="absolute -bottom-3 -right-3 bg-[#f97316] text-black p-2 rounded-lg font-bold text-xs">
+              <div className="absolute -bottom-3 -right-3 bg-[#F97015] text-black p-2 rounded-lg font-bold text-xs">
                 ✨ SU FUTURO EXITOSO
               </div>
             </div>
@@ -665,7 +665,7 @@ export default function SubdivisionTerrenosUrbanos() {
       <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-[#0f172a] mb-4">
+            <h2 className="text-4xl font-bold text-[#1D2530] mb-4">
               ❓ PREGUNTAS FRECUENTES
             </h2>
             <p className="text-xl text-[#64748b]">
@@ -675,7 +675,7 @@ export default function SubdivisionTerrenosUrbanos() {
 
           <Accordion type="single" collapsible className="w-full space-y-4">
             <AccordionItem value="item-1" className="bg-white rounded-lg border border-gray-200 px-6">
-              <AccordionTrigger className="text-left font-bold text-[#0f172a] hover:text-[#0f172a] py-6">
+              <AccordionTrigger className="text-left font-bold text-[#1D2530] hover:text-[#1D2530] py-6">
                 ¿Qué es la "superficie predial mínima" y por qué es tan importante?
               </AccordionTrigger>
               <AccordionContent className="text-[#64748b] pb-6">
@@ -686,7 +686,7 @@ export default function SubdivisionTerrenosUrbanos() {
             </AccordionItem>
 
             <AccordionItem value="item-2" className="bg-white rounded-lg border border-gray-200 px-6">
-              <AccordionTrigger className="text-left font-bold text-[#0f172a] hover:text-[#0f172a] py-6">
+              <AccordionTrigger className="text-left font-bold text-[#1D2530] hover:text-[#1D2530] py-6">
                 ¿Cuánto tiempo tarda todo el proceso de subdivisión?
               </AccordionTrigger>
               <AccordionContent className="text-[#64748b] pb-6">
@@ -699,7 +699,7 @@ export default function SubdivisionTerrenosUrbanos() {
             </AccordionItem>
 
             <AccordionItem value="item-3" className="bg-white rounded-lg border border-gray-200 px-6">
-              <AccordionTrigger className="text-left font-bold text-[#0f172a] hover:text-[#0f172a] py-6">
+              <AccordionTrigger className="text-left font-bold text-[#1D2530] hover:text-[#1D2530] py-6">
                 ¿Qué costos debo considerar además de sus honorarios?
               </AccordionTrigger>
               <AccordionContent className="text-[#64748b] pb-6">
@@ -714,7 +714,7 @@ export default function SubdivisionTerrenosUrbanos() {
             </AccordionItem>
 
             <AccordionItem value="item-4" className="bg-white rounded-lg border border-gray-200 px-6">
-              <AccordionTrigger className="text-left font-bold text-[#0f172a] hover:text-[#0f172a] py-6">
+              <AccordionTrigger className="text-left font-bold text-[#1D2530] hover:text-[#1D2530] py-6">
                 ¿Puedo subdividir si tengo una construcción en el terreno?
               </AccordionTrigger>
               <AccordionContent className="text-[#64748b] pb-6">
@@ -728,7 +728,7 @@ export default function SubdivisionTerrenosUrbanos() {
             </AccordionItem>
 
             <AccordionItem value="item-5" className="bg-white rounded-lg border border-gray-200 px-6">
-              <AccordionTrigger className="text-left font-bold text-[#0f172a] hover:text-[#0f172a] py-6">
+              <AccordionTrigger className="text-left font-bold text-[#1D2530] hover:text-[#1D2530] py-6">
                 ¿Necesito contratar un topógrafo por separado?
               </AccordionTrigger>
               <AccordionContent className="text-[#64748b] pb-6">
@@ -743,7 +743,7 @@ export default function SubdivisionTerrenosUrbanos() {
             </AccordionItem>
 
             <AccordionItem value="item-6" className="bg-white rounded-lg border border-gray-200 px-6">
-              <AccordionTrigger className="text-left font-bold text-[#0f172a] hover:text-[#0f172a] py-6">
+              <AccordionTrigger className="text-left font-bold text-[#1D2530] hover:text-[#1D2530] py-6">
                 ¿Qué documentos necesito para comenzar el proceso?
               </AccordionTrigger>
               <AccordionContent className="text-[#64748b] pb-6">

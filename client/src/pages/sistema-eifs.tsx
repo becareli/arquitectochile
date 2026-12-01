@@ -62,10 +62,10 @@ export default function SistemaEIFS() {
       <Navigation />
       
       {/* Hero Section */}
-      <section className="relative bg-[#0f172a] text-white py-24">
+      <section className="relative bg-[#1D2530] text-white py-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <Badge className="bg-[#f97316] text-white mb-6 px-6 py-3 text-base font-bold animate-pulse">
+            <Badge className="bg-[#F97015] text-navy mb-6 px-6 py-3 text-base font-bold animate-pulse">
               🔥 PARE DE QUEMAR DINERO EN CALEFACCIÓN
             </Badge>
           </div>
@@ -73,7 +73,7 @@ export default function SistemaEIFS() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h1 className="font-serif text-5xl md:text-6xl font-black mb-8 leading-tight">
-                ¿Ya Está CANSADO de que su Hogar sea un <span className="text-[#f97316]">HORNO en Verano</span> y un <span className="text-gray-300">TÉMPANO en Invierno?</span>
+                ¿Ya Está CANSADO de que su Hogar sea un <span className="text-[#F97015]">HORNO en Verano</span> y un <span className="text-gray-300">TÉMPANO en Invierno?</span>
               </h1>
               <p className="text-xl mb-8 text-gray-200 leading-relaxed">
                 <strong>El Sistema EIFS</strong> es la solución definitiva para convertir su casa en un espacio confortable todo el año, mientras <strong>reduce hasta 60% sus costos de energía.</strong>
@@ -83,7 +83,7 @@ export default function SistemaEIFS() {
                 <Button 
                   onClick={openWhatsApp} 
                   size="lg" 
-                  className="bg-[#f97316] hover:bg-orange-600 text-white font-bold text-lg px-8 py-6 shadow-xl hover:shadow-2xl transition-all duration-300 rounded-lg"
+                  className="bg-[#F97015] hover:bg-orange-600 text-navy font-bold text-lg px-8 py-6 shadow-xl hover:shadow-2xl transition-all duration-300 rounded-lg"
                   data-testid="button-whatsapp-hero"
                 >
                   <Phone className="mr-2 h-6 w-6" />
@@ -102,7 +102,7 @@ export default function SistemaEIFS() {
               </div>
 
               <div className="flex items-center gap-6 bg-white/10 backdrop-blur-sm rounded-lg p-4">
-                <Star className="text-[#f97316] fill-[#f97316]" size={32} />
+                <Star className="text-[#F97015] fill-[#F97015]" size={32} />
                 <div>
                   <p className="font-bold text-lg">4.9 estrellas en Google</p>
                   <p className="text-sm text-gray-300">29+ familias confían en nosotros</p>
@@ -131,27 +131,27 @@ export default function SistemaEIFS() {
       {/* Sección de Empatía */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-serif text-4xl font-bold text-[#0f172a] mb-8">
+          <h2 className="font-serif text-4xl font-bold text-[#1D2530] mb-8">
             ¿Se Siente Identificado con Esta Situación?
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
             {[
-              { icon: Flame, text: "Su casa es un HORNO insoportable en verano", color: "text-[#f97316]" },
-              { icon: Snowflake, text: "En invierno, su hogar es un CONGELADOR", color: "text-[#0f172a]" },
-              { icon: DollarSign, text: "Las cuentas de luz y gas SE DISPARAN cada mes", color: "text-[#0f172a]" },
-              { icon: AlertTriangle, text: "Aparece MOHO y humedad en las paredes", color: "text-[#f97316]" }
+              { icon: Flame, text: "Su casa es un HORNO insoportable en verano", color: "text-[#F97015]" },
+              { icon: Snowflake, text: "En invierno, su hogar es un CONGELADOR", color: "text-[#1D2530]" },
+              { icon: DollarSign, text: "Las cuentas de luz y gas SE DISPARAN cada mes", color: "text-[#1D2530]" },
+              { icon: AlertTriangle, text: "Aparece MOHO y humedad en las paredes", color: "text-[#F97015]" }
             ].map((item, index) => (
-              <Card key={index} className="border-2 border-gray-200 hover:border-[#f97316] transition-all duration-300 shadow-lg">
+              <Card key={index} className="border-2 border-gray-200 hover:border-[#F97015] transition-all duration-300 shadow-lg">
                 <CardContent className="pt-6">
                   <item.icon className={`${item.color} mx-auto mb-4`} size={48} />
-                  <p className="font-semibold text-lg text-[#0f172a]">{item.text}</p>
+                  <p className="font-semibold text-lg text-[#1D2530]">{item.text}</p>
                 </CardContent>
               </Card>
             ))}
           </div>
 
-          <div className="bg-[#f97316] text-white rounded-xl p-8 shadow-xl">
+          <div className="bg-[#F97015] text-navy rounded-xl p-8 shadow-xl">
             <p className="font-serif text-2xl font-bold mb-4">
               "Enfrente el Tema: Usted tiene un GRAVE problema de Aislación Térmica"
             </p>
@@ -166,18 +166,18 @@ export default function SistemaEIFS() {
       <section className="py-20 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="font-serif text-5xl font-bold text-[#0f172a] mb-6">
+            <h2 className="font-serif text-5xl font-bold text-[#1D2530] mb-6">
               Su Problema de Aislación Térmica AHORA Tiene Solución
             </h2>
-            <p className="text-2xl text-[#f97316] font-semibold">
+            <p className="text-2xl text-[#F97015] font-semibold">
               Le Presentamos el Sistema EIFS
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
             <div>
-              <div className="bg-[#0f172a] text-white rounded-xl p-8 mb-8">
-                <HomeIcon className="text-[#f97316] mb-4" size={48} />
+              <div className="bg-[#1D2530] text-white rounded-xl p-8 mb-8">
+                <HomeIcon className="text-[#F97015] mb-4" size={48} />
                 <h3 className="font-serif text-3xl font-bold mb-4 text-white">¿Qué es el EIFS?</h3>
                 <p className="text-lg leading-relaxed text-white">
                   <strong>EIFS</strong> (Exterior Insulation Finishing System) es un sistema de aislación térmica para las fachadas de su casa u oficina. Es un revestimiento exterior de capas que se aplica sobre los muros exteriores, <strong>envolviendo y abrigando a su casa en todas sus fachadas.</strong>
@@ -186,19 +186,19 @@ export default function SistemaEIFS() {
 
               <div className="space-y-4">
                 <div className="flex items-start gap-4 bg-gray-50 p-4 rounded-lg">
-                  <CheckCircle className="text-[#f97316] flex-shrink-0" size={24} />
+                  <CheckCircle className="text-[#F97015] flex-shrink-0" size={24} />
                   <p className="text-[#64748b]">
                     <strong>Reduce los puentes térmicos</strong> y evita la fuga de energía desde el interior al exterior (y viceversa)
                   </p>
                 </div>
                 <div className="flex items-start gap-4 bg-gray-50 p-4 rounded-lg">
-                  <CheckCircle className="text-[#f97316] flex-shrink-0" size={24} />
+                  <CheckCircle className="text-[#F97015] flex-shrink-0" size={24} />
                   <p className="text-[#64748b]">
                     <strong>Funciona como un cooler</strong> para conservar la temperatura ideal en su hogar
                   </p>
                 </div>
                 <div className="flex items-start gap-4 bg-gray-50 p-4 rounded-lg">
-                  <CheckCircle className="text-[#f97316] flex-shrink-0" size={24} />
+                  <CheckCircle className="text-[#F97015] flex-shrink-0" size={24} />
                   <p className="text-[#64748b]">
                     <strong>Eficiencia energética garantizada:</strong> reduce costos de calefacción en invierno y refrigeración en verano
                   </p>
@@ -206,8 +206,8 @@ export default function SistemaEIFS() {
               </div>
             </div>
 
-            <div className="bg-[#0f172a] text-white rounded-xl p-8 shadow-xl">
-              <Award className="text-[#f97316] mb-6" size={56} />
+            <div className="bg-[#1D2530] text-white rounded-xl p-8 shadow-xl">
+              <Award className="text-[#F97015] mb-6" size={56} />
               <h3 className="font-serif text-3xl font-bold mb-6 text-white">Ventajas del Sistema EIFS</h3>
               <div className="space-y-4">
                 {[
@@ -218,7 +218,7 @@ export default function SistemaEIFS() {
                   { title: "Resistente al Clima", desc: "Impermeable exterior, permeable al vapor interior" },
                   { title: "Alta Rentabilidad", desc: "Instalación rápida y bajo costo de mantenimiento" }
                 ].map((item, index) => (
-                  <div key={index} className="border-l-4 border-[#f97316] pl-4">
+                  <div key={index} className="border-l-4 border-[#F97015] pl-4">
                     <h4 className="font-bold text-lg mb-1 text-white">{item.title}</h4>
                     <p className="text-gray-300">{item.desc}</p>
                   </div>
@@ -230,7 +230,7 @@ export default function SistemaEIFS() {
       </section>
 
       {/* Beneficios */}
-      <section className="py-20 bg-[#f97316] text-white">
+      <section className="py-20 bg-[#F97015] text-navy">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="font-serif text-5xl font-bold mb-6">
@@ -291,7 +291,7 @@ export default function SistemaEIFS() {
             <Button 
               onClick={openWhatsApp}
               size="lg"
-              className="bg-white text-[#f97316] hover:bg-gray-100 font-bold text-xl px-12 py-8 shadow-2xl hover:scale-105 transition-all duration-300 rounded-lg"
+              className="bg-white text-[#F97015] hover:bg-gray-100 font-bold text-xl px-12 py-8 shadow-2xl hover:scale-105 transition-all duration-300 rounded-lg"
               data-testid="button-beneficios-whatsapp"
             >
               <Phone className="mr-3 h-6 w-6" />
@@ -305,7 +305,7 @@ export default function SistemaEIFS() {
       <section className="py-20 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="font-serif text-4xl font-bold text-[#0f172a] mb-6">
+            <h2 className="font-serif text-4xl font-bold text-[#1D2530] mb-6">
               Escuche a Nuestros Clientes Satisfechos
             </h2>
             <p className="text-xl text-[#64748b]">
@@ -334,16 +334,16 @@ export default function SistemaEIFS() {
       <section className="py-20 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="font-serif text-4xl font-bold text-[#0f172a] mb-6">
+            <h2 className="font-serif text-4xl font-bold text-[#1D2530] mb-6">
               ¿Existe Alguna Garantía por la Instalación del Sistema EIFS?
             </h2>
-            <p className="text-2xl text-[#f97316] font-bold">
+            <p className="text-2xl text-[#F97015] font-bold">
               Por Supuesto que SÍ
             </p>
           </div>
 
-          <Card className="border-4 border-[#f97316] shadow-2xl">
-            <CardHeader className="bg-[#0f172a] text-white">
+          <Card className="border-4 border-[#F97015] shadow-2xl">
+            <CardHeader className="bg-[#1D2530] text-white">
               <CardTitle className="font-serif text-3xl text-center">
                 <Shield className="inline-block mr-3" size={36} />
                 Nuestra Garantía de Satisfacción Total
@@ -351,23 +351,23 @@ export default function SistemaEIFS() {
             </CardHeader>
             <CardContent className="pt-8 space-y-6">
               <div className="flex items-start gap-4">
-                <CheckCircle className="text-[#f97316] flex-shrink-0 mt-1" size={28} />
+                <CheckCircle className="text-[#F97015] flex-shrink-0 mt-1" size={28} />
                 <div>
-                  <h3 className="font-bold text-xl mb-2 text-[#0f172a] text-white">Garantía de Calidad</h3>
+                  <h3 className="font-bold text-xl mb-2 text-[#1D2530] text-white">Garantía de Calidad</h3>
                   <p className="text-[#64748b] text-white">Estamos TAN CONVENCIDOS de la calidad de nuestros trabajos que garantizamos los materiales y la instalación</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
-                <CheckCircle className="text-[#f97316] flex-shrink-0 mt-1" size={28} />
+                <CheckCircle className="text-[#F97015] flex-shrink-0 mt-1" size={28} />
                 <div>
-                  <h3 className="font-bold text-xl mb-2 text-[#0f172a]">Profesionales Certificados</h3>
+                  <h3 className="font-bold text-xl mb-2 text-[#1D2530]">Profesionales Certificados</h3>
                   <p className="text-[#64748b]">Disponemos de profesionales y personal calificado con 27+ años de experiencia</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
-                <CheckCircle className="text-[#f97316] flex-shrink-0 mt-1" size={28} />
+                <CheckCircle className="text-[#F97015] flex-shrink-0 mt-1" size={28} />
                 <div>
-                  <h3 className="font-bold text-xl mb-2 text-[#0f172a]">Instalación Garantizada</h3>
+                  <h3 className="font-bold text-xl mb-2 text-[#1D2530]">Instalación Garantizada</h3>
                   <p className="text-[#64748b]">Nos encargamos del Reacondicionamiento Térmico INTEGRAL de su vivienda con garantía escrita</p>
                 </div>
               </div>
@@ -377,17 +377,17 @@ export default function SistemaEIFS() {
       </section>
 
       {/* Urgencia y Escasez */}
-      <section className="py-20 bg-[#0f172a] text-white">
+      <section className="py-20 bg-[#1D2530] text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="mb-12">
-            <AlertTriangle className="text-[#f97316] mx-auto mb-6" size={64} />
+            <AlertTriangle className="text-[#F97015] mx-auto mb-6" size={64} />
             <h2 className="font-serif text-5xl font-bold text-white mb-8">
               ¿Qué Sucede Si NO Instala AHORA el Sistema EIFS?
             </h2>
           </div>
 
           <div className="bg-white/10 backdrop-blur-sm rounded-xl p-10 mb-12">
-            <p className="text-2xl font-bold mb-6 text-[#f97316]">
+            <p className="text-2xl font-bold mb-6 text-[#F97015]">
               Simplemente Usted NO AVANZARÁ Este Año
             </p>
             <p className="text-xl mb-6 leading-relaxed">
@@ -405,13 +405,13 @@ export default function SistemaEIFS() {
               { icon: TrendingUp, text: "Perderá la oportunidad de AUMENTAR el valor de su propiedad" }
             ].map((item, index) => (
               <div key={index} className="flex items-center gap-4 bg-white/10 border-2 border-gray-200 rounded-lg p-6">
-                <item.icon className="text-[#f97316] flex-shrink-0" size={32} />
+                <item.icon className="text-[#F97015] flex-shrink-0" size={32} />
                 <p className="text-lg font-semibold text-left">{item.text}</p>
               </div>
             ))}
           </div>
 
-          <div className="bg-[#f97316] rounded-xl p-8 mb-8">
+          <div className="bg-[#F97015] rounded-xl p-8 mb-8">
             <p className="font-serif text-3xl font-bold mb-4">
               🔥 ATENCIÓN: Cupos Limitados por Mes
             </p>
@@ -424,7 +424,7 @@ export default function SistemaEIFS() {
             <Button 
               onClick={openWhatsApp}
               size="lg"
-              className="bg-[#f97316] hover:bg-orange-600 text-white font-bold text-xl px-12 py-8 shadow-2xl hover:scale-105 transition-all duration-300 rounded-lg"
+              className="bg-[#F97015] hover:bg-orange-600 text-navy font-bold text-xl px-12 py-8 shadow-2xl hover:scale-105 transition-all duration-300 rounded-lg"
               data-testid="button-urgencia-whatsapp"
             >
               <Phone className="mr-3 h-6 w-6" />
@@ -434,7 +434,7 @@ export default function SistemaEIFS() {
               onClick={scrollToContact}
               size="lg"
               variant="outline"
-              className="bg-white text-[#0f172a] hover:bg-gray-100 font-bold text-xl px-12 py-8 border-2 border-white shadow-xl rounded-lg"
+              className="bg-white text-[#1D2530] hover:bg-gray-100 font-bold text-xl px-12 py-8 border-2 border-white shadow-xl rounded-lg"
               data-testid="button-urgencia-contacto"
             >
               <ArrowRight className="mr-3 h-6 w-6" />
@@ -447,27 +447,27 @@ export default function SistemaEIFS() {
       {/* CTA Final */}
       <section className="py-20 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-serif text-5xl font-bold text-[#0f172a] mb-8">
+          <h2 className="font-serif text-5xl font-bold text-[#1D2530] mb-8">
             Transforme Su Hogar Hoy con el Sistema EIFS
           </h2>
           <p className="text-2xl text-[#64748b] mb-12">
             En <strong>ArquitectoChile.com</strong> nos encargamos del Reacondicionamiento Térmico Integral de su vivienda
           </p>
 
-          <div className="bg-[#0f172a] text-white rounded-xl p-10 mb-8">
+          <div className="bg-[#1D2530] text-white rounded-xl p-10 mb-8">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
               <div>
-                <ThermometerSun className="text-[#f97316] mx-auto mb-4" size={48} />
+                <ThermometerSun className="text-[#F97015] mx-auto mb-4" size={48} />
                 <h3 className="font-bold text-xl mb-2 text-white">Paso 1</h3>
                 <p>Diagnóstico Térmico Profesional</p>
               </div>
               <div>
-                <Shield className="text-[#f97316] mx-auto mb-4" size={48} />
+                <Shield className="text-[#F97015] mx-auto mb-4" size={48} />
                 <h3 className="font-bold text-xl mb-2">Paso 2</h3>
                 <p>Instalación por Expertos Certificados</p>
               </div>
               <div>
-                <Star className="text-[#f97316] mx-auto mb-4" size={48} />
+                <Star className="text-[#F97015] mx-auto mb-4" size={48} />
                 <h3 className="font-bold text-xl mb-2">Paso 3</h3>
                 <p>Disfrute su Hogar Confortable</p>
               </div>
@@ -476,7 +476,7 @@ export default function SistemaEIFS() {
             <Button 
               onClick={openWhatsApp}
               size="lg"
-              className="bg-[#f97316] hover:bg-orange-600 text-white font-bold text-xl px-12 py-8 shadow-2xl hover:scale-105 transition-all duration-300 rounded-lg"
+              className="bg-[#F97015] hover:bg-orange-600 text-navy font-bold text-xl px-12 py-8 shadow-2xl hover:scale-105 transition-all duration-300 rounded-lg"
               data-testid="button-cta-final"
             >
               <Phone className="mr-3 h-6 w-6" />

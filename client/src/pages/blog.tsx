@@ -35,9 +35,9 @@ export default function Blog() {
       <Navigation />
 
       {/* Hero */}
-      <section className="bg-[#0f172a] text-white py-16">
+      <section className="bg-[#1D2530] text-white py-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Badge className="rounded-lg bg-[#f97316] text-white mb-4 text-sm font-bold px-4 py-2">
+          <Badge className="rounded-lg bg-[#F97015] text-navy mb-4 text-sm font-bold px-4 py-2">
             ✍️ BLOG TÉCNICO
           </Badge>
           <h1 className="text-4xl lg:text-5xl font-bold text-white mb-4">
@@ -87,7 +87,7 @@ export default function Blog() {
                       />
                     </div>
                   ) : (
-                    <div className="w-full h-52 bg-gradient-to-br from-[#0f172a] to-[#1e3a5f] flex items-center justify-center">
+                    <div className="w-full h-52 bg-gradient-to-br from-[#1D2530] to-[#1e3a5f] flex items-center justify-center">
                       <span className="text-5xl">🏗️</span>
                     </div>
                   )}
@@ -96,11 +96,11 @@ export default function Blog() {
                       <Calendar className="w-4 h-4" />
                       {formatDate(post.createdAt)}
                     </div>
-                    <h2 className="text-lg font-bold text-[#0f172a] mb-2 group-hover:text-[#f97316] transition-colors line-clamp-2">
+                    <h2 className="text-lg font-bold text-[#1D2530] mb-2 group-hover:text-[#F97015] transition-colors line-clamp-2">
                       {post.title}
                     </h2>
                     <p className="text-gray-600 text-sm line-clamp-3 mb-4">{post.excerpt}</p>
-                    <div className="flex items-center gap-1 text-[#f97316] font-semibold text-sm">
+                    <div className="flex items-center gap-1 text-[#F97015] font-semibold text-sm">
                       Leer artículo <ArrowRight className="w-4 h-4" />
                     </div>
                   </div>

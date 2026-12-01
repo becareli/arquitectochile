@@ -68,7 +68,7 @@ export default function AdminBlog() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <div className="bg-[#0f172a] text-white px-6 py-4 flex items-center justify-between">
+      <div className="bg-[#1D2530] text-white px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-4">
           <button
             onClick={() => setLocation("/admin")}
@@ -80,7 +80,7 @@ export default function AdminBlog() {
         </div>
         <Button
           onClick={() => setLocation("/admin/blog/new")}
-          className="bg-[#f97316] hover:bg-orange-600 text-white gap-2"
+          className="bg-[#F97015] hover:bg-orange-600 text-navy gap-2"
         >
           <Plus className="w-4 h-4" />
           Nuevo Artículo
@@ -99,7 +99,7 @@ export default function AdminBlog() {
             <p className="text-gray-400 mb-6">Crea el primer artículo para el blog.</p>
             <Button
               onClick={() => setLocation("/admin/blog/new")}
-              className="bg-[#f97316] hover:bg-orange-600 text-white gap-2"
+              className="bg-[#F97015] hover:bg-orange-600 text-navy gap-2"
             >
               <Plus className="w-4 h-4" /> Nuevo Artículo
             </Button>
@@ -121,7 +121,7 @@ export default function AdminBlog() {
                 {posts.map((post) => (
                   <tr key={post.id} className="border-b border-gray-50 hover:bg-gray-50 transition-colors">
                     <td className="px-6 py-4">
-                      <p className="font-semibold text-[#0f172a] text-sm">{post.title}</p>
+                      <p className="font-semibold text-[#1D2530] text-sm">{post.title}</p>
                       <p className="text-xs text-gray-400 mt-0.5">/blog/{post.slug}</p>
                     </td>
                     <td className="px-6 py-4 text-sm text-gray-500 hidden sm:table-cell">
@@ -142,14 +142,14 @@ export default function AdminBlog() {
                         <button
                           onClick={() => togglePublish.mutate({ id: post.id, published: !post.published })}
                           title={post.published ? "Despublicar" : "Publicar"}
-                          className="p-1.5 text-gray-400 hover:text-[#f97316] transition-colors"
+                          className="p-1.5 text-gray-400 hover:text-[#F97015] transition-colors"
                         >
                           {post.published ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                         </button>
                         <button
                           onClick={() => setLocation(`/admin/blog/${post.id}/edit`)}
                           title="Editar"
-                          className="p-1.5 text-gray-400 hover:text-[#0f172a] transition-colors"
+                          className="p-1.5 text-gray-400 hover:text-[#1D2530] transition-colors"
                         >
                           <Pencil className="w-4 h-4" />
                         </button>

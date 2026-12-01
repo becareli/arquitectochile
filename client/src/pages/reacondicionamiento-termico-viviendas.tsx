@@ -114,10 +114,10 @@ export default function ReacondicionamientoTermicoViviendas() {
       <Navigation />
       
       {/* 1. Titular Principal */}
-      <section className="bg-[#0f172a] text-white py-20">
+      <section className="bg-[#1D2530] text-white py-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8">
-            <Badge className="bg-[#f97316] text-white mb-4 px-4 py-2 text-sm font-bold">
+            <Badge className="bg-[#F97015] text-navy mb-4 px-4 py-2 text-sm font-bold">
               🔥 PARE DE QUEMAR DINERO EN CALEFACCIÓN
             </Badge>
           </div>
@@ -125,7 +125,7 @@ export default function ReacondicionamientoTermicoViviendas() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h1 className="text-4xl md:text-6xl font-black mb-6 leading-tight">
-                DEJE DE GASTAR <span className="text-[#f97316]">FORTUNAS</span> EN CALEFACCIÓN
+                DEJE DE GASTAR <span className="text-[#F97015]">FORTUNAS</span> EN CALEFACCIÓN
               </h1>
               <h2 className="text-2xl md:text-3xl font-bold mb-6 text-gray-200">
                 Transforme Su Casa en un Hogar Confortable Todo el Año
@@ -136,7 +136,7 @@ export default function ReacondicionamientoTermicoViviendas() {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 mb-8">
-                <Button onClick={openWhatsApp} size="lg" className="bg-[#f97316] hover:bg-orange-600 text-white font-bold rounded-lg">
+                <Button onClick={openWhatsApp} size="lg" className="bg-[#F97015] hover:bg-orange-600 text-navy font-bold rounded-lg">
                   <Phone className="mr-2 h-5 w-5" />
                   CONSULTA GRATUITA
                 </Button>
@@ -153,7 +153,7 @@ export default function ReacondicionamientoTermicoViviendas() {
                 alt="Infografía de eficiencia térmica mostrando pérdidas de calor"
                 className="rounded-lg shadow-2xl"
               />
-              <div className="absolute -bottom-4 -right-4 bg-[#f97316] text-white p-3 rounded-lg font-bold text-sm">
+              <div className="absolute -bottom-4 -right-4 bg-[#F97015] text-navy p-3 rounded-lg font-bold text-sm">
                 💡 SU CASA PIERDE HASTA 70% DEL CALOR
               </div>
             </div>
@@ -164,7 +164,7 @@ export default function ReacondicionamientoTermicoViviendas() {
       {/* 2. Sección de Empatía */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-[#0f172a] mb-6">
+          <h2 className="text-3xl font-bold text-[#1D2530] mb-6">
             ¿Se Siente Identificado con Esta Situación?
           </h2>
           <p className="text-xl text-[#64748b] mb-8 leading-relaxed">
@@ -172,8 +172,8 @@ export default function ReacondicionamientoTermicoViviendas() {
             ¿Las cuentas de luz o gas se disparan cada temporada? ¿Siente que no importa 
             cuánto gaste en calefacción, su hogar nunca está realmente confortable?
           </p>
-          <div className="bg-gray-50 border-l-4 border-[#0f172a] p-6 rounded-lg">
-            <p className="text-lg text-[#0f172a] font-medium">
+          <div className="bg-gray-50 border-l-4 border-[#1D2530] p-6 rounded-lg">
+            <p className="text-lg text-[#1D2530] font-medium">
               💡 <strong>No es su culpa, es un problema de construcción que tiene solución.</strong> 
               Miles de viviendas en Chile fueron construidas con normativas térmicas antiguas. 
               Pero existe una manera científica de solucionarlo definitivamente.
@@ -185,7 +185,7 @@ export default function ReacondicionamientoTermicoViviendas() {
       {/* 3. Video Explicativo */}
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-[#0f172a] mb-6">
+          <h2 className="text-3xl font-bold text-[#1D2530] mb-6">
             📹 DESCUBRA POR QUÉ SU CASA PIERDE TANTO CALOR (Y DINERO)
           </h2>
           <p className="text-xl text-[#64748b] mb-8">
@@ -211,7 +211,7 @@ export default function ReacondicionamientoTermicoViviendas() {
       <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-[#0f172a] mb-6">
+            <h2 className="text-4xl font-bold text-[#1D2530] mb-6">
               ⚠️ EL COSTO REAL DE NO ACTUAR
             </h2>
             <p className="text-xl text-[#64748b]">
@@ -221,36 +221,36 @@ export default function ReacondicionamientoTermicoViviendas() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
             <div className="space-y-6">
-              <div className="flex items-start space-x-4 p-4 bg-white rounded-lg shadow-md border-l-4 border-[#0f172a]">
-                <DollarSign className="w-8 h-8 text-[#0f172a] flex-shrink-0 mt-1" />
+              <div className="flex items-start space-x-4 p-4 bg-white rounded-lg shadow-md border-l-4 border-[#1D2530]">
+                <DollarSign className="w-8 h-8 text-[#1D2530] flex-shrink-0 mt-1" />
                 <div>
-                  <h3 className="font-bold text-[#0f172a] mb-2">Gastos que Nunca Terminan</h3>
+                  <h3 className="font-bold text-[#1D2530] mb-2">Gastos que Nunca Terminan</h3>
                   <p className="text-[#64748b]">Cuentas de calefacción y aire acondicionado que aumentan cada año sin control</p>
                 </div>
               </div>
 
-              <div className="flex items-start space-x-4 p-4 bg-white rounded-lg shadow-md border-l-4 border-[#f97316]">
-                <HomeIcon className="w-8 h-8 text-[#f97316] flex-shrink-0 mt-1" />
+              <div className="flex items-start space-x-4 p-4 bg-white rounded-lg shadow-md border-l-4 border-[#F97015]">
+                <HomeIcon className="w-8 h-8 text-[#F97015] flex-shrink-0 mt-1" />
                 <div>
-                  <h3 className="font-bold text-[#0f172a] mb-2">Incomodidad Constante</h3>
+                  <h3 className="font-bold text-[#1D2530] mb-2">Incomodidad Constante</h3>
                   <p className="text-[#64748b]">No puede disfrutar de su propio hogar por el frío o calor extremo</p>
                 </div>
               </div>
             </div>
 
             <div className="space-y-6">
-              <div className="flex items-start space-x-4 p-4 bg-white rounded-lg shadow-md border-l-4 border-[#0f172a]">
-                <Zap className="w-8 h-8 text-[#0f172a] flex-shrink-0 mt-1" />
+              <div className="flex items-start space-x-4 p-4 bg-white rounded-lg shadow-md border-l-4 border-[#1D2530]">
+                <Zap className="w-8 h-8 text-[#1D2530] flex-shrink-0 mt-1" />
                 <div>
-                  <h3 className="font-bold text-[#0f172a] mb-2">Problemas de Humedad</h3>
+                  <h3 className="font-bold text-[#1D2530] mb-2">Problemas de Humedad</h3>
                   <p className="text-[#64748b]">Condensación y humedad por cambios bruscos de temperatura</p>
                 </div>
               </div>
 
-              <div className="flex items-start space-x-4 p-4 bg-white rounded-lg shadow-md border-l-4 border-[#f97316]">
-                <TrendingDown className="w-8 h-8 text-[#0f172a] flex-shrink-0 mt-1" />
+              <div className="flex items-start space-x-4 p-4 bg-white rounded-lg shadow-md border-l-4 border-[#F97015]">
+                <TrendingDown className="w-8 h-8 text-[#1D2530] flex-shrink-0 mt-1" />
                 <div>
-                  <h3 className="font-bold text-[#0f172a] mb-2">Desvalorización</h3>
+                  <h3 className="font-bold text-[#1D2530] mb-2">Desvalorización</h3>
                   <p className="text-[#64748b]">Bajo valor de reventa por la ineficiencia energética de su propiedad</p>
                 </div>
               </div>
@@ -263,7 +263,7 @@ export default function ReacondicionamientoTermicoViviendas() {
               alt="Casa con pérdidas térmicas en invierno y verano"
               className="rounded-lg shadow-xl w-full"
             />
-            <div className="absolute -top-4 -left-4 bg-[#0f172a] text-white p-3 rounded-lg font-bold text-sm">
+            <div className="absolute -top-4 -left-4 bg-[#1D2530] text-white p-3 rounded-lg font-bold text-sm">
               ❄️🔥 SU DINERO SE ESCAPA
             </div>
           </div>
@@ -271,7 +271,7 @@ export default function ReacondicionamientoTermicoViviendas() {
       </section>
 
       {/* 5. La Solución Inteligente */}
-      <section className="py-16 bg-[#0f172a] text-white">
+      <section className="py-16 bg-[#1D2530] text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-4xl font-bold text-white mb-6">
@@ -289,7 +289,7 @@ export default function ReacondicionamientoTermicoViviendas() {
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
               <div className="bg-white/20 rounded-lg p-4">
-                <h4 className="font-bold text-[#f97316] mb-2">🧱 EIFS (Sistema EXTERIOR)</h4>
+                <h4 className="font-bold text-[#F97015] mb-2">🧱 EIFS (Sistema EXTERIOR)</h4>
                 <p className="text-sm mb-2"><strong>Conductividad:</strong> 0.038 W/mK</p>
                 <p className="text-sm mb-2"><strong>Espesor:</strong> 50-100mm</p>
                 <p className="text-sm"><strong>Vida útil:</strong> 50+ años</p>
@@ -297,7 +297,7 @@ export default function ReacondicionamientoTermicoViviendas() {
               </div>
               
               <div className="bg-white/20 rounded-lg p-4">
-                <h4 className="font-bold text-[#f97316] mb-2">🏠 LANA MINERAL</h4>
+                <h4 className="font-bold text-[#F97015] mb-2">🏠 LANA MINERAL</h4>
                 <p className="text-sm mb-2"><strong>Conductividad:</strong> 0.035 W/mK</p>
                 <p className="text-sm mb-2"><strong>Espesor:</strong> 80-150mm</p>
                 <p className="text-sm"><strong>Vida útil:</strong> 30+ años</p>
@@ -305,7 +305,7 @@ export default function ReacondicionamientoTermicoViviendas() {
               </div>
               
               <div className="bg-white/20 rounded-lg p-4">
-                <h4 className="font-bold text-[#f97316] mb-2">🪟 TERMOPANEL</h4>
+                <h4 className="font-bold text-[#F97015] mb-2">🪟 TERMOPANEL</h4>
                 <p className="text-sm mb-2"><strong>Transmitancia:</strong> 1.8-2.8 W/m²K</p>
                 <p className="text-sm mb-2"><strong>Aislamiento:</strong> Doble/Triple vidrio</p>
                 <p className="text-sm"><strong>Vida útil:</strong> 27+ años</p>
@@ -348,15 +348,15 @@ export default function ReacondicionamientoTermicoViviendas() {
               
               <div className="space-y-4">
                 <div className="flex items-center">
-                  <CheckCircle className="w-6 h-6 mr-3 text-[#f97316]" />
+                  <CheckCircle className="w-6 h-6 mr-3 text-[#F97015]" />
                   <span>Evaluación científica basada en normativa vigente</span>
                 </div>
                 <div className="flex items-center">
-                  <CheckCircle className="w-6 h-6 mr-3 text-[#f97316]" />
+                  <CheckCircle className="w-6 h-6 mr-3 text-[#F97015]" />
                   <span>Recomendaciones personalizadas para su hogar</span>
                 </div>
                 <div className="flex items-center">
-                  <CheckCircle className="w-6 h-6 mr-3 text-[#f97316]" />
+                  <CheckCircle className="w-6 h-6 mr-3 text-[#F97015]" />
                   <span>Evita gastos innecesarios en soluciones incorrectas</span>
                 </div>
               </div>
@@ -368,7 +368,7 @@ export default function ReacondicionamientoTermicoViviendas() {
                 alt="Pasos del proceso de reacondicionamiento térmico profesional"
                 className="rounded-lg shadow-xl"
               />
-              <div className="absolute -bottom-3 -right-3 bg-[#f97316] text-white p-2 rounded-lg font-bold text-xs">
+              <div className="absolute -bottom-3 -right-3 bg-[#F97015] text-navy p-2 rounded-lg font-bold text-xs">
                 📋 PROCESO EXPERTO
               </div>
             </div>
@@ -380,11 +380,11 @@ export default function ReacondicionamientoTermicoViviendas() {
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-[#0f172a] mb-6">
+            <h2 className="text-4xl font-bold text-[#1D2530] mb-6">
               📋 ¿QUÉ INCLUYE NUESTRO DIAGNÓSTICO TÉRMICO?
             </h2>
             <div className="bg-gray-50 border border-gray-200 rounded-lg p-6 mb-8">
-              <p className="text-2xl font-bold text-[#0f172a]">
+              <p className="text-2xl font-bold text-[#1D2530]">
                 💰 Inversión: $100.000 CLP
               </p>
               <p className="text-[#64748b] mt-2">
@@ -396,7 +396,7 @@ export default function ReacondicionamientoTermicoViviendas() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
             <Card className="border-2 border-gray-200 shadow-lg">
               <CardHeader className="bg-gray-50">
-                <CardTitle className="flex items-center text-[#0f172a]">
+                <CardTitle className="flex items-center text-[#1D2530]">
                   <Home className="w-6 h-6 mr-2" />
                   Visita a Terreno
                 </CardTitle>
@@ -407,15 +407,15 @@ export default function ReacondicionamientoTermicoViviendas() {
                 </p>
                 <ul className="space-y-2 text-sm">
                   <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-[#0f172a] mr-2" />
+                    <CheckCircle className="w-4 h-4 text-[#1D2530] mr-2" />
                     Inspección completa de la envolvente
                   </li>
                   <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-[#0f172a] mr-2" />
+                    <CheckCircle className="w-4 h-4 text-[#1D2530] mr-2" />
                     Mediciones técnicas especializadas
                   </li>
                   <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-[#0f172a] mr-2" />
+                    <CheckCircle className="w-4 h-4 text-[#1D2530] mr-2" />
                     Identificación de puntos críticos
                   </li>
                 </ul>
@@ -424,7 +424,7 @@ export default function ReacondicionamientoTermicoViviendas() {
 
             <Card className="border-2 border-gray-200 shadow-lg">
               <CardHeader className="bg-gray-50">
-                <CardTitle className="flex items-center text-[#0f172a]">
+                <CardTitle className="flex items-center text-[#1D2530]">
                   <Search className="w-6 h-6 mr-2" />
                   Análisis Técnico Completo
                 </CardTitle>
@@ -435,15 +435,15 @@ export default function ReacondicionamientoTermicoViviendas() {
                 </p>
                 <ul className="space-y-2 text-sm">
                   <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-[#0f172a] mr-2" />
+                    <CheckCircle className="w-4 h-4 text-[#1D2530] mr-2" />
                     Análisis de techumbre y entretecho
                   </li>
                   <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-[#0f172a] mr-2" />
+                    <CheckCircle className="w-4 h-4 text-[#1D2530] mr-2" />
                     Evaluación de muros perimetrales
                   </li>
                   <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-[#0f172a] mr-2" />
+                    <CheckCircle className="w-4 h-4 text-[#1D2530] mr-2" />
                     Inspección de ventanas y puertas
                   </li>
                 </ul>
@@ -452,7 +452,7 @@ export default function ReacondicionamientoTermicoViviendas() {
 
             <Card className="border-2 border-gray-200 shadow-lg">
               <CardHeader className="bg-gray-50">
-                <CardTitle className="flex items-center text-[#0f172a]">
+                <CardTitle className="flex items-center text-[#1D2530]">
                   <FileText className="w-6 h-6 mr-2" />
                   Informe Digital Detallado
                 </CardTitle>
@@ -463,15 +463,15 @@ export default function ReacondicionamientoTermicoViviendas() {
                 </p>
                 <ul className="space-y-2 text-sm">
                   <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-[#0f172a] mr-2" />
+                    <CheckCircle className="w-4 h-4 text-[#1D2530] mr-2" />
                     Diagnóstico específico por áreas
                   </li>
                   <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-[#0f172a] mr-2" />
+                    <CheckCircle className="w-4 h-4 text-[#1D2530] mr-2" />
                     Recomendaciones priorizadas
                   </li>
                   <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-[#0f172a] mr-2" />
+                    <CheckCircle className="w-4 h-4 text-[#1D2530] mr-2" />
                     Estimación de ahorros energéticos
                   </li>
                 </ul>
@@ -480,7 +480,7 @@ export default function ReacondicionamientoTermicoViviendas() {
 
             <Card className="border-2 border-gray-200 shadow-lg">
               <CardHeader className="bg-gray-50">
-                <CardTitle className="flex items-center text-[#0f172a]">
+                <CardTitle className="flex items-center text-[#1D2530]">
                   <MessageCircle className="w-6 h-6 mr-2" />
                   Asesoría Personalizada
                 </CardTitle>
@@ -491,15 +491,15 @@ export default function ReacondicionamientoTermicoViviendas() {
                 </p>
                 <ul className="space-y-2 text-sm">
                   <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-[#0f172a] mr-2" />
+                    <CheckCircle className="w-4 h-4 text-[#1D2530] mr-2" />
                     Explicación detallada del informe
                   </li>
                   <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-[#0f172a] mr-2" />
+                    <CheckCircle className="w-4 h-4 text-[#1D2530] mr-2" />
                     Priorización de intervenciones
                   </li>
                   <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-[#0f172a] mr-2" />
+                    <CheckCircle className="w-4 h-4 text-[#1D2530] mr-2" />
                     Orientación sobre proveedores
                   </li>
                 </ul>
@@ -508,7 +508,7 @@ export default function ReacondicionamientoTermicoViviendas() {
           </div>
 
           <div className="bg-gray-50 border border-gray-200 rounded-lg p-6 text-center">
-            <h3 className="text-xl font-bold text-[#0f172a] mb-2">
+            <h3 className="text-xl font-bold text-[#1D2530] mb-2">
               🏛️ BONUS: CUMPLIMIENTO NORMATIVO
             </h3>
             <p className="text-[#64748b]">
@@ -520,7 +520,7 @@ export default function ReacondicionamientoTermicoViviendas() {
       </section>
 
       {/* 7. Llamada a la Acción Principal */}
-      <section className="py-16 bg-[#0f172a] text-white">
+      <section className="py-16 bg-[#1D2530] text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-4xl font-bold text-white mb-6">
             🚀 SOLICITE SU DIAGNÓSTICO TÉRMICO AHORA
@@ -532,10 +532,10 @@ export default function ReacondicionamientoTermicoViviendas() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
             <Card className="bg-white text-gray-800">
               <CardContent className="p-6 text-center">
-                <Phone className="w-12 h-12 text-[#0f172a] mx-auto mb-4" />
-                <h3 className="font-bold text-lg mb-2 text-[#0f172a]">Consulta Inmediata</h3>
+                <Phone className="w-12 h-12 text-[#1D2530] mx-auto mb-4" />
+                <h3 className="font-bold text-lg mb-2 text-[#1D2530]">Consulta Inmediata</h3>
                 <p className="text-sm mb-4 text-[#64748b]">Hable directamente con el arquitecto</p>
-                <Button onClick={openWhatsApp} className="w-full bg-[#f97316] hover:bg-orange-600 rounded-lg">
+                <Button onClick={openWhatsApp} className="w-full bg-[#F97015] hover:bg-orange-600 rounded-lg">
                   <Phone className="mr-2 h-4 w-4" />
                   WhatsApp: +56 9 7931 6827
                 </Button>
@@ -544,8 +544,8 @@ export default function ReacondicionamientoTermicoViviendas() {
 
             <Card className="bg-white text-gray-800">
               <CardContent className="p-6 text-center">
-                <Mail className="w-12 h-12 text-[#0f172a] mx-auto mb-4" />
-                <h3 className="font-bold text-lg mb-2 text-[#0f172a]">Formulario Completo</h3>
+                <Mail className="w-12 h-12 text-[#1D2530] mx-auto mb-4" />
+                <h3 className="font-bold text-lg mb-2 text-[#1D2530]">Formulario Completo</h3>
                 <p className="text-sm mb-4 text-[#64748b]">Información detallada de su caso</p>
                 <Button onClick={scrollToContact} variant="outline" className="w-full rounded-lg">
                   <Mail className="mr-2 h-4 w-4" />
@@ -557,7 +557,7 @@ export default function ReacondicionamientoTermicoViviendas() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-8">
             <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
-              <h3 className="text-xl font-bold text-[#0f172a] mb-2">
+              <h3 className="text-xl font-bold text-[#1D2530] mb-2">
                 🛡️ GARANTÍA DE ASESORÍA PROFESIONAL
               </h3>
               <p className="text-[#64748b]">
@@ -571,7 +571,7 @@ export default function ReacondicionamientoTermicoViviendas() {
                 alt="Pasos detallados del proceso de aislación térmica"
                 className="rounded-lg shadow-lg w-full"
               />
-              <div className="absolute -top-2 -right-2 bg-[#0f172a] text-white p-2 rounded-lg font-bold text-xs">
+              <div className="absolute -top-2 -right-2 bg-[#1D2530] text-white p-2 rounded-lg font-bold text-xs">
                 🔧 PROCESO TÉCNICO
               </div>
             </div>
@@ -583,7 +583,7 @@ export default function ReacondicionamientoTermicoViviendas() {
       <section className="py-16 bg-gray-50">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-[#0f172a] mb-6">
+            <h2 className="text-4xl font-bold text-[#1D2530] mb-6">
               🏗️ LA TRANSFORMACIÓN COMPLETA DE SU HOGAR
             </h2>
             <p className="text-xl text-[#64748b] mb-8">
@@ -593,7 +593,7 @@ export default function ReacondicionamientoTermicoViviendas() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-            <Card className="bg-[#0f172a] text-white shadow-xl">
+            <Card className="bg-[#1D2530] text-white shadow-xl">
               <CardHeader className="text-center">
                 <div className="bg-white/20 backdrop-blur-sm rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
                   <Snowflake className="w-10 h-10" />
@@ -609,22 +609,22 @@ export default function ReacondicionamientoTermicoViviendas() {
                 />
                 <ul className="space-y-2 text-sm">
                   <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 mr-2 text-[#f97316]" />
+                    <CheckCircle className="w-4 h-4 mr-2 text-[#F97015]" />
                     Hasta 40% de ahorro energético
                   </li>
                   <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 mr-2 text-[#f97316]" />
+                    <CheckCircle className="w-4 h-4 mr-2 text-[#F97015]" />
                     Instalación rápida y limpia
                   </li>
                   <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 mr-2 text-[#f97316]" />
+                    <CheckCircle className="w-4 h-4 mr-2 text-[#F97015]" />
                     Material ignífugo y duradero
                   </li>
                 </ul>
               </CardContent>
             </Card>
 
-            <Card className="bg-[#0f172a] text-white shadow-xl">
+            <Card className="bg-[#1D2530] text-white shadow-xl">
               <CardHeader className="text-center">
                 <div className="bg-white/20 backdrop-blur-sm rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
                   <Shield className="w-10 h-10" />
@@ -640,22 +640,22 @@ export default function ReacondicionamientoTermicoViviendas() {
                 />
                 <ul className="space-y-2 text-sm">
                   <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 mr-2 text-[#f97316]" />
+                    <CheckCircle className="w-4 h-4 mr-2 text-[#F97015]" />
                     Eliminación de puentes térmicos
                   </li>
                   <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 mr-2 text-[#f97316]" />
+                    <CheckCircle className="w-4 h-4 mr-2 text-[#F97015]" />
                     Acabado arquitectónico superior
                   </li>
                   <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 mr-2 text-[#f97316]" />
+                    <CheckCircle className="w-4 h-4 mr-2 text-[#F97015]" />
                     Protección contra humedad
                   </li>
                 </ul>
               </CardContent>
             </Card>
 
-            <Card className="bg-[#0f172a] text-white shadow-xl">
+            <Card className="bg-[#1D2530] text-white shadow-xl">
               <CardHeader className="text-center">
                 <div className="bg-white/20 backdrop-blur-sm rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
                   <Eye className="w-10 h-10" />
@@ -671,15 +671,15 @@ export default function ReacondicionamientoTermicoViviendas() {
                 />
                 <ul className="space-y-2 text-sm">
                   <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 mr-2 text-[#f97316]" />
+                    <CheckCircle className="w-4 h-4 mr-2 text-[#F97015]" />
                     Doble vidriado hermético
                   </li>
                   <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 mr-2 text-[#f97316]" />
+                    <CheckCircle className="w-4 h-4 mr-2 text-[#F97015]" />
                     Reducción de ruido exterior
                   </li>
                   <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 mr-2 text-[#f97316]" />
+                    <CheckCircle className="w-4 h-4 mr-2 text-[#F97015]" />
                     Mayor seguridad y estética
                   </li>
                 </ul>
@@ -689,7 +689,7 @@ export default function ReacondicionamientoTermicoViviendas() {
 
           <div className="text-center">
             <div className="bg-gray-50 border border-gray-200 rounded-lg p-6 inline-block">
-              <h3 className="text-xl font-bold text-[#0f172a] mb-2">
+              <h3 className="text-xl font-bold text-[#1D2530] mb-2">
                 💡 IMPORTANTE
               </h3>
               <p className="text-[#64748b]">
@@ -704,7 +704,7 @@ export default function ReacondicionamientoTermicoViviendas() {
       {/* 9. Transparencia en la Inversión */}
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl font-bold text-[#0f172a] mb-6">
+          <h2 className="text-4xl font-bold text-[#1D2530] mb-6">
             💰 TRANSPARENCIA TOTAL EN LA INVERSIÓN
           </h2>
           <p className="text-xl text-[#64748b] mb-8">
@@ -715,31 +715,31 @@ export default function ReacondicionamientoTermicoViviendas() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div>
               <div className="bg-gray-50 border border-gray-200 rounded-lg p-6 mb-6">
-                <h3 className="text-xl font-bold text-[#0f172a] mb-4">
+                <h3 className="text-xl font-bold text-[#1D2530] mb-4">
                   ✅ PRESUPUESTO GARANTIZADO
                 </h3>
                 <ul className="space-y-3 text-left">
                   <li className="flex items-center text-[#64748b]">
-                    <CheckCircle className="w-5 h-5 mr-3 text-[#0f172a]" />
+                    <CheckCircle className="w-5 h-5 mr-3 text-[#1D2530]" />
                     Sin costos ocultos ni sorpresas
                   </li>
                   <li className="flex items-center text-[#64748b]">
-                    <CheckCircle className="w-5 h-5 mr-3 text-[#0f172a]" />
+                    <CheckCircle className="w-5 h-5 mr-3 text-[#1D2530]" />
                     Desglose detallado por materiales y mano de obra
                   </li>
                   <li className="flex items-center text-[#64748b]">
-                    <CheckCircle className="w-5 h-5 mr-3 text-[#0f172a]" />
+                    <CheckCircle className="w-5 h-5 mr-3 text-[#1D2530]" />
                     Plazo de validez de 30 días
                   </li>
                   <li className="flex items-center text-[#64748b]">
-                    <CheckCircle className="w-5 h-5 mr-3 text-[#0f172a]" />
+                    <CheckCircle className="w-5 h-5 mr-3 text-[#1D2530]" />
                     Facilidades de pago disponibles
                   </li>
                 </ul>
               </div>
               
               <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6">
-                <p className="text-[#0f172a] font-bold">
+                <p className="text-[#1D2530] font-bold">
                   💡 El costo del diagnóstico ($100.000) se descuenta completamente 
                   si decide ejecutar las mejoras con nosotros.
                 </p>
@@ -751,7 +751,7 @@ export default function ReacondicionamientoTermicoViviendas() {
                   alt="Pilares del presupuesto transparente y garantizado"
                   className="rounded-lg shadow-lg w-full"
                 />
-                <div className="absolute -top-2 -left-2 bg-[#0f172a] text-white p-2 rounded-lg font-bold text-xs">
+                <div className="absolute -top-2 -left-2 bg-[#1D2530] text-white p-2 rounded-lg font-bold text-xs">
                   💰 PRESUPUESTO CLARO
                 </div>
               </div>
@@ -763,7 +763,7 @@ export default function ReacondicionamientoTermicoViviendas() {
                 alt="Familia disfrutando en hogar confortable"
                 className="rounded-lg shadow-xl"
               />
-              <div className="absolute -bottom-3 -right-3 bg-[#f97316] text-white p-2 rounded-lg font-bold text-xs">
+              <div className="absolute -bottom-3 -right-3 bg-[#F97015] text-navy p-2 rounded-lg font-bold text-xs">
                 🏠 SU HOGAR IDEAL
               </div>
             </div>
@@ -775,7 +775,7 @@ export default function ReacondicionamientoTermicoViviendas() {
       <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-[#0f172a] mb-4">
+            <h2 className="text-4xl font-bold text-[#1D2530] mb-4">
               ❓ PREGUNTAS FRECUENTES
             </h2>
             <p className="text-xl text-[#64748b]">
@@ -785,7 +785,7 @@ export default function ReacondicionamientoTermicoViviendas() {
 
           <Accordion type="single" collapsible className="w-full space-y-4">
             <AccordionItem value="item-1" className="bg-white rounded-lg border border-gray-200 px-6">
-              <AccordionTrigger className="text-left font-bold text-[#0f172a] hover:text-[#f97316] py-6">
+              <AccordionTrigger className="text-left font-bold text-[#1D2530] hover:text-[#F97015] py-6">
                 ¿Realmente vale la pena invertir en reacondicionamiento térmico?
               </AccordionTrigger>
               <AccordionContent className="text-[#64748b] pb-6">
@@ -797,7 +797,7 @@ export default function ReacondicionamientoTermicoViviendas() {
             </AccordionItem>
 
             <AccordionItem value="item-2" className="bg-white rounded-lg border border-gray-200 px-6">
-              <AccordionTrigger className="text-left font-bold text-[#0f172a] hover:text-[#f97316] py-6">
+              <AccordionTrigger className="text-left font-bold text-[#1D2530] hover:text-[#F97015] py-6">
                 Mi casa es muy antigua, ¿se puede mejorar igualmente?
               </AccordionTrigger>
               <AccordionContent className="text-[#64748b] pb-6">
@@ -809,7 +809,7 @@ export default function ReacondicionamientoTermicoViviendas() {
             </AccordionItem>
 
             <AccordionItem value="item-3" className="bg-white rounded-lg border border-gray-200 px-6">
-              <AccordionTrigger className="text-left font-bold text-[#0f172a] hover:text-[#f97316] py-6">
+              <AccordionTrigger className="text-left font-bold text-[#1D2530] hover:text-[#F97015] py-6">
                 ¿Cuánto tiempo toman los trabajos de instalación?
               </AccordionTrigger>
               <AccordionContent className="text-[#64748b] pb-6">
@@ -824,7 +824,7 @@ export default function ReacondicionamientoTermicoViviendas() {
             </AccordionItem>
 
             <AccordionItem value="item-4" className="bg-white rounded-lg border border-gray-200 px-6">
-              <AccordionTrigger className="text-left font-bold text-[#0f172a] hover:text-[#f97316] py-6">
+              <AccordionTrigger className="text-left font-bold text-[#1D2530] hover:text-[#F97015] py-6">
                 ¿El diagnóstico de $100.000 se descuenta si contrato la instalación?
               </AccordionTrigger>
               <AccordionContent className="text-[#64748b] pb-6">
@@ -836,7 +836,7 @@ export default function ReacondicionamientoTermicoViviendas() {
             </AccordionItem>
 
             <AccordionItem value="item-5" className="bg-white rounded-lg border border-gray-200 px-6">
-              <AccordionTrigger className="text-left font-bold text-[#0f172a] hover:text-[#f97316] py-6">
+              <AccordionTrigger className="text-left font-bold text-[#1D2530] hover:text-[#F97015] py-6">
                 ¿Qué garantía tienen los trabajos de reacondicionamiento?
               </AccordionTrigger>
               <AccordionContent className="text-[#64748b] pb-6">
@@ -851,7 +851,7 @@ export default function ReacondicionamientoTermicoViviendas() {
             </AccordionItem>
 
             <AccordionItem value="item-6" className="bg-white rounded-lg border border-gray-200 px-6">
-              <AccordionTrigger className="text-left font-bold text-[#0f172a] hover:text-[#f97316] py-6">
+              <AccordionTrigger className="text-left font-bold text-[#1D2530] hover:text-[#F97015] py-6">
                 ¿Puedo hacer las mejoras por etapas?
               </AccordionTrigger>
               <AccordionContent className="text-[#64748b] pb-6">

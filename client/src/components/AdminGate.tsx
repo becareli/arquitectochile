@@ -99,14 +99,14 @@ export default function AdminGate({ children }: AdminGateProps) {
   }
 
   return (
-    <div className="min-h-screen bg-[#0f172a] flex items-center justify-center px-4">
+    <div className="min-h-screen bg-[#1D2530] flex items-center justify-center px-4">
       <div className="w-full max-w-sm">
         <div className="bg-white rounded-xl p-8 shadow-xl">
           <div className="text-center mb-6">
-            <div className="w-14 h-14 bg-[#f97316]/10 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Lock className="w-7 h-7 text-[#f97316]" />
+            <div className="w-14 h-14 bg-[#F97015]/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Lock className="w-7 h-7 text-[#F97015]" />
             </div>
-            <h1 className="text-2xl font-bold text-[#0f172a]">Acceso Privado</h1>
+            <h1 className="text-2xl font-bold text-[#1D2530]">Acceso Privado</h1>
             <p className="text-sm text-gray-500 mt-2">
               Panel de administración de ArquitectoChile
             </p>
@@ -137,7 +137,7 @@ export default function AdminGate({ children }: AdminGateProps) {
 
             <Button
               type="submit"
-              className="w-full bg-[#f97316] hover:bg-orange-600 text-white font-semibold"
+              className="w-full bg-[#F97015] hover:bg-orange-600 text-navy font-semibold"
             >
               Ingresar al Panel
             </Button>

@@ -468,7 +468,7 @@ export default function CalculadoraCostos() {
                   </div>
 
                   <div className="bg-orange-50 p-4 rounded-lg border border-orange-200">
-                    <p className="text-sm text-[#0f172a]">
+                    <p className="text-sm text-[#1D2530]">
                       <strong>Nota:</strong> Esta es una estimación referencial basada en promedios del mercado. 
                       Los costos reales pueden variar según ubicación, proveedores y especificaciones del proyecto.
                     </p>
@@ -537,7 +537,7 @@ export default function CalculadoraCostos() {
               </DialogHeader>
               {isSubmitted ? (
                 <div className="text-center py-6">
-                  <CheckCircle className="h-16 w-16 text-[#f97316] mx-auto mb-4" />
+                  <CheckCircle className="h-16 w-16 text-[#F97015] mx-auto mb-4" />
                   <h3 className="text-lg font-semibold text-gray-900 mb-2">¡Gracias!</h3>
                   <p className="text-gray-600">
                     Hemos recibido tu información. Te contactaremos pronto con tu cotización personalizada.

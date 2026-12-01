@@ -24,7 +24,7 @@ export default function FloatingContact() {
       <a
         href={`tel:${CONTACT.phoneE164}`}
         aria-label={`Llamar al ${CONTACT.phoneDisplay}`}
-        className="sm:hidden flex items-center justify-center w-12 h-12 rounded-full bg-[#0f172a] text-white shadow-lg"
+        className="sm:hidden flex items-center justify-center w-12 h-12 rounded-full bg-[#1D2530] text-white shadow-lg"
       >
         <Phone className="w-5 h-5" strokeWidth={2} />
       </a>

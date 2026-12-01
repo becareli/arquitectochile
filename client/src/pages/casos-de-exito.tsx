@@ -122,7 +122,7 @@ function StarRating({ rating }: { rating: number }) {
   return (
     <div className="flex gap-0.5">
       {Array.from({ length: rating }).map((_, i) => (
-        <Star key={i} className="w-4 h-4 fill-[#f97316] text-[#f97316]" />
+        <Star key={i} className="w-4 h-4 fill-[#F97015] text-[#F97015]" />
       ))}
     </div>
   );
@@ -141,7 +141,7 @@ export default function CasosDeExito() {
 
       <section className="bg-blueprint-dark section-padding">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#f97316] mb-4">
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#F97015] mb-4">
             Testimonios Verificados
           </p>
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
@@ -173,9 +173,9 @@ export default function CasosDeExito() {
                   "{t.content}"
                 </p>
                 <div className="border-t border-gray-100 pt-4">
-                  <p className="text-sm font-semibold text-[#0f172a]">{t.clientName}</p>
+                  <p className="text-sm font-semibold text-[#1D2530]">{t.clientName}</p>
                   <p className="text-xs text-gray-400 mt-0.5">{t.clientTitle}</p>
-                  <span className="inline-block mt-2 text-[10px] font-medium uppercase tracking-wider text-[#f97316] bg-orange-50 px-2 py-0.5 rounded">
+                  <span className="inline-block mt-2 text-[10px] font-medium uppercase tracking-wider text-[#F97015] bg-orange-50 px-2 py-0.5 rounded">
                     {t.service}
                   </span>
                 </div>
@@ -186,7 +186,7 @@ export default function CasosDeExito() {
           <div className="text-center mt-16">
             <a
               href="/contacto"
-              className="inline-flex items-center gap-2 bg-[#f97316] text-white font-bold rounded-lg hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/20"
+              className="inline-flex items-center gap-2 bg-[#F97015] text-navy font-bold rounded-lg hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/20"
               style={{ padding: "16px 32px" }}
             >
               Solicitar Diagnóstico Técnico — $45.000

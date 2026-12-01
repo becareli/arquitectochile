@@ -2,7 +2,7 @@ import { Users, HardHat, Zap, ArrowRight } from "lucide-react";
 
 export default function CollaboratorsBanner() {
   return (
-    <section className="bg-[#0f172a] py-10 sm:py-12">
+    <section className="bg-[#1D2530] py-10 sm:py-12">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-center gap-6 md:gap-10">
           <div className="flex items-center gap-4 flex-shrink-0">
@@ -20,7 +20,7 @@ export default function CollaboratorsBanner() {
           </div>
 
           <div className="flex-1 text-center md:text-left">
-            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#f97316] mb-1.5">
+            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#F97015] mb-1.5">
               Equipo de Especialistas
             </p>
             <p className="text-sm text-gray-300 leading-relaxed max-w-2xl">

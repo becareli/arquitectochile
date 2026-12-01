@@ -39,16 +39,16 @@ export default function FusionTerrenosUrbanos() {
       <Navigation />
       
       {/* Hero Section con Video */}
-      <section className="bg-[#0f172a] text-white py-12">
+      <section className="bg-[#1D2530] text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header con badge */}
           <div className="text-center mb-8">
-            <Badge className="bg-[#f97316] text-white mb-4 text-sm font-bold px-4 py-2">
+            <Badge className="bg-[#F97015] text-navy mb-4 text-sm font-bold px-4 py-2">
               🔥 BENEFICIO EXCLUSIVO LEY ART. 63
             </Badge>
             
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 leading-tight">
-              Aumenta <span className="text-[#f97316]">INSTANTÁNEAMENTE</span> el Valor de tu Propiedad
+              Aumenta <span className="text-[#F97015]">INSTANTÁNEAMENTE</span> el Valor de tu Propiedad
             </h1>
             
             <h2 className="text-xl md:text-2xl lg:text-3xl mb-8 text-gray-300">
@@ -70,7 +70,7 @@ export default function FusionTerrenosUrbanos() {
                     allowFullScreen
                   />
                 </div>
-                <div className="absolute bottom-4 left-4 bg-[#0f172a]/90 text-white px-3 py-1 rounded text-sm font-semibold">
+                <div className="absolute bottom-4 left-4 bg-[#1D2530]/90 text-white px-3 py-1 rounded text-sm font-semibold">
                   ▶ Patricio Becar explica el proceso completo
                 </div>
               </div>
@@ -83,23 +83,23 @@ export default function FusionTerrenosUrbanos() {
               <h3 className="text-2xl font-bold mb-6 text-center lg:text-left">¿Por qué la Fusión de Terrenos?</h3>
               <div className="space-y-4 mb-8">
                 <div className="flex items-center gap-3">
-                  <CheckCircle className="h-6 w-6 text-[#f97316] flex-shrink-0" />
+                  <CheckCircle className="h-6 w-6 text-[#F97015] flex-shrink-0" />
                   <span className="text-lg">Proceso respaldado por <strong>Ley General de Urbanismo</strong></span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <TrendingUp className="h-6 w-6 text-[#f97316] flex-shrink-0" />
+                  <TrendingUp className="h-6 w-6 text-[#F97015] flex-shrink-0" />
                   <span className="text-lg">Aumento <strong>automático</strong> del valor comercial</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Building2 className="h-6 w-6 text-[#f97316] flex-shrink-0" />
+                  <Building2 className="h-6 w-6 text-[#F97015] flex-shrink-0" />
                   <span className="text-lg">Permite proyectos de <strong>mayor envergadura</strong></span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <MapPin className="h-6 w-6 text-[#f97316] flex-shrink-0" />
+                  <MapPin className="h-6 w-6 text-[#F97015] flex-shrink-0" />
                   <span className="text-lg">Acceso desde <strong>múltiples calles</strong></span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Shield className="h-6 w-6 text-[#f97316] flex-shrink-0" />
+                  <Shield className="h-6 w-6 text-[#F97015] flex-shrink-0" />
                   <span className="text-lg">27+ años de experiencia en fusiones exitosas</span>
                 </div>
               </div>
@@ -108,7 +108,7 @@ export default function FusionTerrenosUrbanos() {
             <div className="relative">
               <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 shadow-2xl">
                 <div className="text-center mb-6">
-                  <div className="text-4xl font-bold text-[#f97316]">$890.000</div>
+                  <div className="text-4xl font-bold text-[#F97015]">$890.000</div>
                   <div className="text-lg text-gray-300">Inversión inicial</div>
                   <div className="text-sm text-gray-400">Retorno promedio: 300%-500%</div>
                 </div>
@@ -116,26 +116,26 @@ export default function FusionTerrenosUrbanos() {
                 <div className="space-y-4 mb-6">
                   <div className="flex justify-between items-center py-3 border-b border-white/20">
                     <span>Evaluación inicial</span>
-                    <span className="text-[#f97316] font-semibold">GRATIS</span>
+                    <span className="text-[#F97015] font-semibold">GRATIS</span>
                   </div>
                   <div className="flex justify-between items-center py-3 border-b border-white/20">
                     <span>Plano de fusión</span>
-                    <span className="text-[#f97316] font-semibold">Incluido</span>
+                    <span className="text-[#F97015] font-semibold">Incluido</span>
                   </div>
                   <div className="flex justify-between items-center py-3 border-b border-white/20">
                     <span>Gestión completa</span>
-                    <span className="text-[#f97316] font-semibold">DOM→SII→CBR</span>
+                    <span className="text-[#F97015] font-semibold">DOM→SII→CBR</span>
                   </div>
                   <div className="flex justify-between items-center py-3">
                     <span>Tiempo estimado</span>
-                    <span className="text-[#f97316] font-semibold">45-60 días</span>
+                    <span className="text-[#F97015] font-semibold">45-60 días</span>
                   </div>
                 </div>
 
                 <Button 
                   onClick={handleContactClick}
                   size="lg" 
-                  className="w-full bg-[#f97316] text-white hover:bg-orange-600 text-xl py-4 rounded-lg"
+                  className="w-full bg-[#F97015] text-navy hover:bg-orange-600 text-xl py-4 rounded-lg"
                 >
                   <DollarSign className="mr-2 h-6 w-6" />
                   Evaluar Mi Terreno GRATIS
@@ -147,26 +147,26 @@ export default function FusionTerrenosUrbanos() {
       </section>
 
       {/* Problema - Pain Point */}
-      <section className="py-16 bg-orange-50 border-l-8 border-[#f97316]">
+      <section className="py-16 bg-orange-50 border-l-8 border-[#F97015]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-[#0f172a] mb-6 text-center">
+          <h2 className="text-3xl font-bold text-[#1D2530] mb-6 text-center">
             ¿Tu Terreno Está Desperdiciando Su Verdadero Potencial?
           </h2>
           
           <div className="grid md:grid-cols-3 gap-6">
             <div className="text-center">
               <div className="text-4xl mb-4">😤</div>
-              <h3 className="font-bold text-[#0f172a] mb-2">Terreno Pequeño</h3>
+              <h3 className="font-bold text-[#1D2530] mb-2">Terreno Pequeño</h3>
               <p className="text-[#64748b]">No puedes construir el proyecto que realmente quieres</p>
             </div>
             <div className="text-center">
               <div className="text-4xl mb-4">💸</div>
-              <h3 className="font-bold text-[#0f172a] mb-2">Valor Estancado</h3>
+              <h3 className="font-bold text-[#1D2530] mb-2">Valor Estancado</h3>
               <p className="text-[#64748b]">Tu propiedad no aumenta de valor como debería</p>
             </div>
             <div className="text-center">
               <div className="text-4xl mb-4">🚫</div>
-              <h3 className="font-bold text-[#0f172a] mb-2">Acceso Limitado</h3>
+              <h3 className="font-bold text-[#1D2530] mb-2">Acceso Limitado</h3>
               <p className="text-[#64748b]">Solo tienes entrada por una calle o avenida</p>
             </div>
           </div>
@@ -195,8 +195,8 @@ export default function FusionTerrenosUrbanos() {
             </div>
             
             <div className="space-y-6">
-              <div className="bg-gray-50 p-6 rounded-lg border-l-4 border-[#f97316]">
-                <h3 className="text-xl font-bold text-[#0f172a] mb-3">Requisito Fundamental:</h3>
+              <div className="bg-gray-50 p-6 rounded-lg border-l-4 border-[#F97015]">
+                <h3 className="text-xl font-bold text-[#1D2530] mb-3">Requisito Fundamental:</h3>
                 <p className="text-gray-600">
                   Todas las propiedades deben ser de dominio de <strong>un mismo propietario</strong>, 
                   o de un grupo de propietarios (personas naturales, jurídicas, o sucesiones).
@@ -205,21 +205,21 @@ export default function FusionTerrenosUrbanos() {
               
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
-                  <CheckCircle className="h-6 w-6 text-[#0f172a] mt-1 flex-shrink-0" />
+                  <CheckCircle className="h-6 w-6 text-[#1D2530] mt-1 flex-shrink-0" />
                   <div>
                     <h4 className="font-semibold">Lotes Colindantes</h4>
                     <p className="text-[#64748b]">Los terrenos deben estar uno al lado del otro</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <CheckCircle className="h-6 w-6 text-[#0f172a] mt-1 flex-shrink-0" />
+                  <CheckCircle className="h-6 w-6 text-[#1D2530] mt-1 flex-shrink-0" />
                   <div>
                     <h4 className="font-semibold">Mismo Propietario</h4>
                     <p className="text-[#64748b]">Una persona natural, jurídica o sucesión</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <CheckCircle className="h-6 w-6 text-[#0f172a] mt-1 flex-shrink-0" />
+                  <CheckCircle className="h-6 w-6 text-[#1D2530] mt-1 flex-shrink-0" />
                   <div>
                     <h4 className="font-semibold">Resultado: Un Solo Lote</h4>
                     <p className="text-[#64748b]">Mayor tamaño, más oportunidades</p>
@@ -242,26 +242,26 @@ export default function FusionTerrenosUrbanos() {
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Cuándo SÍ conviene */}
             <div className="bg-gray-50 p-8 rounded-xl border-2 border-gray-200">
-              <h3 className="text-2xl font-bold text-[#0f172a] mb-6 text-center">✅ SÍ Conviene Fusionar</h3>
+              <h3 className="text-2xl font-bold text-[#1D2530] mb-6 text-center">✅ SÍ Conviene Fusionar</h3>
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
-                  <div className="w-8 h-8 bg-[#0f172a] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">1</div>
+                  <div className="w-8 h-8 bg-[#1D2530] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">1</div>
                   <div>
-                    <h4 className="font-bold text-[#0f172a]">DIMENSIÓN</h4>
+                    <h4 className="font-bold text-[#1D2530]">DIMENSIÓN</h4>
                     <p className="text-gray-600">Si desea construir una edificación de mayor tamaño que no cabe en uno de los lotes iniciales.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
-                  <div className="w-8 h-8 bg-[#0f172a] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">2</div>
+                  <div className="w-8 h-8 bg-[#1D2530] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">2</div>
                   <div>
-                    <h4 className="font-bold text-[#0f172a]">ACCESIBILIDAD</h4>
+                    <h4 className="font-bold text-[#1D2530]">ACCESIBILIDAD</h4>
                     <p className="text-gray-600">Si desea generar un nuevo acceso al terreno desde otra avenida, calle o pasaje.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
-                  <div className="w-8 h-8 bg-[#0f172a] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">3</div>
+                  <div className="w-8 h-8 bg-[#1D2530] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">3</div>
                   <div>
-                    <h4 className="font-bold text-[#0f172a]">VALOR DE MERCADO</h4>
+                    <h4 className="font-bold text-[#1D2530]">VALOR DE MERCADO</h4>
                     <p className="text-gray-600">Si desea aumentar automáticamente el valor comercial de su terreno.</p>
                   </div>
                 </div>
@@ -270,26 +270,26 @@ export default function FusionTerrenosUrbanos() {
 
             {/* Cuándo NO conviene */}
             <div className="bg-orange-50 p-8 rounded-xl border-2 border-orange-200">
-              <h3 className="text-2xl font-bold text-[#0f172a] mb-6 text-center">❌ NO Conviene Fusionar</h3>
+              <h3 className="text-2xl font-bold text-[#1D2530] mb-6 text-center">❌ NO Conviene Fusionar</h3>
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
-                  <div className="w-8 h-8 bg-[#f97316] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">1</div>
+                  <div className="w-8 h-8 bg-[#F97015] text-navy rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">1</div>
                   <div>
-                    <h4 className="font-bold text-[#0f172a]">DIFERENTES DESTINOS</h4>
+                    <h4 className="font-bold text-[#1D2530]">DIFERENTES DESTINOS</h4>
                     <p className="text-gray-600">Terreno Comercial + Habitacional = contribuciones aumentan al destino más caro (Comercial).</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
-                  <div className="w-8 h-8 bg-[#f97316] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">2</div>
+                  <div className="w-8 h-8 bg-[#F97015] text-navy rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">2</div>
                   <div>
-                    <h4 className="font-bold text-[#0f172a]">DISTINTA URBANIZACIÓN</h4>
+                    <h4 className="font-bold text-[#1D2530]">DISTINTA URBANIZACIÓN</h4>
                     <p className="text-gray-600">Fusionar terreno con urbanización completa + terreno con urbanización deficiente = tendrá que pagar toda la urbanización.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
-                  <div className="w-8 h-8 bg-[#f97316] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">3</div>
+                  <div className="w-8 h-8 bg-[#F97015] text-navy rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">3</div>
                   <div>
-                    <h4 className="font-bold text-[#0f172a]">NO HAY FUSIONES TRANSITORIAS</h4>
+                    <h4 className="font-bold text-[#1D2530]">NO HAY FUSIONES TRANSITORIAS</h4>
                     <p className="text-gray-600">Si se arrepiente, es muy difícil volver a subdividir. Es más fácil fusionar que subdividir.</p>
                   </div>
                 </div>
@@ -303,11 +303,11 @@ export default function FusionTerrenosUrbanos() {
       <section className="py-20 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <Badge className="bg-[#f97316] text-white mb-4 text-lg px-6 py-3">
+            <Badge className="bg-[#F97015] text-navy mb-4 text-lg px-6 py-3">
               EL SECRETO QUE LAS INMOBILIARIAS NO QUIEREN QUE SEPAS
             </Badge>
             <h2 className="text-4xl font-bold mb-6">
-              El Artículo 63: Tu <span className="text-[#f97316]">Arma Secreta Legal</span>
+              El Artículo 63: Tu <span className="text-[#F97015]">Arma Secreta Legal</span>
             </h2>
             <p className="text-xl text-[#64748b] max-w-3xl mx-auto">
               La Ley General de Urbanismo de Chile PREMIA la fusión de terrenos con 30% más capacidad de construcción. 
@@ -325,8 +325,8 @@ export default function FusionTerrenosUrbanos() {
             </div>
             
             <div className="space-y-6">
-              <div className="bg-gray-50 p-6 rounded-lg border-l-4 border-[#f97316]">
-                <h3 className="text-xl font-bold text-[#0f172a] mb-3">Ejemplo Real:</h3>
+              <div className="bg-gray-50 p-6 rounded-lg border-l-4 border-[#F97015]">
+                <h3 className="text-xl font-bold text-[#1D2530] mb-3">Ejemplo Real:</h3>
                 <p className="text-gray-600">
                   <strong>Antes:</strong> 3 terrenos de 250m² = 3 casas (420m² construidos)<br/>
                   <strong>Después:</strong> 1 terreno de 750m² = 15 departamentos (1,350m² construidos)<br/>
@@ -336,21 +336,21 @@ export default function FusionTerrenosUrbanos() {
               
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
-                  <Calculator className="h-6 w-6 text-[#0f172a] mt-1 flex-shrink-0" />
+                  <Calculator className="h-6 w-6 text-[#1D2530] mt-1 flex-shrink-0" />
                   <div>
                     <h4 className="font-semibold">Aumento Automático de Valor</h4>
                     <p className="text-[#64748b]">Mayor capacidad = mayor valor comercial inmediato</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Building2 className="h-6 w-6 text-[#0f172a] mt-1 flex-shrink-0" />
+                  <Building2 className="h-6 w-6 text-[#1D2530] mt-1 flex-shrink-0" />
                   <div>
                     <h4 className="font-semibold">30% Más Construcción</h4>
                     <p className="text-[#64748b]">Beneficio garantizado por ley, no es negociable</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <MapPin className="h-6 w-6 text-[#0f172a] mt-1 flex-shrink-0" />
+                  <MapPin className="h-6 w-6 text-[#1D2530] mt-1 flex-shrink-0" />
                   <div>
                     <h4 className="font-semibold">Accesos Múltiples</h4>
                     <p className="text-[#64748b]">Entrada desde diferentes calles o avenidas</p>
@@ -373,8 +373,8 @@ export default function FusionTerrenosUrbanos() {
           <div className="grid md:grid-cols-3 gap-8 mb-16">
             <Card className="border-2 border-gray-200 shadow-lg">
               <CardHeader className="text-center">
-                <div className="w-16 h-16 bg-[#0f172a] text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">1</div>
-                <CardTitle className="text-[#0f172a]">Municipalidad</CardTitle>
+                <div className="w-16 h-16 bg-[#1D2530] text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">1</div>
+                <CardTitle className="text-[#1D2530]">Municipalidad</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
@@ -387,8 +387,8 @@ export default function FusionTerrenosUrbanos() {
 
             <Card className="border-2 border-gray-200 shadow-lg">
               <CardHeader className="text-center">
-                <div className="w-16 h-16 bg-[#0f172a] text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">2</div>
-                <CardTitle className="text-[#0f172a]">Servicio SII</CardTitle>
+                <div className="w-16 h-16 bg-[#1D2530] text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">2</div>
+                <CardTitle className="text-[#1D2530]">Servicio SII</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
@@ -401,8 +401,8 @@ export default function FusionTerrenosUrbanos() {
 
             <Card className="border-2 border-gray-200 shadow-lg">
               <CardHeader className="text-center">
-                <div className="w-16 h-16 bg-[#0f172a] text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">3</div>
-                <CardTitle className="text-[#0f172a]">Conservador</CardTitle>
+                <div className="w-16 h-16 bg-[#1D2530] text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">3</div>
+                <CardTitle className="text-[#1D2530]">Conservador</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
@@ -445,37 +445,37 @@ export default function FusionTerrenosUrbanos() {
           <div className="grid md:grid-cols-3 gap-8">
             {/* Municipalidad */}
             <Card className="border-2 border-gray-200 shadow-lg">
-              <CardHeader className="bg-[#0f172a] text-white">
+              <CardHeader className="bg-[#1D2530] text-white">
                 <CardTitle className="text-center text-xl">🏛️ Municipalidad</CardTitle>
               </CardHeader>
               <CardContent className="p-6">
                 <div className="space-y-3">
                   <div className="flex items-start gap-2">
-                    <FileText className="h-4 w-4 text-[#0f172a] mt-1 flex-shrink-0" />
+                    <FileText className="h-4 w-4 text-[#1D2530] mt-1 flex-shrink-0" />
                     <span className="text-sm text-white">Formulario de Fusión de Terrenos</span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <FileText className="h-4 w-4 text-[#0f172a] mt-1 flex-shrink-0" />
+                    <FileText className="h-4 w-4 text-[#1D2530] mt-1 flex-shrink-0" />
                     <span className="text-sm">Plano de Fusión patrocinado por Arquitecto</span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <FileText className="h-4 w-4 text-[#0f172a] mt-1 flex-shrink-0" />
+                    <FileText className="h-4 w-4 text-[#1D2530] mt-1 flex-shrink-0" />
                     <span className="text-sm">Escrituras de los lotes</span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <FileText className="h-4 w-4 text-[#0f172a] mt-1 flex-shrink-0" />
+                    <FileText className="h-4 w-4 text-[#1D2530] mt-1 flex-shrink-0" />
                     <span className="text-sm">Certificado de Dominio Vigente</span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <FileText className="h-4 w-4 text-[#0f172a] mt-1 flex-shrink-0" />
+                    <FileText className="h-4 w-4 text-[#1D2530] mt-1 flex-shrink-0" />
                     <span className="text-sm">Certificado de Informes Previos</span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <FileText className="h-4 w-4 text-[#0f172a] mt-1 flex-shrink-0" />
+                    <FileText className="h-4 w-4 text-[#1D2530] mt-1 flex-shrink-0" />
                     <span className="text-sm">Certificado de Avalúo Desglosado</span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <FileText className="h-4 w-4 text-[#0f172a] mt-1 flex-shrink-0" />
+                    <FileText className="h-4 w-4 text-[#1D2530] mt-1 flex-shrink-0" />
                     <span className="text-sm">Patente al día del Arquitecto</span>
                   </div>
                 </div>
@@ -484,33 +484,33 @@ export default function FusionTerrenosUrbanos() {
 
             {/* SII */}
             <Card className="border-2 border-gray-200 shadow-lg">
-              <CardHeader className="bg-[#0f172a] text-white">
+              <CardHeader className="bg-[#1D2530] text-white">
                 <CardTitle className="text-center text-xl">🏢 Servicio SII</CardTitle>
               </CardHeader>
               <CardContent className="p-6">
                 <div className="space-y-3">
                   <div className="flex items-start gap-2">
-                    <FileText className="h-4 w-4 text-[#0f172a] mt-1 flex-shrink-0" />
+                    <FileText className="h-4 w-4 text-[#1D2530] mt-1 flex-shrink-0" />
                     <span className="text-sm text-white">Formulario 2118</span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <FileText className="h-4 w-4 text-[#0f172a] mt-1 flex-shrink-0" />
+                    <FileText className="h-4 w-4 text-[#1D2530] mt-1 flex-shrink-0" />
                     <span className="text-sm">Certificado de Deuda de Contribuciones al día</span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <FileText className="h-4 w-4 text-[#0f172a] mt-1 flex-shrink-0" />
+                    <FileText className="h-4 w-4 text-[#1D2530] mt-1 flex-shrink-0" />
                     <span className="text-sm">Resolución de Fusión y Plano aprobado</span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <FileText className="h-4 w-4 text-[#0f172a] mt-1 flex-shrink-0" />
+                    <FileText className="h-4 w-4 text-[#1D2530] mt-1 flex-shrink-0" />
                     <span className="text-sm">Certificados de Número</span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <FileText className="h-4 w-4 text-[#0f172a] mt-1 flex-shrink-0" />
+                    <FileText className="h-4 w-4 text-[#1D2530] mt-1 flex-shrink-0" />
                     <span className="text-sm">Escrituras de los lotes</span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <FileText className="h-4 w-4 text-[#0f172a] mt-1 flex-shrink-0" />
+                    <FileText className="h-4 w-4 text-[#1D2530] mt-1 flex-shrink-0" />
                     <span className="text-sm">Certificado de Dominio Vigente</span>
                   </div>
                 </div>
@@ -519,25 +519,25 @@ export default function FusionTerrenosUrbanos() {
 
             {/* CBR */}
             <Card className="border-2 border-gray-200 shadow-lg">
-              <CardHeader className="bg-[#0f172a] text-white">
+              <CardHeader className="bg-[#1D2530] text-white">
                 <CardTitle className="text-center text-xl">📋 Conservador CBR</CardTitle>
               </CardHeader>
               <CardContent className="p-6">
                 <div className="space-y-3">
                   <div className="flex items-start gap-2">
-                    <FileText className="h-4 w-4 text-[#0f172a] mt-1 flex-shrink-0" />
+                    <FileText className="h-4 w-4 text-[#1D2530] mt-1 flex-shrink-0" />
                     <span className="text-sm text-white">Título de Dominio de la Propiedad</span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <FileText className="h-4 w-4 text-[#0f172a] mt-1 flex-shrink-0" />
+                    <FileText className="h-4 w-4 text-[#1D2530] mt-1 flex-shrink-0" />
                     <span className="text-sm">Certificado de Deuda de Contribuciones al día</span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <FileText className="h-4 w-4 text-[#0f172a] mt-1 flex-shrink-0" />
+                    <FileText className="h-4 w-4 text-[#1D2530] mt-1 flex-shrink-0" />
                     <span className="text-sm">Resolución de Fusión y Plano aprobado</span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <FileText className="h-4 w-4 text-[#0f172a] mt-1 flex-shrink-0" />
+                    <FileText className="h-4 w-4 text-[#1D2530] mt-1 flex-shrink-0" />
                     <span className="text-sm">Certificados de Número Municipal</span>
                   </div>
                 </div>
@@ -547,7 +547,7 @@ export default function FusionTerrenosUrbanos() {
 
           <div className="mt-12 text-center">
             <div className="bg-gray-100 p-6 rounded-lg max-w-3xl mx-auto">
-              <h3 className="text-xl font-bold text-[#0f172a] mb-3">📝 Nosotros Gestionamos Todo</h3>
+              <h3 className="text-xl font-bold text-[#1D2530] mb-3">📝 Nosotros Gestionamos Todo</h3>
               <p className="text-gray-600">
                 No te preocupes por estos trámites. Nosotros nos encargamos de reunir, preparar y 
                 presentar todos los documentos necesarios en cada institución.
@@ -567,7 +567,7 @@ export default function FusionTerrenosUrbanos() {
 
           <Accordion type="single" collapsible className="w-full space-y-4">
             <AccordionItem value="item-1" className="bg-gray-50 border-gray-200 rounded-lg px-6">
-              <AccordionTrigger className="text-left text-lg font-bold text-[#0f172a] hover:text-[#0f172a]">
+              <AccordionTrigger className="text-left text-lg font-bold text-[#1D2530] hover:text-[#1D2530]">
                 ¿Se pueden fusionar terrenos de distintos propietarios?
               </AccordionTrigger>
               <AccordionContent className="text-gray-700 pt-2 text-base leading-relaxed">
@@ -578,7 +578,7 @@ export default function FusionTerrenosUrbanos() {
             </AccordionItem>
 
             <AccordionItem value="item-2" className="bg-gray-50 border-gray-200 rounded-lg px-6">
-              <AccordionTrigger className="text-left text-lg font-bold text-[#0f172a] hover:text-[#0f172a]">
+              <AccordionTrigger className="text-left text-lg font-bold text-[#1D2530] hover:text-[#1D2530]">
                 ¿Es posible la Fusión si los predios están afectos a utilidad pública?
               </AccordionTrigger>
               <AccordionContent className="text-gray-700 pt-2 text-base leading-relaxed">
@@ -589,7 +589,7 @@ export default function FusionTerrenosUrbanos() {
             </AccordionItem>
 
             <AccordionItem value="item-3" className="bg-gray-50 border-gray-200 rounded-lg px-6">
-              <AccordionTrigger className="text-left text-lg font-bold text-[#0f172a] hover:text-[#0f172a]">
+              <AccordionTrigger className="text-left text-lg font-bold text-[#1D2530] hover:text-[#1D2530]">
                 ¿Cuánto tiempo demora el proceso completo?
               </AccordionTrigger>
               <AccordionContent className="text-gray-700 pt-2 text-base leading-relaxed">
@@ -600,7 +600,7 @@ export default function FusionTerrenosUrbanos() {
             </AccordionItem>
 
             <AccordionItem value="item-4" className="bg-gray-50 border-gray-200 rounded-lg px-6">
-              <AccordionTrigger className="text-left text-lg font-bold text-[#0f172a] hover:text-[#0f172a]">
+              <AccordionTrigger className="text-left text-lg font-bold text-[#1D2530] hover:text-[#1D2530]">
                 ¿El 30% de aumento en constructibilidad es automático?
               </AccordionTrigger>
               <AccordionContent className="text-gray-700 pt-2 text-base leading-relaxed">
@@ -611,7 +611,7 @@ export default function FusionTerrenosUrbanos() {
             </AccordionItem>
 
             <AccordionItem value="item-5" className="bg-gray-50 border-gray-200 rounded-lg px-6">
-              <AccordionTrigger className="text-left text-lg font-bold text-[#0f172a] hover:text-[#0f172a]">
+              <AccordionTrigger className="text-left text-lg font-bold text-[#1D2530] hover:text-[#1D2530]">
                 ¿Qué pasa si cambio de opinión después de la fusión?
               </AccordionTrigger>
               <AccordionContent className="text-gray-700 pt-2 text-base leading-relaxed">
@@ -631,12 +631,12 @@ export default function FusionTerrenosUrbanos() {
           
           <div className="grid md:grid-cols-2 gap-8 mb-12">
             <div className="bg-gray-50 p-6 rounded-lg">
-              <Star className="h-8 w-8 text-[#0f172a] mx-auto mb-4" />
+              <Star className="h-8 w-8 text-[#1D2530] mx-auto mb-4" />
               <h3 className="text-xl font-bold mb-3">Arquitecto Universidad de Chile</h3>
               <p className="text-[#64748b]">27+ años de experiencia en proyectos arquitectónicos y fusiones de terrenos exitosas</p>
             </div>
             <div className="bg-gray-50 p-6 rounded-lg">
-              <Shield className="h-8 w-8 text-[#0f172a] mx-auto mb-4" />
+              <Shield className="h-8 w-8 text-[#1D2530] mx-auto mb-4" />
               <h3 className="text-xl font-bold mb-3">Ex-Funcionario Municipal</h3>
               <p className="text-[#64748b]">Trabajó en Direcciones de Obra, conoce el proceso desde adentro</p>
             </div>
@@ -648,13 +648,13 @@ export default function FusionTerrenosUrbanos() {
               y un Master in Management de la Universidad de Macquarie en Sydney. 
               He trabajado en municipalidades, inmobiliarias y empresas de tasación."
             </p>
-            <p className="font-semibold text-[#0f172a]">- Patricio Becar Elissegaray, Arquitecto</p>
+            <p className="font-semibold text-[#1D2530]">- Patricio Becar Elissegaray, Arquitecto</p>
           </div>
         </div>
       </section>
 
       {/* Urgencia y Escasez */}
-      <section className="py-16 bg-[#f97316] text-white">
+      <section className="py-16 bg-[#F97015] text-navy">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold mb-6">⚠️ IMPORTANTE: Este Beneficio Puede Cambiar</h2>
           <p className="text-xl mb-8">
@@ -670,7 +670,7 @@ export default function FusionTerrenosUrbanos() {
       </section>
 
       {/* CTA Final */}
-      <section className="py-20 bg-[#0f172a] text-white">
+      <section className="py-20 bg-[#1D2530] text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-4xl font-bold text-white mb-6">
             ¿Listo para Multiplicar el Valor de Tu Terreno?
@@ -684,7 +684,7 @@ export default function FusionTerrenosUrbanos() {
             <Button 
               onClick={handleContactClick}
               size="lg" 
-              className="bg-[#f97316] text-white hover:bg-orange-600 text-xl px-8 py-4 rounded-lg"
+              className="bg-[#F97015] text-navy hover:bg-orange-600 text-xl px-8 py-4 rounded-lg"
             >
               <ArrowRight className="mr-2 h-6 w-6" />
               Solicitar Evaluación GRATIS

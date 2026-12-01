@@ -7,7 +7,7 @@ import logoImg from "@assets/ArquitectoChile.com_Logo_1771886286621.webp";
 function TopBar() {
   const linkClass = "flex items-center gap-1.5 text-gray-400 hover:text-white transition-colors";
   return (
-    <div className="bg-[#0f172a] text-white" style={{ height: "36px" }}>
+    <div className="bg-[#1D2530] text-white" style={{ height: "36px" }}>
       <div className="w-full px-3 sm:px-6 lg:px-10 h-full">
         <div className="flex justify-end items-center h-full gap-4 sm:gap-5">
           <a href="/portal-cliente" className={linkClass}>
@@ -71,8 +71,8 @@ function MobileDrawer({
       <div className="fixed inset-0 bg-black/40 z-40" onClick={onClose} />
       <div className="fixed inset-y-0 right-0 w-[300px] max-w-[85vw] bg-white z-50 shadow-2xl flex flex-col overflow-hidden">
         <div className="bg-blueprint border-b border-gray-200 px-5 py-4 flex items-center justify-between flex-shrink-0">
-          <span className="text-base font-semibold text-[#0f172a]">Menu</span>
-          <button onClick={onClose} className="text-[#0f172a] p-1">
+          <span className="text-base font-semibold text-[#1D2530]">Menu</span>
+          <button onClick={onClose} className="text-[#1D2530] p-1">
             <X size={24} strokeWidth={1.5} />
           </button>
         </div>
@@ -83,7 +83,7 @@ function MobileDrawer({
               <button
                 key={index}
                 onClick={() => navigateToService(item.href)}
-                className="flex items-center gap-3 w-full text-left px-3 py-3 text-base font-semibold text-[#0f172a] hover:bg-white/60 rounded-lg transition-colors"
+                className="flex items-center gap-3 w-full text-left px-3 py-3 text-base font-semibold text-[#1D2530] hover:bg-white/60 rounded-lg transition-colors"
               >
                 <item.icon size={18} strokeWidth={1.5} className="text-gray-400" />
                 {item.label}
@@ -95,7 +95,7 @@ function MobileDrawer({
         <div className="px-5 py-4 border-t border-gray-200 bg-white flex-shrink-0">
           <a
             href="/contacto"
-            className="flex items-center justify-center gap-2 w-full bg-[#f97316] text-white rounded-lg font-bold hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/20 py-3.5"
+            className="flex items-center justify-center gap-2 w-full bg-[#F97015] text-navy rounded-lg font-bold hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/20 py-3.5"
           >
             Arquitecto a Domicilio
             <ArrowRight size={18} strokeWidth={2} />
@@ -176,9 +176,9 @@ export default function Navigation() {
             {/* Logo + Brand */}
             <button onClick={navigateToHome} className="flex items-center gap-2 lg:gap-4 hover:opacity-80 transition-opacity flex-shrink-0 min-w-0">
               <img src={logoImg} alt="ArquitectoChile" className="h-[44px] sm:h-[60px] lg:h-[86px] w-auto flex-shrink-0" />
-              <span className="hidden sm:inline lg:hidden text-sm sm:text-base font-bold text-[#0f172a] whitespace-nowrap tracking-tight">ArquitectoChile<span className="text-gray-400">.com</span></span>
+              <span className="hidden sm:inline lg:hidden text-sm sm:text-base font-bold text-[#1D2530] whitespace-nowrap tracking-tight">ArquitectoChile<span className="text-gray-400">.com</span></span>
               <span className="hidden lg:inline text-lg font-semibold whitespace-nowrap">
-                <span className="text-[#0f172a]">ArquitectoChile</span>
+                <span className="text-[#1D2530]">ArquitectoChile</span>
                 <span className="text-gray-400">.com</span>
               </span>
             </button>
@@ -189,7 +189,7 @@ export default function Navigation() {
               <div className="relative lg:hidden" ref={mobileDropdownRef}>
                 <button
                   onClick={() => setIsMobileServicesOpen(!isMobileServicesOpen)}
-                  className="flex items-center gap-1 text-base font-bold text-[#0f172a] hover:text-[#f97316] transition-colors whitespace-nowrap py-2"
+                  className="flex items-center gap-1 text-base font-bold text-[#1D2530] hover:text-[#F97015] transition-colors whitespace-nowrap py-2"
                 >
                   Servicios
                   <ChevronDown size={14} strokeWidth={2.5} className={`transition-transform ${isMobileServicesOpen ? 'rotate-180' : ''}`} />
@@ -201,7 +201,7 @@ export default function Navigation() {
                         <button
                           key={index}
                           onClick={() => navigateToService(item.href)}
-                          className="w-full text-left px-4 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-[#0f172a] transition-colors"
+                          className="w-full text-left px-4 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-[#1D2530] transition-colors"
                         >
                           {item.label}
                         </button>
@@ -215,7 +215,7 @@ export default function Navigation() {
               <div className="relative hidden lg:block" ref={dropdownRef}>
                 <button
                   onClick={() => setIsServicesDropdownOpen(!isServicesDropdownOpen)}
-                  className="flex items-center gap-1.5 text-lg font-semibold text-gray-600 hover:text-[#0f172a] transition-colors whitespace-nowrap"
+                  className="flex items-center gap-1.5 text-lg font-semibold text-gray-600 hover:text-[#1D2530] transition-colors whitespace-nowrap"
                 >
                   Servicios
                   <ChevronDown size={16} strokeWidth={1.5} className={`transition-transform ${isServicesDropdownOpen ? 'rotate-180' : ''}`} />
@@ -227,7 +227,7 @@ export default function Navigation() {
                         <button
                           key={index}
                           onClick={() => navigateToService(item.href)}
-                          className="w-full text-left px-5 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-[#0f172a] transition-colors"
+                          className="w-full text-left px-5 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-[#1D2530] transition-colors"
                         >
                           {item.label}
                         </button>
@@ -240,7 +240,7 @@ export default function Navigation() {
               {/* Calculadoras - always visible */}
               <button
                 onClick={() => navigateToService('/calculadora-costos')}
-                className="hidden sm:block text-base lg:text-lg font-bold lg:font-semibold text-[#0f172a] lg:text-gray-600 hover:text-[#f97316] lg:hover:text-[#0f172a] transition-colors whitespace-nowrap py-2 lg:px-0"
+                className="hidden sm:block text-base lg:text-lg font-bold lg:font-semibold text-[#1D2530] lg:text-gray-600 hover:text-[#F97015] lg:hover:text-[#1D2530] transition-colors whitespace-nowrap py-2 lg:px-0"
               >
                 Calculadoras
               </button>
@@ -248,7 +248,7 @@ export default function Navigation() {
               {/* Blog - desktop only (mobile drawer covers it) */}
               <button
                 onClick={() => navigateToService('/blog')}
-                className="hidden lg:block text-lg font-semibold text-gray-600 hover:text-[#0f172a] transition-colors whitespace-nowrap"
+                className="hidden lg:block text-lg font-semibold text-gray-600 hover:text-[#1D2530] transition-colors whitespace-nowrap"
               >
                 Blog
               </button>
@@ -258,7 +258,7 @@ export default function Navigation() {
             <div className="flex items-center gap-2 flex-shrink-0">
               <a
                 href="/contacto"
-                className="bg-[#f97316] text-white rounded-lg font-extrabold hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/20 whitespace-nowrap inline-flex items-center justify-center text-sm sm:text-sm lg:text-base px-4 py-2.5 sm:px-5 sm:py-3 lg:py-4 lg:min-w-[220px] tracking-wide"
+                className="bg-[#F97015] text-navy rounded-lg font-extrabold hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/20 whitespace-nowrap inline-flex items-center justify-center text-sm sm:text-sm lg:text-base px-4 py-2.5 sm:px-5 sm:py-3 lg:py-4 lg:min-w-[220px] tracking-wide"
               >
                 <span className="sm:hidden">Asesoría</span>
                 <span className="hidden sm:inline">Arquitecto a Domicilio</span>
@@ -266,7 +266,7 @@ export default function Navigation() {
 
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="lg:hidden text-[#0f172a] p-1.5 flex-shrink-0"
+                className="lg:hidden text-[#1D2530] p-1.5 flex-shrink-0"
                 aria-label="Abrir menu"
               >
                 <Menu size={24} strokeWidth={1.5} />
@@ -283,7 +283,7 @@ export default function Navigation() {
           <div className="w-full px-3 sm:px-6 lg:px-10">
             <button
               onClick={() => window.history.back()}
-              className="flex items-center gap-1.5 py-2 text-sm text-gray-500 hover:text-[#f97316] transition-colors group"
+              className="flex items-center gap-1.5 py-2 text-sm text-gray-500 hover:text-[#F97015] transition-colors group"
             >
               <ArrowLeft size={15} strokeWidth={2} className="group-hover:-translate-x-0.5 transition-transform" />
               <span className="font-medium">Volver</span>

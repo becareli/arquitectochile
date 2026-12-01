@@ -66,7 +66,7 @@ export default function RegularizacionInmuebles() {
 
       <section className="bg-blueprint-dark text-white py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#f97316] mb-6">
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#F97015] mb-6">
             Gestión Normativa
           </p>
           <h1 className="text-4xl lg:text-5xl font-bold mb-6 text-white leading-tight">
@@ -81,7 +81,7 @@ export default function RegularizacionInmuebles() {
           </p>
           <a
             href="/formulario/regularizacion"
-            className="inline-flex items-center gap-2 bg-[#f97316] text-white px-8 py-3.5 rounded-lg text-sm font-semibold hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/20"
+            className="inline-flex items-center gap-2 bg-[#F97015] text-navy px-8 py-3.5 rounded-lg text-sm font-semibold hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/20"
           >
             <FileText className="w-4 h-4" strokeWidth={1.5} />
             Cotizar Servicio de Regularización
@@ -92,8 +92,8 @@ export default function RegularizacionInmuebles() {
       <section className="bg-blueprint section-padding">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#f97316] mb-3">El Problema</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#0f172a] mb-4">
+            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#F97015] mb-3">El Problema</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-[#1D2530] mb-4">
               ¿Tienes una Propiedad sin Permisos?
             </h2>
             <p className="text-base text-[#64748b] max-w-2xl mx-auto">
@@ -112,9 +112,9 @@ export default function RegularizacionInmuebles() {
               return (
                 <div key={item.title} className="bg-white border border-gray-200 rounded-md p-8 hover:shadow-lg transition-all">
                   <div className="w-16 h-16 rounded-lg border border-gray-200 flex items-center justify-center mb-5">
-                    <Icon className="w-8 h-8 text-[#0f172a]" strokeWidth={1.5} />
+                    <Icon className="w-8 h-8 text-[#1D2530]" strokeWidth={1.5} />
                   </div>
-                  <h3 className="text-lg font-bold text-[#0f172a] mb-2">{item.title}</h3>
+                  <h3 className="text-lg font-bold text-[#1D2530] mb-2">{item.title}</h3>
                   <p className="text-sm text-[#64748b] leading-relaxed">{item.text}</p>
                 </div>
               );
@@ -126,8 +126,8 @@ export default function RegularizacionInmuebles() {
       <section className="bg-white section-padding">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#f97316] mb-3">La Solución</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#0f172a] mb-4">
+            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#F97015] mb-3">La Solución</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-[#1D2530] mb-4">
               La Ley del Mono: Tu Solución Legal
             </h2>
             <p className="text-base text-[#64748b] max-w-2xl mx-auto">
@@ -139,10 +139,10 @@ export default function RegularizacionInmuebles() {
           <div className="bg-blueprint border border-gray-200 rounded-md p-8 mb-12">
             <div className="flex items-start gap-4">
               <div className="w-14 h-14 rounded-lg border border-gray-200 flex items-center justify-center flex-shrink-0">
-                <CheckCircle className="w-7 h-7 text-[#0f172a]" strokeWidth={1.5} />
+                <CheckCircle className="w-7 h-7 text-[#1D2530]" strokeWidth={1.5} />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-[#0f172a] mb-2">Beneficio Único</h3>
+                <h3 className="text-lg font-bold text-[#1D2530] mb-2">Beneficio Único</h3>
                 <p className="text-sm text-[#64748b] leading-relaxed">
                   A diferencia del proceso tradicional (primero permiso, después construcción, luego recepción),
                   la Ley del Mono permite legalizar lo ya construido en un solo proceso.
@@ -154,7 +154,7 @@ export default function RegularizacionInmuebles() {
           <div className="text-center">
             <a
               href="/formulario/regularizacion"
-              className="inline-flex items-center gap-2 bg-[#0f172a] text-white px-8 py-3.5 rounded-lg text-sm font-semibold hover:bg-[#1e293b] transition-colors"
+              className="inline-flex items-center gap-2 bg-[#1D2530] text-white px-8 py-3.5 rounded-lg text-sm font-semibold hover:bg-[#1e293b] transition-colors"
             >
               <FileText className="w-4 h-4" strokeWidth={1.5} />
               Cotizar Servicio de Regularización
@@ -166,8 +166,8 @@ export default function RegularizacionInmuebles() {
       <section className="bg-blueprint section-padding">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#f97316] mb-3">Servicio Integral</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#0f172a] mb-4">
+            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#F97015] mb-3">Servicio Integral</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-[#1D2530] mb-4">
               ¿Qué Incluye Nuestro Servicio?
             </h2>
           </div>
@@ -195,13 +195,13 @@ export default function RegularizacionInmuebles() {
               return (
                 <div key={card.title} className="bg-white border border-gray-200 rounded-md p-8 hover:shadow-lg transition-all">
                   <div className="w-16 h-16 rounded-lg border border-gray-200 flex items-center justify-center mb-5">
-                    <CardIcon className="w-8 h-8 text-[#0f172a]" strokeWidth={1.5} />
+                    <CardIcon className="w-8 h-8 text-[#1D2530]" strokeWidth={1.5} />
                   </div>
-                  <h3 className="text-lg font-bold text-[#0f172a] mb-4">{card.title}</h3>
+                  <h3 className="text-lg font-bold text-[#1D2530] mb-4">{card.title}</h3>
                   <ul className="space-y-2.5">
                     {card.items.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
-                        <CheckCircle className="w-4 h-4 text-[#0f172a] flex-shrink-0 mt-0.5" strokeWidth={1.5} />
+                        <CheckCircle className="w-4 h-4 text-[#1D2530] flex-shrink-0 mt-0.5" strokeWidth={1.5} />
                         <span className="text-sm text-[#64748b]">{item}</span>
                       </li>
                     ))}
@@ -216,8 +216,8 @@ export default function RegularizacionInmuebles() {
       <section className="bg-white section-padding">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#f97316] mb-3">Casos Frecuentes</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#0f172a] mb-4">
+            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#F97015] mb-3">Casos Frecuentes</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-[#1D2530] mb-4">
               ¿Cuándo Necesitas Este Servicio?
             </h2>
           </div>
@@ -235,9 +235,9 @@ export default function RegularizacionInmuebles() {
               return (
                 <div key={item.title} className="bg-blueprint border border-gray-200 rounded-md p-6 hover:shadow-lg transition-all">
                   <div className="w-14 h-14 rounded-lg border border-gray-200 flex items-center justify-center mb-4">
-                    <Icon className="w-7 h-7 text-[#f97316]" strokeWidth={1.5} />
+                    <Icon className="w-7 h-7 text-[#F97015]" strokeWidth={1.5} />
                   </div>
-                  <h3 className="text-base font-bold text-[#0f172a] mb-2">{item.title}</h3>
+                  <h3 className="text-base font-bold text-[#1D2530] mb-2">{item.title}</h3>
                   <p className="text-sm text-[#64748b] leading-relaxed">{item.text}</p>
                 </div>
               );
@@ -247,7 +247,7 @@ export default function RegularizacionInmuebles() {
           <div className="text-center mt-12">
             <a
               href="/formulario/regularizacion"
-              className="inline-flex items-center gap-2 bg-[#f97316] text-white px-8 py-3.5 rounded-lg text-sm font-semibold hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/20"
+              className="inline-flex items-center gap-2 bg-[#F97015] text-navy px-8 py-3.5 rounded-lg text-sm font-semibold hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/20"
             >
               Solicitar Cotización
               <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
@@ -258,7 +258,7 @@ export default function RegularizacionInmuebles() {
 
       <section className="bg-blueprint-dark text-white section-padding">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#f97316] mb-4">
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#F97015] mb-4">
             Especialistas en la DOM de La Florida
           </p>
           <h2 className="text-3xl lg:text-4xl font-bold mb-6 text-white">
@@ -272,7 +272,7 @@ export default function RegularizacionInmuebles() {
           </p>
           <a
             href="/formulario/regularizacion"
-            className="inline-flex items-center gap-2 bg-[#f97316] text-white px-8 py-3.5 rounded-lg text-sm font-semibold hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/20"
+            className="inline-flex items-center gap-2 bg-[#F97015] text-navy px-8 py-3.5 rounded-lg text-sm font-semibold hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/20"
           >
             Cotizar Servicio de Regularización
             <ArrowRight className="w-4 h-4" strokeWidth={1.5} />

@@ -97,7 +97,7 @@ function Article({ post }: { post: NonNullable<ReturnType<typeof getPost>> }) {
       <article className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
         <a
           href="/blog"
-          className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-[#f97316] transition-colors mb-8 group"
+          className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-[#F97015] transition-colors mb-8 group"
         >
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
           Volver al Blog
@@ -108,11 +108,11 @@ function Article({ post }: { post: NonNullable<ReturnType<typeof getPost>> }) {
           {formatDate(post.createdAt)}
         </div>
 
-        <h1 className="text-3xl md:text-4xl font-bold text-[#0f172a] mb-6 leading-tight">
+        <h1 className="text-3xl md:text-4xl font-bold text-[#1D2530] mb-6 leading-tight">
           {post.title}
         </h1>
 
-        <p className="text-lg text-gray-600 mb-8 border-l-4 border-[#f97316] pl-4 italic">
+        <p className="text-lg text-gray-600 mb-8 border-l-4 border-[#F97015] pl-4 italic">
           {post.excerpt}
         </p>
 

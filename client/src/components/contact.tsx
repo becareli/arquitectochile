@@ -239,7 +239,7 @@ export default function Contact() {
                 className="w-24 h-24 rounded-full border-4 border-white shadow-md object-cover mx-auto"
                 alt="Agustin"
               />
-              <div className="absolute bottom-1 right-1 w-5 h-5 bg-[#f97316] border-2 border-white rounded-full" />
+              <div className="absolute bottom-1 right-1 w-5 h-5 bg-[#F97015] border-2 border-white rounded-full" />
             </div>
           )}
           <p
@@ -255,26 +255,26 @@ export default function Contact() {
               <button
                 type="button"
                 onClick={() => selectBranch("empresa")}
-                className="p-6 rounded-2xl text-left flex items-center gap-4 border-2 border-gray-200 bg-white transition-all duration-200 hover:border-[#0f172a] hover:bg-slate-50 hover:scale-[1.02] cursor-pointer"
+                className="p-6 rounded-2xl text-left flex items-center gap-4 border-2 border-gray-200 bg-white transition-all duration-200 hover:border-[#1D2530] hover:bg-slate-50 hover:scale-[1.02] cursor-pointer"
               >
-                <span className="w-12 h-12 rounded-xl bg-[#0f172a]/5 flex items-center justify-center">
-                  <ChevronRight className="w-6 h-6 text-[#0f172a]" />
+                <span className="w-12 h-12 rounded-xl bg-[#1D2530]/5 flex items-center justify-center">
+                  <ChevronRight className="w-6 h-6 text-[#1D2530]" />
                 </span>
                 <div>
-                  <b className="block text-[#0f172a]">Empresa / Institucion</b>
+                  <b className="block text-[#1D2530]">Empresa / Institucion</b>
                   <span className="text-xs text-gray-500">Proyectos corporativos y tecnicos</span>
                 </div>
               </button>
               <button
                 type="button"
                 onClick={() => selectBranch("particular")}
-                className="p-6 rounded-2xl text-left flex items-center gap-4 border-2 border-gray-200 bg-white transition-all duration-200 hover:border-[#f97316] hover:bg-orange-50 hover:scale-[1.02] cursor-pointer"
+                className="p-6 rounded-2xl text-left flex items-center gap-4 border-2 border-gray-200 bg-white transition-all duration-200 hover:border-[#F97015] hover:bg-orange-50 hover:scale-[1.02] cursor-pointer"
               >
                 <span className="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center">
-                  <ChevronRight className="w-6 h-6 text-[#f97316]" />
+                  <ChevronRight className="w-6 h-6 text-[#F97015]" />
                 </span>
                 <div>
-                  <b className="block text-[#f97316]">Proyecto Particular</b>
+                  <b className="block text-[#F97015]">Proyecto Particular</b>
                   <span className="text-xs text-gray-500">Casas, ampliaciones y tramites</span>
                 </div>
               </button>
@@ -349,14 +349,14 @@ export default function Contact() {
                   placeholder="Tu nombre completo *"
                   value={data.nombre}
                   onChange={e => setData(prev => ({ ...prev, nombre: e.target.value }))}
-                  className="p-3 bg-gray-50 border rounded-xl w-full outline-none focus:border-[#0f172a] text-sm"
+                  className="p-3 bg-gray-50 border rounded-xl w-full outline-none focus:border-[#1D2530] text-sm"
                 />
                 <input
                   type="email"
                   placeholder="Tu email *"
                   value={data.email}
                   onChange={e => setData(prev => ({ ...prev, email: e.target.value }))}
-                  className="p-3 bg-gray-50 border rounded-xl w-full outline-none focus:border-[#0f172a] text-sm"
+                  className="p-3 bg-gray-50 border rounded-xl w-full outline-none focus:border-[#1D2530] text-sm"
                 />
                 <input
                   type="tel"
@@ -371,14 +371,14 @@ export default function Contact() {
                     placeholder="Calle y N *"
                     value={data.calle}
                     onChange={e => setData(prev => ({ ...prev, calle: e.target.value }))}
-                    className="p-3 bg-gray-50 border rounded-xl w-full outline-none focus:border-[#0f172a] text-sm"
+                    className="p-3 bg-gray-50 border rounded-xl w-full outline-none focus:border-[#1D2530] text-sm"
                   />
                   <input
                     type="text"
                     placeholder="Comuna *"
                     value={data.comuna}
                     onChange={e => setData(prev => ({ ...prev, comuna: e.target.value }))}
-                    className="p-3 bg-gray-50 border rounded-xl w-full outline-none focus:border-[#0f172a] text-sm"
+                    className="p-3 bg-gray-50 border rounded-xl w-full outline-none focus:border-[#1D2530] text-sm"
                   />
                 </div>
                 <input
@@ -396,7 +396,7 @@ export default function Contact() {
                 />
 
                 {audioReady && (
-                  <p className="text-xs text-[#0f172a] font-semibold">Audio grabado correctamente</p>
+                  <p className="text-xs text-[#1D2530] font-semibold">Audio grabado correctamente</p>
                 )}
 
                 {formError && (
@@ -408,7 +408,7 @@ export default function Contact() {
                     <button
                       type="button"
                       onClick={startRecording}
-                      className="flex-1 bg-[#0f172a] text-white font-bold py-4 rounded-xl shadow-lg shadow-gray-200 flex items-center justify-center gap-2 cursor-pointer transition-all hover:bg-[#1e293b] text-sm border-none"
+                      className="flex-1 bg-[#1D2530] text-white font-bold py-4 rounded-xl shadow-lg shadow-gray-200 flex items-center justify-center gap-2 cursor-pointer transition-all hover:bg-[#1e293b] text-sm border-none"
                     >
                       <Mic className="w-4 h-4" />
                       {audioReady ? "Grabar de nuevo" : "Grabar Audio"}
@@ -417,7 +417,7 @@ export default function Contact() {
                     <button
                       type="button"
                       onClick={stopRecording}
-                      className="flex-1 bg-[#f97316] text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 cursor-pointer animate-pulse text-sm border-none"
+                      className="flex-1 bg-[#F97015] text-navy font-bold py-4 rounded-xl flex items-center justify-center gap-2 cursor-pointer animate-pulse text-sm border-none"
                     >
                       Detener
                     </button>
@@ -428,7 +428,7 @@ export default function Contact() {
                   type="button"
                   onClick={submitLead}
                   disabled={isSubmitting}
-                  className="w-full bg-[#f97316] text-white font-bold py-4 rounded-xl shadow-lg shadow-orange-100 cursor-pointer transition-all hover:bg-[#ea580c] text-sm border-none flex items-center justify-center gap-2 disabled:opacity-60"
+                  className="w-full bg-[#F97015] text-navy font-bold py-4 rounded-xl shadow-lg shadow-orange-100 cursor-pointer transition-all hover:bg-[#ea580c] text-sm border-none flex items-center justify-center gap-2 disabled:opacity-60"
                 >
                   {isSubmitting ? "Enviando..." : (
                     <>
@@ -451,7 +451,7 @@ export default function Contact() {
             <motion.div key="thanks" {...fadeSlide} className="p-8 text-center">
               <img
                 src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=400&auto=format&fit=crop"
-                className="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-[#0f172a] object-cover"
+                className="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-[#1D2530] object-cover"
                 alt="Patricio Becar"
               />
               <h2 className="text-xl sm:text-2xl font-bold text-gray-800 italic leading-snug">
@@ -464,16 +464,16 @@ export default function Contact() {
 
               <div className="mt-6 p-4 bg-orange-50 rounded-2xl text-xs text-gray-700 border border-orange-100 text-left space-y-2">
                 <p className="flex items-center gap-2">
-                  <Phone className="w-4 h-4 text-[#f97316]" />
+                  <Phone className="w-4 h-4 text-[#F97015]" />
                   <span>Te contactaremos por telefono en menos de 24 horas habiles.</span>
                 </p>
                 <p className="flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-[#f97316]" />
-                  <a href="mailto:contacto@arquitectochile.com" className="text-[#0f172a] font-semibold hover:underline">contacto@arquitectochile.com</a>
+                  <Mail className="w-4 h-4 text-[#F97015]" />
+                  <a href="mailto:contacto@arquitectochile.com" className="text-[#1D2530] font-semibold hover:underline">contacto@arquitectochile.com</a>
                 </p>
                 <p className="flex items-center gap-2">
-                  <CalendarDays className="w-4 h-4 text-[#f97316]" />
-                  <a href="https://tidycal.com/arquitectopatriciobecar/" target="_blank" rel="noopener noreferrer" className="text-[#f97316] font-semibold hover:underline">Agendar videollamada ahora</a>
+                  <CalendarDays className="w-4 h-4 text-[#F97015]" />
+                  <a href="https://tidycal.com/arquitectopatriciobecar/" target="_blank" rel="noopener noreferrer" className="text-[#F97015] font-semibold hover:underline">Agendar videollamada ahora</a>
                 </p>
               </div>
 
@@ -481,7 +481,7 @@ export default function Contact() {
                 type="button"
                 onClick={generateVCard}
                 className="w-full mt-6 text-white font-bold py-4 rounded-2xl shadow-xl uppercase tracking-wider cursor-pointer border-none text-sm flex items-center justify-center gap-2"
-                style={{ background: "linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%)" }}
+                style={{ background: "linear-gradient(135deg, #1D2530 0%, #1e3a5f 100%)" }}
               >
                 <Save className="w-4 h-4" />
                 Guardar Contacto de Patricio
@@ -490,7 +490,7 @@ export default function Contact() {
               <button
                 type="button"
                 onClick={reset}
-                className="block mt-6 text-[#0f172a] font-bold text-sm bg-transparent border-none cursor-pointer mx-auto"
+                className="block mt-6 text-[#1D2530] font-bold text-sm bg-transparent border-none cursor-pointer mx-auto"
               >
                 Volver a la Web Principal
               </button>

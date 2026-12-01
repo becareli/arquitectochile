@@ -15,56 +15,56 @@ const specialties = [
     description: "Reacondicionamiento de fachadas y eficiencia energética certificada",
     icon: Thermometer,
     route: "/reacondicionamiento-termico-viviendas",
-    accent: "#f97316",
+    accent: "#F97015",
   },
   {
     title: "Regularización Ley del Mono",
     description: "Tramitación DOM La Florida y toda la Región Metropolitana",
     icon: FileText,
     route: "/regularizacion-inmuebles",
-    accent: "#f97316",
+    accent: "#F97015",
   },
   {
     title: "Fusión de Terrenos",
     description: "Unión predial urbana y optimización normativa ante el municipio",
     icon: GitBranch,
     route: "/fusion-terrenos-urbanos",
-    accent: "#f97316",
+    accent: "#F97015",
   },
   {
     title: "Vivienda de Autor",
     description: "Diseño arquitectónico personalizado con visión Universidad de Chile",
     icon: PenTool,
     route: "/disenemos-tus-nuevos-espacios",
-    accent: "#f97316",
+    accent: "#F97015",
   },
   {
     title: "Inspección Técnica ITV",
     description: "Diagnóstico profesional de estructuras, instalaciones y patologías",
     icon: ScanSearch,
     route: "/inspeccion-tecnica-viviendas",
-    accent: "#f97316",
+    accent: "#F97015",
   },
   {
     title: "Permisos de Edificación",
     description: "Gestión completa de permisos y Recepción Final ante la DOM",
     icon: ClipboardCheck,
     route: "/permiso-edificacion-recepcion-final",
-    accent: "#f97316",
+    accent: "#F97015",
   },
   {
     title: "Subdivisión de Terrenos",
     description: "División de sitios urbanos con planos y tramitación municipal",
     icon: MapPin,
     route: "/subdivision-terrenos-urbanos",
-    accent: "#f97316",
+    accent: "#F97015",
   },
   {
     title: "Remodelación Corporativa",
     description: "Arquitectura de espacios para empresas, locales y oficinas",
     icon: Building2,
     route: "/servicios-a-domicilio",
-    accent: "#f97316",
+    accent: "#F97015",
   },
 ];
 
@@ -74,7 +74,7 @@ export default function SpecialtiesCarousel() {
   return (
     <section
       style={{
-        background: "linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%)",
+        background: "linear-gradient(135deg, #1D2530 0%, #1e293b 50%, #1D2530 100%)",
         position: "relative",
         overflow: "hidden",
         paddingTop: "4rem",
@@ -111,7 +111,7 @@ export default function SpecialtiesCarousel() {
 
       {/* Header */}
       <div style={{ maxWidth: "72rem", margin: "0 auto", padding: "0 1.5rem", textAlign: "center", marginBottom: "3rem", position: "relative" }}>
-        <p style={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.25em", textTransform: "uppercase", color: "#f97316", marginBottom: "0.75rem" }}>
+        <p style={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.25em", textTransform: "uppercase", color: "#F97015", marginBottom: "0.75rem" }}>
           Especialidades
         </p>
         <h2 style={{ fontSize: "clamp(1.75rem, 4vw, 2.5rem)", fontWeight: 800, color: "#ffffff", marginBottom: "0.75rem", lineHeight: 1.15 }}>
@@ -133,7 +133,7 @@ export default function SpecialtiesCarousel() {
             left: 0,
             width: "120px",
             height: "100%",
-            background: "linear-gradient(90deg, #0f172a 0%, transparent 100%)",
+            background: "linear-gradient(90deg, #1D2530 0%, transparent 100%)",
             zIndex: 10,
             pointerEvents: "none",
           }}
@@ -146,7 +146,7 @@ export default function SpecialtiesCarousel() {
             right: 0,
             width: "120px",
             height: "100%",
-            background: "linear-gradient(270deg, #0f172a 0%, transparent 100%)",
+            background: "linear-gradient(270deg, #1D2530 0%, transparent 100%)",
             zIndex: 10,
             pointerEvents: "none",
           }}
@@ -205,7 +205,7 @@ export default function SpecialtiesCarousel() {
                   width: "72px",
                   height: "72px",
                   borderRadius: "18px",
-                  background: "linear-gradient(135deg, #f97316 0%, #ea580c 100%)",
+                  background: "linear-gradient(135deg, #F97015 0%, #ea580c 100%)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -232,7 +232,7 @@ export default function SpecialtiesCarousel() {
                   gap: "0.35rem",
                   fontSize: "0.75rem",
                   fontWeight: 700,
-                  color: "#f97316",
+                  color: "#F97015",
                   letterSpacing: "0.05em",
                   textTransform: "uppercase",
                 }}
