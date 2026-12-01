@@ -1,30 +1,29 @@
 # DESIGN.md — ArquitectoChile.com
 
-Fuente: Manual de Marca v1.0 (nov-2026). Este archivo es la guía visual que Claude y Impeccable deben seguir al editar el sitio. Si algo choca con el manual, gana el manual.
+Fuente: Manual de Marca v1.0 (nov-2026), con una excepción: los colores del sitio siguen siendo los actuales (ver sección Color). Esta es la guía visual que Claude y Impeccable deben seguir al editar el sitio.
 
 ## Esencia
 - Promesa: rigor normativo con trato cercano. "Reviso como revisa la DOM, porque lo fui."
 - Valores: profesionalismo, confianza, cercanía. No es marca de lujo ni de sostenibilidad.
 - Públicos: (1) arquitectos colegas que necesitan revisor independiente; (2) propietarios que necesitan permisos, recepción final, regularización, fusión o diseño.
 
-## Color (tokens)
-| Token | Hex | Uso |
+## Color (decisión de Patricio, 30-nov-2026)
+Se mantienen los colores ACTUALES del sitio web. No aplicar los del manual de marca al sitio: se probó en una rama y se descartó porque se ve mejor como está.
+
+| Rol | Hex | Uso |
 |---|---|---|
-| navy | #1D2530 | Títulos, encabezados, bloques destacados (30%) |
-| orange | #F97015 | Botones y llamados a la acción (10%). Texto encima: navy |
-| orange-dark | #C2410C | Enlaces y palabras destacadas sobre fondo claro |
-| logo-blue | #1E7DBE | Íconos, líneas de diagramas, detalles |
-| logo-green | #38B26A | Solo dentro del logo |
-| ink | #263238 | Texto corrido |
-| ink-muted | #5B6573 | Bajadas y texto secundario |
-| surface | #F4F7FA | Fondos de tarjetas y secciones alternas |
-| white | #FFFFFF | Páginas (60% con surface) |
+| Azul oscuro (navy) | #0F172A | Fondos oscuros, títulos y bloques destacados |
+| Naranjo | #F97316 | Botones y llamados a la acción. Texto encima: blanco |
+| Naranjo hover | orange-600 (Tailwind) | Estado al pasar el mouse |
+| Texto | gris oscuro / gris medio | Texto corrido y secundario |
+| Fondos | blanco y grises claros | Páginas, tarjetas y secciones alternas |
 
 Reglas:
-- 60% fondos claros, 30% navy, 10% naranjo. El naranjo nunca es fondo de textos largos.
-- Botón naranjo = texto navy (5,3:1). Blanco sobre naranjo NO cumple (2,9:1).
-- logo-blue y grises no se usan en texto pequeño.
-- Prohibido: morado, índigo, degradados de moda y cualquier color fuera de esta tabla.
+- Predominan los fondos claros; el azul oscuro da contraste y el naranjo se reserva para llamados a la acción.
+- Botones naranjos con texto blanco (como están hoy). No cambiarlos a texto azul.
+- No usar #1D2530 ni #F97015 del manual en el sitio.
+- Prohibido: morado, índigo y degradados de moda.
+- El logo mantiene sus propios colores (azul y verde) y no se recolorea.
 
 ## Tipografía
 - Inter para todo. Pesos: 800 títulos de impacto, 700 títulos, 600 subtítulos, 400 texto.
@@ -60,5 +59,5 @@ Reglas:
 
 ## Para Claude / Impeccable
 - Antes de cambiar estilos, leer este archivo.
-- Tokens de código: usar variables CSS (`--navy`, `--orange`, etc.), no hex sueltos en los componentes.
+- Colores: respetar los actuales del sitio; no reemplazar por los del manual.
 - No tocar lógica, formularios ni rutas al hacer cambios visuales.
