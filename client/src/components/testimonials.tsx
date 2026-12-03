@@ -1,14 +1,8 @@
-import { useQuery } from "@tanstack/react-query";
 import { Star, Play } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Testimonials() {
-  const { data: testimonials, isLoading } = useQuery({
-    queryKey: ["/api/testimonials/featured"],
-  });
-
   // All authentic Google Maps reviews and testimonials
   const fallbackTestimonials = [
     {
@@ -220,34 +214,7 @@ export default function Testimonials() {
     }
   ];
 
-  const displayTestimonials = testimonials && Array.isArray(testimonials) && testimonials.length > 0 ? testimonials : fallbackTestimonials;
-
-  if (isLoading) {
-    return (
-      <section id="testimonios" className="py-24 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-20">
-            <h2 className="font-serif text-5xl font-bold text-[hsl(210,15%,30%)] mb-6">Lo que Dicen Nuestros Clientes</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">Testimonios reales de proyectos exitosos</p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {Array.from({ length: 6 }).map((_, index) => (
-              <Card key={index} className="bg-white rounded-xl p-8 shadow-lg">
-                <div className="text-center">
-                  <Skeleton className="w-full h-64 rounded-lg mb-6" />
-                  <Skeleton className="h-4 w-24 mx-auto mb-4" />
-                  <Skeleton className="h-4 w-full mb-4" />
-                  <Skeleton className="h-4 w-3/4 mb-4" />
-                  <Skeleton className="h-3 w-32 mx-auto" />
-                </div>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-    );
-  }
+  const displayTestimonials = fallbackTestimonials;
 
   return (
     <section id="testimonios" className="py-24 bg-gray-50">
