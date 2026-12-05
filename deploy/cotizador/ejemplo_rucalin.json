@@ -1,0 +1,5 @@
+{"tratamiento": "Sr.", "nombre": "Propietario de ejemplo", "correo": "cliente@ejemplo.cl", "telefono": "+56 9 0000 0000",
+ "direccion": "Calle de ejemplo 1234", "comuna": "La Florida", "superficie_m2": 458.4, "n_lotes": 2,
+ "superficie_predial_minima": 200, "avaluo_terreno": 73888701, "destino": "habitacional",
+ "construcciones_con_pe_rf": true, "avaluo_registra_construcciones": true, "afecto_utilidad_publica": false,
+ "pendiente_notoria": false, "fecha": "2026-12-05"}

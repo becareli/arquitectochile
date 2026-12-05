@@ -1,0 +1,344 @@
+{
+ "name": "Subdivisión 1 · Diagnóstico y borrador",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "subdivision",
+    "responseMode": "onReceived",
+    "options": {
+     "binaryPropertyName": "archivo",
+     "rawBody": false
+    }
+   },
+   "id": "d4f18934-c9b6-4574-b83b-f41e85a8941d",
+   "name": "Formulario (webhook)",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    300
+   ],
+   "webhookId": "79b0fa4e-cac5-4adf-970a-3fc270a48aec"
+  },
+  {
+   "parameters": {
+    "jsCode": "// Convierte el formulario en los datos del cotizador\nconst b = $json.body || $json;\nconst folioTmp = 'tmp' + Date.now();\nconst token = [...Array(24)].map(() => Math.random().toString(36)[2]).join('');\nconst datos = {\n  nombre: b.nombre, correo: b.correo, telefono: b.telefono, direccion: b.direccion, comuna: b.comuna,\n  n_lotes: Number(b.n_lotes || 2), destino: b.destino || 'habitacional',\n  superficie_m2: Number(b.superficie_m2 || 0), avaluo_terreno: Number(b.avaluo_terreno || 0),\n  superficie_predial_minima: 0,               // Patricio la completa al revisar el CIP\n  construcciones_con_pe_rf: b.construcciones === 'con_pe_rf',\n  avaluo_registra_construcciones: b.construcciones !== 'ninguna',\n  pendiente_notoria: b.pendiente === 'si', fecha: new Date().toISOString().slice(0, 10),\n};\n// Sin superficie mínima ni avalúo verificados, el caso siempre pasa por revisión personal\nreturn [{ json: { datos, token, folioTmp, b64: Buffer.from(JSON.stringify(datos)).toString('base64') }, binary: $binary }];"
+   },
+   "id": "d2a6e1de-3a11-4557-9d5d-f2b64712ec35",
+   "name": "Preparar datos",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "command": "=mkdir -p /opt/n8n/datos/subdivision && echo {{ $json.b64 }} | base64 -d > /opt/n8n/datos/subdivision/{{ $json.folioTmp }}.json && python3 /opt/cotizador/cotizador.py /opt/n8n/datos/subdivision/{{ $json.folioTmp }}.json /opt/n8n/datos/subdivision/{{ $json.folioTmp }}.pdf"
+   },
+   "id": "f5b37249-6ea5-4cc3-8cd9-e6db3cbe2059",
+   "name": "Cotizador Python",
+   "type": "n8n-nodes-base.executeCommand",
+   "typeVersion": 1,
+   "position": [
+    440,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const r = JSON.parse($json.stdout);\nconst prev = $('Preparar datos').first().json;\nreturn [{ json: { ...r, ...prev.datos, token: prev.token, folioTmp: prev.folioTmp,\n  aprobar: `https://n8n.arquitectochile.com/webhook/subdivision-aprobar?folio=${r.folio}&t=${prev.token}`,\n  estado_auto: r.automatico ? 'AUTOMÁTICO' : 'REVISIÓN PERSONAL',\n  alertas_txt: (r.alertas || []).map(a => '• ' + a).join('<br>') || 'Sin alertas' } }];"
+   },
+   "id": "1986ac5c-c27c-4199-9749-6d240d567a00",
+   "name": "Leer resultado",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    660,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "read",
+    "fileSelector": "=/opt/n8n/datos/subdivision/{{ $json.folioTmp }}.pdf",
+    "options": {
+     "dataPropertyName": "presupuesto"
+    }
+   },
+   "id": "9fa1da3b-5988-4e48-964b-e7901ec5dc0f",
+   "name": "Leer PDF",
+   "type": "n8n-nodes-base.readWriteFile",
+   "typeVersion": 1,
+   "position": [
+    880,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "folder",
+    "name": "={{ $json.folio }} · {{ $json.nombre }} · {{ $json.comuna }}",
+    "driveId": {
+     "__rl": true,
+     "mode": "list",
+     "value": "My Drive"
+    },
+    "folderId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://drive.google.com/drive/folders/ID_CARPETA_SUBDIVISIONES"
+    },
+    "options": {}
+   },
+   "id": "6a5deed4-0b89-4ea6-b857-e06deebc13eb",
+   "name": "Carpeta en Drive",
+   "type": "n8n-nodes-base.googleDrive",
+   "typeVersion": 3,
+   "position": [
+    1100,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "name": "=Presupuesto {{ $('Leer resultado').first().json.folio }}.pdf",
+    "driveId": {
+     "__rl": true,
+     "mode": "list",
+     "value": "My Drive"
+    },
+    "folderId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "={{ $json.id }}"
+    },
+    "inputDataFieldName": "presupuesto",
+    "options": {}
+   },
+   "id": "a4a689d1-4604-4449-849e-87e35db11a61",
+   "name": "Subir presupuesto",
+   "type": "n8n-nodes-base.googleDrive",
+   "typeVersion": 3,
+   "position": [
+    1320,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "// Un ítem por archivo del formulario (CIP, plano, avalúo, PE/RF)\nconst bins = $('Formulario (webhook)').first().binary || {};\nconst folder = $('Carpeta en Drive').first().json.id;\nreturn Object.entries(bins).map(([k, v]) => ({ json: { campo: k, folder }, binary: { file: v } }));"
+   },
+   "id": "29b4ad1d-ee2a-4fa7-a897-27ac0c79c4a9",
+   "name": "Separar archivos del cliente",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1320,
+    420
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/ID_DE_LA_PLANILLA/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Leads"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "folio": "={{ $('Leer resultado').first().json.folio }}",
+      "fecha": "={{ $now.toISODate() }}",
+      "nombre": "={{ $('Leer resultado').first().json.nombre }}",
+      "correo": "={{ $('Leer resultado').first().json.correo }}",
+      "telefono": "={{ $('Leer resultado').first().json.telefono }}",
+      "comuna": "={{ $('Leer resultado').first().json.comuna }}",
+      "n_lotes": "={{ $('Leer resultado').first().json.n_lotes }}",
+      "uf_total": "={{ $('Leer resultado').first().json.uf_total }}",
+      "derechos": "={{ $('Leer resultado').first().json.derechos }}",
+      "huella": "={{ $('Leer resultado').first().json.huella }}",
+      "token": "={{ $('Leer resultado').first().json.token }}",
+      "pdf_id": "={{ $json.id }}",
+      "estado": "por_aprobar",
+      "paso": 0,
+      "thread_id": "",
+      "fecha_envio": ""
+     }
+    },
+    "options": {}
+   },
+   "id": "80ee7f07-2101-46ff-b211-6e7863ad8738",
+   "name": "Registrar en planilla",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1540,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "sendTo": "contacto@arquitectochile.com",
+    "subject": "=[Diagnóstico {{ $('Leer resultado').first().json.estado_auto }}] {{ $('Leer resultado').first().json.nombre }} · {{ $('Leer resultado').first().json.comuna }}",
+    "message": "={{ \"<p><b>\" + $('Leer resultado').first().json.nombre + \"</b> · \" + $('Leer resultado').first().json.comuna + \" · \" + $('Leer resultado').first().json.n_lotes + \" lotes · \" + $('Leer resultado').first().json.superficie_m2 + \" m²</p>\" + \"<p>Total: <b>\" + $('Leer resultado').first().json.uf_total + \" UF</b> · Derechos 2%: $\" + $('Leer resultado').first().json.derechos.toLocaleString(\"es-CL\") + \"</p>\" + \"<p>\" + $('Leer resultado').first().json.alertas_txt + \"</p>\" + \"<p>Antes de aprobar: revise en el CIP la superficie predial mínima, la afectación y el avalúo del certificado detallado.</p>\" + \"<p><a href='\" + $('Leer resultado').first().json.aprobar + \"'>✅ Aprobar y enviar al cliente</a></p>\" + \"<p>Para editar: corrija los datos en la planilla y vuelva a generar, o responda este correo.</p>\" }}",
+    "options": {
+     "appendAttribution": false
+    }
+   },
+   "id": "0bad6018-25f2-4af9-8cfb-ae21ab208fb0",
+   "name": "Aviso a Patricio",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    1760,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "name": "={{ $json.campo }} - {{ $binary.file.fileName }}",
+    "driveId": {
+     "__rl": true,
+     "mode": "list",
+     "value": "My Drive"
+    },
+    "folderId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "={{ $json.folder }}"
+    },
+    "inputDataFieldName": "file",
+    "options": {}
+   },
+   "id": "702164db-9de2-451c-bc7c-aa2283d33b89",
+   "name": "Subir documentos del cliente",
+   "type": "n8n-nodes-base.googleDrive",
+   "typeVersion": 3,
+   "position": [
+    1540,
+    420
+   ]
+  }
+ ],
+ "connections": {
+  "Formulario (webhook)": {
+   "main": [
+    [
+     {
+      "node": "Preparar datos",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Preparar datos": {
+   "main": [
+    [
+     {
+      "node": "Cotizador Python",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Cotizador Python": {
+   "main": [
+    [
+     {
+      "node": "Leer resultado",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer resultado": {
+   "main": [
+    [
+     {
+      "node": "Leer PDF",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer PDF": {
+   "main": [
+    [
+     {
+      "node": "Carpeta en Drive",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Carpeta en Drive": {
+   "main": [
+    [
+     {
+      "node": "Subir presupuesto",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Separar archivos del cliente",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Subir presupuesto": {
+   "main": [
+    [
+     {
+      "node": "Registrar en planilla",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Registrar en planilla": {
+   "main": [
+    [
+     {
+      "node": "Aviso a Patricio",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Separar archivos del cliente": {
+   "main": [
+    [
+     {
+      "node": "Subir documentos del cliente",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "America/Santiago"
+ },
+ "pinData": {}
+}

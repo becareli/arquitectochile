@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verificar presupuesto · ArquitectoChile.com</title>
+<style>body{font-family:Inter,system-ui,sans-serif;background:#F8FAFC;color:#1F2937;margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.c{background:#fff;border:1px solid #E2E8F0;border-radius:18px;padding:32px;max-width:460px;width:92%;text-align:center;box-shadow:0 12px 30px rgba(15,23,42,.08)}
+img{height:56px}h1{font-size:22px;color:#0F172A}.ok{color:#16A34A}.no{color:#DC2626}td{padding:6px 10px;text-align:left}td:first-child{color:#64748B}</style></head>
+<body><div class="c"><img src="/images/logo-arquitectochile.png" alt="ArquitectoChile.com"><h1 id="t">Verificando…</h1><table id="d" style="margin:0 auto"></table>
+<p style="font-size:13px;color:#64748B">Consultas: contacto@arquitectochile.com</p></div>
+<script>
+const p = new URLSearchParams(location.search);
+// URL del webhook de verificación de n8n (flujo 2)
+fetch(`https://n8n.arquitectochile.com/webhook/subdivision-verificar?folio=${encodeURIComponent(p.get('folio'))}&h=${encodeURIComponent(p.get('h'))}`)
+  .then(r => r.json()).then(j => {
+    const t = document.getElementById('t');
+    if (!j.valido) { t.textContent = 'Presupuesto no encontrado'; t.className = 'no'; return; }
+    t.textContent = '✓ Presupuesto auténtico'; t.className = 'ok';
+    document.getElementById('d').innerHTML = [['Folio', j.folio], ['Emitido', j.fecha], ['Mandante', j.mandante], ['Comuna', j.comuna], ['Total neto', j.uf_total + ' UF']]
+      .map(([a, b]) => `<tr><td>${a}</td><td><b>${b}</b></td></tr>`).join('');
+  }).catch(() => { document.getElementById('t').textContent = 'No se pudo verificar ahora'; });
+</script></body></html>

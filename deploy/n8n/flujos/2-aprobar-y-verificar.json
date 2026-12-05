@@ -1,0 +1,347 @@
+{
+ "name": "Subdivisión 2 · Aprobar, enviar y verificar",
+ "nodes": [
+  {
+   "parameters": {
+    "path": "subdivision-aprobar",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "id": "1f1effab-f201-499c-b4b0-98c5bc36f8d2",
+   "name": "Aprobar (enlace)",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    200
+   ],
+   "webhookId": "c82d7547-3602-4d67-aa71-5c2ad3a739d4"
+  },
+  {
+   "parameters": {
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/ID_DE_LA_PLANILLA/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Leads"
+    },
+    "options": {}
+   },
+   "id": "83b02389-d959-488b-8c1a-4a5dcfedbc02",
+   "name": "Leer planilla",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    220,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const q = $('Aprobar (enlace)').first().json.query;\nconst row = $input.all().map(i => i.json).find(r => r.folio === q.folio);\nif (!row || row.token !== q.t) throw new Error('Folio o token inválido');\nif (row.estado !== 'por_aprobar') return [{ json: { ...row, ya: true } }];\nconst validez = new Date(Date.now() + 30 * 864e5).toLocaleDateString('es-CL');\nconst derechos = '$' + Number(row.derechos).toLocaleString('es-CL');\nconst html = `<p>Estimado/a ${row.nombre}:</p>\n<p>Revisé su CIP y el plano de su terreno en ${row.comuna}. Los ${row.n_lotes} lotes cumplen la superficie predial mínima, así que la subdivisión es factible.</p>\n<p>Le adjunto el presupuesto. Incluye mis honorarios y, aparte, lo que pagará a la municipalidad: unos ${derechos} en derechos (2% del avalúo fiscal del terreno). Es válido hasta el ${validez}.</p>\n<p>Cualquier duda, respóndame aquí mismo.</p>\n<p>Patricio Becar Elissegaray<br>Arquitecto · ArquitectoChile.com · +56 9 7931 6827</p>`;\nreturn [{ json: { ...row, html, validez } }];"
+   },
+   "id": "032f4253-5c04-4409-9f62-206d85c73fe2",
+   "name": "Validar y armar correo",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "download",
+    "fileId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "={{ $json.pdf_id }}"
+    },
+    "options": {
+     "binaryPropertyName": "presupuesto"
+    }
+   },
+   "id": "02b03fec-948d-4f7f-a867-f583269b1bef",
+   "name": "Descargar PDF",
+   "type": "n8n-nodes-base.googleDrive",
+   "typeVersion": 3,
+   "position": [
+    660,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "sendTo": "={{ $('Validar y armar correo').first().json.correo }}",
+    "subject": "Su diagnóstico y presupuesto de subdivisión",
+    "message": "={{ $('Validar y armar correo').first().json.html }}",
+    "options": {
+     "appendAttribution": false,
+     "attachmentsUi": {
+      "attachmentsBinary": [
+       {
+        "property": "presupuesto"
+       }
+      ]
+     }
+    }
+   },
+   "id": "22c83948-3779-4e61-a3b4-e892fadb0799",
+   "name": "Enviar al cliente",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    880,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/ID_DE_LA_PLANILLA/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Leads"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "matchingColumns": [
+      "folio"
+     ],
+     "value": {
+      "folio": "={{ $('Validar y armar correo').first().json.folio }}",
+      "estado": "enviado",
+      "paso": 0,
+      "thread_id": "={{ $json.threadId }}",
+      "fecha_envio": "={{ $now.toISODate() }}"
+     }
+    },
+    "options": {}
+   },
+   "id": "6ffdcdb2-6263-4732-845b-130dcf96703e",
+   "name": "Marcar enviado",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1100,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "respondWith": "text",
+    "responseBody": "=<h2 style='font-family:Inter,sans-serif'>✅ Presupuesto {{ $('Validar y armar correo').first().json.folio }} enviado a {{ $('Validar y armar correo').first().json.correo }}</h2>",
+    "options": {
+     "responseHeaders": {
+      "entries": [
+       {
+        "name": "Content-Type",
+        "value": "text/html; charset=utf-8"
+       }
+      ]
+     }
+    }
+   },
+   "id": "88af566d-f04a-40df-b1db-f73c3776f2b3",
+   "name": "Respuesta",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    1320,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "path": "subdivision-verificar",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "id": "e8c038d5-72f2-496f-9b63-3ee6b9b1e162",
+   "name": "Verificar (QR)",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    480
+   ],
+   "webhookId": "1bb7a6e2-e472-4856-b456-7b9a693e178a"
+  },
+  {
+   "parameters": {
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/ID_DE_LA_PLANILLA/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Leads"
+    },
+    "options": {}
+   },
+   "id": "a5cf5507-dfc0-4685-a22d-4f33f7653c2e",
+   "name": "Leer planilla (verificar)",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    220,
+    480
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const q = $('Verificar (QR)').first().json.query;\nconst row = $input.all().map(i => i.json).find(r => r.folio === q.folio && r.huella === q.h);\nif (!row) return [{ json: { valido: false } }];\nconst ini = String(row.nombre).split(' ').map(p => p[0] + '.').join(' ');\nreturn [{ json: { valido: true, folio: row.folio, fecha: row.fecha, mandante: ini, comuna: row.comuna, uf_total: row.uf_total } }];"
+   },
+   "id": "43c563ec-eb14-4c7c-afda-125a1cc27591",
+   "name": "Buscar folio",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    480
+   ]
+  },
+  {
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ $json }}",
+    "options": {
+     "responseHeaders": {
+      "entries": [
+       {
+        "name": "Access-Control-Allow-Origin",
+        "value": "https://arquitectochile.com"
+       }
+      ]
+     }
+    }
+   },
+   "id": "3cb87fbe-fa91-4ccf-8684-952918b6221b",
+   "name": "Responder verificación",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    660,
+    480
+   ]
+  }
+ ],
+ "connections": {
+  "Aprobar (enlace)": {
+   "main": [
+    [
+     {
+      "node": "Leer planilla",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer planilla": {
+   "main": [
+    [
+     {
+      "node": "Validar y armar correo",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Validar y armar correo": {
+   "main": [
+    [
+     {
+      "node": "Descargar PDF",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Descargar PDF": {
+   "main": [
+    [
+     {
+      "node": "Enviar al cliente",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Enviar al cliente": {
+   "main": [
+    [
+     {
+      "node": "Marcar enviado",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Marcar enviado": {
+   "main": [
+    [
+     {
+      "node": "Respuesta",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Verificar (QR)": {
+   "main": [
+    [
+     {
+      "node": "Leer planilla (verificar)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer planilla (verificar)": {
+   "main": [
+    [
+     {
+      "node": "Buscar folio",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Buscar folio": {
+   "main": [
+    [
+     {
+      "node": "Responder verificación",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "America/Santiago"
+ },
+ "pinData": {}
+}

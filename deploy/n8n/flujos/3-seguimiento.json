@@ -1,0 +1,419 @@
+{
+ "name": "Subdivisión 3 · Seguimiento diario",
+ "nodes": [
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "cronExpression",
+       "expression": "40 9 * * 1-6"
+      }
+     ]
+    }
+   },
+   "id": "0d648261-da80-4ab2-b9fa-f52162f1deb8",
+   "name": "Todos los días 09:40",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/ID_DE_LA_PLANILLA/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Leads"
+    },
+    "options": {}
+   },
+   "id": "9f6c0510-02d6-47f1-ad7f-296450f6d7b6",
+   "name": "Leer planilla",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    220,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "// Decide qué correo de seguimiento toca hoy a cada cliente\nconst PASOS = {\n 2: ['¿Le llegó bien?', n => `<p>${n}, ¿pudo abrir el presupuesto?</p><p>Las tres dudas que más me hacen los propietarios:</p><ol><li>Los derechos se pagan a la municipalidad al final, cuando la DOM aprueba.</li><li>El plazo típico es de 3 a 4 meses desde el ingreso.</li><li>Usted no va a la DOM: yo ingreso el expediente y respondo las observaciones.</li></ol><p>¿Le queda alguna otra?</p><p>Patricio</p>`],\n 5: ['Lo que pasó con un terreno en La Florida', n => `<p>${n}:</p><p>Le cuento un caso reciente. Un terreno de 458 m² en La Florida, con su casa, para dividir en dos lotes de 229 m².</p><p>Ingresamos en mayo de 2025. La DOM hizo 4 observaciones; las respondimos todas. En agosto la subdivisión quedó aprobada. Hoy el propietario puede vender un lote con su propio rol, y el comprador puede pedir crédito sin problemas.</p><p>Su caso se parece más de lo que cree.</p><p>Patricio</p>`],\n 9: ['Por qué su casa decide dónde va la línea', n => `<p>${n}:</p><p>Al dividir, la nueva línea debe respetar distancias mínimas respecto de las construcciones con permiso y recepción final. Por ejemplo, 3 metros frente a una fachada con ventana en una casa de un piso.</p><p>Por eso mido y grafico su casa antes de proponer la línea. Así la DOM no tiene nada que observar ahí.</p><p>¿Su terreno tiene construcciones con recepción final, o alguna sin permiso que debamos conversar?</p><p>Patricio</p>`],\n 14: ['Una pregunta directa', n => `<p>${n}, le hago una pregunta directa: ¿qué le falta para decidir? ¿El precio, el momento o alguna duda?</p><p>Le recuerdo que el pago va en tres partes: 40% al partir, 40% al ingresar a la DOM y 20% con la resolución.</p><p>Respóndame con una palabra y lo vemos.</p><p>Patricio</p>`],\n 21: ['¿Cierro su carpeta?', (n, v) => `<p>${n}:</p><p>No quiero insistir. Su presupuesto vence el ${v}, porque la UF y la vigencia del CIP cambian.</p><p>¿Sigue interesado en subdividir, o archivo su caso por ahora? Si lo archivo, le seguiré enviando una vez al mes un correo corto con ideas útiles sobre su terreno.</p><p>Patricio Becar Elissegaray</p>`],\n};\nconst out = [];\nfor (const it of $input.all()) {\n  const r = it.json;\n  if (r.estado !== 'enviado' || !r.thread_id) continue;\n  const dias = Math.floor((Date.now() - new Date(r.fecha_envio)) / 864e5);\n  const paso = Number(r.paso || 0);\n  const toca = Object.keys(PASOS).map(Number).filter(d => d > paso && d <= dias).pop();\n  const venc = new Date(new Date(r.fecha_envio).getTime() + 30 * 864e5).toLocaleDateString('es-CL');\n  if (toca) out.push({ json: { ...r, accion: 'correo', dia: toca, asunto: PASOS[toca][0], html: PASOS[toca][1](r.nombre.split(' ')[0], venc) } });\n  else if (paso >= 21 && dias >= 28) out.push({ json: { ...r, accion: 'boletin' } });\n}\nreturn out;"
+   },
+   "id": "a4e0bef6-7d58-443c-acc6-8283ba7ed43a",
+   "name": "Qué toca hoy",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "typeValidation": "loose"
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "leftValue": "={{ $json.accion }}",
+       "rightValue": "correo",
+       "operator": {
+        "type": "string",
+        "operation": "equals"
+       }
+      }
+     ]
+    },
+    "options": {}
+   },
+   "id": "922a9996-b50c-41c0-bf7f-fe1d566f9659",
+   "name": "¿Correo o boletín?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    660,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "thread",
+    "operation": "get",
+    "threadId": "={{ $json.thread_id }}",
+    "options": {}
+   },
+   "id": "0c1144fe-a912-4b6d-881e-e5b194c9fa84",
+   "name": "Leer hilo en Gmail",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    880,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "// Si el cliente respondió en el hilo, se detiene la secuencia\nconst yo = 'contacto@arquitectochile.com';\nconst out = [];\nfor (const it of $input.all()) {\n  const msgs = it.json.messages || [];\n  const del_cliente = msgs.some(m => !(String(m.from?.value?.[0]?.address || m.From || '')).includes(yo));\n  const r = $('Qué toca hoy').all()[it.pairedItem?.item ?? 0].json;\n  out.push({ json: { ...r, respondio: del_cliente, ultimo_id: msgs.length ? msgs[msgs.length - 1].id : null } });\n}\nreturn out;"
+   },
+   "id": "73094e62-85a6-4113-b5f4-9d9fa2cbedfe",
+   "name": "¿Respondió?",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1100,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "typeValidation": "loose"
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "leftValue": "={{ $json.respondio }}",
+       "rightValue": false,
+       "operator": {
+        "type": "boolean",
+        "operation": "equals"
+       }
+      }
+     ]
+    },
+    "options": {}
+   },
+   "id": "20646f56-1cfe-4351-a4f9-c7dc9368ae41",
+   "name": "Filtrar",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    1320,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "message",
+    "operation": "reply",
+    "messageId": "={{ $json.ultimo_id }}",
+    "message": "={{ $json.html }}",
+    "options": {
+     "appendAttribution": false
+    }
+   },
+   "id": "8a3c06fa-c2a2-40bf-bb18-adc959f0b7fc",
+   "name": "Responder en el hilo",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    1540,
+    120
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/ID_DE_LA_PLANILLA/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Leads"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "matchingColumns": [
+      "folio"
+     ],
+     "value": {
+      "folio": "={{ $('Filtrar').item.json.folio }}",
+      "paso": "={{ $('Filtrar').item.json.dia }}"
+     }
+    },
+    "options": {}
+   },
+   "id": "0d2138cf-0cdc-474e-9cb9-bd88d674b478",
+   "name": "Actualizar paso",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1760,
+    120
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/ID_DE_LA_PLANILLA/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Leads"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "matchingColumns": [
+      "folio"
+     ],
+     "value": {
+      "folio": "={{ $json.folio }}",
+      "estado": "respondio"
+     }
+    },
+    "options": {}
+   },
+   "id": "3ce03140-b991-46fe-8cfa-5bff2bb71a42",
+   "name": "Marcar respondió",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1540,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "https://api.systeme.io/api/contacts",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "X-API-Key",
+       "value": "TU_API_KEY_DE_SYSTEME"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ email: $json.correo, firstName: $json.nombre.split(' ')[0], tags: [{ name: 'subdivision-boletin' }] }) }}",
+    "options": {}
+   },
+   "id": "50e8be9a-72b9-4d6c-a9ab-b7ba2b051788",
+   "name": "Pasar al boletín (Systeme)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    880,
+    420
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/ID_DE_LA_PLANILLA/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Leads"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "matchingColumns": [
+      "folio"
+     ],
+     "value": {
+      "folio": "={{ $('¿Correo o boletín?').item.json.folio }}",
+      "estado": "boletin"
+     }
+    },
+    "options": {}
+   },
+   "id": "c23185b0-341d-4dab-bb78-5bb74779e8fd",
+   "name": "Marcar boletín",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1100,
+    420
+   ]
+  }
+ ],
+ "connections": {
+  "Todos los días 09:40": {
+   "main": [
+    [
+     {
+      "node": "Leer planilla",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer planilla": {
+   "main": [
+    [
+     {
+      "node": "Qué toca hoy",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Qué toca hoy": {
+   "main": [
+    [
+     {
+      "node": "¿Correo o boletín?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Correo o boletín?": {
+   "main": [
+    [
+     {
+      "node": "Leer hilo en Gmail",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Pasar al boletín (Systeme)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer hilo en Gmail": {
+   "main": [
+    [
+     {
+      "node": "¿Respondió?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Respondió?": {
+   "main": [
+    [
+     {
+      "node": "Filtrar",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Filtrar": {
+   "main": [
+    [
+     {
+      "node": "Responder en el hilo",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Marcar respondió",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Responder en el hilo": {
+   "main": [
+    [
+     {
+      "node": "Actualizar paso",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Pasar al boletín (Systeme)": {
+   "main": [
+    [
+     {
+      "node": "Marcar boletín",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "America/Santiago"
+ },
+ "pinData": {}
+}
