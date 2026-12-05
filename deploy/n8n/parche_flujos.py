@@ -1,0 +1,38 @@
+"""Correcciones a los flujos de subdivisión (idempotente).
+Uso: python3 parche_flujos.py archivo1.json [archivo2.json ...]
+1) Hojas de cálculo: usar el ID real de la pestaña (gid), no "0".
+2) Flujo 1: el PDF del presupuesto se pierde al crear la carpeta en Drive;
+   se agrega un nodo que lo vuelve a adjuntar antes de subirlo.
+"""
+import json, sys, uuid
+
+GID = {
+    "1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk": "1057799722",  # Presupuestos
+    "114nDVTNqgsXvPAKHkfXvymdWITB63_mdZ0ECa7zVQvw": "1061187070",  # Guía
+}
+
+for f in sys.argv[1:]:
+    w = json.load(open(f))
+    for n in w["nodes"]:
+        if n["type"] == "n8n-nodes-base.googleSheets":
+            doc = n["parameters"]["documentId"]["value"]
+            for k, g in GID.items():
+                if k in doc:
+                    n["parameters"]["sheetName"] = {"__rl": True, "mode": "id", "value": g}
+    names = {n["name"] for n in w["nodes"]}
+    if "Carpeta en Drive" in names and "Adjuntar PDF" not in names:
+        carpeta = next(n for n in w["nodes"] if n["name"] == "Carpeta en Drive")
+        x, y = carpeta["position"]
+        w["nodes"].append({
+            "id": str(uuid.uuid4()), "name": "Adjuntar PDF", "type": "n8n-nodes-base.code",
+            "typeVersion": 2, "position": [x + 110, y - 90],
+            "parameters": {"jsCode": "// Recupera el PDF leído antes de crear la carpeta\n"
+                           "return [{ json: $json, binary: $('Leer PDF').first().binary }];"},
+        })
+        c = w["connections"]["Carpeta en Drive"]["main"][0]
+        for e in c:
+            if e["node"] == "Subir presupuesto":
+                e["node"] = "Adjuntar PDF"
+        w["connections"]["Adjuntar PDF"] = {"main": [[{"node": "Subir presupuesto", "type": "main", "index": 0}]]}
+    json.dump(w, open(f, "w"), ensure_ascii=False, indent=1)
+    print("[OK] corregido", w.get("name", f))

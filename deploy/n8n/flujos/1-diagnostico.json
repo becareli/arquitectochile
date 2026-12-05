@@ -151,7 +151,7 @@
     "sheetName": {
      "__rl": true,
      "mode": "id",
-     "value": "0"
+     "value": "1057799722"
     },
     "columns": {
      "mappingMode": "defineBelow",
@@ -227,6 +227,19 @@
     1540,
     420
    ]
+  },
+  {
+   "id": "921928a6-6fb2-4611-8f00-d291df09fcf8",
+   "name": "Adjuntar PDF",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1210,
+    210
+   ],
+   "parameters": {
+    "jsCode": "// Recupera el PDF leído antes de crear la carpeta\nreturn [{ json: $json, binary: $('Leer PDF').first().binary }];"
+   }
   }
  ],
  "connections": {
@@ -289,7 +302,7 @@
    "main": [
     [
      {
-      "node": "Subir presupuesto",
+      "node": "Adjuntar PDF",
       "type": "main",
       "index": 0
      },
@@ -328,6 +341,17 @@
     [
      {
       "node": "Subir documentos del cliente",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Adjuntar PDF": {
+   "main": [
+    [
+     {
+      "node": "Subir presupuesto",
       "type": "main",
       "index": 0
      }
