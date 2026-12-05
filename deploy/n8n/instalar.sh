@@ -18,7 +18,7 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq && apt-get install -y -qq python3 python3-reportlab python3-qrcode curl build-essential >/dev/null
 ok "Usuario 'n8n', carpetas, Python y herramientas de compilación listos"
 
-# 2. Node 22 propio de n8n
+# 2. Node 24 propio de n8n
 # n8n 2.x exige Node 24: si hay otra versión, se reemplaza completa (incluye n8n)
 if [ -x "$BASE/node/bin/node" ] && [ "$("$BASE/node/bin/node" -p "process.versions.node.split('.')[0]")" -lt 24 ]; then rm -rf "$BASE/node"; fi
 if [ ! -x "$BASE/node/bin/node" ]; then
@@ -71,8 +71,7 @@ ok "Configuración en $BASE/.env"
 # 6. Flujos de la subdivisión (se importan inactivos)
 for f in 1-diagnostico.json 2-aprobar-y-verificar.json 3-seguimiento.json 4-guia.json; do curl -fsSL "$RAW/n8n/flujos/$f" -o "$BASE/flujos/$f"; done
 chown -R n8n:n8n "$BASE/flujos"
-sudo -u n8n env $(grep -v '^#' "$BASE/.env" | xargs) PATH="$PATH" HOME="$BASE" n8n import:workflow --separate --input="$BASE/flujos" || echo "(Los flujos se pueden importar después desde el editor)"
-ok "Flujos importados"
+sudo -u n8n env $(grep -v '^#' "$BASE/.env" | xargs) PATH="$PATH" HOME="$BASE" n8n import:workflow --separate --input="$BASE/flujos" && ok "Flujos importados" || echo "[!!] No se importaron los flujos"
 
 # 7. Servicio
 cat > /etc/systemd/system/n8n.service <<UNIT
@@ -91,9 +90,9 @@ RestartSec=5
 [Install]
 WantedBy=multi-user.target
 UNIT
-systemctl daemon-reload && systemctl enable --now n8n
+systemctl daemon-reload && systemctl enable n8n && systemctl restart n8n
 for i in $(seq 1 30); do curl -fs http://127.0.0.1:5678/healthz >/dev/null && break; sleep 3; done
-systemctl is-active --quiet n8n && ok "Servicio n8n activo"
+curl -fs http://127.0.0.1:5678/healthz >/dev/null && ok "Servicio n8n activo" || echo "[!!] n8n no responde: journalctl -u n8n -n 30"
 
 # 8. HTTPS con Caddy (agrega un bloque; no cambia los del CRM ni del portal)
 if ! grep -q "$DOMINIO" /etc/caddy/Caddyfile; then
