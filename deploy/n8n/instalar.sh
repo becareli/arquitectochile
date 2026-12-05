@@ -6,7 +6,7 @@ set -euo pipefail
 RAW=https://raw.githubusercontent.com/becareli/arquitectochile/main/deploy
 BASE=/opt/n8n
 DOMINIO=n8n.arquitectochile.com
-ok() { echo -e "\n\033[1;32m✔ $*\033[0m"; }
+ok() { echo -e "\n\033[1;32m[OK] $*\033[0m"; }
 
 [ "$(id -u)" = 0 ] || { echo "Ejecute como root."; exit 1; }
 if ss -ltn | grep -q ':5678 ' && ! systemctl is-active --quiet n8n; then echo "El puerto 5678 ya está ocupado. Avise a Claude."; exit 1; fi
@@ -15,8 +15,8 @@ if ss -ltn | grep -q ':5678 ' && ! systemctl is-active --quiet n8n; then echo "E
 id n8n &>/dev/null || useradd --system --home "$BASE" --shell /usr/sbin/nologin n8n
 mkdir -p "$BASE"/{datos/subdivision,flujos} /opt/cotizador/fonts
 export DEBIAN_FRONTEND=noninteractive
-apt-get update -qq && apt-get install -y -qq python3 python3-reportlab python3-qrcode curl >/dev/null
-ok "Usuario 'n8n', carpetas y Python listos"
+apt-get update -qq && apt-get install -y -qq python3 python3-reportlab python3-qrcode curl build-essential >/dev/null
+ok "Usuario 'n8n', carpetas, Python y herramientas de compilación listos"
 
 # 2. Node 22 propio de n8n
 if [ ! -x "$BASE/node/bin/node" ]; then
@@ -30,7 +30,7 @@ export PATH="$BASE/node/bin:$PATH"
 ok "Node $(node -v) en $BASE/node"
 
 # 3. n8n (tarda 3 a 6 minutos)
-[ -x "$BASE/node/bin/n8n" ] || npm install -g --loglevel=error n8n@latest
+[ -x "$BASE/node/bin/n8n" ] && n8n --version >/dev/null 2>&1 || npm install -g --loglevel=error n8n@latest
 ok "n8n $(n8n --version) instalado"
 
 # 4. Cotizador (sin la firma: esa se copia aparte desde su computador)
