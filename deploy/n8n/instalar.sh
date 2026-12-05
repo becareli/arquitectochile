@@ -19,11 +19,13 @@ apt-get update -qq && apt-get install -y -qq python3 python3-reportlab python3-q
 ok "Usuario 'n8n', carpetas, Python y herramientas de compilación listos"
 
 # 2. Node 22 propio de n8n
+# n8n 2.x exige Node 24: si hay otra versión, se reemplaza completa (incluye n8n)
+if [ -x "$BASE/node/bin/node" ] && [ "$("$BASE/node/bin/node" -p "process.versions.node.split('.')[0]")" -lt 24 ]; then rm -rf "$BASE/node"; fi
 if [ ! -x "$BASE/node/bin/node" ]; then
   cd /tmp
-  F=$(curl -fsSL https://nodejs.org/dist/latest-v22.x/SHASUMS256.txt | grep -E 'node-v.*-linux-x64\.tar\.xz$' | awk '{print $2}')
-  curl -fsSLO "https://nodejs.org/dist/latest-v22.x/$F"
-  curl -fsSL https://nodejs.org/dist/latest-v22.x/SHASUMS256.txt | grep " $F\$" | sha256sum -c -
+  F=$(curl -fsSL https://nodejs.org/dist/latest-v24.x/SHASUMS256.txt | grep -E 'node-v.*-linux-x64\.tar\.xz$' | awk '{print $2}')
+  curl -fsSLO "https://nodejs.org/dist/latest-v24.x/$F"
+  curl -fsSL https://nodejs.org/dist/latest-v24.x/SHASUMS256.txt | grep " $F\$" | sha256sum -c -
   mkdir -p "$BASE/node" && tar -xJf "$F" -C "$BASE/node" --strip-components=1 && rm -f "$F"
 fi
 export PATH="$BASE/node/bin:$PATH"
