@@ -167,6 +167,10 @@
       "destination": "/verificar-presupuesto.html"
     },
     {
+      "source": "/guia-subdivision",
+      "destination": "/guia-subdivision.html"
+    },
+    {
       "source": "/api/webhooks/fathom",
       "destination": "https://portal.arquitectochile.com/api/webhooks/fathom"
     },

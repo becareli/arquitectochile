@@ -1,0 +1,278 @@
+{
+ "name": "Subdivisión 4 · Guía y sus 4 correos",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "guia-subdivision",
+    "responseMode": "onReceived",
+    "options": {}
+   },
+   "id": "10fcf98b-d486-4053-bd4f-068ab3952bd3",
+   "name": "Formulario guía",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    200
+   ],
+   "webhookId": "44d36bcc-c957-4b0f-a8bb-f5e9979b6dd0"
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $json.body || $json;\nreturn [{ json: { nombre: String(b.nombre || '').trim(), correo: String(b.correo || '').trim().toLowerCase(), comuna: b.comuna || '', fecha: new Date().toISOString().slice(0, 10), paso: 0, estado: 'activo' } }];"
+   },
+   "id": "4c00e719-df9d-4a6c-9f3b-01b35f381012",
+   "name": "Datos",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "appendOrUpdate",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/ID_DE_LA_PLANILLA/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Guia"
+    },
+    "columns": {
+     "mappingMode": "autoMapInputData",
+     "matchingColumns": [
+      "correo"
+     ],
+     "value": {}
+    },
+    "options": {}
+   },
+   "id": "9850fbde-5113-46b5-8d2c-2c83d5ed4a0e",
+   "name": "Guardar contacto",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    440,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "sendTo": "={{ $('Datos').first().json.correo }}",
+    "subject": "Su guía para saber si puede subdividir",
+    "message": "=<p>Hola {{ $('Datos').first().json.nombre.split(' ')[0] }}:</p><p>Aquí tiene la guía «¿Se puede subdividir mi terreno?»: <a href='https://arquitectochile.com/guias/guia-subdivision-terrenos.pdf'>descargar la guía (PDF)</a>.</p><p>Léala con su CIP a mano, si lo tiene. En 10 minutos va a saber si su terreno cumple la superficie mínima y cuánto cuestan de verdad los derechos municipales.</p><p>Una pregunta: ¿en qué comuna está su terreno? Respóndame este correo; lo leo yo.</p><p>Patricio Becar Elissegaray<br>Arquitecto · ArquitectoChile.com</p>",
+    "options": {
+     "appendAttribution": false
+    }
+   },
+   "id": "d7a19e14-878d-4b42-b17e-f47133aaf0a2",
+   "name": "Enviar guía",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    660,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "cronExpression",
+       "expression": "10 10 * * *"
+      }
+     ]
+    }
+   },
+   "id": "de1ee897-0f59-4343-942c-ce91d13df4a3",
+   "name": "Todos los días 10:10",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    460
+   ]
+  },
+  {
+   "parameters": {
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/ID_DE_LA_PLANILLA/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Guia"
+    },
+    "options": {}
+   },
+   "id": "566d5a6f-be6d-487a-9a74-47eb8d07b30b",
+   "name": "Leer contactos",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    220,
+    460
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const D = {\n 2: ['El documento que decide todo', n => `<p>Hola ${n}:</p><p>De todos los papeles de una subdivisión, uno decide si se puede o no: el Certificado de Informaciones Previas, el CIP.</p><p>Lo emite la Dirección de Obras de su comuna, y muchas lo entregan en línea. Necesita la dirección y el rol del terreno, que sale en la boleta de contribuciones.</p><p>Cuando lo tenga, mire la superficie predial mínima. Si al dividir su terreno cada lote la supera, vamos bien.</p><p>¿Ya lo pidió?</p><p>Patricio</p>`],\n 4: ['La línea que usted no traza', n => `<p>Hola ${n}:</p><p>La línea que divide su terreno no la traza usted: la traza su casa.</p><p>Si su casa tiene permiso y recepción final, la nueva línea debe respetar distancias mínimas. Por ejemplo, 3 metros frente a una fachada con ventana en una casa de un piso.</p><p>Es el error que más veo en expedientes observados por la DOM. Con 60 días para responder, una línea mal puesta puede terminar en rechazo.</p><p>Si me envía su CIP y el plano, la ubico yo antes de dibujar nada.</p><p>Patricio</p>`],\n 7: ['¿Ya tiene su CIP?', n => `<p>Hola ${n}:</p><p>Si ya tiene su CIP y el plano de su terreno, súbalos aquí: <a href=\"https://arquitectochile.com/subdivision#diagnostico\">pedir mi diagnóstico</a>.</p><p>Le respondo con su diagnóstico y una cotización que incluye lo que pagará a la municipalidad, para que decida con los números completos.</p><p>Si con su CIP no se puede subdividir, se lo digo con franqueza.</p><p>Patricio Becar Elissegaray<br>Arquitecto Universidad de Chile desde 1999 · Revisor Independiente MINVU</p>`],\n};\nconst out = [];\nfor (const it of $input.all()) {\n  const r = it.json; if (r.estado !== 'activo') continue;\n  const dias = Math.floor((Date.now() - new Date(r.fecha)) / 864e5), paso = Number(r.paso || 0);\n  const toca = Object.keys(D).map(Number).filter(d => d > paso && d <= dias).pop();\n  if (toca) out.push({ json: { ...r, dia: toca, asunto: D[toca][0], html: D[toca][1](String(r.nombre).split(' ')[0]) } });\n}\nreturn out;"
+   },
+   "id": "d093f078-3684-417e-910c-4c81ca7c9bf8",
+   "name": "Qué correo toca",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    460
+   ]
+  },
+  {
+   "parameters": {
+    "sendTo": "={{ $json.correo }}",
+    "subject": "={{ $json.asunto }}",
+    "message": "={{ $json.html }}",
+    "options": {
+     "appendAttribution": false
+    }
+   },
+   "id": "bd8a620c-67b3-4b37-ac23-e95bb2b0a1eb",
+   "name": "Enviar correo del día",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    660,
+    460
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/ID_DE_LA_PLANILLA/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Guia"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "matchingColumns": [
+      "correo"
+     ],
+     "value": {
+      "correo": "={{ $('Qué correo toca').item.json.correo }}",
+      "paso": "={{ $('Qué correo toca').item.json.dia }}",
+      "estado": "={{ $('Qué correo toca').item.json.dia >= 7 ? 'boletin' : 'activo' }}"
+     }
+    },
+    "options": {}
+   },
+   "id": "6f543332-0851-4279-97e6-09ee8ab47e06",
+   "name": "Actualizar paso",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    880,
+    460
+   ]
+  }
+ ],
+ "connections": {
+  "Formulario guía": {
+   "main": [
+    [
+     {
+      "node": "Datos",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Datos": {
+   "main": [
+    [
+     {
+      "node": "Guardar contacto",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Guardar contacto": {
+   "main": [
+    [
+     {
+      "node": "Enviar guía",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Todos los días 10:10": {
+   "main": [
+    [
+     {
+      "node": "Leer contactos",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer contactos": {
+   "main": [
+    [
+     {
+      "node": "Qué correo toca",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Qué correo toca": {
+   "main": [
+    [
+     {
+      "node": "Enviar correo del día",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Enviar correo del día": {
+   "main": [
+    [
+     {
+      "node": "Actualizar paso",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "America/Santiago"
+ },
+ "pinData": {}
+}

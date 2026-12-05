@@ -67,7 +67,7 @@ chown -R n8n:n8n "$BASE"
 ok "Configuración en $BASE/.env"
 
 # 6. Flujos de la subdivisión (se importan inactivos)
-for f in 1-diagnostico.json 2-aprobar-y-verificar.json 3-seguimiento.json; do curl -fsSL "$RAW/n8n/flujos/$f" -o "$BASE/flujos/$f"; done
+for f in 1-diagnostico.json 2-aprobar-y-verificar.json 3-seguimiento.json 4-guia.json; do curl -fsSL "$RAW/n8n/flujos/$f" -o "$BASE/flujos/$f"; done
 chown -R n8n:n8n "$BASE/flujos"
 sudo -u n8n env $(grep -v '^#' "$BASE/.env" | xargs) PATH="$PATH" HOME="$BASE" n8n import:workflow --separate --input="$BASE/flujos" || echo "(Los flujos se pueden importar después desde el editor)"
 ok "Flujos importados"
