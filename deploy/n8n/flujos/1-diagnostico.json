@@ -89,7 +89,7 @@
     "folderId": {
      "__rl": true,
      "mode": "url",
-     "value": "https://drive.google.com/drive/folders/ID_CARPETA_SUBDIVISIONES"
+     "value": "https://drive.google.com/drive/folders/1oXl6pkJDBFvYNomUC0VKt4As1uhlswQe"
     },
     "options": {}
    },
@@ -146,12 +146,12 @@
     "documentId": {
      "__rl": true,
      "mode": "url",
-     "value": "https://docs.google.com/spreadsheets/d/ID_DE_LA_PLANILLA/edit"
+     "value": "https://docs.google.com/spreadsheets/d/1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk/edit"
     },
     "sheetName": {
      "__rl": true,
-     "mode": "name",
-     "value": "Leads"
+     "mode": "id",
+     "value": "0"
     },
     "columns": {
      "mappingMode": "defineBelow",
