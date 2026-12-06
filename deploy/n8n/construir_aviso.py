@@ -116,14 +116,14 @@ const d = JSON.parse((await this.helpers.getBinaryDataBuffer(0, 'data')).toStrin
 const campo = (lab, name, val, extra = '') => `<label style="display:block;margin:14px 0 4px;font-weight:bold">${lab}</label><input name="${name}" type="number" value="${esc(val)}" ${extra} style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:6px;font-size:15px">`;
 const cuerpo = `<h2 style="margin:0;color:#0F172A">Modificar presupuesto</h2>
 <p style="color:#64748b;margin:4px 0 6px">${esc(row.folio)} · ${esc(d.direccion)}, ${esc(d.comuna)} · ${esc(d.nombre)}</p>
-<p>Honorarios actuales: <b>${esc(row.uf_total)} UF</b></p>
 <form method="POST" action="https://n8n.arquitectochile.com/webhook/subdivision-modificar-guardar">
 <input type="hidden" name="folio" value="${esc(row.folio)}"><input type="hidden" name="t" value="${esc(row.token)}">
 ${campo('Número de lotes', 'n_lotes', d.n_lotes, 'min="2" step="1"')}
 ${campo('Superficie del terreno (m²)', 'superficie_m2', d.superficie_m2, 'step="0.01"')}
 ${campo('Superficie predial mínima según el CIP (m²)', 'superficie_predial_minima', d.superficie_predial_minima || '', 'step="0.01"')}
 ${campo('Avalúo fiscal del terreno ($)', 'avaluo_terreno', d.avaluo_terreno)}
-${campo('Honorarios fijos en UF (vacío = fórmula)', 'uf_total_manual', d.uf_total_manual || '', 'step="0.5"')}
+${campo('Honorarios (UF)', 'uf_total', row.uf_total, 'step="0.5" min="0"')}
+<p style="color:#64748b;font-size:13px;margin:4px 0 0">Cámbielo para fijar sus honorarios a mano. Si lo deja igual, se recalcula con la fórmula según los demás datos.</p>
 <label style="display:block;margin:16px 0"><input type="checkbox" name="afecto" value="1" ${d.afecto_utilidad_publica ? 'checked' : ''}> Predio afecto a utilidad pública (división afecta)</label>
 <label style="display:block;margin:14px 0 4px;font-weight:bold">Nota para usted (el cliente no la ve)</label>
 <textarea name="nota" rows="3" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:6px"></textarea>
@@ -151,7 +151,8 @@ Object.assign(d, {
   superficie_m2: num(b.superficie_m2) ?? d.superficie_m2,
   superficie_predial_minima: num(b.superficie_predial_minima) || 0,
   avaluo_terreno: num(b.avaluo_terreno) ?? d.avaluo_terreno,
-  uf_total_manual: num(b.uf_total_manual),
+  // Honorarios: si cambió el valor del formulario, queda fijo; si no, se mantiene lo anterior
+  uf_total_manual: (num(b.uf_total) != null && num(b.uf_total) !== Number(row.uf_total)) ? num(b.uf_total) : (d.uf_total_manual || null),
   afecto_utilidad_publica: b.afecto === '1',
 });
 return [{ json: { d, row, nota: b.nota || '', b64: Buffer.from(JSON.stringify(d)).toString('base64') } }];"""),

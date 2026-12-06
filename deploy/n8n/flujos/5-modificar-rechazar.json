@@ -2,7 +2,7 @@
  "name": "Subdivisión 5 · Modificar o rechazar",
  "nodes": [
   {
-   "id": "cd26eafa-388b-4fb0-b1d0-80bed9eb901b",
+   "id": "e3c079c4-e941-4cab-a957-99a1a5875b1e",
    "name": "Modificar (abrir)",
    "type": "n8n-nodes-base.webhook",
    "typeVersion": 2,
@@ -15,10 +15,10 @@
     "responseMode": "responseNode",
     "options": {}
    },
-   "webhookId": "1d20637d-269a-40d8-a780-2612a3d65bef"
+   "webhookId": "9b3b98ca-24e7-4f74-add5-4ebfda057a2d"
   },
   {
-   "id": "f98dde6e-393b-4011-a614-0367180f4842",
+   "id": "d1a06e94-554d-4a91-ac90-0bfaff72cdf3",
    "name": "Leer planilla (abrir)",
    "type": "n8n-nodes-base.googleSheets",
    "typeVersion": 4.5,
@@ -41,7 +41,7 @@
    }
   },
   {
-   "id": "9787819c-d0b3-41f1-ab8f-0d13788768cb",
+   "id": "e2aa60d4-0e0e-439d-8995-26d40e511f2e",
    "name": "Validar (abrir)",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -54,7 +54,7 @@
    }
   },
   {
-   "id": "16b137bd-8f4f-4186-904a-a35c434f6d93",
+   "id": "4f09fc73-6a75-421f-90ca-a56609de32e0",
    "name": "Leer datos (abrir)",
    "type": "n8n-nodes-base.readWriteFile",
    "typeVersion": 1,
@@ -71,7 +71,7 @@
    }
   },
   {
-   "id": "b6b2693c-4b8b-40c4-8485-44e18157b0a1",
+   "id": "5bb55854-26b8-41cc-a8f8-8027478bdeb7",
    "name": "Formulario HTML",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -80,11 +80,11 @@
     0
    ],
    "parameters": {
-    "jsCode": "const pagina = (titulo, cuerpo) => `<!doctype html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>${titulo}</title></head><body style=\"font-family:Arial,Helvetica,sans-serif;background:#f1f5f9;margin:0;padding:24px;color:#1f2937\"><div style=\"max-width:540px;margin:auto;background:#fff;padding:24px;border-radius:10px\">${cuerpo}</div></body></html>`;\nconst esc = x => x == null ? '' : String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\"/g, '&quot;');\nconst row = $('Validar (abrir)').first().json;\nconst d = JSON.parse((await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8'));\nconst campo = (lab, name, val, extra = '') => `<label style=\"display:block;margin:14px 0 4px;font-weight:bold\">${lab}</label><input name=\"${name}\" type=\"number\" value=\"${esc(val)}\" ${extra} style=\"width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:6px;font-size:15px\">`;\nconst cuerpo = `<h2 style=\"margin:0;color:#0F172A\">Modificar presupuesto</h2>\n<p style=\"color:#64748b;margin:4px 0 6px\">${esc(row.folio)} · ${esc(d.direccion)}, ${esc(d.comuna)} · ${esc(d.nombre)}</p>\n<p>Honorarios actuales: <b>${esc(row.uf_total)} UF</b></p>\n<form method=\"POST\" action=\"https://n8n.arquitectochile.com/webhook/subdivision-modificar-guardar\">\n<input type=\"hidden\" name=\"folio\" value=\"${esc(row.folio)}\"><input type=\"hidden\" name=\"t\" value=\"${esc(row.token)}\">\n${campo('Número de lotes', 'n_lotes', d.n_lotes, 'min=\"2\" step=\"1\"')}\n${campo('Superficie del terreno (m²)', 'superficie_m2', d.superficie_m2, 'step=\"0.01\"')}\n${campo('Superficie predial mínima según el CIP (m²)', 'superficie_predial_minima', d.superficie_predial_minima || '', 'step=\"0.01\"')}\n${campo('Avalúo fiscal del terreno ($)', 'avaluo_terreno', d.avaluo_terreno)}\n${campo('Honorarios fijos en UF (vacío = fórmula)', 'uf_total_manual', d.uf_total_manual || '', 'step=\"0.5\"')}\n<label style=\"display:block;margin:16px 0\"><input type=\"checkbox\" name=\"afecto\" value=\"1\" ${d.afecto_utilidad_publica ? 'checked' : ''}> Predio afecto a utilidad pública (división afecta)</label>\n<label style=\"display:block;margin:14px 0 4px;font-weight:bold\">Nota para usted (el cliente no la ve)</label>\n<textarea name=\"nota\" rows=\"3\" style=\"width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:6px\"></textarea>\n<button style=\"margin-top:18px;width:100%;background:#F97316;color:#fff;border:0;padding:13px;border-radius:6px;font-size:16px;font-weight:bold;cursor:pointer\">Recalcular y enviarme el nuevo borrador</button>\n<p style=\"color:#64748b;font-size:13px\">No se envía nada al cliente: le llegará un correo nuevo para aprobar.</p></form>`;\nreturn [{ json: { html: pagina('Modificar ' + row.folio, cuerpo) } }];"
+    "jsCode": "const pagina = (titulo, cuerpo) => `<!doctype html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>${titulo}</title></head><body style=\"font-family:Arial,Helvetica,sans-serif;background:#f1f5f9;margin:0;padding:24px;color:#1f2937\"><div style=\"max-width:540px;margin:auto;background:#fff;padding:24px;border-radius:10px\">${cuerpo}</div></body></html>`;\nconst esc = x => x == null ? '' : String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\"/g, '&quot;');\nconst row = $('Validar (abrir)').first().json;\nconst d = JSON.parse((await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8'));\nconst campo = (lab, name, val, extra = '') => `<label style=\"display:block;margin:14px 0 4px;font-weight:bold\">${lab}</label><input name=\"${name}\" type=\"number\" value=\"${esc(val)}\" ${extra} style=\"width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:6px;font-size:15px\">`;\nconst cuerpo = `<h2 style=\"margin:0;color:#0F172A\">Modificar presupuesto</h2>\n<p style=\"color:#64748b;margin:4px 0 6px\">${esc(row.folio)} · ${esc(d.direccion)}, ${esc(d.comuna)} · ${esc(d.nombre)}</p>\n<form method=\"POST\" action=\"https://n8n.arquitectochile.com/webhook/subdivision-modificar-guardar\">\n<input type=\"hidden\" name=\"folio\" value=\"${esc(row.folio)}\"><input type=\"hidden\" name=\"t\" value=\"${esc(row.token)}\">\n${campo('Número de lotes', 'n_lotes', d.n_lotes, 'min=\"2\" step=\"1\"')}\n${campo('Superficie del terreno (m²)', 'superficie_m2', d.superficie_m2, 'step=\"0.01\"')}\n${campo('Superficie predial mínima según el CIP (m²)', 'superficie_predial_minima', d.superficie_predial_minima || '', 'step=\"0.01\"')}\n${campo('Avalúo fiscal del terreno ($)', 'avaluo_terreno', d.avaluo_terreno)}\n${campo('Honorarios (UF)', 'uf_total', row.uf_total, 'step=\"0.5\" min=\"0\"')}\n<p style=\"color:#64748b;font-size:13px;margin:4px 0 0\">Cámbielo para fijar sus honorarios a mano. Si lo deja igual, se recalcula con la fórmula según los demás datos.</p>\n<label style=\"display:block;margin:16px 0\"><input type=\"checkbox\" name=\"afecto\" value=\"1\" ${d.afecto_utilidad_publica ? 'checked' : ''}> Predio afecto a utilidad pública (división afecta)</label>\n<label style=\"display:block;margin:14px 0 4px;font-weight:bold\">Nota para usted (el cliente no la ve)</label>\n<textarea name=\"nota\" rows=\"3\" style=\"width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:6px\"></textarea>\n<button style=\"margin-top:18px;width:100%;background:#F97316;color:#fff;border:0;padding:13px;border-radius:6px;font-size:16px;font-weight:bold;cursor:pointer\">Recalcular y enviarme el nuevo borrador</button>\n<p style=\"color:#64748b;font-size:13px\">No se envía nada al cliente: le llegará un correo nuevo para aprobar.</p></form>`;\nreturn [{ json: { html: pagina('Modificar ' + row.folio, cuerpo) } }];"
    }
   },
   {
-   "id": "9d5645d0-7fcf-4a5a-8d01-4bb3858dbd52",
+   "id": "7072146a-ba30-4288-837b-44868c516466",
    "name": "Mostrar formulario",
    "type": "n8n-nodes-base.respondToWebhook",
    "typeVersion": 1.1,
@@ -108,7 +108,7 @@
    }
   },
   {
-   "id": "f74ebafa-6e64-4812-b39d-f03d8fac46db",
+   "id": "1920f856-2b80-4c2f-a5f7-5274fc9dd3c9",
    "name": "Modificar (guardar)",
    "type": "n8n-nodes-base.webhook",
    "typeVersion": 2,
@@ -122,10 +122,10 @@
     "options": {},
     "httpMethod": "POST"
    },
-   "webhookId": "2e7b7722-204a-46a5-bf44-fef3cd8f57d6"
+   "webhookId": "101740ee-bfe2-4f53-b549-3223c78a80d3"
   },
   {
-   "id": "256f8c75-4c41-4227-8568-03c51e2d51b0",
+   "id": "7443769c-f68e-44ad-a819-8bc26e1459bf",
    "name": "Leer planilla (guardar)",
    "type": "n8n-nodes-base.googleSheets",
    "typeVersion": 4.5,
@@ -148,7 +148,7 @@
    }
   },
   {
-   "id": "bdd5840c-5e17-4327-9ac8-29bccbb65ffa",
+   "id": "a4bc1b65-3d5c-4f19-b215-77c6c2fe500f",
    "name": "Validar (guardar)",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -161,7 +161,7 @@
    }
   },
   {
-   "id": "8af6523c-769e-43b5-9537-a9d6307e33c0",
+   "id": "77340c28-f53c-4b60-88aa-886e719f7b33",
    "name": "Leer datos (guardar)",
    "type": "n8n-nodes-base.readWriteFile",
    "typeVersion": 1,
@@ -178,7 +178,7 @@
    }
   },
   {
-   "id": "f7df63ff-fa1b-442c-b093-8cee55870907",
+   "id": "c0f28e81-0db4-41e9-8d72-005bf3fbd42e",
    "name": "Nuevos datos",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -187,11 +187,11 @@
     260
    ],
    "parameters": {
-    "jsCode": "const { row, b } = $('Validar (guardar)').first().json;\nconst d = JSON.parse((await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8'));\nconst num = x => (x === '' || x == null) ? null : Number(x);\nObject.assign(d, {\n  folio: row.folio, fecha: new Date().toISOString().slice(0, 10),\n  n_lotes: num(b.n_lotes) || d.n_lotes,\n  superficie_m2: num(b.superficie_m2) ?? d.superficie_m2,\n  superficie_predial_minima: num(b.superficie_predial_minima) || 0,\n  avaluo_terreno: num(b.avaluo_terreno) ?? d.avaluo_terreno,\n  uf_total_manual: num(b.uf_total_manual),\n  afecto_utilidad_publica: b.afecto === '1',\n});\nreturn [{ json: { d, row, nota: b.nota || '', b64: Buffer.from(JSON.stringify(d)).toString('base64') } }];"
+    "jsCode": "const { row, b } = $('Validar (guardar)').first().json;\nconst d = JSON.parse((await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8'));\nconst num = x => (x === '' || x == null) ? null : Number(x);\nObject.assign(d, {\n  folio: row.folio, fecha: new Date().toISOString().slice(0, 10),\n  n_lotes: num(b.n_lotes) || d.n_lotes,\n  superficie_m2: num(b.superficie_m2) ?? d.superficie_m2,\n  superficie_predial_minima: num(b.superficie_predial_minima) || 0,\n  avaluo_terreno: num(b.avaluo_terreno) ?? d.avaluo_terreno,\n  // Honorarios: si cambió el valor del formulario, queda fijo; si no, se mantiene lo anterior\n  uf_total_manual: (num(b.uf_total) != null && num(b.uf_total) !== Number(row.uf_total)) ? num(b.uf_total) : (d.uf_total_manual || null),\n  afecto_utilidad_publica: b.afecto === '1',\n});\nreturn [{ json: { d, row, nota: b.nota || '', b64: Buffer.from(JSON.stringify(d)).toString('base64') } }];"
    }
   },
   {
-   "id": "1089eb78-26db-421a-8f50-97ce6d1dff59",
+   "id": "9da5ae34-7165-4f21-8143-fcf682aab65c",
    "name": "Cotizador (recalcular)",
    "type": "n8n-nodes-base.executeCommand",
    "typeVersion": 1,
@@ -204,7 +204,7 @@
    }
   },
   {
-   "id": "165ee51e-cf40-47e7-8b3a-fd1bf7386f8b",
+   "id": "b6cafa92-604e-472e-abba-c97428b89b7c",
    "name": "Resultado",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -217,7 +217,7 @@
    }
   },
   {
-   "id": "bf488139-31d9-4937-bd3f-9bd8b2bb45d5",
+   "id": "6a6fcc9e-f619-4130-b7c3-69e872c67906",
    "name": "Leer PDF (nuevo)",
    "type": "n8n-nodes-base.readWriteFile",
    "typeVersion": 1,
@@ -234,7 +234,7 @@
    }
   },
   {
-   "id": "2c303b1e-0006-4f55-be41-3931b314ca18",
+   "id": "bbe15b78-7dec-49f9-aff0-fa35b197cc57",
    "name": "Subir presupuesto (nuevo)",
    "type": "n8n-nodes-base.googleDrive",
    "typeVersion": 3,
@@ -259,7 +259,7 @@
    }
   },
   {
-   "id": "9cb9065e-19d8-46c4-bd43-384acb7fa7a8",
+   "id": "15e6face-7607-464c-a396-d0fbb94058b3",
    "name": "Actualizar planilla",
    "type": "n8n-nodes-base.googleSheets",
    "typeVersion": 4.5,
@@ -473,7 +473,7 @@
    }
   },
   {
-   "id": "cfa33e2d-7824-4dec-8319-5932ed46454c",
+   "id": "5f74ac76-383f-49c0-bb1e-6aa88dce7da7",
    "name": "Armar aviso (nuevo)",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -486,7 +486,7 @@
    }
   },
   {
-   "id": "2178cb50-578d-482a-b80b-7c1ca171d385",
+   "id": "ee37892f-7d1f-4156-8ca5-fe8e70eff704",
    "name": "Aviso (nuevo)",
    "type": "n8n-nodes-base.gmail",
    "typeVersion": 2.1,
@@ -511,7 +511,7 @@
    }
   },
   {
-   "id": "758475b9-6d7f-4988-8a46-4446766da3ea",
+   "id": "6e8d351b-1d28-4d58-bf69-192bb14163e0",
    "name": "Confirmar cambio",
    "type": "n8n-nodes-base.respondToWebhook",
    "typeVersion": 1.1,
@@ -535,7 +535,7 @@
    }
   },
   {
-   "id": "9102b243-b95d-4f14-93ef-4cd2d8ea2fb4",
+   "id": "bafd9061-3a73-4189-b07c-243b60cd3999",
    "name": "Etiquetas Gmail (nuevo)",
    "type": "n8n-nodes-base.gmail",
    "typeVersion": 2.1,
@@ -550,7 +550,7 @@
    }
   },
   {
-   "id": "c328c926-38c3-4b7e-ad9b-9539e5cb2507",
+   "id": "a4194a41-ca9c-47c7-93cf-1955c5aeedba",
    "name": "Buscar etiqueta (nuevo)",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -563,7 +563,7 @@
    }
   },
   {
-   "id": "e93cd64a-c9e7-42af-b365-216b5419d851",
+   "id": "3bdf26d7-25f3-4044-9ea2-e5ff4aaa4643",
    "name": "Poner etiqueta (nuevo)",
    "type": "n8n-nodes-base.gmail",
    "typeVersion": 2.1,
@@ -579,7 +579,7 @@
    }
   },
   {
-   "id": "f44af948-b2af-4ad6-8b45-653278ffb121",
+   "id": "bb3550a8-3600-4cfa-b658-0fdb0a894952",
    "name": "Rechazar (abrir)",
    "type": "n8n-nodes-base.webhook",
    "typeVersion": 2,
@@ -592,10 +592,10 @@
     "responseMode": "responseNode",
     "options": {}
    },
-   "webhookId": "11a0346d-403d-4206-891d-bc57b6f7af7f"
+   "webhookId": "8dab3006-cc4c-4b6a-ad8d-80b269c83e98"
   },
   {
-   "id": "1bbad4fe-4896-4f59-b931-2db53defdb02",
+   "id": "92d0a385-859b-499a-b85f-6e1a20904331",
    "name": "Página rechazo",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -608,7 +608,7 @@
    }
   },
   {
-   "id": "154f7c92-0b58-4e02-9b28-81ae6661c601",
+   "id": "ed720065-3807-4fba-8324-45e9422ae056",
    "name": "Mostrar confirmación",
    "type": "n8n-nodes-base.respondToWebhook",
    "typeVersion": 1.1,
@@ -632,7 +632,7 @@
    }
   },
   {
-   "id": "1aca128f-233d-489f-9c08-efe7f5b05f3d",
+   "id": "4f2bb2b8-15cb-4818-89f0-1504afad11b0",
    "name": "Rechazar (confirmar)",
    "type": "n8n-nodes-base.webhook",
    "typeVersion": 2,
@@ -646,10 +646,10 @@
     "options": {},
     "httpMethod": "POST"
    },
-   "webhookId": "ce4d6549-e0a6-4871-b470-e1a457126903"
+   "webhookId": "61421d80-4f35-4932-9962-0d136941d65d"
   },
   {
-   "id": "55889864-881b-49fb-87fc-c247769d0c71",
+   "id": "01a49f08-a0b3-4a0a-8d7f-3d38037419e1",
    "name": "Leer planilla (rechazo)",
    "type": "n8n-nodes-base.googleSheets",
    "typeVersion": 4.5,
@@ -672,7 +672,7 @@
    }
   },
   {
-   "id": "c4525228-1d1b-42a6-b974-924bf6896955",
+   "id": "33c5a907-a75e-4299-865a-9b6b9c3b3716",
    "name": "Validar (rechazo)",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -685,7 +685,7 @@
    }
   },
   {
-   "id": "6f5a39ee-400a-40e3-9791-6f74ba56f36d",
+   "id": "ad687ff3-1621-4b1c-910b-048d61e09abf",
    "name": "Marcar rechazado",
    "type": "n8n-nodes-base.googleSheets",
    "typeVersion": 4.5,
@@ -894,7 +894,7 @@
    }
   },
   {
-   "id": "09ed8661-6891-460a-9614-dd03cac3d01e",
+   "id": "631c32cb-e942-4905-9457-5040f7424033",
    "name": "Rechazo listo",
    "type": "n8n-nodes-base.respondToWebhook",
    "typeVersion": 1.1,
