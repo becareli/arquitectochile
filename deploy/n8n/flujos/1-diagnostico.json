@@ -172,7 +172,9 @@
       "paso": 0,
       "thread_id": "",
       "fecha_envio": "",
-      "direccion": "={{ $('Preparar datos').first().json.datos.direccion }}"
+      "direccion": "={{ $('Preparar datos').first().json.datos.direccion }}",
+      "tmp": "={{ $('Preparar datos').first().json.folioTmp }}",
+      "carpeta_id": "={{ $('Carpeta en Drive').first().json.id }}"
      },
      "schema": [
       {
@@ -327,6 +329,24 @@
        "display": true,
        "type": "string",
        "canBeUsedToMatch": true
+      },
+      {
+       "id": "tmp",
+       "displayName": "tmp",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "carpeta_id",
+       "displayName": "carpeta_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
       }
      ]
     },
@@ -346,10 +366,17 @@
   {
    "parameters": {
     "sendTo": "contacto@arquitectochile.com",
-    "subject": "=[Diagnóstico {{ $('Leer resultado').first().json.estado_auto }}] {{ $('Leer resultado').first().json.nombre }} · {{ $('Preparar datos').first().json.datos.direccion }}, {{ $('Leer resultado').first().json.comuna }}",
-    "message": "={{ \"<p><b>\" + $('Leer resultado').first().json.nombre + \"</b> · \" + $('Leer resultado').first().json.comuna + \" · \" + $('Leer resultado').first().json.n_lotes + \" lotes · \" + $('Leer resultado').first().json.superficie_m2 + \" m²</p>\" + \"<p>Total: <b>\" + $('Leer resultado').first().json.uf_total + \" UF</b> · Derechos 2%: $\" + $('Leer resultado').first().json.derechos.toLocaleString(\"es-CL\") + \"</p>\" + \"<p>\" + $('Leer resultado').first().json.alertas_txt + \"</p>\" + \"<p>Antes de aprobar: revise en el CIP la superficie predial mínima, la afectación y el avalúo del certificado detallado.</p>\" + \"<p><a href='\" + $('Leer resultado').first().json.aprobar + \"'>✅ Aprobar y enviar al cliente</a></p>\" + \"<p>Para editar: corrija los datos en la planilla y vuelva a generar, o responda este correo.</p>\" }}",
+    "subject": "={{ $json.asunto }}",
+    "message": "={{ $json.html }}",
     "options": {
-     "appendAttribution": false
+     "appendAttribution": false,
+     "attachmentsUi": {
+      "attachmentsBinary": [
+       {
+        "property": "={{ Object.keys($binary || {}).join(',') }}"
+       }
+      ]
+     }
     }
    },
    "id": "0bad6018-25f2-4af9-8cfb-ae21ab208fb0",
@@ -357,7 +384,7 @@
    "type": "n8n-nodes-base.gmail",
    "typeVersion": 2.1,
    "position": [
-    1760,
+    1980,
     200
    ]
   },
@@ -397,6 +424,63 @@
    ],
    "parameters": {
     "jsCode": "// Recupera el PDF leído antes de crear la carpeta\nreturn [{ json: $json, binary: $('Leer PDF').first().binary }];"
+   }
+  },
+  {
+   "id": "c88cf298-f6eb-4fdb-a48a-6f7c924582c7",
+   "name": "Armar aviso",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1760,
+    200
+   ],
+   "parameters": {
+    "jsCode": "function aviso(d) {\n  const base = 'https://n8n.arquitectochile.com/webhook/';\n  const q = `folio=${encodeURIComponent(d.folio)}&t=${d.token}`;\n  const lugar = [d.direccion, d.comuna].filter(Boolean).join(', ');\n  const al = d.alertas || [];\n  const btn = (h, t, bg) => `<a href=\"${h}\" style=\"display:inline-block;background:${bg};color:#ffffff;text-decoration:none;font-weight:bold;padding:11px 18px;border-radius:6px;margin:0 8px 8px 0\">${t}</a>`;\n  const fila = (k, v) => `<tr><td style=\"padding:4px 14px 4px 0;color:#64748b\">${k}</td><td style=\"padding:4px 0\"><b>${v}</b></td></tr>`;\n  const caja = al.length\n    ? `<div style=\"background:#FEF2F2;border-left:4px solid #DC2626;padding:10px 14px;margin:0 0 14px\"><b style=\"color:#B91C1C\">⚠ Revisar con cuidado antes de aprobar</b><br>${al.map(a => '• ' + a).join('<br>')}</div>`\n    : `<div style=\"background:#F0FDF4;border-left:4px solid #16A34A;padding:10px 14px;margin:0 0 14px\"><b style=\"color:#15803D\">Sin alertas automáticas.</b> Igual revise el CIP y el plano adjuntos.</div>`;\n  const html = `<div style=\"font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#1f2937;max-width:640px\">\n<h2 style=\"margin:0 0 2px;color:#0F172A\">${lugar}</h2>\n<div style=\"color:#64748b;margin:0 0 14px\">Folio ${d.folio} · ${d.rev ? 'Presupuesto modificado' : 'Solicitud nueva'}</div>\n${caja}\n<table style=\"border-collapse:collapse;margin:0 0 14px\">${fila('Propietario', d.nombre)}${fila('Correo', d.correo)}${fila('Teléfono', d.telefono || '—')}${fila('Lotes', d.n_lotes)}${fila('Superficie', d.superficie_m2 + ' m²')}${fila('Honorarios', d.uf_total + ' UF')}${fila('Derechos municipales (2%)', '$' + Number(d.derechos).toLocaleString('es-CL'))}</table>\n${d.nota ? `<p><b>Su nota:</b> ${d.nota}</p>` : ''}\n<p>📎 Adjunto el presupuesto tal como lo recibirá el cliente${d.rev ? '' : ' y los documentos que subió (CIP, plano, avalúo)'}.${d.carpeta_id ? ` <a href=\"https://drive.google.com/drive/folders/${d.carpeta_id}\">Abrir la carpeta en Drive</a>` : ''}</p>\n<p style=\"color:#64748b\">Antes de aprobar, revise en el CIP: superficie predial mínima, afectación a utilidad pública y el avalúo del certificado detallado.</p>\n<div style=\"margin-top:16px\">${btn(base + 'subdivision-aprobar?' + q, '✅ Aprobar y enviar', '#16A34A')}${btn(base + 'subdivision-modificar?' + q, '✏️ Modificar', '#F97316')}${btn(base + 'subdivision-rechazar?' + q, '✖ Rechazar', '#64748B')}</div>\n</div>`;\n  const asunto = `[Por aprobar${al.length ? ' · ⚠ REVISAR' : ''}] ${lugar} · ${d.nombre}`;\n  return { html, asunto };\n}\n\nconst r = $('Leer resultado').first().json;\nconst { html, asunto } = aviso({ ...r, carpeta_id: $('Carpeta en Drive').first().json.id });\n// Adjuntos: el presupuesto + los documentos del cliente (tope ~18 MB por el límite de Gmail)\nconst bin = { presupuesto: $('Leer PDF').first().binary.presupuesto };\nconst mb = s => { const m = String(s || '').match(/([\\d.,]+)\\s*(kB|MB|B)/i); if (!m) return 0; const v = parseFloat(m[1].replace(',', '.')); return /mb/i.test(m[2]) ? v : /kb/i.test(m[2]) ? v / 1024 : v / 1048576; };\nlet total = 0;\nfor (const [k, v] of Object.entries($('Formulario (webhook)').first().binary || {})) { total += mb(v.fileSize); if (total < 18) bin[k] = v; }\nreturn [{ json: { html, asunto }, binary: bin }];"
+   }
+  },
+  {
+   "id": "ef4d882a-9faf-4473-9900-2b45ee55e343",
+   "name": "Etiquetas Gmail",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    2200,
+    320
+   ],
+   "parameters": {
+    "resource": "label",
+    "operation": "getAll",
+    "returnAll": true
+   }
+  },
+  {
+   "id": "239609fc-7f0d-4947-93fe-e6225b347238",
+   "name": "Buscar etiqueta",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2420,
+    320
+   ],
+   "parameters": {
+    "jsCode": "const l = $input.all().map(i => i.json).find(l => l.name === 'Presupuestos Subdivisión');\nif (!l) return [];\nreturn [{ json: { labelId: l.id, messageId: $('Aviso a Patricio').first().json.id } }];"
+   }
+  },
+  {
+   "id": "3f586972-4476-4d8c-ae38-6b1e09969488",
+   "name": "Poner etiqueta",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    2640,
+    320
+   ],
+   "parameters": {
+    "resource": "message",
+    "operation": "addLabels",
+    "messageId": "={{ $json.messageId }}",
+    "labelIds": "={{ [$json.labelId] }}"
    }
   }
  ],
@@ -487,7 +571,7 @@
    "main": [
     [
      {
-      "node": "Aviso a Patricio",
+      "node": "Armar aviso",
       "type": "main",
       "index": 0
      }
@@ -510,6 +594,50 @@
     [
      {
       "node": "Subir presupuesto",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Armar aviso": {
+   "main": [
+    [
+     {
+      "node": "Aviso a Patricio",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Aviso a Patricio": {
+   "main": [
+    [
+     {
+      "node": "Etiquetas Gmail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Etiquetas Gmail": {
+   "main": [
+    [
+     {
+      "node": "Buscar etiqueta",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Buscar etiqueta": {
+   "main": [
+    [
+     {
+      "node": "Poner etiqueta",
       "type": "main",
       "index": 0
      }

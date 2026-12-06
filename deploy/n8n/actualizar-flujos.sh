@@ -8,9 +8,10 @@ export PATH="$BASE/node/bin:$PATH"
 run() { sudo -u n8n env $(grep -v '^#' "$BASE/.env" | xargs) PATH="$PATH" HOME="$BASE" "$@"; }
 mkdir -p "$TMP/repo"
 curl -fsSL "$RAW/n8n/sincronizar_flujos.py" -o "$TMP/sync.py"
-for f in 1-diagnostico.json 2-aprobar-y-verificar.json 3-seguimiento.json 4-guia.json; do
+for f in 1-diagnostico.json 2-aprobar-y-verificar.json 3-seguimiento.json 4-guia.json 5-modificar-rechazar.json; do
   curl -fsSL "$RAW/n8n/flujos/$f" -o "$TMP/repo/$f"
 done
+curl -fsSL "$RAW/cotizador/cotizador.py" -o /opt/cotizador/cotizador.py  # cotizador al día
 chown -R n8n:n8n "$TMP"
 run n8n export:workflow --all --separate --output="$TMP/out/" >/dev/null
 python3 "$TMP/sync.py" "$TMP/repo" "$TMP"/out/*.json

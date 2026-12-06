@@ -95,6 +95,8 @@ def calcular(d, uf):
     constr = R["uf_construcciones"] if d.get("construcciones_con_pe_rf") else 0
     afecta = R["uf_afecta"] if d.get("afecto_utilidad_publica") else 0
     total = round(base + extra + constr + afecta, 2)
+    if d.get("uf_total_manual"):  # Patricio fija los honorarios a mano al modificar
+        total = round(float(d["uf_total_manual"]), 2)
 
     # Alertas que detienen el envío automático
     if d.get("comuna", "").strip().lower() not in COMUNAS_RM:

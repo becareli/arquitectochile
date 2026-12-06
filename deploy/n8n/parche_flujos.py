@@ -9,7 +9,7 @@ import json, sys, uuid
 
 COLS = {
     "1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk": ["folio", "fecha", "nombre", "correo", "telefono", "comuna", "n_lotes",
-        "uf_total", "derechos", "huella", "token", "pdf_id", "estado", "paso", "thread_id", "fecha_envio", "direccion"],
+        "uf_total", "derechos", "huella", "token", "pdf_id", "estado", "paso", "thread_id", "fecha_envio", "direccion", "tmp", "carpeta_id"],
     "114nDVTNqgsXvPAKHkfXvymdWITB63_mdZ0ECa7zVQvw": ["nombre", "correo", "comuna", "fecha", "paso", "estado"],
 }
 
