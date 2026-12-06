@@ -19,7 +19,6 @@ const prerenderRoutes = [
   "/regularizacion-viviendas-la-florida",
   "/disenemos-tus-nuevos-espacios",
   "/fusion-terrenos-urbanos",
-  "/subdivision-terrenos-urbanos",
   "/inspeccion-tecnica-viviendas",
   "/tasacion-viviendas-urbanas",
   "/reacondicionamiento-termico-viviendas",
@@ -166,6 +165,10 @@ async function main() {
       `  <url>\n    <loc>${siteUrl}${route === "/" ? "" : route}</loc>\n    <lastmod>${buildDate}</lastmod>\n  </url>`,
     );
     console.log(`Prerendered ${route} -> ${path.relative(root, outputPath)}`);
+  }
+  // Páginas de venta estáticas (client/public/*.html) que también van al sitemap
+  for (const route of ["/subdivision", "/guia-subdivision"]) {
+    sitemapEntries.push(`  <url>\n    <loc>${siteUrl}${route}</loc>\n    <lastmod>${buildDate}</lastmod>\n  </url>`);
   }
 
   const notFound = render("/__prerender_not_found__");

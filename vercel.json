@@ -2,6 +2,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/subdivision-terrenos-urbanos",
+      "destination": "/subdivision",
+      "permanent": true
+    },
+    {
       "source": "/fusion-de-terrenos",
       "destination": "/fusion-terrenos-urbanos",
       "permanent": true
@@ -28,7 +33,7 @@
     },
     {
       "source": "/parcelas-de-agrado",
-      "destination": "/subdivision-terrenos-urbanos",
+      "destination": "/subdivision",
       "permanent": true
     },
     {

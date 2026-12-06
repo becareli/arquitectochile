@@ -27,7 +27,6 @@ import DisenemosNuevosEspacios from "@/pages/disenemos-tus-nuevos-espacios";
 import FusionTerrenosUrbanos from "@/pages/fusion-terrenos-urbanos";
 import InspeccionTecnicaViviendas from "@/pages/inspeccion-tecnica-viviendas";
 import TasacionViviendasUrbanas from "@/pages/tasacion-viviendas-urbanas";
-import SubdivisionTerrenosUrbanos from "@/pages/subdivision-terrenos-urbanos";
 import ReacondicionamientoTermicoViviendas from "@/pages/reacondicionamiento-termico-viviendas";
 import RegularizacionViviendasLaFlorida from "@/pages/regularizacion-viviendas-la-florida";
 import SistemaEIFS from "@/pages/sistema-eifs";
@@ -127,7 +126,9 @@ function Router() {
       <Route path="/fusion-terrenos-urbanos" component={FusionTerrenosUrbanos} />
       <Route path="/inspeccion-tecnica-viviendas" component={InspeccionTecnicaViviendas} />
       <Route path="/tasacion-viviendas-urbanas" component={TasacionViviendasUrbanas} />
-      <Route path="/subdivision-terrenos-urbanos" component={SubdivisionTerrenosUrbanos} />
+      {/* Subdivisión: página de venta estática (public/diagnostico-subdivision.html) */}
+      <Route path="/subdivision">{() => { if (typeof window !== "undefined") window.location.replace("/subdivision"); return null; }}</Route>
+      <Route path="/subdivision-terrenos-urbanos">{() => { if (typeof window !== "undefined") window.location.replace("/subdivision"); return null; }}</Route>
       <Route path="/reacondicionamiento-termico-viviendas" component={ReacondicionamientoTermicoViviendas} />
       <Route path="/regularizacion-viviendas-la-florida" component={RegularizacionViviendasLaFlorida} />
       <Route path="/sistema-eifs" component={SistemaEIFS} />

@@ -56,7 +56,7 @@ const specialties = [
     title: "Subdivisión de Terrenos",
     description: "División de sitios urbanos con planos y tramitación municipal",
     icon: MapPin,
-    route: "/subdivision-terrenos-urbanos",
+    route: "/subdivision",
     accent: "#f97316",
   },
   {

@@ -121,7 +121,7 @@ export default function Navigation() {
     { label: "Regularización de Inmuebles", href: "/regularizacion-inmuebles" },
     { label: "Permiso de Edificación y Recepción Final", href: "/permiso-edificacion-recepcion-final" },
     { label: "Revisor Independiente de Arquitectura", href: "/revisor-independiente-de-arquitectura" },
-    { label: "Subdivisión de Terrenos Urbanos", href: "/subdivision-terrenos-urbanos" },
+    { label: "Subdivisión de Terrenos Urbanos", href: "/subdivision" },
     { label: "Fusión de Terrenos Urbanos", href: "/fusion-terrenos-urbanos" },
     { label: "Inspección Técnica de Viviendas", href: "/inspeccion-tecnica-viviendas" },
     { label: "Tasación de Viviendas Urbanas", href: "/tasacion-viviendas-urbanas" },
