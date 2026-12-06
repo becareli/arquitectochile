@@ -80,7 +80,7 @@
   {
    "parameters": {
     "resource": "folder",
-    "name": "={{ $json.folio }} · {{ $json.nombre }} · {{ $json.comuna }}",
+    "name": "={{ $('Leer resultado').first().json.folio }} · {{ $('Leer resultado').first().json.direccion }}, {{ $('Leer resultado').first().json.comuna }} · {{ $('Leer resultado').first().json.nombre }}",
     "driveId": {
      "__rl": true,
      "mode": "list",
