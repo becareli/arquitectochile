@@ -320,7 +320,9 @@
       }
      ]
     },
-    "options": {}
+    "options": {
+     "cellFormat": "RAW"
+    }
    },
    "id": "80ee7f07-2101-46ff-b211-6e7863ad8738",
    "name": "Registrar en planilla",

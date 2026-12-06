@@ -334,7 +334,9 @@
       }
      ]
     },
-    "options": {}
+    "options": {
+     "cellFormat": "RAW"
+    }
    },
    "id": "0d2138cf-0cdc-474e-9cb9-bd88d674b478",
    "name": "Actualizar paso",
@@ -514,7 +516,9 @@
       }
      ]
     },
-    "options": {}
+    "options": {
+     "cellFormat": "RAW"
+    }
    },
    "id": "3ce03140-b991-46fe-8cfa-5bff2bb71a42",
    "name": "Marcar respondió",
@@ -721,7 +725,9 @@
       }
      ]
     },
-    "options": {}
+    "options": {
+     "cellFormat": "RAW"
+    }
    },
    "id": "c23185b0-341d-4dab-bb78-5bb74779e8fd",
    "name": "Marcar boletín",

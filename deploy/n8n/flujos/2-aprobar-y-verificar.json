@@ -271,7 +271,9 @@
       }
      ]
     },
-    "options": {}
+    "options": {
+     "cellFormat": "RAW"
+    }
    },
    "id": "6ffdcdb2-6263-4732-845b-130dcf96703e",
    "name": "Marcar enviado",

@@ -28,6 +28,7 @@ for f in sys.argv[1:]:
                     n["parameters"]["sheetName"] = {"__rl": True, "mode": "id", "value": g}
                     c = n["parameters"].get("columns")
                     if c is not None:  # n8n exige el esquema de columnas
+                        n["parameters"].setdefault("options", {})["cellFormat"] = "RAW"  # "+56 9…" no es fórmula
                         c["schema"] = [{"id": h, "displayName": h, "required": False, "defaultMatch": False,
                                         "display": True, "type": "string", "canBeUsedToMatch": True}
                                        for h in COLS[k]]

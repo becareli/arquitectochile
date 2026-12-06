@@ -107,7 +107,9 @@
       }
      ]
     },
-    "options": {}
+    "options": {
+     "cellFormat": "RAW"
+    }
    },
    "id": "9850fbde-5113-46b5-8d2c-2c83d5ed4a0e",
    "name": "Guardar contacto",
@@ -290,7 +292,9 @@
       }
      ]
     },
-    "options": {}
+    "options": {
+     "cellFormat": "RAW"
+    }
    },
    "id": "6f543332-0851-4279-97e6-09ee8ab47e06",
    "name": "Actualizar paso",
