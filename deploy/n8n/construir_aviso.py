@@ -20,9 +20,9 @@ AVISO_FN = r"""function aviso(d) {
 <h2 style="margin:0 0 2px;color:#0F172A">${lugar}</h2>
 <div style="color:#64748b;margin:0 0 14px">Folio ${d.folio} · ${d.rev ? 'Presupuesto modificado' : 'Solicitud nueva'}</div>
 ${caja}
-<table style="border-collapse:collapse;margin:0 0 14px">${fila('Propietario', d.nombre)}${fila('Correo', d.correo)}${fila('Teléfono', d.telefono || '—')}${fila('Lotes', d.n_lotes)}${fila('Superficie', d.superficie_m2 + ' m²')}${fila('Honorarios', d.uf_total + ' UF')}${fila('Derechos municipales (2%)', '$' + Number(d.derechos).toLocaleString('es-CL'))}</table>
+<table style="border-collapse:collapse;margin:0 0 14px">${fila('Propietario', d.nombre)}${fila('Correo', d.correo)}${fila('Teléfono', d.telefono || '—')}${fila('Lotes', d.n_lotes)}${fila('Superficie', d.superficie_m2 + ' m²')}${fila('Honorarios', d.uf_total + ' UF')}${fila('Derechos municipales (2%)', d.sin_avaluo || !Number(d.derechos) ? 'Por confirmar (falta el avalúo)' : '$' + Number(d.derechos).toLocaleString('es-CL'))}</table>
 ${d.nota ? `<p><b>Su nota:</b> ${d.nota}</p>` : ''}
-<p>📎 Adjunto el presupuesto tal como lo recibirá el cliente${d.rev ? '' : ' y los documentos que subió (CIP, plano, avalúo)'}.${d.carpeta_id ? ` <a href="https://drive.google.com/drive/folders/${d.carpeta_id}">Abrir la carpeta en Drive</a>` : ''}</p>
+<p>📎 Adjunto el presupuesto tal como lo recibirá el cliente${d.rev ? '' : ' y los documentos que subió'}.${d.carpeta_id ? ` <a href="https://drive.google.com/drive/folders/${d.carpeta_id}">Abrir la carpeta en Drive</a>` : ''}</p>
 <p style="color:#64748b">Antes de aprobar, revise en el CIP: superficie predial mínima, afectación a utilidad pública y el avalúo del certificado detallado.</p>
 <div style="margin-top:16px">${btn(base + 'subdivision-aprobar?' + q, '✅ Aprobar y enviar', '#16A34A')}${btn(base + 'subdivision-modificar?' + q, '✏️ Modificar', '#F97316')}${btn(base + 'subdivision-rechazar?' + q, '✖ Rechazar', '#64748B')}</div>
 </div>`;
@@ -91,7 +91,7 @@ const { html, asunto } = aviso({ ...r, carpeta_id: $('Carpeta en Drive').first()
 const bin = { presupuesto: $('Leer PDF').first().binary.presupuesto };
 const mb = s => { const m = String(s || '').match(/([\d.,]+)\s*(kB|MB|B)/i); if (!m) return 0; const v = parseFloat(m[1].replace(',', '.')); return /mb/i.test(m[2]) ? v : /kb/i.test(m[2]) ? v / 1024 : v / 1048576; };
 let total = 0;
-for (const [k, v] of Object.entries($('Formulario (webhook)').first().binary || {})) { total += mb(v.fileSize); if (total < 18) bin[k] = v; }
+for (const [k, v] of Object.entries($('Revisar archivos').first().binary || {})) { total += mb(v.fileSize); if (total < 18) bin[k] = v; }
 return [{ json: { html, asunto }, binary: bin }];"""))
 w["nodes"] += etiquetado("", [x + 440, y + 120], "Aviso a Patricio")
 c = w["connections"]
@@ -224,3 +224,76 @@ c["Validar y armar correo"] = {"main": [[{"node": "¿Ya enviado?", "type": "main
 c["¿Ya enviado?"] = {"main": [[{"node": "Respuesta (ya enviado)", "type": "main", "index": 0}], [{"node": "Descargar PDF", "type": "main", "index": 0}]]}
 json.dump(w, open(f2, "w"), ensure_ascii=False, indent=1)
 print("[OK] flujo 2: protección contra doble envío")
+
+
+# ---------------------------------------------------------------- Seguridad: Turnstile, trampa antibots y control de archivos
+def verificar(name, pos, token_expr):
+    return nd(name, "httpRequest", 4.2, pos, {"method": "POST", "url": "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+        "authentication": "genericCredentialType", "genericAuthType": "httpCustomAuth",
+        "sendBody": True, "specifyBody": "keypair", "bodyParameters": {"parameters": [{"name": "response", "value": token_expr}]},
+        "options": {"timeout": 10000}})
+
+REVISAR = r"""// Revisa cada archivo: tipo real (no solo el nombre) y tamaño. Descarta lo demás.
+const b = $json.body || {};
+if (String(b.sitio_web || '').trim()) return [];           // trampa antibots: una persona no ve ese campo
+const MAX = 15 * 1024 * 1024;
+const esValido = (buf) => {
+  const h = buf.subarray(0, 16);
+  const head = buf.subarray(0, 1024).toString('latin1');
+  if (head.includes('%PDF')) return 'pdf';
+  if (h[0] === 0xFF && h[1] === 0xD8 && h[2] === 0xFF) return 'jpg';
+  if (h[0] === 0x89 && h[1] === 0x50 && h[2] === 0x4E && h[3] === 0x47) return 'png';
+  const ftyp = h.subarray(4, 12).toString('latin1');
+  if (/^ftyp(heic|heix|hevc|mif1|msf1)/.test(ftyp)) return 'heic';
+  if (h.subarray(0, 4).toString('latin1') === 'RIFF' && h.subarray(8, 12).toString('latin1') === 'WEBP') return 'webp';
+  return null;
+};
+const ok = {}, rechazados = [];
+for (const [k, v] of Object.entries($binary || {})) {
+  const buf = await this.helpers.getBinaryDataBuffer(0, k);
+  if (buf.length > MAX || !esValido(buf)) { rechazados.push(v.fileName || k); continue; }
+  ok[k] = v;
+}
+const claves = Object.keys(ok);
+const conNombre = Object.keys($binary || {}).some(k => /^(cip|plano|avaluo|pe_rf)/i.test(k));
+const hayCip = conNombre ? claves.some(k => /^cip/i.test(k)) : claves.length > 0;
+if (!hayCip) return [];                                     // sin un CIP válido no hay diagnóstico
+return [{ json: { body: b, rechazados }, binary: ok }];"""
+
+HUMANO = """// Turnstile confirmó que es una persona; recupera los datos y archivos revisados
+if (!$json.success) return [];
+const r = $('Revisar archivos').first();
+return [{ json: r.json, binary: r.binary }];"""
+
+f1 = "flujos/1-diagnostico.json"
+w = json.load(open(f1))
+w["nodes"] = [n for n in w["nodes"] if n["name"] not in ("Revisar archivos", "Verificar Turnstile", "¿Es una persona?")]
+hook = next(n for n in w["nodes"] if n["name"] == "Formulario (webhook)")
+x, y = hook["position"]
+w["nodes"] += [code("Revisar archivos", [x + 60, y + 200], REVISAR),
+               verificar("Verificar Turnstile", [x + 280, y + 200], "={{ $json.body['cf-turnstile-response'] || '' }}"),
+               code("¿Es una persona?", [x + 500, y + 200], HUMANO)]
+sep = next(n for n in w["nodes"] if n["name"] == "Separar archivos del cliente")
+sep["parameters"]["jsCode"] = sep["parameters"]["jsCode"].replace("$('Formulario (webhook)').first().binary", "$('Revisar archivos').first().binary")
+c = w["connections"]
+c["Formulario (webhook)"] = {"main": [[{"node": "Revisar archivos", "type": "main", "index": 0}]]}
+c["Revisar archivos"] = {"main": [[{"node": "Verificar Turnstile", "type": "main", "index": 0}]]}
+c["Verificar Turnstile"] = {"main": [[{"node": "¿Es una persona?", "type": "main", "index": 0}]]}
+c["¿Es una persona?"] = {"main": [[{"node": "Preparar datos", "type": "main", "index": 0}]]}
+json.dump(w, open(f1, "w"), ensure_ascii=False, indent=1)
+
+f4 = "flujos/4-guia.json"
+w = json.load(open(f4))
+w["nodes"] = [n for n in w["nodes"] if n["name"] not in ("Verificar Turnstile (guía)", "¿Es una persona? (guía)")]
+hook = next(n for n in w["nodes"] if n["name"] == "Formulario guía")
+x, y = hook["position"]
+w["nodes"] += [verificar("Verificar Turnstile (guía)", [x + 60, y + 200], "={{ $json.body['cf-turnstile-response'] || '' }}"),
+               code("¿Es una persona? (guía)", [x + 280, y + 200], """const b = $('Formulario guía').first().json.body || {};
+if (!$json.success || String(b.sitio_web || '').trim()) return [];
+return [{ json: $('Formulario guía').first().json }];""")]
+c = w["connections"]
+c["Formulario guía"] = {"main": [[{"node": "Verificar Turnstile (guía)", "type": "main", "index": 0}]]}
+c["Verificar Turnstile (guía)"] = {"main": [[{"node": "¿Es una persona? (guía)", "type": "main", "index": 0}]]}
+c["¿Es una persona? (guía)"] = {"main": [[{"node": "Datos", "type": "main", "index": 0}]]}
+json.dump(w, open(f4, "w"), ensure_ascii=False, indent=1)
+print("[OK] seguridad en flujos 1 y 4")

@@ -52,6 +52,9 @@
   @media (max-width:640px){.row{grid-template-columns:1fr}form{padding:20px}}
   label{display:block;font-weight:600;color:var(--navy);font-size:15px;margin:14px 0 6px}
   .hint{font-weight:400;color:var(--muted);font-size:13px}
+  .req{font-weight:700;color:var(--orange-d);font-size:13px}
+  .fhelp{font-size:13px;color:var(--muted);margin:6px 0 0}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   input[type=text],input[type=email],input[type=tel],input[type=number],select{width:100%;padding:13px 14px;border:1px solid #CBD5E1;border-radius:10px;font:inherit;font-size:16px;background:#fff}
   input[type=file]{width:100%;padding:12px;border:1.5px dashed #CBD5E1;border-radius:10px;background:var(--bg);font-size:15px}
   .radios{display:flex;gap:18px;flex-wrap:wrap}
@@ -69,6 +72,7 @@
   .author img{width:120px;height:120px;border-radius:50%;object-fit:cover;background:var(--orange)}
   footer{border-top:1px solid var(--line);padding:26px 0;font-size:14px;color:var(--muted);text-align:center}
 </style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 <header><div class="wrap">
@@ -120,7 +124,7 @@
     </div>
     <div class="row">
       <div><label for="superficie_m2">Superficie del terreno (m²) <span class="hint">· la del plano</span></label><input id="superficie_m2" name="superficie_m2" type="number" step="0.01" min="1"></div>
-      <div><label for="avaluo_terreno">Avalúo fiscal del terreno ($) <span class="hint">· sale en el certificado detallado</span></label><input id="avaluo_terreno" name="avaluo_terreno" type="number" min="0"></div>
+      <div><label for="avaluo_terreno">Avalúo fiscal del terreno ($) <span class="hint">· opcional; si no lo sabe, déjelo en blanco</span></label><input id="avaluo_terreno" name="avaluo_terreno" type="number" min="0"></div>
     </div>
     <label>¿Hay construcciones con Permiso de Edificación y Recepción Final?</label>
     <div class="radios">
@@ -133,22 +137,27 @@
       <label><input type="radio" name="pendiente" value="si" required> Sí</label>
       <label><input type="radio" name="pendiente" value="no"> No</label>
     </div>
-    <label for="cip">Certificado de Informaciones Previas (CIP) vigente <span class="hint">· PDF o foto</span></label>
+    <label for="cip">Certificado de Informaciones Previas (CIP) vigente <span class="req">· obligatorio</span></label>
     <input id="cip" name="cip" type="file" accept=".pdf,image/*" required>
-    <label for="plano">Plano del terreno o de loteo <span class="hint">· con superficie y medidas</span></label>
-    <input id="plano" name="plano" type="file" accept=".pdf,image/*" required>
-    <label for="avaluo">Certificado de avalúo fiscal detallado <span class="hint">· se descarga en sii.cl</span></label>
-    <input id="avaluo" name="avaluo" type="file" accept=".pdf,image/*" required>
-    <label for="pe_rf">Permiso de Edificación y Recepción Final <span class="hint">· opcional, si los tiene</span></label>
+    <p class="fhelp">¿No lo tiene? <a href="/como-pedir-cip">Vea cómo pedirlo en su comuna →</a></p>
+    <label for="plano">Plano del terreno o de loteo <span class="hint">· opcional, muy recomendado: acelera su diagnóstico</span></label>
+    <input id="plano" name="plano" type="file" accept=".pdf,image/*">
+    <label for="avaluo">Certificado de avalúo fiscal detallado <span class="hint">· opcional</span></label>
+    <input id="avaluo" name="avaluo" type="file" accept=".pdf,image/*">
+    <p class="fhelp">Si lo adjunta, le indico <b>exactamente</b> cuánto pagará en derechos municipales. Se obtiene en sii.cl.</p>
+    <label for="pe_rf">Permiso de Edificación y Recepción Final <span class="hint">· opcional, solo si tiene construcciones</span></label>
     <input id="pe_rf" name="pe_rf" type="file" accept=".pdf,image/*" multiple>
     <label class="check"><input type="checkbox" required> Autorizo a ArquitectoChile.com a usar estos documentos solo para preparar mi diagnóstico y cotización.</label>
+    <!-- Trampa antibots: las personas no ven este campo -->
+    <div class="hp" aria-hidden="true"><label for="sitio_web">Sitio web</label><input id="sitio_web" name="sitio_web" type="text" tabindex="-1" autocomplete="off"></div>
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAAGi7Z2Byv7pbOpbB" data-language="es" style="margin-top:16px"></div>
     <button class="btn submit" type="submit">Enviar y recibir mi diagnóstico</button>
     <p class="note" style="text-align:center;margin-top:10px">Le respondo en 3 días hábiles. Si su terreno no se puede subdividir, se lo digo con franqueza.</p>
   </form>
   <div class="ok" id="ok"><h3>¡Recibido!</h3><p>Reviso sus documentos y le envío su diagnóstico al correo en 3 días hábiles.<br>— Patricio</p></div>
 
   <div class="nocip">
-    <div><b>¿Todavía no tiene su CIP?</b><br><span class="note">Descargue la guía gratis «¿Se puede subdividir mi terreno?» con el checklist de 7 puntos.</span></div>
+    <div><b>¿Todavía no tiene su CIP?</b><br><span class="note"><a href="/como-pedir-cip">Vea cómo pedirlo en su comuna</a> y, mientras tanto, descargue la guía gratis «¿Se puede subdividir mi terreno?» con el checklist de 7 puntos.</span></div>
     <!-- Enlace a la página de la guía en Systeme -->
     <a href="/guia-subdivision">Descargar la guía →</a>
   </div>
@@ -193,13 +202,20 @@
   const f = document.getElementById('f');
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const b = f.querySelector('button'); b.disabled = true; b.textContent = 'Enviando…';
+    const b = f.querySelector('button');
+    // Tope de 15 MB por archivo
+    for (const i of f.querySelectorAll('input[type=file]')) for (const fl of i.files)
+      if (fl.size > 15 * 1024 * 1024) { alert('El archivo «' + fl.name + '» pesa más de 15 MB. Envíe una versión más liviana (por ejemplo, una foto o un PDF comprimido).'); return; }
+    const tk = f.querySelector('[name="cf-turnstile-response"]');
+    if (!tk || !tk.value) { alert('Un momento: estamos verificando que no es un robot. Inténtelo de nuevo en unos segundos.'); return; }
+    b.disabled = true; b.textContent = 'Enviando…';
     try {
       const r = await fetch(f.action, {method: 'POST', body: new FormData(f)});
       if (!r.ok) throw new Error(r.status);
       f.style.display = 'none'; document.getElementById('ok').style.display = 'block';
     } catch (err) {
       b.disabled = false; b.textContent = 'Enviar y recibir mi diagnóstico';
+      if (window.turnstile) turnstile.reset();
       alert('No se pudo enviar. Inténtelo de nuevo o escríbame a contacto@arquitectochile.com');
     }
   });

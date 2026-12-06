@@ -129,7 +129,7 @@
   },
   {
    "parameters": {
-    "jsCode": "// Un ítem por archivo del formulario (CIP, plano, avalúo, PE/RF)\nconst bins = $('Formulario (webhook)').first().binary || {};\nconst folder = $('Carpeta en Drive').first().json.id;\nreturn Object.entries(bins).map(([k, v]) => ({ json: { campo: k, folder }, binary: { file: v } }));"
+    "jsCode": "// Un ítem por archivo del formulario (CIP, plano, avalúo, PE/RF)\nconst bins = $('Revisar archivos').first().binary || {};\nconst folder = $('Carpeta en Drive').first().json.id;\nreturn Object.entries(bins).map(([k, v]) => ({ json: { campo: k, folder }, binary: { file: v } }));"
    },
    "id": "29b4ad1d-ee2a-4fa7-a897-27ac0c79c4a9",
    "name": "Separar archivos del cliente",
@@ -384,7 +384,7 @@
    "type": "n8n-nodes-base.gmail",
    "typeVersion": 2.1,
    "position": [
-    2420,
+    2640,
     200
    ]
   },
@@ -427,25 +427,25 @@
    }
   },
   {
-   "id": "a5728c4e-c076-4e30-be11-49a6ed12a180",
+   "id": "a3c03ccb-8e57-4494-99e7-5c332e57373a",
    "name": "Armar aviso",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
    "position": [
-    2200,
+    2420,
     200
    ],
    "parameters": {
-    "jsCode": "function aviso(d) {\n  const base = 'https://n8n.arquitectochile.com/webhook/';\n  const q = `folio=${encodeURIComponent(d.folio)}&t=${d.token}`;\n  const lugar = [d.direccion, d.comuna].filter(Boolean).join(', ');\n  const al = d.alertas || [];\n  const btn = (h, t, bg) => `<a href=\"${h}\" style=\"display:inline-block;background:${bg};color:#ffffff;text-decoration:none;font-weight:bold;padding:11px 18px;border-radius:6px;margin:0 8px 8px 0\">${t}</a>`;\n  const fila = (k, v) => `<tr><td style=\"padding:4px 14px 4px 0;color:#64748b\">${k}</td><td style=\"padding:4px 0\"><b>${v}</b></td></tr>`;\n  const caja = al.length\n    ? `<div style=\"background:#FEF2F2;border-left:4px solid #DC2626;padding:10px 14px;margin:0 0 14px\"><b style=\"color:#B91C1C\">⚠ Revisar con cuidado antes de aprobar</b><br>${al.map(a => '• ' + a).join('<br>')}</div>`\n    : `<div style=\"background:#F0FDF4;border-left:4px solid #16A34A;padding:10px 14px;margin:0 0 14px\"><b style=\"color:#15803D\">Sin alertas automáticas.</b> Igual revise el CIP y el plano adjuntos.</div>`;\n  const html = `<div style=\"font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#1f2937;max-width:640px\">\n<h2 style=\"margin:0 0 2px;color:#0F172A\">${lugar}</h2>\n<div style=\"color:#64748b;margin:0 0 14px\">Folio ${d.folio} · ${d.rev ? 'Presupuesto modificado' : 'Solicitud nueva'}</div>\n${caja}\n<table style=\"border-collapse:collapse;margin:0 0 14px\">${fila('Propietario', d.nombre)}${fila('Correo', d.correo)}${fila('Teléfono', d.telefono || '—')}${fila('Lotes', d.n_lotes)}${fila('Superficie', d.superficie_m2 + ' m²')}${fila('Honorarios', d.uf_total + ' UF')}${fila('Derechos municipales (2%)', '$' + Number(d.derechos).toLocaleString('es-CL'))}</table>\n${d.nota ? `<p><b>Su nota:</b> ${d.nota}</p>` : ''}\n<p>📎 Adjunto el presupuesto tal como lo recibirá el cliente${d.rev ? '' : ' y los documentos que subió (CIP, plano, avalúo)'}.${d.carpeta_id ? ` <a href=\"https://drive.google.com/drive/folders/${d.carpeta_id}\">Abrir la carpeta en Drive</a>` : ''}</p>\n<p style=\"color:#64748b\">Antes de aprobar, revise en el CIP: superficie predial mínima, afectación a utilidad pública y el avalúo del certificado detallado.</p>\n<div style=\"margin-top:16px\">${btn(base + 'subdivision-aprobar?' + q, '✅ Aprobar y enviar', '#16A34A')}${btn(base + 'subdivision-modificar?' + q, '✏️ Modificar', '#F97316')}${btn(base + 'subdivision-rechazar?' + q, '✖ Rechazar', '#64748B')}</div>\n</div>`;\n  const asunto = `[Por aprobar${al.length ? ' · ⚠ REVISAR' : ''}] ${lugar} · ${d.nombre}`;\n  return { html, asunto };\n}\n\nconst r = $('Leer resultado').first().json;\nconst { html, asunto } = aviso({ ...r, carpeta_id: $('Carpeta en Drive').first().json.id });\n// Adjuntos: el presupuesto + los documentos del cliente (tope ~18 MB por el límite de Gmail)\nconst bin = { presupuesto: $('Leer PDF').first().binary.presupuesto };\nconst mb = s => { const m = String(s || '').match(/([\\d.,]+)\\s*(kB|MB|B)/i); if (!m) return 0; const v = parseFloat(m[1].replace(',', '.')); return /mb/i.test(m[2]) ? v : /kb/i.test(m[2]) ? v / 1024 : v / 1048576; };\nlet total = 0;\nfor (const [k, v] of Object.entries($('Formulario (webhook)').first().binary || {})) { total += mb(v.fileSize); if (total < 18) bin[k] = v; }\nreturn [{ json: { html, asunto }, binary: bin }];"
+    "jsCode": "function aviso(d) {\n  const base = 'https://n8n.arquitectochile.com/webhook/';\n  const q = `folio=${encodeURIComponent(d.folio)}&t=${d.token}`;\n  const lugar = [d.direccion, d.comuna].filter(Boolean).join(', ');\n  const al = d.alertas || [];\n  const btn = (h, t, bg) => `<a href=\"${h}\" style=\"display:inline-block;background:${bg};color:#ffffff;text-decoration:none;font-weight:bold;padding:11px 18px;border-radius:6px;margin:0 8px 8px 0\">${t}</a>`;\n  const fila = (k, v) => `<tr><td style=\"padding:4px 14px 4px 0;color:#64748b\">${k}</td><td style=\"padding:4px 0\"><b>${v}</b></td></tr>`;\n  const caja = al.length\n    ? `<div style=\"background:#FEF2F2;border-left:4px solid #DC2626;padding:10px 14px;margin:0 0 14px\"><b style=\"color:#B91C1C\">⚠ Revisar con cuidado antes de aprobar</b><br>${al.map(a => '• ' + a).join('<br>')}</div>`\n    : `<div style=\"background:#F0FDF4;border-left:4px solid #16A34A;padding:10px 14px;margin:0 0 14px\"><b style=\"color:#15803D\">Sin alertas automáticas.</b> Igual revise el CIP y el plano adjuntos.</div>`;\n  const html = `<div style=\"font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#1f2937;max-width:640px\">\n<h2 style=\"margin:0 0 2px;color:#0F172A\">${lugar}</h2>\n<div style=\"color:#64748b;margin:0 0 14px\">Folio ${d.folio} · ${d.rev ? 'Presupuesto modificado' : 'Solicitud nueva'}</div>\n${caja}\n<table style=\"border-collapse:collapse;margin:0 0 14px\">${fila('Propietario', d.nombre)}${fila('Correo', d.correo)}${fila('Teléfono', d.telefono || '—')}${fila('Lotes', d.n_lotes)}${fila('Superficie', d.superficie_m2 + ' m²')}${fila('Honorarios', d.uf_total + ' UF')}${fila('Derechos municipales (2%)', d.sin_avaluo || !Number(d.derechos) ? 'Por confirmar (falta el avalúo)' : '$' + Number(d.derechos).toLocaleString('es-CL'))}</table>\n${d.nota ? `<p><b>Su nota:</b> ${d.nota}</p>` : ''}\n<p>📎 Adjunto el presupuesto tal como lo recibirá el cliente${d.rev ? '' : ' y los documentos que subió'}.${d.carpeta_id ? ` <a href=\"https://drive.google.com/drive/folders/${d.carpeta_id}\">Abrir la carpeta en Drive</a>` : ''}</p>\n<p style=\"color:#64748b\">Antes de aprobar, revise en el CIP: superficie predial mínima, afectación a utilidad pública y el avalúo del certificado detallado.</p>\n<div style=\"margin-top:16px\">${btn(base + 'subdivision-aprobar?' + q, '✅ Aprobar y enviar', '#16A34A')}${btn(base + 'subdivision-modificar?' + q, '✏️ Modificar', '#F97316')}${btn(base + 'subdivision-rechazar?' + q, '✖ Rechazar', '#64748B')}</div>\n</div>`;\n  const asunto = `[Por aprobar${al.length ? ' · ⚠ REVISAR' : ''}] ${lugar} · ${d.nombre}`;\n  return { html, asunto };\n}\n\nconst r = $('Leer resultado').first().json;\nconst { html, asunto } = aviso({ ...r, carpeta_id: $('Carpeta en Drive').first().json.id });\n// Adjuntos: el presupuesto + los documentos del cliente (tope ~18 MB por el límite de Gmail)\nconst bin = { presupuesto: $('Leer PDF').first().binary.presupuesto };\nconst mb = s => { const m = String(s || '').match(/([\\d.,]+)\\s*(kB|MB|B)/i); if (!m) return 0; const v = parseFloat(m[1].replace(',', '.')); return /mb/i.test(m[2]) ? v : /kb/i.test(m[2]) ? v / 1024 : v / 1048576; };\nlet total = 0;\nfor (const [k, v] of Object.entries($('Revisar archivos').first().binary || {})) { total += mb(v.fileSize); if (total < 18) bin[k] = v; }\nreturn [{ json: { html, asunto }, binary: bin }];"
    }
   },
   {
-   "id": "ce5d079c-0344-4d1c-8cc9-b4afc746f925",
+   "id": "d1ec827f-a16e-4489-9cb0-ba076e602cff",
    "name": "Etiquetas Gmail",
    "type": "n8n-nodes-base.gmail",
    "typeVersion": 2.1,
    "position": [
-    2640,
+    2860,
     320
    ],
    "parameters": {
@@ -455,12 +455,12 @@
    }
   },
   {
-   "id": "097d205b-efab-4e1d-bfed-ad4a33982113",
+   "id": "6a2ee67e-7358-470e-999d-e8accdfec87e",
    "name": "Buscar etiqueta",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
    "position": [
-    2860,
+    3080,
     320
    ],
    "parameters": {
@@ -468,12 +468,12 @@
    }
   },
   {
-   "id": "32c5b484-69ef-4240-bff8-93de79f34ad3",
+   "id": "e7650719-06a9-44fc-8bbf-be77912275fe",
    "name": "Poner etiqueta",
    "type": "n8n-nodes-base.gmail",
    "typeVersion": 2.1,
    "position": [
-    3080,
+    3300,
     320
    ],
    "parameters": {
@@ -482,6 +482,61 @@
     "messageId": "={{ $json.messageId }}",
     "labelIds": "={{ [$json.labelId] }}"
    }
+  },
+  {
+   "id": "3e51e961-e1c4-4bc7-b44b-9a7adc27950c",
+   "name": "Revisar archivos",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    60,
+    500
+   ],
+   "parameters": {
+    "jsCode": "// Revisa cada archivo: tipo real (no solo el nombre) y tamaño. Descarta lo demás.\nconst b = $json.body || {};\nif (String(b.sitio_web || '').trim()) return [];           // trampa antibots: una persona no ve ese campo\nconst MAX = 15 * 1024 * 1024;\nconst esValido = (buf) => {\n  const h = buf.subarray(0, 16);\n  const head = buf.subarray(0, 1024).toString('latin1');\n  if (head.includes('%PDF')) return 'pdf';\n  if (h[0] === 0xFF && h[1] === 0xD8 && h[2] === 0xFF) return 'jpg';\n  if (h[0] === 0x89 && h[1] === 0x50 && h[2] === 0x4E && h[3] === 0x47) return 'png';\n  const ftyp = h.subarray(4, 12).toString('latin1');\n  if (/^ftyp(heic|heix|hevc|mif1|msf1)/.test(ftyp)) return 'heic';\n  if (h.subarray(0, 4).toString('latin1') === 'RIFF' && h.subarray(8, 12).toString('latin1') === 'WEBP') return 'webp';\n  return null;\n};\nconst ok = {}, rechazados = [];\nfor (const [k, v] of Object.entries($binary || {})) {\n  const buf = await this.helpers.getBinaryDataBuffer(0, k);\n  if (buf.length > MAX || !esValido(buf)) { rechazados.push(v.fileName || k); continue; }\n  ok[k] = v;\n}\nconst claves = Object.keys(ok);\nconst conNombre = Object.keys($binary || {}).some(k => /^(cip|plano|avaluo|pe_rf)/i.test(k));\nconst hayCip = conNombre ? claves.some(k => /^cip/i.test(k)) : claves.length > 0;\nif (!hayCip) return [];                                     // sin un CIP válido no hay diagnóstico\nreturn [{ json: { body: b, rechazados }, binary: ok }];"
+   }
+  },
+  {
+   "id": "aeca8536-ea66-447b-91ec-8ba2ab7b3173",
+   "name": "Verificar Turnstile",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    280,
+    500
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpCustomAuth",
+    "sendBody": true,
+    "specifyBody": "keypair",
+    "bodyParameters": {
+     "parameters": [
+      {
+       "name": "response",
+       "value": "={{ $json.body['cf-turnstile-response'] || '' }}"
+      }
+     ]
+    },
+    "options": {
+     "timeout": 10000
+    }
+   }
+  },
+  {
+   "id": "097d487c-a4fb-4761-86bb-eca78597f27a",
+   "name": "¿Es una persona?",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    500,
+    500
+   ],
+   "parameters": {
+    "jsCode": "// Turnstile confirmó que es una persona; recupera los datos y archivos revisados\nif (!$json.success) return [];\nconst r = $('Revisar archivos').first();\nreturn [{ json: r.json, binary: r.binary }];"
+   }
   }
  ],
  "connections": {
@@ -489,7 +544,7 @@
    "main": [
     [
      {
-      "node": "Preparar datos",
+      "node": "Revisar archivos",
       "type": "main",
       "index": 0
      }
@@ -638,6 +693,39 @@
     [
      {
       "node": "Poner etiqueta",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Revisar archivos": {
+   "main": [
+    [
+     {
+      "node": "Verificar Turnstile",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Verificar Turnstile": {
+   "main": [
+    [
+     {
+      "node": "¿Es una persona?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Es una persona?": {
+   "main": [
+    [
+     {
+      "node": "Preparar datos",
       "type": "main",
       "index": 0
      }

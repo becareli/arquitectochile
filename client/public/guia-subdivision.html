@@ -24,7 +24,8 @@ button,.btn{display:block;width:100%;margin-top:16px;background:var(--orange);co
 button:hover,.btn:hover{background:var(--orange-d)}.ok{display:none;text-align:center}.ok h2{color:var(--ok);margin:0 0 8px}
 .by{display:flex;gap:12px;align-items:center;margin-top:18px;font-size:14px;color:var(--muted)}.by img{width:52px;height:auto}
 footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
-</style></head><body>
+</style><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head><body>
 <header><div><a href="/"><img src="/images/logo-arquitectochile.png" alt="ArquitectoChile.com"></a></div></header>
 <div class="wrap">
  <div>
@@ -37,6 +38,8 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
    <label for="correo">Correo</label><input id="correo" name="correo" type="email" required autocomplete="email">
    <label for="comuna">Comuna de su terreno</label><input id="comuna" name="comuna" placeholder="Ej.: La Florida">
    <label class="chk"><input type="checkbox" required> Acepto recibir la guía y correos ocasionales de ArquitectoChile.com. Puedo darme de baja cuando quiera.</label>
+   <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><input name="sitio_web" tabindex="-1" autocomplete="off"></div>
+   <div class="cf-turnstile" data-sitekey="0x4AAAAAAGi7Z2Byv7pbOpbB" data-language="es" style="margin:12px 0"></div>
    <button type="submit">Quiero la guía gratis</button>
   </form>
   <div class="ok" id="ok"><h2>¡Lista!</h2><p>También se la envié a su correo.</p><a class="btn" href="/guias/guia-subdivision-terrenos.pdf" download>Descargar la guía (PDF)</a><p style="margin-top:14px;font-size:15px">¿Ya tiene su CIP? <a href="/subdivision#diagnostico">Pida su diagnóstico sin costo →</a></p></div>

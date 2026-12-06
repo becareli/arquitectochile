@@ -167,7 +167,7 @@ async function main() {
     console.log(`Prerendered ${route} -> ${path.relative(root, outputPath)}`);
   }
   // Páginas de venta estáticas (client/public/*.html) que también van al sitemap
-  for (const route of ["/subdivision", "/guia-subdivision"]) {
+  for (const route of ["/subdivision", "/guia-subdivision", "/como-pedir-cip"]) {
     sitemapEntries.push(`  <url>\n    <loc>${siteUrl}${route}</loc>\n    <lastmod>${buildDate}</lastmod>\n  </url>`);
   }
 

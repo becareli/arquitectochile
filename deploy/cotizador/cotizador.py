@@ -80,7 +80,8 @@ def ufmt(v):
 def calcular(d, uf):
     R = REGLAS
     alertas = []
-    avaluo = float(d["avaluo_terreno"])
+    avaluo = float(d.get("avaluo_terreno") or 0)
+    sin_avaluo = avaluo <= 0  # el cliente no informó el avalúo: derechos por confirmar
     n = int(d.get("n_lotes", 2))
     destino = d.get("destino", "habitacional").lower()
 
@@ -114,6 +115,8 @@ def calcular(d, uf):
     if d.get("avaluo_registra_construcciones") and not d.get("construcciones_con_pe_rf"):
         alertas.append("El avalúo detallado registra construcciones, pero se declaran sin PE/RF: revisar antes de cotizar.")
 
+    if sin_avaluo:
+        alertas.append("Sin avalúo fiscal del terreno: honorarios con el mínimo y derechos municipales por confirmar. Complete el avalúo en «Modificar».")
     derechos = avaluo * R["pct_derechos"]
     hoy = date.fromisoformat(d["fecha"]) if d.get("fecha") else date.today()
     ret = R["retencion"].get(hoy.year, max(R["retencion"].values()))
@@ -122,7 +125,7 @@ def calcular(d, uf):
         "uf": uf, "uf_base": round(base, 2), "uf_pct": round(uf_pct, 2), "uf_lotes": extra, "n_lotes_extra": max(0, n - 2),
         "uf_construcciones": constr, "uf_afecta": afecta, "uf_total": total, "clp_neto": neto_clp,
         "retencion": ret, "clp_bruto": neto_clp / (1 - ret / 100),
-        "derechos": derechos, "pendiente": bool(d.get("pendiente_notoria")),
+        "derechos": derechos, "sin_avaluo": sin_avaluo, "pendiente": bool(d.get("pendiente_notoria")),
         "alertas": alertas, "automatico": not alertas, "fecha": hoy, "validez": hoy + timedelta(days=R["validez_dias"]),
         "pagos": [(t, p, total * p) for t, p in R["pago"]],
     }
@@ -151,7 +154,7 @@ def generar_pdf(d, c, salida):
     url = f"{REGLAS['url_verificacion']}?folio={folio}&h={huella}"
     qr_png = os.path.join(os.path.dirname(os.path.abspath(salida)), f".qr_{folio}.png")
     qrcode.make(url, box_size=6, border=1).save(qr_png)
-    borrador = not c["automatico"]
+    borrador = False  # las alertas se muestran solo en el aviso a Patricio, nunca en el PDF del cliente
 
     S = lambda name, **k: ParagraphStyle(name, fontName=k.pop("f", "Inter"), fontSize=k.pop("s", 9.4), leading=k.pop("l", 12.8), textColor=k.pop("c", INK), **k)
     H2 = S("h2", f="Inter-B", s=11.2, l=14, c=NAVY, spaceBefore=8, spaceAfter=3)
@@ -202,7 +205,7 @@ def generar_pdf(d, c, salida):
         ["Mandante", f"{trat} {d['nombre']}".strip()],
         ["Dirección", f"{d['direccion']}, {d['comuna']}"],
         ["Terreno", f"{ufmt(float(d['superficie_m2']))} m² · {d.get('n_lotes', 2)} lotes propuestos · destino {d.get('destino', 'habitacional')}"],
-        ["Avalúo fiscal del terreno", clp(float(d["avaluo_terreno"]))],
+        ["Avalúo fiscal del terreno", "Por confirmar con su certificado de avalúo detallado" if c["sin_avaluo"] else clp(float(d["avaluo_terreno"]))],
     ], [45 * mm, W - 45 * mm], head=False))
 
     if borrador:
@@ -240,10 +243,12 @@ def generar_pdf(d, c, salida):
                    [W - 50 * mm, 18 * mm, 32 * mm]))
 
     E.append(KeepTogether([Paragraph("3. Costos de terceros estimados (los paga el propietario)", H2), tabla([["Concepto", "Monto estimado"],
-                    ["Derechos municipales de subdivisión: 2% del avalúo fiscal del terreno (art. 130 N°1 LGUC)", clp(c["derechos"])],
+                    ["Derechos municipales de subdivisión: 2% del avalúo fiscal del terreno (art. 130 N°1 LGUC)", "Por confirmar*" if c["sin_avaluo"] else clp(c["derechos"])],
                     ["Certificados (CIP, dominio vigente, avalúo detallado)", "Arancel de cada oficina"],
                     ["Archivo de planos en el Conservador de Bienes Raíces", "Arancel del Conservador"]],
                    [W - 42 * mm, 42 * mm])]))
+    if c["sin_avaluo"]:
+        E.append(Paragraph("* Envíeme su certificado de avalúo fiscal detallado (se obtiene en sii.cl) y le indico el monto exacto de los derechos municipales.", PS))
 
     E.append(Paragraph("4. Plazos", H2))
     E.append(Paragraph("Planos y expediente listos para ingreso en 14 días hábiles desde la recepción de todos los antecedentes. "
@@ -292,7 +297,7 @@ def generar_pdf(d, c, salida):
     doc.build(E)
     os.remove(qr_png)
     return {"folio": folio, "huella": huella, "url_verificacion": url, "automatico": c["automatico"], "alertas": c["alertas"],
-            "uf_total": c["uf_total"], "clp_neto": round(c["clp_neto"]), "derechos": round(c["derechos"])}
+            "uf_total": c["uf_total"], "clp_neto": round(c["clp_neto"]), "derechos": round(c["derechos"]), "sin_avaluo": c["sin_avaluo"]}
 
 
 if __name__ == "__main__":

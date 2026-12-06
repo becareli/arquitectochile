@@ -304,6 +304,48 @@
     880,
     460
    ]
+  },
+  {
+   "id": "33970775-b1df-4614-960c-d649ef751b77",
+   "name": "Verificar Turnstile (guía)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    60,
+    400
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpCustomAuth",
+    "sendBody": true,
+    "specifyBody": "keypair",
+    "bodyParameters": {
+     "parameters": [
+      {
+       "name": "response",
+       "value": "={{ $json.body['cf-turnstile-response'] || '' }}"
+      }
+     ]
+    },
+    "options": {
+     "timeout": 10000
+    }
+   }
+  },
+  {
+   "id": "e60b7905-da57-4557-9398-d4ec9ee7fa05",
+   "name": "¿Es una persona? (guía)",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    280,
+    400
+   ],
+   "parameters": {
+    "jsCode": "const b = $('Formulario guía').first().json.body || {};\nif (!$json.success || String(b.sitio_web || '').trim()) return [];\nreturn [{ json: $('Formulario guía').first().json }];"
+   }
   }
  ],
  "connections": {
@@ -311,7 +353,7 @@
    "main": [
     [
      {
-      "node": "Datos",
+      "node": "Verificar Turnstile (guía)",
       "type": "main",
       "index": 0
      }
@@ -378,6 +420,28 @@
     [
      {
       "node": "Actualizar paso",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Verificar Turnstile (guía)": {
+   "main": [
+    [
+     {
+      "node": "¿Es una persona? (guía)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Es una persona? (guía)": {
+   "main": [
+    [
+     {
+      "node": "Datos",
       "type": "main",
       "index": 0
      }

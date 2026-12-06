@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo pedir el Certificado de Informaciones Previas (CIP) en su comuna · ArquitectoChile.com</title>
+<meta name="description" content="Qué es el CIP, qué necesita para pedirlo y dónde solicitarlo en su comuna de la Región Metropolitana: en línea con Clave Única o en la Dirección de Obras.">
+<link rel="canonical" href="https://arquitectochile.com/como-pedir-cip">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://arquitectochile.com/como-pedir-cip">
+<meta property="og:title" content="Cómo pedir su CIP en su comuna">
+<meta property="og:description" content="Paso a paso para solicitar el Certificado de Informaciones Previas en la Región Metropolitana.">
+<meta property="og:image" content="https://arquitectochile.com/guias/portada-guia-subdivision.jpg">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0F172A;--orange:#F97316;--orange-d:#EA580C;--ink:#1F2937;--muted:#64748B;--line:#E2E8F0;--bg:#F8FAFC;--soft:#FFF7ED}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);line-height:1.6;font-size:17px}
+  a{color:var(--orange-d)}
+  .wrap{max-width:820px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  header img{height:44px}
+  .hero{background:linear-gradient(180deg,var(--bg),#fff);padding:40px 0 18px}
+  .kicker{display:inline-block;background:var(--soft);color:var(--orange-d);font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px}
+  h1{font-size:clamp(28px,4.6vw,42px);line-height:1.12;color:var(--navy);margin:14px 0 10px;font-weight:800;letter-spacing:-.02em}
+  h2{font-size:clamp(22px,3vw,28px);color:var(--navy);margin:34px 0 12px;line-height:1.2}
+  .sub{color:var(--muted);font-size:19px;margin:0}
+  .card{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:#fff;margin:12px 0}
+  .card h3{margin:0 0 6px;color:var(--navy);font-size:19px}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  .steps li{counter-increment:s;position:relative;padding:0 0 14px 48px}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+  select{width:100%;padding:13px 14px;border:1px solid #CBD5E1;border-radius:10px;font:inherit;font-size:16px;background:#fff}
+  #res{display:none}
+  .btn{display:inline-block;background:var(--orange);color:#fff;font-weight:800;padding:14px 24px;border-radius:12px;text-decoration:none}
+  .btn2{display:inline-block;border:1.5px solid var(--orange);color:var(--orange-d);font-weight:700;padding:12px 20px;border-radius:12px;text-decoration:none;background:#fff}
+  .lnk{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin:8px 0;text-decoration:none;color:var(--navy);font-weight:600}
+  .lnk span{display:block;font-weight:400;color:var(--muted);font-size:14px}
+  .note{font-size:14px;color:var(--muted)}
+  .cta{background:var(--bg);border-radius:16px;padding:26px;margin:36px 0 50px;text-align:center}
+  footer{border-top:1px solid var(--line);padding:22px 0;font-size:14px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/"><img src="/images/logo-arquitectochile.png" alt="ArquitectoChile.com"></a><a href="/subdivision" style="font-weight:600;color:var(--navy);text-decoration:none">Diagnóstico de subdivisión →</a></div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="kicker">Guía práctica · Región Metropolitana</span>
+  <h1>Cómo pedir su Certificado de Informaciones Previas (CIP)</h1>
+  <p class="sub">Es el documento que dice qué se puede hacer en su terreno. Sin él nadie puede decirle, con responsabilidad, si su terreno se puede subdividir.</p>
+</div></section>
+
+<main class="wrap">
+  <h2>Qué necesita tener a mano</h2>
+  <div class="card">
+    <ol class="steps">
+      <li><b>La dirección exacta</b> del terreno (calle, número y comuna).</li>
+      <li><b>El rol de avalúo</b> de la propiedad. Sale en el cobro de contribuciones o en su certificado de avalúo del SII.</li>
+      <li><b>Su Clave Única</b>, si lo va a pedir en línea.</li>
+    </ol>
+    <p class="note" style="margin:0">El CIP lo entrega la Dirección de Obras Municipales (DOM) de la comuna donde está el terreno. El costo y el plazo los fija cada municipalidad.</p>
+  </div>
+
+  <h2>Elija su comuna</h2>
+  <select id="comuna" aria-label="Comuna"><option value="">Seleccione la comuna de su terreno</option></select>
+
+  <div id="res">
+    <h2 id="t"></h2>
+    <div class="card">
+      <h3>1. Pídalo en línea con Clave Única</h3>
+      <p style="margin:0 0 6px">Muchas Direcciones de Obras ya reciben solicitudes de certificados por la plataforma <b>DOM en Línea</b> del Ministerio de Vivienda. Al ingresar con su Clave Única, verá si su comuna está disponible.</p>
+      <a class="lnk" href="https://domenlinea.minvu.cl/" target="_blank" rel="noopener">DOM en Línea (Minvu) <span>domenlinea.minvu.cl · se ingresa con Clave Única</span></a>
+      <a class="lnk" id="g1" target="_blank" rel="noopener">Buscar el trámite en línea de su municipalidad <span id="g1s"></span></a>
+    </div>
+    <div class="card">
+      <h3>2. Si su comuna no lo tiene en línea</h3>
+      <p style="margin:0 0 6px">Se pide en persona en la Dirección de Obras. Lleve la dirección y el rol de avalúo, y pregunte por el costo y el plazo de entrega.</p>
+      <a class="lnk" id="g2" target="_blank" rel="noopener">Ver la Dirección de Obras en el mapa <span id="g2s"></span></a>
+    </div>
+  </div>
+
+  <div class="cta">
+    <h2 style="margin-top:0">¿Ya tiene su CIP?</h2>
+    <p>Súbalo y le envío su diagnóstico sin costo, con la cotización y lo que pagará a la municipalidad.</p>
+    <a class="btn" href="/subdivision#diagnostico">Pedir mi diagnóstico</a>
+    <p style="margin:18px 0 6px" class="note">¿Todavía no? Mientras lo consigue, descargue la guía gratis.</p>
+    <a class="btn2" href="/guia-subdivision">Descargar la guía</a>
+  </div>
+</main>
+
+<footer>ArquitectoChile.com · Patricio Becar Elissegaray, Arquitecto U. de Chile · La Florida, Santiago</footer>
+
+<script>
+  const COMUNAS = ["Alhué","Buin","Calera de Tango","Cerrillos","Cerro Navia","Colina","Conchalí","Curacaví","El Bosque","El Monte","Estación Central","Huechuraba","Independencia","Isla de Maipo","La Cisterna","La Florida","La Granja","La Pintana","La Reina","Lampa","Las Condes","Lo Barnechea","Lo Espejo","Lo Prado","Macul","Maipú","María Pinto","Melipilla","Ñuñoa","Padre Hurtado","Paine","Pedro Aguirre Cerda","Peñaflor","Peñalolén","Pirque","Providencia","Pudahuel","Puente Alto","Quilicura","Quinta Normal","Recoleta","Renca","San Bernardo","San Joaquín","San José de Maipo","San Miguel","San Pedro","San Ramón","Santiago","Talagante","Tiltil","Vitacura"];
+  const sel = document.getElementById('comuna');
+  COMUNAS.forEach(c => { const o = document.createElement('option'); o.value = o.textContent = c; sel.appendChild(o); });
+  const q = s => encodeURIComponent(s);
+  function mostrar(c) {
+    if (!c) { document.getElementById('res').style.display = 'none'; return; }
+    document.getElementById('t').textContent = 'CIP en ' + c;
+    document.getElementById('g1').href = 'https://www.google.com/search?q=' + q('certificado de informaciones previas en línea municipalidad de ' + c);
+    document.getElementById('g1s').textContent = 'Búsqueda: «certificado de informaciones previas en línea ' + c + '»';
+    document.getElementById('g2').href = 'https://www.google.com/maps/search/' + q('Dirección de Obras Municipales ' + c);
+    document.getElementById('g2s').textContent = 'Dirección de Obras Municipales de ' + c;
+    document.getElementById('res').style.display = 'block';
+  }
+  sel.addEventListener('change', () => mostrar(sel.value));
+  const p = new URLSearchParams(location.search).get('comuna');
+  if (p && COMUNAS.includes(p)) { sel.value = p; mostrar(p); }
+</script>
+</body>
+</html>

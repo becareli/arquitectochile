@@ -176,6 +176,10 @@
       "destination": "/guia-subdivision.html"
     },
     {
+      "source": "/como-pedir-cip",
+      "destination": "/como-pedir-cip.html"
+    },
+    {
       "source": "/api/webhooks/fathom",
       "destination": "https://portal.arquitectochile.com/api/webhooks/fathom"
     },

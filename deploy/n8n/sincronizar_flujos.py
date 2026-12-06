@@ -4,8 +4,14 @@ Uso: python3 sincronizar_flujos.py <carpeta_repo> instalado1.json [...]"""
 import json, sys, glob
 repo = {json.load(open(f))["name"]: json.load(open(f)) for f in glob.glob(sys.argv[1] + "/*.json")}
 TIPOS = {"n8n-nodes-base.gmail": "gmailOAuth2", "n8n-nodes-base.googleDrive": "googleDriveOAuth2Api",
-         "n8n-nodes-base.googleSheets": "googleSheetsOAuth2Api"}
+         "n8n-nodes-base.googleSheets": "googleSheetsOAuth2Api", "n8n-nodes-base.httpRequest": "httpCustomAuth"}
 todas = {}
+# Credenciales guardadas en n8n (incluye las recién creadas que aún no usa ningún nodo)
+import os, sqlite3
+db = os.environ.get("N8N_DB")
+if db and os.path.exists(db):
+    for i, nombre, tipo in sqlite3.connect(db).execute("select id, name, type from credentials_entity order by updatedAt"):
+        todas[tipo] = {"id": i, "name": nombre}
 for f in sys.argv[2:]:
     for n in json.load(open(f))["nodes"]:
         todas.update(n.get("credentials", {}))
