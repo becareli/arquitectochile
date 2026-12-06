@@ -171,7 +171,8 @@
       "estado": "por_aprobar",
       "paso": 0,
       "thread_id": "",
-      "fecha_envio": ""
+      "fecha_envio": "",
+      "direccion": "={{ $('Preparar datos').first().json.datos.direccion }}"
      },
      "schema": [
       {
@@ -317,6 +318,15 @@
        "display": true,
        "type": "string",
        "canBeUsedToMatch": true
+      },
+      {
+       "id": "direccion",
+       "displayName": "direccion",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
       }
      ]
     },
@@ -336,7 +346,7 @@
   {
    "parameters": {
     "sendTo": "contacto@arquitectochile.com",
-    "subject": "=[Diagnóstico {{ $('Leer resultado').first().json.estado_auto }}] {{ $('Leer resultado').first().json.nombre }} · {{ $('Leer resultado').first().json.comuna }}",
+    "subject": "=[Diagnóstico {{ $('Leer resultado').first().json.estado_auto }}] {{ $('Leer resultado').first().json.nombre }} · {{ $('Preparar datos').first().json.datos.direccion }}, {{ $('Leer resultado').first().json.comuna }}",
     "message": "={{ \"<p><b>\" + $('Leer resultado').first().json.nombre + \"</b> · \" + $('Leer resultado').first().json.comuna + \" · \" + $('Leer resultado').first().json.n_lotes + \" lotes · \" + $('Leer resultado').first().json.superficie_m2 + \" m²</p>\" + \"<p>Total: <b>\" + $('Leer resultado').first().json.uf_total + \" UF</b> · Derechos 2%: $\" + $('Leer resultado').first().json.derechos.toLocaleString(\"es-CL\") + \"</p>\" + \"<p>\" + $('Leer resultado').first().json.alertas_txt + \"</p>\" + \"<p>Antes de aprobar: revise en el CIP la superficie predial mínima, la afectación y el avalúo del certificado detallado.</p>\" + \"<p><a href='\" + $('Leer resultado').first().json.aprobar + \"'>✅ Aprobar y enviar al cliente</a></p>\" + \"<p>Para editar: corrija los datos en la planilla y vuelva a generar, o responda este correo.</p>\" }}",
     "options": {
      "appendAttribution": false

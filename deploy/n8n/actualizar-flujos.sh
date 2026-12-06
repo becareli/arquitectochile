@@ -1,14 +1,19 @@
 #!/usr/bin/env bash
-# Aplica parche_flujos.py a los flujos ya instalados (conserva credenciales e IDs).
+# Actualiza los flujos instalados con la versión del repositorio (conserva credenciales e IDs).
 set -euo pipefail
 BASE=/opt/n8n
 RAW=${RAW:-https://raw.githubusercontent.com/becareli/arquitectochile/main/deploy}
-TMP=$(mktemp -d); chown n8n:n8n "$TMP"
+TMP=$(mktemp -d)
 export PATH="$BASE/node/bin:$PATH"
 run() { sudo -u n8n env $(grep -v '^#' "$BASE/.env" | xargs) PATH="$PATH" HOME="$BASE" "$@"; }
-curl -fsSL "$RAW/n8n/parche_flujos.py" -o "$TMP/parche.py"
+mkdir -p "$TMP/repo"
+curl -fsSL "$RAW/n8n/sincronizar_flujos.py" -o "$TMP/sync.py"
+for f in 1-diagnostico.json 2-aprobar-y-verificar.json 3-seguimiento.json 4-guia.json; do
+  curl -fsSL "$RAW/n8n/flujos/$f" -o "$TMP/repo/$f"
+done
+chown -R n8n:n8n "$TMP"
 run n8n export:workflow --all --separate --output="$TMP/out/" >/dev/null
-python3 "$TMP/parche.py" "$TMP"/out/*.json
+python3 "$TMP/sync.py" "$TMP/repo" "$TMP"/out/*.json
 chown -R n8n:n8n "$TMP"
 run n8n import:workflow --separate --input="$TMP/out/" >/dev/null
 rm -rf "$TMP"

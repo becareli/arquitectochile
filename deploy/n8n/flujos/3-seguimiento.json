@@ -46,7 +46,7 @@
   },
   {
    "parameters": {
-    "jsCode": "// Decide qué correo de seguimiento toca hoy a cada cliente\nconst PASOS = {\n 2: ['¿Le llegó bien?', n => `<p>${n}, ¿pudo abrir el presupuesto?</p><p>Las tres dudas que más me hacen los propietarios:</p><ol><li>Los derechos se pagan a la municipalidad al final, cuando la DOM aprueba.</li><li>El plazo típico es de 3 a 4 meses desde el ingreso.</li><li>Usted no va a la DOM: yo ingreso el expediente y respondo las observaciones.</li></ol><p>¿Le queda alguna otra?</p><p>Patricio</p>`],\n 5: ['Lo que pasó con un terreno en La Florida', n => `<p>${n}:</p><p>Le cuento un caso reciente. Un terreno de 458 m² en La Florida, con su casa, para dividir en dos lotes de 229 m².</p><p>Ingresamos en mayo de 2025. La DOM hizo 4 observaciones; las respondimos todas. En agosto la subdivisión quedó aprobada. Hoy el propietario puede vender un lote con su propio rol, y el comprador puede pedir crédito sin problemas.</p><p>Su caso se parece más de lo que cree.</p><p>Patricio</p>`],\n 9: ['Por qué su casa decide dónde va la línea', n => `<p>${n}:</p><p>Al dividir, la nueva línea debe respetar distancias mínimas respecto de las construcciones con permiso y recepción final. Por ejemplo, 3 metros frente a una fachada con ventana en una casa de un piso.</p><p>Por eso mido y grafico su casa antes de proponer la línea. Así la DOM no tiene nada que observar ahí.</p><p>¿Su terreno tiene construcciones con recepción final, o alguna sin permiso que debamos conversar?</p><p>Patricio</p>`],\n 14: ['Una pregunta directa', n => `<p>${n}, le hago una pregunta directa: ¿qué le falta para decidir? ¿El precio, el momento o alguna duda?</p><p>Le recuerdo que el pago va en tres partes: 40% al partir, 40% al ingresar a la DOM y 20% con la resolución.</p><p>Respóndame con una palabra y lo vemos.</p><p>Patricio</p>`],\n 21: ['¿Cierro su carpeta?', (n, v) => `<p>${n}:</p><p>No quiero insistir. Su presupuesto vence el ${v}, porque la UF y la vigencia del CIP cambian.</p><p>¿Sigue interesado en subdividir, o archivo su caso por ahora? Si lo archivo, le seguiré enviando una vez al mes un correo corto con ideas útiles sobre su terreno.</p><p>Patricio Becar Elissegaray</p>`],\n};\nconst out = [];\nfor (const it of $input.all()) {\n  const r = it.json;\n  if (r.estado !== 'enviado' || !r.thread_id) continue;\n  const dias = Math.floor((Date.now() - new Date(r.fecha_envio)) / 864e5);\n  const paso = Number(r.paso || 0);\n  const toca = Object.keys(PASOS).map(Number).filter(d => d > paso && d <= dias).pop();\n  const venc = new Date(new Date(r.fecha_envio).getTime() + 30 * 864e5).toLocaleDateString('es-CL');\n  if (toca) out.push({ json: { ...r, accion: 'correo', dia: toca, asunto: PASOS[toca][0], html: PASOS[toca][1](r.nombre.split(' ')[0], venc) } });\n  else if (paso >= 21 && dias >= 28) out.push({ json: { ...r, accion: 'boletin' } });\n}\nreturn out;"
+    "jsCode": "const FIRMA = `<p>Saludos cordiales,</p><table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin-top:18px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#334155;line-height:1.55\"><tr><td style=\"padding-right:14px;vertical-align:middle\"><img src=\"https://arquitectochile.com/images/firma-patricio.png\" width=\"92\" height=\"105\" alt=\"Patricio Becar\" style=\"display:block;border:0\"></td><td style=\"border-left:3px solid #4CAF50;padding-left:14px;vertical-align:middle\"><b style=\"font-size:15px;color:#0F172A\">Patricio Becar Elissegaray</b><br>Arquitecto U. de Chile · desde 1999<br><b style=\"color:#1d6fa5\">Revisor Independiente de Arquitectura</b> · MINVU N° 237-13<br><a href=\"tel:+56979316827\" style=\"color:#334155;text-decoration:none\">+56 9 7931 6827</a> · <a href=\"https://www.arquitectochile.com/\" style=\"color:#1d6fa5;font-weight:bold;text-decoration:none\">ArquitectoChile.com</a><br><a href=\"https://maps.google.com/?q=Vicu%C3%B1a+Mackenna+Poniente+7735,+La+Florida,+Santiago,+Chile\" style=\"color:#64748b;text-decoration:none\">Vicuña Mackenna Poniente N° 7735, Santiago, Chile</a></td></tr></table>`;\n// Decide qué correo de seguimiento toca hoy a cada cliente\nconst PASOS = {\n 2: ['¿Le llegó bien?', n => `<p>${n}, ¿pudo abrir el presupuesto?</p><p>Las tres dudas que más me hacen los propietarios:</p><ol><li>Los derechos se pagan a la municipalidad al final, cuando la DOM aprueba.</li><li>El plazo típico es de 3 a 4 meses desde el ingreso.</li><li>Usted no va a la DOM: yo ingreso el expediente y respondo las observaciones.</li></ol><p>¿Le queda alguna otra?</p>`],\n 5: ['Lo que pasó con un terreno en La Florida', n => `<p>${n}:</p><p>Le cuento un caso reciente. Un terreno de 458 m² en La Florida, con su casa, para dividir en dos lotes de 229 m².</p><p>Ingresamos en mayo de 2025. La DOM hizo 4 observaciones; las respondimos todas. En agosto la subdivisión quedó aprobada. Hoy el propietario puede vender un lote con su propio rol, y el comprador puede pedir crédito sin problemas.</p><p>Su caso se parece más de lo que cree.</p>`],\n 9: ['Por qué su casa decide dónde va la línea', n => `<p>${n}:</p><p>Al dividir, la nueva línea debe respetar distancias mínimas respecto de las construcciones con permiso y recepción final. Por ejemplo, 3 metros frente a una fachada con ventana en una casa de un piso.</p><p>Por eso mido y grafico su casa antes de proponer la línea. Así la DOM no tiene nada que observar ahí.</p><p>¿Su terreno tiene construcciones con recepción final, o alguna sin permiso que debamos conversar?</p>`],\n 14: ['Una pregunta directa', n => `<p>${n}, le hago una pregunta directa: ¿qué le falta para decidir? ¿El precio, el momento o alguna duda?</p><p>Le recuerdo que el pago va en tres partes: 40% al partir, 40% al ingresar a la DOM y 20% con la resolución.</p><p>Respóndame con una palabra y lo vemos.</p>`],\n 21: ['¿Cierro su carpeta?', (n, v) => `<p>${n}:</p><p>No quiero insistir. Su presupuesto vence el ${v}, porque la UF y la vigencia del CIP cambian.</p><p>¿Sigue interesado en subdividir, o archivo su caso por ahora? Si lo archivo, le seguiré enviando una vez al mes un correo corto con ideas útiles sobre su terreno.</p>`],\n};\nconst out = [];\nfor (const it of $input.all()) {\n  const r = it.json;\n  if (r.estado !== 'enviado' || !r.thread_id) continue;\n  const dias = Math.floor((Date.now() - new Date(r.fecha_envio)) / 864e5);\n  const paso = Number(r.paso || 0);\n  const toca = Object.keys(PASOS).map(Number).filter(d => d > paso && d <= dias).pop();\n  const venc = new Date(new Date(r.fecha_envio).getTime() + 30 * 864e5).toLocaleDateString('es-CL');\n  if (toca) out.push({ json: { ...r, accion: 'correo', dia: toca, asunto: PASOS[toca][0], html: PASOS[toca][1](r.nombre.split(' ')[0], venc) + FIRMA } });\n  else if (paso >= 21 && dias >= 28) out.push({ json: { ...r, accion: 'boletin' } });\n}\nreturn out;"
    },
    "id": "a4e0bef6-7d58-443c-acc6-8283ba7ed43a",
    "name": "Qué toca hoy",
@@ -105,7 +105,7 @@
   },
   {
    "parameters": {
-    "jsCode": "// Si el cliente respondió en el hilo, se detiene la secuencia\nconst yo = 'contacto@arquitectochile.com';\nconst out = [];\nfor (const it of $input.all()) {\n  const msgs = it.json.messages || [];\n  const del_cliente = msgs.some(m => !(String(m.from?.value?.[0]?.address || m.From || '')).includes(yo));\n  const r = $('Qué toca hoy').all()[it.pairedItem?.item ?? 0].json;\n  out.push({ json: { ...r, respondio: del_cliente, ultimo_id: msgs.length ? msgs[msgs.length - 1].id : null } });\n}\nreturn out;"
+    "jsCode": "// Si el cliente respondió en el hilo, se detiene la secuencia\nconst yo = '@arquitectochile.com'; // contacto@ y patricio@ son nuestras\nconst out = [];\nfor (const it of $input.all()) {\n  const msgs = it.json.messages || [];\n  const del_cliente = msgs.some(m => !(String(m.from?.value?.[0]?.address || m.From || '')).includes(yo));\n  const r = $('Qué toca hoy').all()[it.pairedItem?.item ?? 0].json;\n  out.push({ json: { ...r, respondio: del_cliente, ultimo_id: msgs.length ? msgs[msgs.length - 1].id : null } });\n}\nreturn out;"
    },
    "id": "73094e62-85a6-4113-b5f4-9d9fa2cbedfe",
    "name": "¿Respondió?",
@@ -331,6 +331,15 @@
        "display": true,
        "type": "string",
        "canBeUsedToMatch": true
+      },
+      {
+       "id": "direccion",
+       "displayName": "direccion",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
       }
      ]
     },
@@ -508,6 +517,15 @@
       {
        "id": "fecha_envio",
        "displayName": "fecha_envio",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "direccion",
+       "displayName": "direccion",
        "required": false,
        "defaultMatch": false,
        "display": true,
@@ -717,6 +735,15 @@
       {
        "id": "fecha_envio",
        "displayName": "fecha_envio",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "direccion",
+       "displayName": "direccion",
        "required": false,
        "defaultMatch": false,
        "display": true,
