@@ -2,7 +2,7 @@
  "name": "Subdivisión 5 · Modificar o rechazar",
  "nodes": [
   {
-   "id": "e3c079c4-e941-4cab-a957-99a1a5875b1e",
+   "id": "3156fecf-ce4f-4934-86e0-1b9647a55aee",
    "name": "Modificar (abrir)",
    "type": "n8n-nodes-base.webhook",
    "typeVersion": 2,
@@ -15,10 +15,10 @@
     "responseMode": "responseNode",
     "options": {}
    },
-   "webhookId": "9b3b98ca-24e7-4f74-add5-4ebfda057a2d"
+   "webhookId": "b53585c1-73ff-4d0f-9b86-4205ef9e03bb"
   },
   {
-   "id": "d1a06e94-554d-4a91-ac90-0bfaff72cdf3",
+   "id": "480a0c37-b1d5-4edd-9941-9eb57b2d152b",
    "name": "Leer planilla (abrir)",
    "type": "n8n-nodes-base.googleSheets",
    "typeVersion": 4.5,
@@ -41,7 +41,7 @@
    }
   },
   {
-   "id": "e2aa60d4-0e0e-439d-8995-26d40e511f2e",
+   "id": "b2106e2f-04ab-4d53-af05-fe29859834ba",
    "name": "Validar (abrir)",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -54,7 +54,7 @@
    }
   },
   {
-   "id": "4f09fc73-6a75-421f-90ca-a56609de32e0",
+   "id": "7cc1b8ef-2e13-4df6-8e96-1b60d2dc6c71",
    "name": "Leer datos (abrir)",
    "type": "n8n-nodes-base.readWriteFile",
    "typeVersion": 1,
@@ -71,7 +71,7 @@
    }
   },
   {
-   "id": "5bb55854-26b8-41cc-a8f8-8027478bdeb7",
+   "id": "fd17fabe-46bb-4d5c-8131-a4726354596e",
    "name": "Formulario HTML",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -84,7 +84,7 @@
    }
   },
   {
-   "id": "7072146a-ba30-4288-837b-44868c516466",
+   "id": "bc5236da-ed7e-4962-be53-4d1de2f3b4c8",
    "name": "Mostrar formulario",
    "type": "n8n-nodes-base.respondToWebhook",
    "typeVersion": 1.1,
@@ -108,7 +108,7 @@
    }
   },
   {
-   "id": "1920f856-2b80-4c2f-a5f7-5274fc9dd3c9",
+   "id": "ec3b2e66-40e2-4c1f-a03c-f142f79b47c5",
    "name": "Modificar (guardar)",
    "type": "n8n-nodes-base.webhook",
    "typeVersion": 2,
@@ -122,10 +122,10 @@
     "options": {},
     "httpMethod": "POST"
    },
-   "webhookId": "101740ee-bfe2-4f53-b549-3223c78a80d3"
+   "webhookId": "1e2fad4c-7bad-4290-8c28-11d0b8a93a72"
   },
   {
-   "id": "7443769c-f68e-44ad-a819-8bc26e1459bf",
+   "id": "1b4b48c6-5d75-4059-ba04-a6ef12b33afc",
    "name": "Leer planilla (guardar)",
    "type": "n8n-nodes-base.googleSheets",
    "typeVersion": 4.5,
@@ -148,7 +148,7 @@
    }
   },
   {
-   "id": "a4bc1b65-3d5c-4f19-b215-77c6c2fe500f",
+   "id": "63d0defb-e3ea-436e-9ebe-7c47781a26fb",
    "name": "Validar (guardar)",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -161,7 +161,7 @@
    }
   },
   {
-   "id": "77340c28-f53c-4b60-88aa-886e719f7b33",
+   "id": "ecf49260-4322-46be-a5e5-54d2762ff643",
    "name": "Leer datos (guardar)",
    "type": "n8n-nodes-base.readWriteFile",
    "typeVersion": 1,
@@ -178,7 +178,7 @@
    }
   },
   {
-   "id": "c0f28e81-0db4-41e9-8d72-005bf3fbd42e",
+   "id": "a5e5ad13-7f30-4e7b-a827-76b36df7045d",
    "name": "Nuevos datos",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -191,7 +191,7 @@
    }
   },
   {
-   "id": "9da5ae34-7165-4f21-8143-fcf682aab65c",
+   "id": "f93ff6ad-70bb-4934-9f23-92068131d4ad",
    "name": "Cotizador (recalcular)",
    "type": "n8n-nodes-base.executeCommand",
    "typeVersion": 1,
@@ -204,7 +204,7 @@
    }
   },
   {
-   "id": "b6cafa92-604e-472e-abba-c97428b89b7c",
+   "id": "9e0073b5-6682-48d1-903b-53c608b7bb0b",
    "name": "Resultado",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -217,7 +217,7 @@
    }
   },
   {
-   "id": "6a6fcc9e-f619-4130-b7c3-69e872c67906",
+   "id": "ef5ee14c-06ed-48a0-9597-f1e9b2561414",
    "name": "Leer PDF (nuevo)",
    "type": "n8n-nodes-base.readWriteFile",
    "typeVersion": 1,
@@ -234,7 +234,7 @@
    }
   },
   {
-   "id": "bbe15b78-7dec-49f9-aff0-fa35b197cc57",
+   "id": "dd8a0fe7-72fd-4e4f-9e4e-c7ee2f74b088",
    "name": "Subir presupuesto (nuevo)",
    "type": "n8n-nodes-base.googleDrive",
    "typeVersion": 3,
@@ -259,7 +259,7 @@
    }
   },
   {
-   "id": "15e6face-7607-464c-a396-d0fbb94058b3",
+   "id": "1172a33c-caeb-4e71-8322-490024d2c428",
    "name": "Actualizar planilla",
    "type": "n8n-nodes-base.googleSheets",
    "typeVersion": 4.5,
@@ -473,7 +473,7 @@
    }
   },
   {
-   "id": "5f74ac76-383f-49c0-bb1e-6aa88dce7da7",
+   "id": "0f21d30b-ff37-4517-b36d-43bc584e60b0",
    "name": "Armar aviso (nuevo)",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -486,7 +486,7 @@
    }
   },
   {
-   "id": "ee37892f-7d1f-4156-8ca5-fe8e70eff704",
+   "id": "733bce8d-d12a-4e53-9043-a7dec2f89067",
    "name": "Aviso (nuevo)",
    "type": "n8n-nodes-base.gmail",
    "typeVersion": 2.1,
@@ -511,7 +511,7 @@
    }
   },
   {
-   "id": "6e8d351b-1d28-4d58-bf69-192bb14163e0",
+   "id": "502d2865-11b1-41a2-ac51-8535dd4f386e",
    "name": "Confirmar cambio",
    "type": "n8n-nodes-base.respondToWebhook",
    "typeVersion": 1.1,
@@ -535,7 +535,7 @@
    }
   },
   {
-   "id": "bafd9061-3a73-4189-b07c-243b60cd3999",
+   "id": "c9f39604-80e3-4d06-8944-3cf43885b908",
    "name": "Etiquetas Gmail (nuevo)",
    "type": "n8n-nodes-base.gmail",
    "typeVersion": 2.1,
@@ -550,7 +550,7 @@
    }
   },
   {
-   "id": "a4194a41-ca9c-47c7-93cf-1955c5aeedba",
+   "id": "afe40983-103a-492c-9ae5-6eb8e4939c3b",
    "name": "Buscar etiqueta (nuevo)",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -563,7 +563,7 @@
    }
   },
   {
-   "id": "3bdf26d7-25f3-4044-9ea2-e5ff4aaa4643",
+   "id": "e4291a75-7091-42db-adb4-41d7cee215bd",
    "name": "Poner etiqueta (nuevo)",
    "type": "n8n-nodes-base.gmail",
    "typeVersion": 2.1,
@@ -579,7 +579,7 @@
    }
   },
   {
-   "id": "bb3550a8-3600-4cfa-b658-0fdb0a894952",
+   "id": "c00bb23b-4a1c-4016-b7d8-49ee11a19f32",
    "name": "Rechazar (abrir)",
    "type": "n8n-nodes-base.webhook",
    "typeVersion": 2,
@@ -592,10 +592,10 @@
     "responseMode": "responseNode",
     "options": {}
    },
-   "webhookId": "8dab3006-cc4c-4b6a-ad8d-80b269c83e98"
+   "webhookId": "c8152ed1-aa16-4a79-a944-5bb4590c1e78"
   },
   {
-   "id": "92d0a385-859b-499a-b85f-6e1a20904331",
+   "id": "9d02ef7a-b9a6-4c7c-8a7b-e8379c9446ef",
    "name": "Página rechazo",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -608,7 +608,7 @@
    }
   },
   {
-   "id": "ed720065-3807-4fba-8324-45e9422ae056",
+   "id": "a6460cf9-bacd-402b-8884-a42f14f81d28",
    "name": "Mostrar confirmación",
    "type": "n8n-nodes-base.respondToWebhook",
    "typeVersion": 1.1,
@@ -632,7 +632,7 @@
    }
   },
   {
-   "id": "4f2bb2b8-15cb-4818-89f0-1504afad11b0",
+   "id": "708e6792-b0fa-4c62-b673-ebf98466f64b",
    "name": "Rechazar (confirmar)",
    "type": "n8n-nodes-base.webhook",
    "typeVersion": 2,
@@ -646,10 +646,10 @@
     "options": {},
     "httpMethod": "POST"
    },
-   "webhookId": "61421d80-4f35-4932-9962-0d136941d65d"
+   "webhookId": "73b9fd8f-faed-402a-9972-423708d86953"
   },
   {
-   "id": "01a49f08-a0b3-4a0a-8d7f-3d38037419e1",
+   "id": "9a7633cd-1a58-419d-aa1a-c7502606f84c",
    "name": "Leer planilla (rechazo)",
    "type": "n8n-nodes-base.googleSheets",
    "typeVersion": 4.5,
@@ -672,7 +672,7 @@
    }
   },
   {
-   "id": "33c5a907-a75e-4299-865a-9b6b9c3b3716",
+   "id": "cbb4205a-5a50-4122-a06b-0ea46f7846e5",
    "name": "Validar (rechazo)",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -685,7 +685,7 @@
    }
   },
   {
-   "id": "ad687ff3-1621-4b1c-910b-048d61e09abf",
+   "id": "1deb0765-d7fa-45b0-b9a4-8b055e468f6a",
    "name": "Marcar rechazado",
    "type": "n8n-nodes-base.googleSheets",
    "typeVersion": 4.5,
@@ -894,7 +894,7 @@
    }
   },
   {
-   "id": "631c32cb-e942-4905-9457-5040f7424033",
+   "id": "5081d192-9e47-4f64-9689-e2c7214dc075",
    "name": "Rechazo listo",
    "type": "n8n-nodes-base.respondToWebhook",
    "typeVersion": 1.1,

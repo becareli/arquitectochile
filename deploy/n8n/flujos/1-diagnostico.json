@@ -384,7 +384,7 @@
    "type": "n8n-nodes-base.gmail",
    "typeVersion": 2.1,
    "position": [
-    2200,
+    2420,
     200
    ]
   },
@@ -427,12 +427,12 @@
    }
   },
   {
-   "id": "5b7e467d-17b1-4965-b05e-9b9abc2ec467",
+   "id": "a5728c4e-c076-4e30-be11-49a6ed12a180",
    "name": "Armar aviso",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
    "position": [
-    1980,
+    2200,
     200
    ],
    "parameters": {
@@ -440,12 +440,12 @@
    }
   },
   {
-   "id": "73505368-e3d3-4aa2-9836-236845c4ccd8",
+   "id": "ce5d079c-0344-4d1c-8cc9-b4afc746f925",
    "name": "Etiquetas Gmail",
    "type": "n8n-nodes-base.gmail",
    "typeVersion": 2.1,
    "position": [
-    2420,
+    2640,
     320
    ],
    "parameters": {
@@ -455,12 +455,12 @@
    }
   },
   {
-   "id": "367c67f7-058c-4b17-84f7-a2e9de098b75",
+   "id": "097d205b-efab-4e1d-bfed-ad4a33982113",
    "name": "Buscar etiqueta",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
    "position": [
-    2640,
+    2860,
     320
    ],
    "parameters": {
@@ -468,12 +468,12 @@
    }
   },
   {
-   "id": "ec00e46d-96e0-41c9-a073-354c4c4d95e5",
+   "id": "32c5b484-69ef-4240-bff8-93de79f34ad3",
    "name": "Poner etiqueta",
    "type": "n8n-nodes-base.gmail",
    "typeVersion": 2.1,
    "position": [
-    2860,
+    3080,
     320
    ],
    "parameters": {

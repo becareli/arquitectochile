@@ -207,3 +207,20 @@ w5 = {"name": "Subdivisión 5 · Modificar o rechazar", "nodes": N, "connections
       "settings": {"executionOrder": "v1", "timezone": "America/Santiago"}, "pinData": {}}
 json.dump(w5, open("flujos/5-modificar-rechazar.json", "w"), ensure_ascii=False, indent=1)
 print("[OK] flujo 1 y flujo 5 generados")
+
+# ---------------------------------------------------------------- Flujo 2: no reenviar si ya se envió (doble clic)
+f2 = "flujos/2-aprobar-y-verificar.json"
+w = json.load(open(f2))
+w["nodes"] = [n for n in w["nodes"] if n["name"] not in ("¿Ya enviado?", "Respuesta (ya enviado)")]
+v = next(n for n in w["nodes"] if n["name"] == "Validar y armar correo")
+x, y = v["position"]
+w["nodes"].append(nd("¿Ya enviado?", "if", 2, [x + 110, y + 160], {"conditions": {"options": {"caseSensitive": True, "typeValidation": "loose"},
+    "combinator": "and", "conditions": [{"leftValue": "={{ $json.ya === true }}", "rightValue": True,
+    "operator": {"type": "boolean", "operation": "true", "singleValue": True}}]}, "options": {}}))
+w["nodes"].append(responder("Respuesta (ya enviado)", [x + 330, y + 260],
+    "=<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><div style='font-family:Arial,sans-serif;max-width:540px;margin:40px auto;padding:24px;background:#fff;border-radius:10px'><h2 style='color:#0F172A'>Este presupuesto ya estaba {{ $json.estado === 'rechazado' ? 'rechazado' : 'enviado' }}</h2><p>Folio {{ $json.folio }}. No se envió nada de nuevo al cliente.</p></div>"))
+c = w["connections"]
+c["Validar y armar correo"] = {"main": [[{"node": "¿Ya enviado?", "type": "main", "index": 0}]]}
+c["¿Ya enviado?"] = {"main": [[{"node": "Respuesta (ya enviado)", "type": "main", "index": 0}], [{"node": "Descargar PDF", "type": "main", "index": 0}]]}
+json.dump(w, open(f2, "w"), ensure_ascii=False, indent=1)
+print("[OK] flujo 2: protección contra doble envío")

@@ -410,6 +410,61 @@
     660,
     480
    ]
+  },
+  {
+   "id": "26597bc9-0ae4-4dcb-83a5-b472036136dd",
+   "name": "¿Ya enviado?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    550,
+    360
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "typeValidation": "loose"
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "leftValue": "={{ $json.ya === true }}",
+       "rightValue": true,
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ]
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "5b00fe00-be21-466a-b7cb-85eac8ed923e",
+   "name": "Respuesta (ya enviado)",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    770,
+    460
+   ],
+   "parameters": {
+    "respondWith": "text",
+    "responseBody": "=<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><div style='font-family:Arial,sans-serif;max-width:540px;margin:40px auto;padding:24px;background:#fff;border-radius:10px'><h2 style='color:#0F172A'>Este presupuesto ya estaba {{ $json.estado === 'rechazado' ? 'rechazado' : 'enviado' }}</h2><p>Folio {{ $json.folio }}. No se envió nada de nuevo al cliente.</p></div>",
+    "options": {
+     "responseHeaders": {
+      "entries": [
+       {
+        "name": "Content-Type",
+        "value": "text/html; charset=utf-8"
+       }
+      ]
+     }
+    }
+   }
   }
  ],
  "connections": {
@@ -439,7 +494,7 @@
    "main": [
     [
      {
-      "node": "Descargar PDF",
+      "node": "¿Ya enviado?",
       "type": "main",
       "index": 0
      }
@@ -506,6 +561,24 @@
     [
      {
       "node": "Responder verificación",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Ya enviado?": {
+   "main": [
+    [
+     {
+      "node": "Respuesta (ya enviado)",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Descargar PDF",
       "type": "main",
       "index": 0
      }
