@@ -58,7 +58,7 @@ No le voy a mentir: en una casa habitada hace años, la multa no es lo que más 
 Depende de cuál es su caso. Hay tres situaciones típicas:
 
 1. **La obra tiene permiso, se terminó tal cual, pero nunca se pidió la recepción.** Es el caso más fácil. Se ingresa la solicitud de **Recepción Final** con los certificados de agua, alcantarillado, electricidad y gas. Lo explico paso a paso en [Permiso de Edificación y Recepción Final](/permiso-edificacion-recepcion-final).
-2. **La casa tiene recepción, pero después se amplió sin permiso.** Hay que regularizar lo nuevo. Para viviendas existe un camino simplificado: la **Regularización** de la Ley 20.898, conocida como "ley del mono". Hoy rige hasta el 31 de diciembre de 2027, y en el Congreso se tramita una prórroga.
+2. **La casa tiene recepción, pero después se amplió sin permiso.** Hay que regularizar lo nuevo. Para viviendas existe un camino simplificado: la **Regularización** de la Ley 20.898, conocida como "ley del mono". Hoy rige hasta el 31 de diciembre de 2027, y en el Congreso se tramita una prórroga. Si quiere saber cuánto le costaría, se lo detallo en [cuánto cobra un arquitecto por regularizar una casa](/blog/cuanto-cobra-un-arquitecto-por-regularizar-una-casa).
 3. **La casa nunca tuvo permiso.** También puede ir por **Regularización** si cumple los requisitos de la ley (superficie, avalúo fiscal, antigüedad). Si no los cumple, va por permiso normal, con planos y cálculo como obra nueva.
 
 Todo esto lo explico en [Regularización de inmuebles](/regularizacion-inmuebles).

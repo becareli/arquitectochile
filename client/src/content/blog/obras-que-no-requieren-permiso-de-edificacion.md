@@ -70,7 +70,7 @@ Tiene solución: la **Regularización**. Pero sale más cara, y más lenta, que 
 2. **Revise el Plan Regulador** de su comuna, aunque sea un cierro: la altura y la transparencia las define cada comuna.
 3. **Si tiene dudas, pregunte antes de echar el radier, no después.** Una consulta a tiempo le ahorra una **Regularización**.
 
-Si su obra sí necesita permiso, le explico cómo se tramita en [Permiso de Edificación y Recepción Final](/permiso-edificacion-recepcion-final) y [cuánto vale un Permiso de Edificación](/blog/cuanto-vale-un-permiso-de-edificacion-en-chile). Y si ya construyó y no está seguro de si estaba permitido, le explico cómo ordenarlo en [Regularización de viviendas](/regularizacion-inmuebles).
+Si su obra sí necesita permiso, le explico cómo se tramita en [Permiso de Edificación y Recepción Final](/permiso-edificacion-recepcion-final) y [cuánto vale un Permiso de Edificación](/blog/cuanto-vale-un-permiso-de-edificacion-en-chile). Y si ya construyó y no está seguro de si estaba permitido, le explico cómo ordenarlo en [Regularización de viviendas](/regularizacion-inmuebles) y [cuánto cuesta regularizarlo](/blog/cuanto-cobra-un-arquitecto-por-regularizar-una-casa).
 
 Y si está diseñando su casa con inteligencia artificial, le dejo [mi opinión sincera sobre las casas diseñadas con IA](/blog/casa-disenada-con-inteligencia-artificial).
 

@@ -56,7 +56,7 @@ Supongamos una casa nueva de **120 m²**, de albañilería, con terminaciones me
 2. Presupuesto: 120 m² × $268.231 = **$32.187.720**.
 3. Derechos municipales: 1,5% de $32.187.720 = **$482.816**.
 
-En una ampliación de 30 m² con el mismo valor, los derechos serían unos **$120.000** (30 m² × $268.231 × 1,5%). Ojo con esto: en una ampliación, los derechos se cobran sobre lo nuevo, pero si lo antiguo no está en regla, primero hay que ordenarlo.
+En una ampliación de 30 m² con el mismo valor, los derechos serían unos **$120.000** (30 m² × $268.231 × 1,5%). Ojo con esto: en una ampliación, los derechos se cobran sobre lo nuevo, pero si lo antiguo no está en regla, primero hay que ordenarlo. Si esa ampliación ya está construida sin permiso, los números cambian: se los explico en [cuánto cobra un arquitecto por regularizar una casa](/blog/cuanto-cobra-un-arquitecto-por-regularizar-una-casa).
 
 ## ¿Qué más tiene que pagar además de los derechos?
 
