@@ -135,6 +135,7 @@ export const clientProjects = pgTable("client_projects", {
   welcomeVideoUrl: text("welcome_video_url"), // video de bienvenida propio de este proyecto
   code: text("code").unique(), // AC-2026-014: identifica el proyecto en carpetas, archivos y expedientes
   address: text("address"), // calle y número, para nombrar la carpeta
+  comuna: text("comuna"), // comuna cuya DOM revisa el expediente (Radar DOM)
   bimRequired: boolean("bim_required").notNull().default(false), // proyecto con modelo BIM/3D de instalaciones
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
@@ -178,6 +179,22 @@ export const clientTimeline = pgTable("client_timeline", {
   status: text("status").notNull(), // completed, current, upcoming
   category: text("category"), // design, permits, construction, delivery
 });
+
+// Radar DOM: cada hito del permiso con su fecha real (ingreso, observación, reingreso, aprobación, recepción).
+// Con estas fechas se calcula cuántos días demora cada DOM y cuánto se observa.
+export const permitEvents = pgTable(
+  "permit_events",
+  {
+    id: serial("id").primaryKey(),
+    projectId: integer("project_id").references(() => clientProjects.id).notNull(),
+    kind: text("kind").notNull(), // ingresado, observado, reingresado, aprobado, recepcion
+    date: timestamp("date").notNull(), // fecha real del hito (puede ser anterior a hoy)
+    comuna: text("comuna"), // copia de la comuna del proyecto al momento del hito
+    note: text("note"), // p. ej. "3 observaciones: rasante, estacionamientos..."
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (t) => [index("idx_permit_events_project").on(t.projectId, t.date)],
+);
 
 // Mensajes oficiales, comprobantes y avisos al cliente (quedan guardados y también salen por correo)
 export const clientMessages = pgTable(

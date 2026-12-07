@@ -4,7 +4,9 @@ import { C, FileGlyph, Panel, PrimaryButton, PulseDot, Stat, StageBars, blueprin
 
 type Dash = {
   stages: string[];
-  kpis: { activeProjects: number; bimProjects: number; dueThisWeek: number; openRfqs: number; quotes: number; feesOwed: number; invoices: number };
+  kpis: { activeProjects: number; bimProjects: number; dueThisWeek: number; openRfqs: number; quotes: number; feesOwed: number; invoices: number; incomeMonth: number; receivable: number; overdueCount: number; permitsInProcess: number };
+  permits: { id: number; code: string | null; name: string; comuna: string | null; status: string; waitingOn: "DOM" | "nosotros"; days: number | null }[];
+  radar: { comuna: string; reviews: number; avgDays: number; observedPct: number }[];
   projects: { id: number; code: string | null; name: string; bim: boolean; stage: number; nextDue: string | null; openTasks: number }[];
   attention: { tone: "red" | "orange"; title: string; detail: string; action: string; tab: string }[];
   recentFiles: { id: number; name: string; kind: string; who: string; at: string }[];
@@ -32,6 +34,9 @@ export default function AdminInicio({ go }: { go: (tab: string) => void }) {
       </section>
 
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <Stat label="Ingresos del mes" value={millones(k.incomeMonth)} note="Pagos de clientes recibidos" />
+        <Stat label="Por cobrar" value={millones(k.receivable)} note={k.overdueCount ? `${k.overdueCount} cobro${k.overdueCount === 1 ? "" : "s"} vencido${k.overdueCount === 1 ? "" : "s"}` : "Nada vencido"} accent={k.overdueCount > 0} />
+        <Stat label="Permisos en trámite" value={k.permitsInProcess} note={`${data.permits.filter((p) => p.waitingOn === "nosotros").length} esperan nuestra respuesta`} accent={data.permits.some((p) => p.waitingOn === "nosotros")} />
         <Stat label="Proyectos activos" value={k.activeProjects} note={k.bimProjects ? `${k.bimProjects} con BIM` : "Ninguno con BIM"} />
         <Stat label="Entregas en 7 días" value={k.dueThisWeek} note="De los colaboradores" accent={k.dueThisWeek > 0} />
         <Stat label="Cotizaciones abiertas" value={k.openRfqs} note={`${k.quotes} oferta${k.quotes === 1 ? "" : "s"} recibida${k.quotes === 1 ? "" : "s"}`} />
@@ -68,6 +73,40 @@ export default function AdminInicio({ go }: { go: (tab: string) => void }) {
                 </div>
               ))}
             </div>
+          </Panel>
+          <Panel title="Permisos en trámite">
+            {data.permits.length === 0 && <p className="text-sm text-[#5B6573] m-0">No hay expedientes en la DOM. Registre los hitos en la ficha de cada proyecto (Clientes → proyecto → Hitos del permiso).</p>}
+            {data.permits.map((p, i) => {
+              const ours = p.waitingOn === "nosotros";
+              return (
+                <div key={p.id} className={`flex gap-3 items-center py-2.5 ${i ? "border-t border-[#EEF2F6]" : ""}`}>
+                  <span className={`w-2.5 h-2.5 rounded-full flex-none ${ours ? "bg-[#C2410C]" : "bg-[#1E7DBE]"}`} aria-hidden="true" />
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[13px] font-semibold text-[#1D2530] truncate">{p.code ? `${p.code} · ` : ""}{p.name}</div>
+                    <div className="text-xs text-[#5B6573]">{p.comuna ? `DOM ${p.comuna} · ` : ""}{ours ? "Esperan nuestra respuesta" : "En revisión de la DOM"}</div>
+                  </div>
+                  <span className={`text-[13px] font-bold ${ours ? "text-[#C2410C]" : "text-[#155E9A]"}`}>{p.days === null ? "sin fecha" : `${p.days} días`}</span>
+                </div>
+              );
+            })}
+          </Panel>
+          <Panel title="Radar DOM">
+            {data.radar.length === 0 ? (
+              <p className="text-sm text-[#5B6573] m-0">Se llena solo a medida que registra ingresos y respuestas de la DOM. Con unas pocas revisiones verá cuántos días demora cada comuna y cuánto observa.</p>
+            ) : (
+              <table className="w-full text-[13px]">
+                <thead><tr className="text-left text-[#5B6573]"><th className="font-semibold pb-1.5">Comuna</th><th className="font-semibold pb-1.5 text-right">Días prom.</th><th className="font-semibold pb-1.5 text-right">Observa</th></tr></thead>
+                <tbody>
+                  {data.radar.map((r) => (
+                    <tr key={r.comuna} className="border-t border-[#EEF2F6]">
+                      <td className="py-2 font-semibold text-[#1D2530]">{r.comuna} <span className="font-normal text-[#5B6573]">({r.reviews})</span></td>
+                      <td className="py-2 text-right font-bold text-[#155E9A]">{r.avgDays}</td>
+                      <td className="py-2 text-right font-bold" style={{ color: r.observedPct >= 50 ? "#C2410C" : "#1D2530" }}>{r.observedPct}%</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
           </Panel>
           <Panel title="Archivos recién subidos">
             {data.recentFiles.length === 0 && <p className="text-sm text-[#5B6573] m-0">Aún no hay archivos de colaboradores.</p>}

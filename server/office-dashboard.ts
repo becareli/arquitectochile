@@ -1,13 +1,42 @@
 import type { Express, RequestHandler } from "express";
 import { and, desc, eq, inArray, isNull, ne, sql } from "drizzle-orm";
 import { db } from "./db";
-import { clientProjects, collaborators, officeQuotes, officeRfqs, officeTaskFiles, officeTasks } from "@shared/schema";
+import { clientPayments, clientProjects, collaborators, officeQuotes, officeRfqs, officeTaskFiles, officeTasks, permitEvents } from "@shared/schema";
 
 /**
  * Resumen visual del panel de administración: cifras, proyectos con su etapa,
  * lo que requiere atención y los últimos archivos subidos. Solo lectura.
  */
 const STAGES = ["Cotización", "Arranque", "Diseño", "Revisión", "Aprobado", "Entregado"] as const;
+const DAY = 86_400_000;
+const WAITING_DOM = ["ingresado", "reingresado"];
+
+type PermitRow = { projectId: number; kind: string; date: Date; comuna: string | null };
+
+/**
+ * Radar DOM: cada vez que un expediente entra (ingreso o reingreso) y la DOM responde
+ * (observa o aprueba), eso es una "revisión". Aquí se mide cuántos días tardó y si fue observada.
+ */
+function domReviews(events: PermitRow[]) {
+  const byProject = new Map<number, PermitRow[]>();
+  events.forEach((e) => byProject.set(e.projectId, [...(byProject.get(e.projectId) ?? []), e]));
+  const reviews: { comuna: string; days: number; observed: boolean }[] = [];
+  byProject.forEach((list) => {
+    list.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+    list.forEach((e, i) => {
+      if (!WAITING_DOM.includes(e.kind)) return;
+      const answer = list.slice(i + 1).find((x) => x.kind === "observado" || x.kind === "aprobado");
+      if (!answer) return;
+      reviews.push({ comuna: (e.comuna ?? answer.comuna ?? "Sin comuna").trim() || "Sin comuna", days: Math.round((new Date(answer.date).getTime() - new Date(e.date).getTime()) / DAY), observed: answer.kind === "observado" });
+    });
+  });
+  const byComuna = new Map<string, { days: number[]; observed: number }>();
+  reviews.forEach((r) => { const c = byComuna.get(r.comuna) ?? { days: [], observed: 0 }; c.days.push(r.days); if (r.observed) c.observed++; byComuna.set(r.comuna, c); });
+  return Array.from(byComuna.entries())
+    .map(([comuna, c]) => ({ comuna, reviews: c.days.length, avgDays: Math.round(c.days.reduce((a, d) => a + d, 0) / c.days.length), observedPct: Math.round((100 * c.observed) / c.days.length) }))
+    .sort((a, b) => b.reviews - a.reviews)
+    .slice(0, 6);
+}
 
 export function registerDashboardRoutes(app: Express, isAdmin: RequestHandler) {
   app.get("/api/office/admin/dashboard", isAdmin, async (_req, res) => {
@@ -40,6 +69,27 @@ export function registerDashboardRoutes(app: Express, isAdmin: RequestHandler) {
       .orderBy(desc(officeTaskFiles.uploadedAt))
       .limit(6);
 
+    // ----- Torre de control: dinero y permisos -----
+    const monthStart = new Date(); monthStart.setDate(1); monthStart.setHours(0, 0, 0, 0);
+    const payments = await db
+      .select({ p: clientPayments, code: clientProjects.code, name: clientProjects.name })
+      .from(clientPayments)
+      .innerJoin(clientProjects, eq(clientProjects.id, clientPayments.projectId));
+    const unpaid = payments.filter((r) => r.p.status !== "paid");
+    const overdue = unpaid.filter((r) => new Date(r.p.dueDate).getTime() < now);
+    const incomeMonth = payments.filter((r) => r.p.status === "paid" && r.p.paidDate && new Date(r.p.paidDate) >= monthStart).reduce((a, r) => a + Number(r.p.amount), 0);
+
+    const events: PermitRow[] = await db.select({ projectId: permitEvents.projectId, kind: permitEvents.kind, date: permitEvents.date, comuna: permitEvents.comuna }).from(permitEvents);
+    const inProcess = await db.select().from(clientProjects).where(inArray(clientProjects.permitStatus, ["ingresado", "reingresado", "observado"]));
+    const permits = inProcess
+      .map((p) => {
+        const last = events.filter((e) => e.projectId === p.id && e.kind === p.permitStatus).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())[0];
+        const days = last ? Math.floor((now - new Date(last.date).getTime()) / DAY) : null;
+        return { id: p.id, code: p.code, name: p.name, comuna: p.comuna, status: p.permitStatus!, waitingOn: p.permitStatus === "observado" ? "nosotros" : "DOM", days };
+      })
+      .sort((a, b) => (b.days ?? -1) - (a.days ?? -1));
+    const radar = domReviews(events);
+
     const pmap = new Map(projects.map((p) => [p.id, p]));
     const open = tasks.filter((r) => r.t.status !== "done");
     const byProject = new Map<number, typeof tasks>();
@@ -69,6 +119,10 @@ export function registerDashboardRoutes(app: Express, isAdmin: RequestHandler) {
     rfqs.filter((q) => (qn.get(q.id) ?? 0) > 0).forEach((q) => attention.push({ tone: "orange", title: `Elegir proyectista: ${q.title}`, detail: `${qn.get(q.id)} cotización(es) para comparar`, action: "Comparar", tab: "oficina", rfqId: q.id }));
     open.filter((r) => r.t.acceptedAt && r.t.advancePercent > 0 && !r.t.advancePaidAt).forEach((r) => attention.push({ tone: "orange", title: `Pagar anticipo: ${r.t.title}`, detail: "Sin anticipo no parte el plazo", action: "Registrar", tab: "oficina", taskId: r.t.id }));
 
+    overdue.forEach((r) => attention.push({ tone: "red", title: `Cobro vencido: ${r.p.description}`, detail: `${r.code ?? r.name}, ${Math.round(Number(r.p.amount)).toLocaleString("es-CL", { style: "currency", currency: "CLP" })}, vencía el ${new Date(r.p.dueDate).toLocaleDateString("es-CL")}`, action: "Ver", tab: "clientes" }));
+    permits.filter((p) => p.waitingOn === "nosotros").forEach((p) => attention.push({ tone: (p.days ?? 0) > 30 ? "red" : "orange", title: `Responder observaciones: ${p.code ?? p.name}`, detail: `${p.comuna ? `DOM ${p.comuna}, ` : ""}${p.days === null ? "sin fecha registrada" : `observado hace ${p.days} días`}`, action: "Ver", tab: "clientes" }));
+    attention.sort((a, b) => (a.tone === b.tone ? 0 : a.tone === "red" ? -1 : 1));
+
     const owed = tasks.filter((r) => r.t.fee !== null && r.t.feeStatus !== "paid");
     res.json({
       stages: STAGES,
@@ -80,9 +134,15 @@ export function registerDashboardRoutes(app: Express, isAdmin: RequestHandler) {
         quotes: quoteCounts.reduce((a, q) => a + q.n, 0),
         feesOwed: owed.reduce((a, r) => a + Number(r.t.fee ?? 0), 0),
         invoices: owed.filter((r) => r.t.feeStatus === "invoiced").length,
+        incomeMonth,
+        receivable: unpaid.reduce((a, r) => a + Number(r.p.amount), 0),
+        overdueCount: overdue.length,
+        permitsInProcess: permits.length,
       },
+      permits: permits.slice(0, 8),
+      radar,
       projects: projectRows,
-      attention: attention.slice(0, 6),
+      attention: attention.slice(0, 8),
       recentFiles: recent.map((r) => ({ id: r.f.id, name: r.f.stdName ?? r.f.name, kind: r.f.kind, who: r.specialty ?? "Colaborador", at: r.f.uploadedAt })),
     });
   });

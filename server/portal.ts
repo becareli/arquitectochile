@@ -16,6 +16,7 @@ import {
   clientMessages,
   clientFeedback,
   clientReferrals,
+  permitEvents,
 } from "@shared/schema";
 import { ObjectStorageService, ObjectNotFoundError } from "./objectStorage";
 import { assignProjectCode, nextDocVersion } from "./classification";
@@ -212,7 +213,21 @@ const projectInput = z.object({
   permitStatus: z.enum(["ingresado", "observado", "reingresado", "aprobado", "recepcion"]).optional(),
   welcomeVideoUrl: z.string().url().optional(),
   address: z.string().max(200).optional(),
+  comuna: z.string().max(80).optional(),
 });
+
+const PERMIT_KINDS = ["ingresado", "observado", "reingresado", "aprobado", "recepcion"] as const;
+const permitEventInput = z.object({
+  kind: z.enum(PERMIT_KINDS),
+  date: z.coerce.date(),
+  note: z.string().max(1000).optional(),
+});
+
+/** Deja el estado del permiso igual al hito más reciente (por fecha real). */
+async function syncPermitStatus(projectId: number) {
+  const [last] = await db.select().from(permitEvents).where(eq(permitEvents.projectId, projectId)).orderBy(desc(permitEvents.date), desc(permitEvents.id)).limit(1);
+  await db.update(clientProjects).set({ permitStatus: last?.kind ?? null }).where(eq(clientProjects.id, projectId));
+}
 
 const messageInput = z.object({
   clientId: z.number().int(),
@@ -758,12 +773,13 @@ export function registerPortalRoutes(app: Express, isAdmin: RequestHandler) {
     if (!id) return res.status(400).json({ error: "Proyecto inválido." });
     const [project] = await db.select().from(clientProjects).where(eq(clientProjects.id, id)).limit(1);
     if (!project) return res.status(404).json({ error: "Proyecto no encontrado." });
-    const [documents, payments, timeline] = await Promise.all([
+    const [documents, payments, timeline, permitHistory] = await Promise.all([
       db.select().from(clientDocuments).where(eq(clientDocuments.projectId, id)).orderBy(desc(clientDocuments.uploadDate)),
       db.select().from(clientPayments).where(eq(clientPayments.projectId, id)).orderBy(asc(clientPayments.dueDate)),
       db.select().from(clientTimeline).where(eq(clientTimeline.projectId, id)).orderBy(asc(clientTimeline.date)),
+      db.select().from(permitEvents).where(eq(permitEvents.projectId, id)).orderBy(asc(permitEvents.date), asc(permitEvents.id)),
     ]);
-    res.json({ project, documents, payments, timeline });
+    res.json({ project, documents, payments, timeline, permitEvents: permitHistory });
   });
 
   app.get(`${admin}/clients`, isAdmin, async (_req, res) => {
@@ -830,9 +846,35 @@ export function registerPortalRoutes(app: Express, isAdmin: RequestHandler) {
     const id = parseId(req.params.id);
     const parsed = projectInput.omit({ clientId: true }).partial().safeParse(req.body);
     if (!id || !parsed.success) return res.status(400).json({ error: "Datos inválidos." });
+    const [before] = await db.select().from(clientProjects).where(eq(clientProjects.id, id)).limit(1);
+    if (!before) return res.status(404).json({ error: "Proyecto no encontrado." });
     const [updated] = await db.update(clientProjects).set(parsed.data).where(eq(clientProjects.id, id)).returning();
-    if (!updated) return res.status(404).json({ error: "Proyecto no encontrado." });
+    // Radar DOM: si el estado del permiso cambió desde el selector, queda registrado como hito con fecha de hoy
+    if (parsed.data.permitStatus && parsed.data.permitStatus !== before.permitStatus) {
+      await db.insert(permitEvents).values({ projectId: id, kind: parsed.data.permitStatus, date: new Date(), comuna: updated.comuna });
+    }
     res.json(updated);
+  });
+
+  // Radar DOM: registrar un hito del permiso con su fecha real (también sirve para fechas pasadas)
+  app.post(`${admin}/projects/:id/permit-events`, isAdmin, async (req, res) => {
+    const id = parseId(req.params.id);
+    const parsed = permitEventInput.safeParse(req.body);
+    if (!id || !parsed.success) return res.status(400).json({ error: "Datos inválidos." });
+    const [project] = await db.select().from(clientProjects).where(eq(clientProjects.id, id)).limit(1);
+    if (!project) return res.status(404).json({ error: "Proyecto no encontrado." });
+    const [created] = await db.insert(permitEvents).values({ projectId: id, ...parsed.data, comuna: project.comuna }).returning();
+    await syncPermitStatus(id);
+    res.status(201).json(created);
+  });
+
+  app.delete(`${admin}/permit-events/:id`, isAdmin, async (req, res) => {
+    const id = parseId(req.params.id);
+    if (!id) return res.status(400).json({ error: "Hito inválido." });
+    const [removed] = await db.delete(permitEvents).where(eq(permitEvents.id, id)).returning();
+    if (!removed) return res.status(404).json({ error: "Hito no encontrado." });
+    await syncPermitStatus(removed.projectId);
+    res.json({ ok: true });
   });
 
   app.post(`${admin}/projects/:id/documents`, isAdmin, async (req, res) => {

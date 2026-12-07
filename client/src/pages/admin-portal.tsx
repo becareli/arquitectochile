@@ -14,11 +14,14 @@ import ArchiveTab from "@/pages/admin-archivo";
 import { DISCIPLINES, DOC_KINDS, stdFileName, extensionOf, projectFolderName } from "@shared/classification";
 
 type Client = { id: number; name: string; email: string; phone: string | null; status: string; lastLogin: string | null };
-type Project = { id: number; name: string; code: string | null; address: string | null; status: string; progress: number | null; permitStatus: string | null; permitFileNumber: string | null; welcomeVideoUrl: string | null };
+type Project = { id: number; name: string; code: string | null; address: string | null; comuna: string | null; status: string; progress: number | null; permitStatus: string | null; permitFileNumber: string | null; welcomeVideoUrl: string | null };
 type Doc = { id: number; name: string; stdName: string | null; type: string; version: number; visibleToClient: boolean };
 type Pay = { id: number; description: string; amount: string; dueDate: string; status: string; receiptNumber: string | null };
 type Hito = { id: number; title: string; date: string; status: string };
-type Full = { project: Project; documents: Doc[]; payments: Pay[]; timeline: Hito[] };
+type PermitEvent = { id: number; kind: string; date: string; comuna: string | null; note: string | null };
+type Full = { project: Project; documents: Doc[]; payments: Pay[]; timeline: Hito[]; permitEvents?: PermitEvent[] };
+const PERMIT_LABEL: Record<string, string> = { ingresado: "Ingreso a la DOM", observado: "Observaciones de la DOM", reingresado: "Reingreso con respuestas", aprobado: "Permiso aprobado", recepcion: "Recepción final" };
+const hoyISO = () => new Date().toLocaleDateString("en-CA");
 
 const get = async <T,>(url: string): Promise<T> => {
   const r = await fetch(url, { credentials: "include" });
@@ -56,6 +59,7 @@ function ProjectPanel({ clientId, projectId }: { clientId: number; projectId: nu
   const [doc, setDoc] = useState({ name: "", type: "plans", version: 1, visible: true, discipline: "", docKind: "" });
   const [docFile, setDocFile] = useState<File | null>(null);
   const [pay, setPay] = useState({ description: "", amount: "", dueDate: "" });
+  const [permitForm, setPermitForm] = useState({ kind: "ingresado", date: hoyISO(), note: "" });
   const [hito, setHito] = useState({ title: "", date: "", status: "upcoming" });
   const [mail, setMail] = useState({ subject: "", body: "", kind: "official" });
   const [mailFile, setMailFile] = useState<File | null>(null);
@@ -74,7 +78,10 @@ function ProjectPanel({ clientId, projectId }: { clientId: number; projectId: nu
           {p.code ? <p className="text-xs text-gray-500">Carpeta: {projectFolderName(p.code, p.address, p.name)}</p> : <p className="text-xs text-orange-700">Este proyecto aún no tiene código: usa "Asignar códigos" en la pestaña Archivo.</p>}
         </CardHeader>
         <CardContent className="pb-0">
-          <Input placeholder="Calle y número (ej. El Hualle Sur 9445)" value={p.address ?? ""} onChange={(e) => setSt({ ...st, address: e.target.value })} />
+          <div className="grid sm:grid-cols-2 gap-2">
+            <Input placeholder="Calle y número (ej. Av. Los Toros 1234)" value={p.address ?? ""} onChange={(e) => setSt({ ...st, address: e.target.value })} />
+            <Input placeholder="Comuna (su DOM revisa el expediente)" value={p.comuna ?? ""} onChange={(e) => setSt({ ...st, comuna: e.target.value })} />
+          </div>
         </CardContent>
       </Card>
 
@@ -93,10 +100,43 @@ function ProjectPanel({ clientId, projectId }: { clientId: number; projectId: nu
           <Button className="sm:col-span-2" disabled={!st} onClick={() => run(() => send("PATCH", `/api/portal/admin/projects/${projectId}`, {
             status: p.status, progress: p.progress ?? 0,
             ...(p.address ? { address: p.address } : {}),
+            ...(p.comuna ? { comuna: p.comuna } : {}),
             ...(p.permitStatus ? { permitStatus: p.permitStatus } : {}),
             ...(p.permitFileNumber ? { permitFileNumber: p.permitFileNumber } : {}),
             ...(p.welcomeVideoUrl ? { welcomeVideoUrl: p.welcomeVideoUrl } : {}),
           }).then(() => setSt(null)), "Proyecto actualizado")}>Guardar</Button>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Hitos del permiso · Radar DOM</CardTitle>
+          <p className="text-xs text-gray-500">Registre cada paso con su fecha real. Con estos datos la Torre de control calcula cuántos días demora cada DOM y cuánto observa.{!p.comuna && <b className="text-orange-700"> Falta indicar la comuna del proyecto.</b>}</p>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          {(data.permitEvents ?? []).length === 0 && <p className="text-sm text-gray-500">Aún no hay hitos registrados.</p>}
+          {(data.permitEvents ?? []).map((e, i, all) => {
+            const next = all[i + 1];
+            const dias = Math.max(0, Math.floor(((next ? new Date(next.date).getTime() : Date.now()) - new Date(e.date).getTime()) / 86_400_000));
+            return (
+              <div key={e.id} className="flex items-start gap-3 text-sm border-l-4 border-[#1E7DBE] pl-3">
+                <div className="flex-1">
+                  <div className="font-semibold">{PERMIT_LABEL[e.kind] ?? e.kind} · {new Date(e.date).toLocaleDateString("es-CL")}</div>
+                  <div className="text-xs text-gray-500">{e.comuna ? `DOM ${e.comuna} · ` : ""}{next ? `${dias} días hasta el siguiente hito` : e.kind === "recepcion" ? "Trámite cerrado" : `Hace ${dias} días`}</div>
+                  {e.note && <div className="text-xs text-gray-700 mt-0.5">{e.note}</div>}
+                </div>
+                <button type="button" className="text-xs text-red-700" onClick={() => run(() => send("DELETE", `/api/portal/admin/permit-events/${e.id}`), "Hito eliminado")}>Quitar</button>
+              </div>
+            );
+          })}
+          <div className="grid sm:grid-cols-3 gap-2">
+            <select className={sel} value={permitForm.kind} onChange={(e) => setPermitForm({ ...permitForm, kind: e.target.value })}>
+              {Object.entries(PERMIT_LABEL).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+            </select>
+            <Input type="date" value={permitForm.date} max={hoyISO()} onChange={(e) => setPermitForm({ ...permitForm, date: e.target.value })} />
+            <Input placeholder="Nota (opcional)" value={permitForm.note} onChange={(e) => setPermitForm({ ...permitForm, note: e.target.value })} />
+          </div>
+          <Button disabled={!permitForm.date} onClick={() => run(() => send("POST", `/api/portal/admin/projects/${projectId}/permit-events`, { kind: permitForm.kind, date: `${permitForm.date}T12:00:00`, ...(permitForm.note ? { note: permitForm.note } : {}) }).then(() => setPermitForm({ kind: permitForm.kind, date: hoyISO(), note: "" })), "Hito registrado")}>Registrar hito</Button>
         </CardContent>
       </Card>
 
