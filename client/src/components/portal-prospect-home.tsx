@@ -1,17 +1,18 @@
-import { ArrowRight, CalendarCheck, Home, FileCheck2, Ruler, ShieldCheck, Hammer, MessageCircle, Lock } from "lucide-react";
+import { ArrowRight, CalendarCheck, Home, FileCheck2, Ruler, ShieldCheck, Map, MessageCircle, Lock, Gift, Download, CheckCircle } from "lucide-react";
+import ebookCover from "@assets/PortadaEbook_1752612398787.png";
 import { BrandHeader, C, Panel, blueprintBg, iniciales } from "@/components/BrandUI";
 import { whatsappLink } from "@/lib/site-config";
 
 /**
  * "Sala de ventas" del portal: lo que ve un prospecto (entró con Google o su correo, pero aún no contrata).
- * No muestra ningún proyecto: cuando la oficina lo convierte en cliente, aparece su obra.
+ * No muestra ningún proyecto: cuando la oficina lo convierte en cliente, aparece su proyecto.
  */
 const SERVICIOS = [
   { icon: Home, title: "Asesoría a domicilio", text: "Un arquitecto visita su propiedad y le dice qué se puede hacer, cuánto cuesta y por dónde partir.", href: "/servicios-a-domicilio" },
   { icon: FileCheck2, title: "Regularización", text: "Ampliaciones sin permiso: las regularizamos ante la Dirección de Obras para que su propiedad quede al día.", href: "/regularizacion-inmuebles" },
   { icon: Ruler, title: "Diseño y permiso de edificación", text: "Proyecto de arquitectura, permiso y recepción final de su casa o ampliación.", href: "/permiso-edificacion-recepcion-final" },
   { icon: ShieldCheck, title: "Revisor independiente", text: "Informe favorable para que su expediente avance más rápido en la Dirección de Obras.", href: "/revisor-independiente-de-arquitectura" },
-  { icon: Hammer, title: "Subdivisión y fusión de terrenos", text: "Divida o una lotes urbanos con todos los trámites resueltos.", href: "/subdivision" },
+  { icon: Map, title: "Subdivisión y fusión de terrenos", text: "Divida o una lotes urbanos con todos los trámites resueltos.", href: "/subdivision" },
 ];
 
 export default function ProspectHome({ name, onLogout }: { name: string; onLogout: () => void }) {
@@ -26,7 +27,7 @@ export default function ProspectHome({ name, onLogout }: { name: string; onLogou
           <p className="m-0 text-[14px] font-semibold text-[#D6E4F2]">Su cuenta en ArquitectoChile.com ya está creada</p>
           <h1 className="m-0 mt-2 text-[28px] sm:text-[36px] font-extrabold leading-tight tracking-tight text-white">Hola {first}, ¿qué quiere construir, ampliar o regularizar?</h1>
           <p className="mt-3 mb-6 max-w-[640px] text-[16px] leading-relaxed text-[#D6E4F2]">
-            Cuéntenos su caso y le orientamos. Cuando trabajemos juntos, aquí mismo verá el avance de su proyecto, sus planos, pagos y boletas.
+            Cuéntenos su caso y le orientamos. Cuando trabajemos juntos, aquí mismo verá el avance de su proyecto y su trámite, sus planos, pagos y boletas.
           </p>
           <div className="flex flex-wrap gap-3">
             <a href="/antes-de-construir/agenda" className="inline-flex items-center gap-2 bg-[#F97015] text-[#1D2530] font-bold text-[15px] px-5 py-3 rounded-[10px] hover:bg-[#EA6A12]">
@@ -35,6 +36,24 @@ export default function ProspectHome({ name, onLogout }: { name: string; onLogou
             <a href={whatsappLink(`Hola, soy ${name}. Creé mi cuenta en el portal de ArquitectoChile.com y quiero hacer una consulta.`)} target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-white/10 border border-white/40 text-white font-semibold text-[15px] px-5 py-3 rounded-[10px] hover:bg-white/20">
               <MessageCircle className="w-5 h-5" aria-hidden="true" />Escribir por WhatsApp
+            </a>
+          </div>
+        </section>
+
+        {/* Regalo de bienvenida */}
+        <section className="bg-white rounded-2xl border-2 border-[#F97015]/40 p-5 sm:p-6 flex flex-col sm:flex-row gap-6 items-center">
+          <img src={ebookCover} alt="Portada del ebook ¿Cómo ampliar o remodelar mi casa en Santiago?" className="w-36 sm:w-40 rounded-lg shadow-md shrink-0" loading="lazy" />
+          <div className="flex-1 space-y-3">
+            <p className="m-0 text-xs font-bold tracking-[0.18em] uppercase text-[#C2410C] flex items-center gap-1.5"><Gift className="w-4 h-4" aria-hidden="true" />Su regalo de bienvenida</p>
+            <h2 className="m-0 text-xl sm:text-2xl font-extrabold text-[#1D2530] leading-tight">Ebook: ¿Cómo ampliar o remodelar mi casa en Santiago?</h2>
+            <ul className="m-0 p-0 list-none space-y-1.5 text-[15px] text-[#5B6573]">
+              {["Permisos municipales paso a paso", "Estimación de costos y plazos reales", "Errores frecuentes y cómo evitarlos"].map((t) => (
+                <li key={t} className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-[#F97015] shrink-0" aria-hidden="true" />{t}</li>
+              ))}
+            </ul>
+            <a href="https://www.arquitectochile.cl/ebook" target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-[#F97015] text-[#1D2530] font-bold text-[15px] px-5 py-3 rounded-[10px] hover:bg-[#EA6A12]">
+              <Download className="w-5 h-5" aria-hidden="true" />Descargar mi ebook gratis
             </a>
           </div>
         </section>
@@ -54,7 +73,7 @@ export default function ProspectHome({ name, onLogout }: { name: string; onLogou
         </Panel>
 
         {/* Lo que se desbloquea al contratar */}
-        <Panel title={<><Lock className="w-5 h-5 text-[#8A94A1]" aria-hidden="true" />Su obra, cuando la iniciemos</>}>
+        <Panel title={<><Lock className="w-5 h-5 text-[#8A94A1]" aria-hidden="true" />Su proyecto, cuando lo iniciemos</>}>
           <ul className="m-0 p-0 list-none grid sm:grid-cols-2 gap-x-6 gap-y-2 text-[15px] text-[#5B6573]">
             <li>📐 Planos, especificaciones y renders para descargar</li>
             <li>🗂️ Línea de tiempo del expediente en la Dirección de Obras</li>
