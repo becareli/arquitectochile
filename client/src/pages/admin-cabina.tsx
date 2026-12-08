@@ -1,6 +1,7 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
+import { Drawer } from "@/components/BrandUI";
 
 /**
  * Cabina de mando: una sola página con todo el negocio.
@@ -9,7 +10,7 @@ import { apiRequest } from "@/lib/queryClient";
  * Solo muestra datos reales; lo que aún no tiene fuente dice "Por conectar".
  */
 
-type Lead = { id: number; name: string; stage: string; service: string | null; comuna: string | null; source: string; value: number | null; nextAction: string | null; days: number; phone: string | null };
+type Lead = { id: number; name: string; stage: string; service: string | null; comuna: string | null; source: string; value: number | null; nextAction: string | null; days: number; phone: string | null; email: string | null; notes: string | null; createdAt: string };
 type Cabina = {
   generatedAt: string;
   health: { total: number | null; finanzas: number | null; ventas: number | null; operaciones: number | null; marketing: number | null };
@@ -38,6 +39,9 @@ const STAGES: { key: string; label: string; color: string }[] = [
   { key: "nuevo", label: "Nuevo", color: "#8A94A0" }, { key: "contactado", label: "Contactado", color: K.blueLight }, { key: "diagnostico", label: "Diagnóstico", color: K.blue },
   { key: "cotizado", label: "Cotizado", color: K.deep }, { key: "negociacion", label: "Negociación", color: K.orange }, { key: "ganado", label: "Ganado", color: K.navy },
 ];
+const LOST = { key: "perdido", label: "Perdido", color: K.red };
+const waLink = (phone: string) => { let d = phone.replace(/\D/g, ""); if (d.length === 9 && d.startsWith("9")) d = `56${d}`; return `https://wa.me/${d}`; };
+type LeadEdit = { name: string; phone: string; email: string; comuna: string; helpType: string; value: string; nextAction: string; notes: string; stage: string };
 const HEALTH_COLOR = { ok: K.blue, riesgo: K.orange, atrasado: K.red } as const;
 const TONE = { red: { bg: "#FEF2F2", dot: K.red }, orange: { bg: "#FFF7ED", dot: K.orange }, blue: { bg: "#F4F7FA", dot: K.blue } } as const;
 
@@ -133,6 +137,14 @@ export default function AdminCabina({ go }: { go: (tab: string) => void }) {
   const { data, isError } = useQuery({ queryKey: ["cabina"], queryFn: async () => { const r = await fetch("/api/office/admin/cabina", { credentials: "include" }); if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Cabina>; }, refetchInterval: 120_000 });
   const [form, setForm] = useState<{ name: string; phone: string; comuna: string; helpType: string; source: string; value: string } | null>(null);
   const [newTask, setNewTask] = useState({ axis: "02", text: "" });
+  const [dragId, setDragId] = useState<number | null>(null);
+  const [overStage, setOverStage] = useState<string | null>(null);
+  const [showLost, setShowLost] = useState(false);
+  const [openLead, setOpenLead] = useState<Lead | null>(null);
+  const [edit, setEdit] = useState<LeadEdit | null>(null);
+  const openCard = (l: Lead) => { setOpenLead(l); setEdit({ name: l.name, phone: l.phone ?? "", email: l.email ?? "", comuna: l.comuna ?? "", helpType: l.service ?? "", value: l.value ? String(Math.round(l.value)) : "", nextAction: l.nextAction ?? "", notes: l.notes ?? "", stage: l.stage }); };
+  const closeCard = () => { setOpenLead(null); setEdit(null); };
+  const moveLead = (id: number, stage: string) => send("PATCH", `/api/office/admin/leads/${id}`, { status: stage });
   const refresh = () => qc.invalidateQueries({ queryKey: ["cabina"] });
   const send = async (method: string, url: string, body: unknown) => { await apiRequest(method, url, body); refresh(); };
   const jump = (href: string) => (href.startsWith("#") ? document.getElementById(href.slice(1))?.scrollIntoView({ behavior: "smooth" }) : go(href));
@@ -319,25 +331,40 @@ export default function AdminCabina({ go }: { go: (tab: string) => void }) {
               <button type="button" style={btn} disabled={form.name.length < 2} onClick={() => send("POST", "/api/office/admin/leads", { name: form.name, ...(form.phone ? { phone: form.phone } : {}), ...(form.comuna ? { comuna: form.comuna } : {}), ...(form.helpType ? { helpType: form.helpType } : {}), source: form.source, ...(form.value ? { estimatedValue: Number(form.value) } : {}) }).then(() => setForm(null))}>Guardar lead</button>
             </div>
           )}
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8, fontSize: 12, color: K.muted }}>
+            <span>Arrastre cada tarjeta a su etapa. Haga clic en una tarjeta para ver y editar el detalle.</span>
+            <label style={{ display: "flex", gap: 6, alignItems: "center", cursor: "pointer" }}><input type="checkbox" checked={showLost} onChange={(e) => setShowLost(e.target.checked)} /> Mostrar perdidos ({data.leads.filter((l) => l.stage === "perdido").length})</label>
+          </div>
           <div style={{ overflowX: "auto" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(6,minmax(180px,1fr))", gap: 12, minWidth: 1140 }}>
-              {STAGES.map((st, si) => {
+            <div style={{ display: "grid", gridTemplateColumns: `repeat(${showLost ? 7 : 6},minmax(180px,1fr))`, gap: 12, minWidth: showLost ? 1330 : 1140 }}>
+              {(showLost ? [...STAGES, LOST] : STAGES).map((st, si) => {
                 const items = data.leads.filter((l) => l.stage === st.key);
+                const isOver = overStage === st.key && dragId !== null;
                 return (
-                  <div key={st.key} style={{ background: K.surface, borderRadius: 12, padding: 12, display: "flex", flexDirection: "column", gap: 10 }}>
+                  <div key={st.key}
+                    onDragOver={(e) => { e.preventDefault(); if (overStage !== st.key) setOverStage(st.key); }}
+                    onDragLeave={() => setOverStage((o) => (o === st.key ? null : o))}
+                    onDrop={(e) => { e.preventDefault(); const l = data.leads.find((x) => x.id === dragId); setOverStage(null); setDragId(null); if (l && l.stage !== st.key) moveLead(l.id, st.key); }}
+                    style={{ background: isOver ? "#E8F2FA" : K.surface, outline: isOver ? `2px dashed ${K.blue}` : "none", borderRadius: 12, padding: 12, display: "flex", flexDirection: "column", gap: 10, minHeight: 160, transition: "background .15s" }}>
                     <div style={{ borderTop: `4px solid ${st.color}`, paddingTop: 8, display: "flex", justifyContent: "space-between" }}><b style={{ fontSize: 14, color: K.navy }}>{st.label}</b><span style={{ fontSize: 12, color: K.muted }}>{items.length} · {plata(items.reduce((a, l) => a + (l.value ?? 0), 0))}</span></div>
-                    {items.length === 0 && <div style={{ fontSize: 12, color: K.muted }}>Sin leads</div>}
-                    {items.slice(0, 12).map((l) => (
-                      <div key={l.id} style={{ background: "#fff", border: `1px solid ${K.line}`, borderRadius: 10, padding: 10, display: "flex", flexDirection: "column", gap: 6 }}>
-                        <div style={{ fontSize: 13, fontWeight: 700, color: K.navy }}>{l.name}</div>
-                        <div style={{ fontSize: 12, color: K.muted }}>{[l.service, l.comuna, l.value ? plata(l.value) : null].filter(Boolean).join(" · ") || "Sin detalle"}</div>
-                        <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}><Chip bg="#E8F2FA" fg="#155E9A">{l.source}</Chip><Chip bg={l.days >= 5 ? "#FEF2F2" : l.days >= 3 ? "#FFF1E6" : K.soft} fg={l.days >= 5 ? "#991B1B" : l.days >= 3 ? "#9A3412" : K.navy}>{l.days === 0 ? "hoy" : `${l.days} d`}</Chip></div>
-                        {l.nextAction && <div style={{ fontSize: 12, borderTop: `1px solid ${K.soft}`, paddingTop: 6 }}>→ {l.nextAction}</div>}
-                        <div style={{ display: "flex", gap: 6 }}>
-                          {si > 0 && <button type="button" style={{ ...ghost, padding: "4px 8px", fontSize: 12 }} aria-label={`Mover ${l.name} a ${STAGES[si - 1].label}`} onClick={() => send("PATCH", `/api/office/admin/leads/${l.id}`, { status: STAGES[si - 1].key })}>←</button>}
-                          {si < STAGES.length - 1 && <button type="button" style={{ ...ghost, padding: "4px 8px", fontSize: 12, flex: 1, whiteSpace: "nowrap" }} title={`Mover a ${STAGES[si + 1].label}`} onClick={() => send("PATCH", `/api/office/admin/leads/${l.id}`, { status: STAGES[si + 1].key })}>Avanzar →</button>}
-                          <button type="button" style={{ ...ghost, padding: "4px 8px", fontSize: 12 }} aria-label={`Marcar ${l.name} como perdido`} onClick={() => send("PATCH", `/api/office/admin/leads/${l.id}`, { status: "perdido" })}>✕</button>
-                        </div>
+                    {items.length === 0 && <div style={{ fontSize: 12, color: K.muted }}>{isOver ? "Suelte aquí" : "Sin leads"}</div>}
+                    {items.slice(0, 20).map((l) => (
+                      <div key={l.id} draggable
+                        onDragStart={(e) => { setDragId(l.id); e.dataTransfer.effectAllowed = "move"; }}
+                        onDragEnd={() => { setDragId(null); setOverStage(null); }}
+                        style={{ background: "#fff", border: `1px solid ${K.line}`, borderRadius: 10, padding: 10, display: "flex", flexDirection: "column", gap: 6, cursor: "grab", opacity: dragId === l.id ? 0.4 : 1, boxShadow: "0 1px 2px rgba(29,37,48,.06)" }}>
+                        <button type="button" onClick={() => openCard(l)} style={{ all: "unset", cursor: "pointer", display: "flex", flexDirection: "column", gap: 6 }} aria-label={`Abrir ${l.name}`}>
+                          <span style={{ fontSize: 13, fontWeight: 700, color: K.navy }}>{l.name}</span>
+                          <span style={{ fontSize: 12, color: K.muted }}>{[l.service, l.comuna, l.value ? plata(l.value) : null].filter(Boolean).join(" · ") || "Sin detalle"}</span>
+                          <span style={{ display: "flex", gap: 6, flexWrap: "wrap" }}><Chip bg="#E8F2FA" fg="#155E9A">{l.source}</Chip><Chip bg={l.days >= 5 ? "#FEF2F2" : l.days >= 3 ? "#FFF1E6" : K.soft} fg={l.days >= 5 ? "#991B1B" : l.days >= 3 ? "#9A3412" : K.navy}>{l.days === 0 ? "hoy" : `${l.days} d`}</Chip>{l.notes ? <Chip>notas</Chip> : null}</span>
+                          {l.nextAction && <span style={{ fontSize: 12, borderTop: `1px solid ${K.soft}`, paddingTop: 6, color: K.ink }}>→ {l.nextAction}</span>}
+                        </button>
+                        {st.key !== "perdido" && (
+                          <div style={{ display: "flex", gap: 6 }}>
+                            {si > 0 && <button type="button" style={{ ...ghost, padding: "2px 8px", fontSize: 12 }} aria-label={`Mover ${l.name} a ${STAGES[si - 1].label}`} onClick={() => moveLead(l.id, STAGES[si - 1].key)}>←</button>}
+                            {si < STAGES.length - 1 && <button type="button" style={{ ...ghost, padding: "2px 8px", fontSize: 12, marginLeft: "auto" }} aria-label={`Mover ${l.name} a ${STAGES[si + 1].label}`} onClick={() => moveLead(l.id, STAGES[si + 1].key)}>→</button>}
+                          </div>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -346,6 +373,41 @@ export default function AdminCabina({ go }: { go: (tab: string) => void }) {
             </div>
           </div>
         </div>
+        <Drawer open={!!openLead && !!edit} onClose={closeCard} title={openLead ? openLead.name : "Lead"}>
+          {openLead && edit && (
+            <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                {edit.phone && <a href={`tel:${edit.phone}`} style={{ ...btn, textDecoration: "none", display: "inline-flex", alignItems: "center" }}>Llamar</a>}
+                {edit.phone && <a href={waLink(edit.phone)} target="_blank" rel="noreferrer" style={{ ...ghost, textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 44 }}>WhatsApp ↗</a>}
+                {edit.email && <a href={`mailto:${edit.email}`} style={{ ...ghost, textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 44 }}>Correo</a>}
+              </div>
+              <div style={{ fontSize: 12, color: K.muted }}>Origen: {openLead.source} · llegó el {new Date(openLead.createdAt).toLocaleDateString("es-CL")} · {openLead.days} días en esta etapa</div>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: 10 }}>
+                {([["name", "Nombre"], ["phone", "Teléfono"], ["email", "Correo"], ["comuna", "Comuna"], ["helpType", "Servicio"], ["value", "Valor estimado ($)"]] as [keyof LeadEdit, string][]).map(([f, label]) => (
+                  <label key={f} style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 12, fontWeight: 600, color: K.muted }}>{label}
+                    <input style={input} value={edit[f]} inputMode={f === "value" ? "numeric" : undefined} onChange={(e) => setEdit({ ...edit, [f]: f === "value" ? e.target.value.replace(/\D/g, "") : e.target.value })} />
+                  </label>
+                ))}
+              </div>
+              <label style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 12, fontWeight: 600, color: K.muted }}>Etapa
+                <select style={input} value={edit.stage} onChange={(e) => setEdit({ ...edit, stage: e.target.value })}>{[...STAGES, LOST].map((x) => <option key={x.key} value={x.key}>{x.label}</option>)}</select>
+              </label>
+              <label style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 12, fontWeight: 600, color: K.muted }}>Próxima acción
+                <input style={input} placeholder="Ej. Llamar el jueves para revisar el CIP" value={edit.nextAction} onChange={(e) => setEdit({ ...edit, nextAction: e.target.value })} />
+              </label>
+              <label style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 12, fontWeight: 600, color: K.muted }}>Notas
+                <textarea style={{ ...input, minHeight: 140, resize: "vertical" }} placeholder="Lo conversado, documentos pendientes, objeciones…" value={edit.notes} onChange={(e) => setEdit({ ...edit, notes: e.target.value })} />
+              </label>
+              <div style={{ display: "flex", gap: 8, justifyContent: "space-between", flexWrap: "wrap" }}>
+                <button type="button" style={{ ...ghost, color: K.red, minHeight: 44 }} onClick={() => { if (window.confirm("¿Marcar este lead como perdido?")) moveLead(openLead.id, "perdido").then(closeCard); }}>Marcar como perdido</button>
+                <button type="button" style={btn} disabled={edit.name.length < 2} onClick={() => send("PATCH", `/api/office/admin/leads/${openLead.id}`, {
+                  name: edit.name, phone: edit.phone, email: edit.email, comuna: edit.comuna, helpType: edit.helpType, nextAction: edit.nextAction, message: edit.notes,
+                  ...(edit.value ? { estimatedValue: Number(edit.value) } : {}), ...(edit.stage !== openLead.stage ? { status: edit.stage } : {}),
+                }).then(closeCard)}>Guardar cambios</button>
+              </div>
+            </div>
+          )}
+        </Drawer>
       </Section>
 
       {/* 4 · Operaciones */}

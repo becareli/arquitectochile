@@ -62,6 +62,12 @@ const leadPatch = z.object({
   status: z.enum(LEAD_STAGES).optional(),
   nextAction: z.string().max(200).optional(),
   estimatedValue: z.number().nonnegative().optional(),
+  name: z.string().min(2).max(120).optional(),
+  phone: z.string().max(40).optional(),
+  email: z.string().max(160).optional(),
+  comuna: z.string().max(80).optional(),
+  helpType: z.string().max(80).optional(),
+  message: z.string().max(4000).optional(), // notas del lead
 });
 
 const stageOf = (s: string | null) => (s === "new" || !s ? "nuevo" : s === "contacted" ? "contactado" : s);
@@ -131,6 +137,7 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
       id: l.id, name: l.name, stage: stageOf(l.status), service: l.helpType ?? l.projectType ?? null, comuna: l.comuna, source: l.source,
       value: l.estimatedValue ? Number(l.estimatedValue) : null, nextAction: l.nextAction,
       days: Math.floor((now - new Date(l.stageChangedAt ?? l.createdAt).getTime()) / DAY), phone: l.phone,
+      email: l.email, notes: l.message, createdAt: l.createdAt,
     }));
     const leadsMonth = leadRows.filter((l) => new Date(l.createdAt) >= monthStart);
     const reached = (s: string, from: string[]) => from.includes(s);
@@ -233,6 +240,12 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
       ...(d.status ? { status: d.status, stageChangedAt: new Date(), lastActivity: new Date() } : {}),
       ...(d.nextAction !== undefined ? { nextAction: d.nextAction } : {}),
       ...(d.estimatedValue !== undefined ? { estimatedValue: String(d.estimatedValue) } : {}),
+      ...(d.name ? { name: d.name } : {}),
+      ...(d.phone !== undefined ? { phone: d.phone } : {}),
+      ...(d.email !== undefined ? { email: d.email } : {}),
+      ...(d.comuna !== undefined ? { comuna: d.comuna } : {}),
+      ...(d.helpType !== undefined ? { helpType: d.helpType } : {}),
+      ...(d.message !== undefined ? { message: d.message } : {}),
     }).where(eq(leads.id, id)).returning();
     if (!updated) return res.status(404).json({ error: "Lead no encontrado." });
     res.json(updated);
