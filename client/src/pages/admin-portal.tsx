@@ -1,5 +1,5 @@
 import { BrandHeader } from "@/components/BrandUI";
-import AdminInicio from "@/pages/admin-inicio";
+import AdminCabina from "@/pages/admin-cabina";
 import { logoutAdmin } from "@/components/AdminGate";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -14,13 +14,14 @@ import ArchiveTab from "@/pages/admin-archivo";
 import { DISCIPLINES, DOC_KINDS, stdFileName, extensionOf, projectFolderName } from "@shared/classification";
 
 type Client = { id: number; name: string; email: string; phone: string | null; status: string; lastLogin: string | null };
-type Project = { id: number; name: string; code: string | null; address: string | null; comuna: string | null; status: string; progress: number | null; permitStatus: string | null; permitFileNumber: string | null; welcomeVideoUrl: string | null };
+type Project = { id: number; name: string; code: string | null; address: string | null; comuna: string | null; serviceLine: string | null; status: string; progress: number | null; permitStatus: string | null; permitFileNumber: string | null; welcomeVideoUrl: string | null };
 type Doc = { id: number; name: string; stdName: string | null; type: string; version: number; visibleToClient: boolean };
 type Pay = { id: number; description: string; amount: string; dueDate: string; status: string; receiptNumber: string | null };
 type Hito = { id: number; title: string; date: string; status: string };
 type PermitEvent = { id: number; kind: string; date: string; comuna: string | null; note: string | null };
 type Full = { project: Project; documents: Doc[]; payments: Pay[]; timeline: Hito[]; permitEvents?: PermitEvent[] };
 const PERMIT_LABEL: Record<string, string> = { ingresado: "Ingreso a la DOM", observado: "Observaciones de la DOM", reingresado: "Reingreso con respuestas", aprobado: "Permiso aprobado", recepcion: "Recepción final" };
+const SERVICE_LINE_OPTIONS: [string, string][] = [["permiso", "Permiso de Edificación"], ["recepcion", "Recepción Final"], ["regularizacion", "Regularización"], ["revisor", "Revisor Independiente"], ["subdivision", "Subdivisión y fusión"], ["asesoria", "Asesorías"], ["diseno", "Diseño"], ["inspeccion", "Inspección técnica"], ["otro", "Otros"]];
 const hoyISO = () => new Date().toLocaleDateString("en-CA");
 
 const get = async <T,>(url: string): Promise<T> => {
@@ -81,6 +82,10 @@ function ProjectPanel({ clientId, projectId }: { clientId: number; projectId: nu
           <div className="grid sm:grid-cols-2 gap-2">
             <Input placeholder="Calle y número (ej. Av. Los Toros 1234)" value={p.address ?? ""} onChange={(e) => setSt({ ...st, address: e.target.value })} />
             <Input placeholder="Comuna (su DOM revisa el expediente)" value={p.comuna ?? ""} onChange={(e) => setSt({ ...st, comuna: e.target.value })} />
+            <select className={sel} value={p.serviceLine ?? ""} onChange={(e) => setSt({ ...st, serviceLine: e.target.value || null })}>
+              <option value="">Línea de negocio (para la cabina)</option>
+              {SERVICE_LINE_OPTIONS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+            </select>
           </div>
         </CardContent>
       </Card>
@@ -101,6 +106,7 @@ function ProjectPanel({ clientId, projectId }: { clientId: number; projectId: nu
             status: p.status, progress: p.progress ?? 0,
             ...(p.address ? { address: p.address } : {}),
             ...(p.comuna ? { comuna: p.comuna } : {}),
+            ...(p.serviceLine ? { serviceLine: p.serviceLine } : {}),
             ...(p.permitStatus ? { permitStatus: p.permitStatus } : {}),
             ...(p.permitFileNumber ? { permitFileNumber: p.permitFileNumber } : {}),
             ...(p.welcomeVideoUrl ? { welcomeVideoUrl: p.welcomeVideoUrl } : {}),
@@ -478,7 +484,7 @@ function MeetingsTab() {
 }
 
 const ADMIN_TABS = [
-  { key: "inicio", label: "Inicio" }, { key: "clientes", label: "Clientes" }, { key: "oficina", label: "Oficina" }, { key: "reuniones", label: "Reuniones" },
+  { key: "inicio", label: "Cabina" }, { key: "clientes", label: "Clientes" }, { key: "oficina", label: "Oficina" }, { key: "reuniones", label: "Reuniones" },
   { key: "archivo", label: "Archivo" }, { key: "referidos", label: "Referidos" }, { key: "opiniones", label: "Opiniones" },
 ];
 
@@ -489,7 +495,7 @@ export default function AdminPortal() {
     <div className="min-h-screen bg-[#F4F7FA] text-[#263238]">
       <BrandHeader nav={ADMIN_TABS} active={tab} onNav={setTab} badge="Administración" initials="AC" onLogout={logoutAdmin} />
       <main className="max-w-[1280px] mx-auto px-4 sm:px-8 pt-7 pb-14 space-y-4">
-        {tab === "inicio" && <AdminInicio go={setTab} />}
+        {tab === "inicio" && <AdminCabina go={setTab} />}
         {tab === "clientes" && <ClientsTab />}
         {tab === "reuniones" && <MeetingsTab />}
         {tab === "oficina" && <OfficeTab />}

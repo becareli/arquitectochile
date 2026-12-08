@@ -214,6 +214,7 @@ const projectInput = z.object({
   welcomeVideoUrl: z.string().url().optional(),
   address: z.string().max(200).optional(),
   comuna: z.string().max(80).optional(),
+  serviceLine: z.enum(["permiso", "recepcion", "regularizacion", "revisor", "subdivision", "asesoria", "diseno", "inspeccion", "otro"]).optional(),
 });
 
 const PERMIT_KINDS = ["ingresado", "observado", "reingresado", "aprobado", "recepcion"] as const;

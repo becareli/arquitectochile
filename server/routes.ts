@@ -23,6 +23,7 @@ import { registerOfficeRoutes } from "./office";
 import { registerRfqRoutes } from "./office-rfq";
 import { registerChatRoutes } from "./office-chat";
 import { registerDashboardRoutes } from "./office-dashboard";
+import { registerCabinaRoutes } from "./cabina";
 import crypto from "crypto";
 import path from "path";
 import fs from "fs";
@@ -315,6 +316,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   registerRfqRoutes(app, isAdminSession);
   registerChatRoutes(app, isAdminSession);
   registerDashboardRoutes(app, isAdminSession);
+  registerCabinaRoutes(app, isAdminSession);
 
   // Admin session endpoints (password verified server-side; credential never sent back to client)
   // Simple in-memory rate limiter: max 5 attempts per IP per 15 minutes

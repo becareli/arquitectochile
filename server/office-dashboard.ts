@@ -11,13 +11,13 @@ const STAGES = ["Cotización", "Arranque", "Diseño", "Revisión", "Aprobado", "
 const DAY = 86_400_000;
 const WAITING_DOM = ["ingresado", "reingresado"];
 
-type PermitRow = { projectId: number; kind: string; date: Date; comuna: string | null };
+export type PermitRow = { projectId: number; kind: string; date: Date; comuna: string | null };
 
 /**
  * Radar DOM: cada vez que un expediente entra (ingreso o reingreso) y la DOM responde
  * (observa o aprueba), eso es una "revisión". Aquí se mide cuántos días tardó y si fue observada.
  */
-function domReviews(events: PermitRow[]) {
+export function domReviews(events: PermitRow[]) {
   const byProject = new Map<number, PermitRow[]>();
   events.forEach((e) => byProject.set(e.projectId, [...(byProject.get(e.projectId) ?? []), e]));
   const reviews: { comuna: string; days: number; observed: boolean }[] = [];

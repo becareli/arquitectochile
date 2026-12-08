@@ -55,6 +55,10 @@ export const leads = pgTable("leads", {
   lastActivity: timestamp("last_activity").defaultNow(),
   conversionData: json("conversion_data"), // Tracks funnel progression
   attachments: json("attachments"), // Array of uploaded file URLs
+  // Cabina de mando: tablero de leads (status: nuevo, contactado, diagnostico, cotizado, negociacion, ganado, perdido)
+  estimatedValue: decimal("estimated_value", { precision: 12, scale: 2 }),
+  nextAction: text("next_action"),
+  stageChangedAt: timestamp("stage_changed_at"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
@@ -136,6 +140,7 @@ export const clientProjects = pgTable("client_projects", {
   code: text("code").unique(), // AC-2026-014: identifica el proyecto en carpetas, archivos y expedientes
   address: text("address"), // calle y número, para nombrar la carpeta
   comuna: text("comuna"), // comuna cuya DOM revisa el expediente (Radar DOM)
+  serviceLine: text("service_line"), // línea de negocio: permiso, recepcion, regularizacion, revisor, subdivision, asesoria, diseno, inspeccion, otro
   bimRequired: boolean("bim_required").notNull().default(false), // proyecto con modelo BIM/3D de instalaciones
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
@@ -178,6 +183,17 @@ export const clientTimeline = pgTable("client_timeline", {
   date: timestamp("date").notNull(),
   status: text("status").notNull(), // completed, current, upcoming
   category: text("category"), // design, permits, construction, delivery
+});
+
+// Cabina de mando: lista de lo que falta por hacer del plan (ejes 00 a 05)
+export const planTasks = pgTable("plan_tasks", {
+  id: serial("id").primaryKey(),
+  axis: text("axis").notNull(), // 00 Dirección, 01 Operaciones, 02 Ventas, 03 Marketing, 04 Equipo, 05 Tecnología
+  text: text("text").notNull(),
+  urgent: boolean("urgent").notNull().default(false),
+  done: boolean("done").notNull().default(false),
+  doneAt: timestamp("done_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
 // Radar DOM: cada hito del permiso con su fecha real (ingreso, observación, reingreso, aprobación, recepción).
