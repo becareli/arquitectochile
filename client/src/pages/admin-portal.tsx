@@ -290,7 +290,7 @@ function ClientsTab() {
           <CardContent className="space-y-1">
             {clients.data?.map((c) => (
               <button key={c.id} onClick={() => { setCid(c.id); setPid(null); setNote(null); }} className={`w-full text-left rounded p-2 text-sm ${cid === c.id ? "bg-blue-50" : "hover:bg-gray-50"}`}>
-                <p className="font-medium">{c.name}</p><p className="text-xs text-gray-500">{c.email}{c.lastLogin ? " · ya ingresó" : ""}</p>
+                <p className="font-medium flex items-center gap-2">{c.name}{c.status === "prospect" && <span className="text-[11px] font-semibold uppercase tracking-wide bg-orange-100 text-orange-700 rounded px-1.5 py-0.5">Prospecto</span>}</p><p className="text-xs text-gray-500">{c.email}{c.lastLogin ? " · ya ingresó" : ""}</p>
               </button>
             ))}
             {clients.data?.length === 0 && <p className="text-sm text-gray-500">Aún no hay clientes.</p>}
@@ -304,6 +304,13 @@ function ClientsTab() {
           <Card>
             <CardHeader><CardTitle className="text-base">Proyectos del cliente</CardTitle></CardHeader>
             <CardContent className="space-y-3">
+              {clients.data?.find((c) => c.id === cid)?.status === "prospect" && (
+                <div className="rounded border border-orange-200 bg-orange-50 p-3 text-sm space-y-2">
+                  <p className="m-0">Esta persona creó su cuenta sola y aún es <b>prospecto</b>: ve servicios y agenda, pero ningún proyecto.</p>
+                  <Button size="sm" onClick={() => send("PATCH", `/api/portal/admin/clients/${cid}`, { status: "active" })
+                    .then((r) => { setNote(r.emailed ? "Convertido en cliente. Le avisamos por correo que su portal está activo." : "Convertido en cliente. (El correo de aviso no se pudo enviar.)"); qc.invalidateQueries({ queryKey: ["admin-clients"] }); }).catch(fail)}>Convertir en cliente</Button>
+                </div>
+              )}
               <Button size="sm" variant="outline" onClick={() => send("POST", `/api/portal/admin/clients/${cid}/invite`)
                 .then((r) => setNote(r.sent ? "Invitación enviada por correo." : `El correo no está configurado. Envía este enlace al cliente (vence en 20 minutos): ${r.link}`)).catch(fail)}>Enviar invitación de acceso</Button>
               <div className="flex flex-wrap gap-2">

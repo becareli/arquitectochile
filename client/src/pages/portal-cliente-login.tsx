@@ -76,12 +76,12 @@ export default function PortalClienteLogin() {
               try {
                 const res = await apiRequest("POST", "/api/portal/auth/google", { credential: resp.credential });
                 const data = await res.json();
-                setLocation(data.welcomeSeen ? "/portal-cliente/mi-proyecto" : "/portal-cliente/bienvenida");
+                setLocation(data.prospect ? "/portal-cliente/mi-proyecto" : data.welcomeSeen ? "/portal-cliente/mi-proyecto" : "/portal-cliente/bienvenida");
               } catch (err) {
                 setGoogleBusy(false);
                 setGoogleError(
                   String(err).includes("403")
-                    ? "Esa cuenta de Google no está registrada como cliente. Ingrese con el correo que nos entregó o escríbanos y lo invitamos."
+                    ? "Esta cuenta no tiene acceso al portal. Escríbanos y lo revisamos."
                     : "No pudimos entrar con Google. Pruebe con el enlace a su correo.",
                 );
               }
@@ -136,14 +136,14 @@ export default function PortalClienteLogin() {
   const inbox = inboxFor(email);
 
   return (
-    <AccessLayout title="Portal del cliente" intro="Revise el avance de su proyecto, sus planos y sus pagos. Ingrese en un clic, sin contraseñas.">
+    <AccessLayout title="Portal del cliente" intro="Revise el avance de su proyecto, sus planos y sus pagos. ¿Primera vez? Su cuenta se crea sola al ingresar, sin contraseñas.">
       {status === "sent" ? (
         <div className="flex flex-col gap-4">
           <div className="rounded-2xl bg-[#F4F7FA] p-6 text-center space-y-2" role="status">
             <CheckCircle className="w-10 h-10 text-[#15803D] mx-auto" aria-hidden="true" />
             <p className="font-semibold text-[#1D2530] m-0">Revise su correo</p>
             <p className="text-sm text-[#5B6573] m-0">
-              Si <strong className="text-[#1D2530]">{email}</strong> está registrado, le enviamos un botón para entrar. Vence en 20 minutos y funciona una sola vez. Si no lo ve, revise la carpeta de spam o promociones.
+              Le enviamos a <strong className="text-[#1D2530]">{email}</strong> un botón para entrar. Vence en 20 minutos y funciona una sola vez. Si no lo ve, revise la carpeta de spam o promociones.
             </p>
           </div>
           {inbox && (
@@ -185,7 +185,7 @@ export default function PortalClienteLogin() {
             <ShieldCheck className="w-4 h-4 mt-0.5 shrink-0 text-[#15803D]" aria-hidden="true" />
             Acceso seguro y sin contraseñas. Su sesión queda abierta en este equipo, así no tendrá que volver a ingresar.
           </p>
-          <button type="button" onClick={() => setLocation("/contacto")} className="text-sm font-semibold text-[#C2410C] text-left">¿Aún no es cliente? Escríbanos</button>
+          <button type="button" onClick={() => setLocation("/contacto")} className="text-sm font-semibold text-[#C2410C] text-left">¿Prefiere hablar primero? Escríbanos</button>
         </>
       )}
     </AccessLayout>
