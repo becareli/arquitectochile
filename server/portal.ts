@@ -249,6 +249,11 @@ const projectInput = z.object({
   welcomeVideoUrl: z.string().url().optional(),
   address: z.string().max(200).optional(),
   comuna: z.string().max(80).optional(),
+  ballOwner: z.enum(["cliente", "oficina", "dom"]).nullable().optional(),
+  nextStep: z.string().max(300).nullable().optional(),
+  nextStepDate: z.coerce.date().nullable().optional(),
+  budgetApprovedAt: z.coerce.date().nullable().optional(),
+  leadArchitect: z.string().max(120).nullable().optional(),
   serviceLine: z.enum(["permiso", "recepcion", "regularizacion", "revisor", "subdivision", "asesoria", "diseno", "inspeccion", "informes", "obra", "infraestructura", "publicidad", "otro"]).optional(),
 });
 
@@ -284,7 +289,7 @@ const feedbackInput = z.object({
 
 const documentInput = z.object({
   name: z.string().min(2),
-  type: z.enum(["plans", "contracts", "permits", "specifications", "renders", "observations", "photos", "other"]),
+  type: z.enum(["plans", "contracts", "budget", "permits", "specifications", "renders", "observations", "resolutions", "submission", "permit_approved", "final_reception", "owner", "photos", "other"]),
   fileUrl: z.string().startsWith("/objects/client-files/"),
   fileSize: z.number().int().optional(),
   version: z.number().int().min(1).default(1),
@@ -300,7 +305,7 @@ const paymentInput = z.object({
   paidDate: z.coerce.date().nullable().optional(),
   status: z.enum(["pending", "paid", "overdue"]).optional(),
   paymentMethod: z.enum(["transfer", "check", "cash"]).nullable().optional(),
-  receiptType: z.enum(["boleta", "factura"]).nullable().optional(),
+  receiptType: z.enum(["boleta", "factura", "factura_exenta"]).nullable().optional(),
   receiptNumber: z.string().nullable().optional(),
   receiptUrl: z.string().startsWith("/objects/client-files/").nullable().optional(),
   notify: z.boolean().optional(), // al marcar pagado, envía el comprobante al cliente
@@ -506,6 +511,7 @@ export function registerPortalRoutes(app: Express, isAdmin: RequestHandler) {
           type: clientDocuments.type,
           fileSize: clientDocuments.fileSize,
           version: clientDocuments.version,
+          docSlug: clientDocuments.docSlug,
           uploadDate: clientDocuments.uploadDate,
         })
         .from(clientDocuments)
@@ -942,8 +948,7 @@ export function registerPortalRoutes(app: Express, isAdmin: RequestHandler) {
       docSlug = slugify(description) || "Documento";
       version = await nextDocVersion(projectId, discipline, docKind, docSlug);
       stdName = stdFileName({ code: project.code, discipline, kind: docKind, description: docSlug, version, ext: extensionOf(rest.name) });
-      // Las versiones anteriores de esa lámina dejan de verse para el cliente (quedan en el historial)
-      await db.update(clientDocuments).set({ visibleToClient: false }).where(and(eq(clientDocuments.projectId, projectId), eq(clientDocuments.discipline, discipline), eq(clientDocuments.docKind, docKind), eq(clientDocuments.docSlug, docSlug)));
+      // Las versiones anteriores siguen visibles: la oficina del cliente muestra la vigente arriba y las anteriores plegadas
     }
     const [created] = await db.insert(clientDocuments).values({ ...rest, version, projectId, discipline: discipline ?? null, docKind: docKind ?? null, stdName, docSlug }).returning();
     await recordLedger({ projectId, docName: stdName ?? rest.name, docVersion: stdName ? version : null, action: version > 1 ? `Subió corrección V${String(version).padStart(2, "0")}` : "Subió documento", role: "Diseñó / ejecutó", actorType: "admin", actorName: ADMIN_NAME, detail: rest.visibleToClient ? "Visible para el cliente" : "Interno" });
@@ -969,7 +974,7 @@ export function registerPortalRoutes(app: Express, isAdmin: RequestHandler) {
     if (notify && updated.status === "paid") {
       const [project] = await db.select().from(clientProjects).where(eq(clientProjects.id, updated.projectId)).limit(1);
       if (project) {
-        const doc = updated.receiptType === "factura" ? "factura" : "boleta";
+        const doc = updated.receiptType === "factura_exenta" ? "factura exenta" : updated.receiptType === "factura" ? "factura" : "boleta de honorarios";
         await postMessage({
           clientId: project.clientId,
           projectId: project.id,

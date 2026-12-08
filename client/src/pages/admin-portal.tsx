@@ -14,7 +14,7 @@ import ArchiveTab from "@/pages/admin-archivo";
 import { DISCIPLINES, DOC_KINDS, stdFileName, extensionOf, projectFolderName } from "@shared/classification";
 
 type Client = { id: number; name: string; email: string; phone: string | null; status: string; lastLogin: string | null };
-type Project = { id: number; name: string; code: string | null; address: string | null; comuna: string | null; serviceLine: string | null; status: string; progress: number | null; permitStatus: string | null; permitFileNumber: string | null; welcomeVideoUrl: string | null };
+type Project = { id: number; name: string; code: string | null; address: string | null; comuna: string | null; serviceLine: string | null; status: string; progress: number | null; permitStatus: string | null; permitFileNumber: string | null; welcomeVideoUrl: string | null; totalValue: string | null; ballOwner: string | null; nextStep: string | null; nextStepDate: string | null; budgetApprovedAt: string | null; leadArchitect: string | null };
 type Doc = { id: number; name: string; stdName: string | null; type: string; version: number; visibleToClient: boolean };
 type Pay = { id: number; description: string; amount: string; dueDate: string; status: string; receiptNumber: string | null };
 type Hito = { id: number; title: string; date: string; status: string };
@@ -39,10 +39,27 @@ async function uploadPrivate(file: File): Promise<{ path: string; size: number }
   return { path: internalPath, size: file.size };
 }
 
+// El tipo decide en qué recuadro lo ve el cliente: verde (hitos), azul (expediente), naranjo (municipalidad), proyecto, propietario
 const DOC_TYPES: [string, string][] = [
-  ["plans", "Planos"], ["renders", "Renders"], ["specifications", "Especificaciones"], ["observations", "Acta de observaciones"],
-  ["permits", "Permisos"], ["contracts", "Contratos"], ["photos", "Fotos"], ["other", "Otros"],
+  ["plans", "Planos"], ["specifications", "Especificaciones"], ["renders", "Render de presentación"],
+  ["permit_approved", "★ Permiso de edificación aprobado (verde)"], ["final_reception", "★ Recepción final (verde)"],
+  ["observations", "Acta de observaciones DOM (naranjo)"], ["resolutions", "Resolución o certificado municipal (naranjo)"],
+  ["budget", "Presupuesto aprobado"], ["contracts", "Contrato"], ["owner", "Del propietario"], ["photos", "Fotos"], ["other", "Otros"],
 ];
+const dateOnly = (v: string | null | undefined) => (v ? v.slice(0, 10) : "");
+
+// Une varios PDF en uno (expediente ingresado a la DOM), en el navegador
+async function mergePdfs(files: File[]): Promise<File> {
+  const { PDFDocument } = await import("pdf-lib");
+  const out = await PDFDocument.create();
+  for (const f of files) {
+    const src = await PDFDocument.load(await f.arrayBuffer(), { ignoreEncryption: true });
+    const pages = await out.copyPages(src, src.getPageIndices());
+    pages.forEach((pg) => out.addPage(pg));
+  }
+  const bytes = await out.save();
+  return new File([bytes], "expediente.pdf", { type: "application/pdf" });
+}
 const PERMIT: [string, string][] = [["", "Sin expediente"], ["ingresado", "Ingresado"], ["observado", "Observado"], ["reingresado", "Reingresado"], ["aprobado", "Aprobado"], ["recepcion", "Recepción final"]];
 const sel = "border rounded-md p-2 text-sm bg-white";
 
@@ -65,6 +82,8 @@ function ProjectPanel({ clientId, projectId }: { clientId: number; projectId: nu
   const [mail, setMail] = useState({ subject: "", body: "", kind: "official" });
   const [mailFile, setMailFile] = useState<File | null>(null);
   const [recFile, setRecFile] = useState<{ id: number; file: File | null; type: string; number: string } | null>(null);
+  const [expFiles, setExpFiles] = useState<File[]>([]);
+  const [expName, setExpName] = useState("");
 
   if (!data) return <p className="text-sm text-gray-500">Cargando proyecto...</p>;
   const p = { ...data.project, ...st };
@@ -102,6 +121,19 @@ function ProjectPanel({ clientId, projectId }: { clientId: number; projectId: nu
           </select>
           <Input placeholder="N° de expediente" value={p.permitFileNumber ?? ""} onChange={(e) => setSt({ ...st, permitFileNumber: e.target.value })} />
           <Input className="sm:col-span-2" placeholder="Video de bienvenida de este proyecto (YouTube, opcional)" value={p.welcomeVideoUrl ?? ""} onChange={(e) => setSt({ ...st, welcomeVideoUrl: e.target.value })} />
+          <p className="sm:col-span-2 text-xs font-semibold text-gray-700 mt-2 mb-0">Lo primero que ve el cliente: el próximo paso</p>
+          <select className={sel} value={p.ballOwner ?? ""} onChange={(e) => setSt({ ...st, ballOwner: e.target.value || null })}>
+            <option value="">¿Quién tiene la pelota?</option>
+            <option value="oficina">Lo estamos haciendo (oficina)</option>
+            <option value="cliente">Le toca al cliente</option>
+            <option value="dom">Esperando a la DOM</option>
+          </select>
+          <Input type="date" title="Fecha estimada del próximo paso" value={dateOnly(p.nextStepDate)} onChange={(e) => setSt({ ...st, nextStepDate: e.target.value || null })} />
+          <Input className="sm:col-span-2" placeholder="Próximo paso (ej. Respondemos las observaciones de la DOM)" value={p.nextStep ?? ""} onChange={(e) => setSt({ ...st, nextStep: e.target.value })} />
+          <p className="sm:col-span-2 text-xs font-semibold text-gray-700 mt-2 mb-0">Presupuesto y equipo</p>
+          <Input placeholder="Total del presupuesto (solo números)" value={p.totalValue ?? ""} onChange={(e) => setSt({ ...st, totalValue: e.target.value.replace(/[^\d]/g, "") })} />
+          <Input type="date" title="Fecha en que el cliente aprobó el presupuesto" value={dateOnly(p.budgetApprovedAt)} onChange={(e) => setSt({ ...st, budgetApprovedAt: e.target.value || null })} />
+          <Input className="sm:col-span-2" placeholder="Arquitecto a cargo (por defecto: Arq. Patricio Becar Elissegaray)" value={p.leadArchitect ?? ""} onChange={(e) => setSt({ ...st, leadArchitect: e.target.value })} />
           <Button className="sm:col-span-2" disabled={!st} onClick={() => run(() => send("PATCH", `/api/portal/admin/projects/${projectId}`, {
             status: p.status, progress: p.progress ?? 0,
             ...(p.address ? { address: p.address } : {}),
@@ -110,6 +142,11 @@ function ProjectPanel({ clientId, projectId }: { clientId: number; projectId: nu
             ...(p.permitStatus ? { permitStatus: p.permitStatus } : {}),
             ...(p.permitFileNumber ? { permitFileNumber: p.permitFileNumber } : {}),
             ...(p.welcomeVideoUrl ? { welcomeVideoUrl: p.welcomeVideoUrl } : {}),
+            ballOwner: p.ballOwner || null, nextStep: p.nextStep || null,
+            nextStepDate: p.nextStepDate ? `${dateOnly(p.nextStepDate)}T12:00:00` : null,
+            budgetApprovedAt: p.budgetApprovedAt ? `${dateOnly(p.budgetApprovedAt)}T12:00:00` : null,
+            leadArchitect: p.leadArchitect || null,
+            ...(p.totalValue ? { totalValue: p.totalValue } : {}),
           }).then(() => setSt(null)), "Proyecto actualizado")}>Guardar</Button>
         </CardContent>
       </Card>
@@ -174,6 +211,20 @@ function ProjectPanel({ clientId, projectId }: { clientId: number; projectId: nu
             await send("POST", `/api/portal/admin/projects/${projectId}/documents`, { name: doc.name, type: doc.type, fileUrl: up.path, fileSize: up.size, version: doc.version, visibleToClient: doc.visible, ...(doc.discipline ? { discipline: doc.discipline } : {}), ...(doc.docKind ? { docKind: doc.docKind } : {}) });
             setDocFile(null); setDoc({ ...doc, name: "", version: 1 });
           }, "Documento subido")}>Subir documento</Button>
+
+          <div className="mt-4 rounded-md border border-blue-200 bg-blue-50 p-3 space-y-2">
+            <p className="text-sm font-semibold text-blue-900 m-0">Expediente ingresado a la DOM (copia para el cliente)</p>
+            <p className="text-xs text-gray-600 m-0">Elija todos los PDF que subió al municipio, en orden. Se unen en un solo PDF y el cliente lo ve en el recuadro azul. Suba aparte los planos y especificaciones como documentos normales.</p>
+            <Input placeholder={`Nombre (ej. Expediente ingresado ${p.permitFileNumber ?? ""})`} value={expName} onChange={(e) => setExpName(e.target.value)} />
+            <input type="file" accept="application/pdf" multiple onChange={(e) => setExpFiles(Array.from(e.target.files ?? []))} />
+            {expFiles.length > 0 && <p className="text-xs text-gray-700 m-0">{expFiles.length} PDF: {expFiles.map((f) => f.name).join(" + ")}</p>}
+            <Button disabled={expFiles.length === 0} onClick={() => run(async () => {
+              const merged = expFiles.length === 1 ? expFiles[0] : await mergePdfs(expFiles);
+              const up = await uploadPrivate(merged);
+              await send("POST", `/api/portal/admin/projects/${projectId}/documents`, { name: expName.trim() || `Expediente ingresado${p.permitFileNumber ? ` ${p.permitFileNumber}` : ""}.pdf`, type: "submission", fileUrl: up.path, fileSize: up.size, version: 1, visibleToClient: true });
+              setExpFiles([]); setExpName("");
+            }, "Expediente unido y publicado para el cliente")}>Unir y publicar expediente</Button>
+          </div>
         </CardContent>
       </Card>
 
@@ -188,7 +239,7 @@ function ProjectPanel({ clientId, projectId }: { clientId: number; projectId: nu
               </div>
               {x.status !== "paid" && (recFile?.id === x.id ? (
                 <div className="grid sm:grid-cols-4 gap-2">
-                  <select className={sel} value={recFile.type} onChange={(e) => setRecFile({ ...recFile, type: e.target.value })}><option value="boleta">Boleta</option><option value="factura">Factura</option></select>
+                  <select className={sel} value={recFile.type} onChange={(e) => setRecFile({ ...recFile, type: e.target.value })}><option value="boleta">Boleta de honorarios</option><option value="factura_exenta">Factura exenta</option><option value="factura">Factura</option></select>
                   <Input placeholder="N°" value={recFile.number} onChange={(e) => setRecFile({ ...recFile, number: e.target.value })} />
                   <input type="file" onChange={(e) => setRecFile({ ...recFile, file: e.target.files?.[0] ?? null })} />
                   <Button size="sm" onClick={() => run(async () => {
