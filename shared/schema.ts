@@ -149,6 +149,12 @@ export const clientProjects = pgTable("client_projects", {
   domBusinessDays: boolean("dom_business_days").notNull().default(true), // true = días hábiles
   serviceLine: text("service_line"), // línea de negocio: permiso, recepcion, regularizacion, revisor, subdivision, asesoria, diseno, inspeccion, otro
   bimRequired: boolean("bim_required").notNull().default(false), // proyecto con modelo BIM/3D de instalaciones
+  // Oficina del cliente: quién tiene la pelota y cuál es el próximo paso (lo que el cliente ve primero)
+  ballOwner: text("ball_owner"), // cliente | oficina | dom
+  nextStep: text("next_step"), // p. ej. "Respondemos las observaciones de la DOM"
+  nextStepDate: timestamp("next_step_date"), // fecha estimada del próximo paso
+  budgetApprovedAt: timestamp("budget_approved_at"), // cuándo el cliente aprobó el presupuesto
+  leadArchitect: text("lead_architect"), // arquitecto a cargo que ve el cliente (por defecto Patricio)
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
@@ -156,7 +162,7 @@ export const clientDocuments = pgTable("client_documents", {
   id: serial("id").primaryKey(),
   projectId: integer("project_id").references(() => clientProjects.id).notNull(),
   name: text("name").notNull(),
-  type: text("type").notNull(), // plans, contracts, permits, specifications, photos
+  type: text("type").notNull(), // plans, specifications, renders, contracts, budget, observations, resolutions, permits, submission (expediente ingresado), permit_approved, final_reception, owner, photos, other
   fileUrl: text("file_url").notNull(),
   fileSize: integer("file_size"), // in bytes
   version: integer("version").notNull().default(1),
@@ -177,7 +183,7 @@ export const clientPayments = pgTable("client_payments", {
   paidDate: timestamp("paid_date"),
   status: text("status").notNull().default("pending"), // pending, paid, overdue
   paymentMethod: text("payment_method"), // transfer, check, cash
-  receiptType: text("receipt_type"), // boleta, factura
+  receiptType: text("receipt_type"), // boleta (de honorarios), factura, factura_exenta
   receiptNumber: text("receipt_number"),
   receiptUrl: text("receipt_url"), // ruta del PDF en almacenamiento privado
   triggerStage: text("trigger_stage"), // la cuota se cobra cuando el proyecto llega a esta etapa (p. ej. derechos)

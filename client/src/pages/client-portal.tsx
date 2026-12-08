@@ -3,7 +3,9 @@ import { useSEO } from "@/hooks/useSEO";
 import Navigation from "@/components/navigation";
 import Footer from "@/components/footer";
 import { blueprintBg } from "@/components/BrandUI";
-import ProspectHome, { ReviewsMarquee } from "@/components/portal-prospect-home";
+import { ReviewsMarquee } from "@/components/portal-prospect-home";
+import { OficinaCliente } from "@/pages/portal-cliente-mi-proyecto";
+import { PortalEjemploProvider } from "@/components/portal-ejemplo";
 import logoImg from "@assets/ArquitectoChile.com_Logo_1771886286621.webp";
 
 /**
@@ -87,25 +89,27 @@ export default function ClientPortal() {
           </div>
         </section>
 
-        {/* 3. Así se ve por dentro: la sala de ventas real, en miniatura */}
+        {/* 3. Así se ve por dentro: la oficina real del cliente con un proyecto de ejemplo, recorrible */}
         <section className="bg-[#F4F7FA]">
           <div className="max-w-[1180px] mx-auto px-4 sm:px-8 py-14 sm:py-16 grid lg:grid-cols-[1fr_1.35fr] gap-10 items-center">
             <div>
               <h2 className="m-0 text-[28px] font-bold text-[#0F172A]">Así se ve por dentro</h2>
-              <p className="mt-3 mb-6 text-[16px] leading-relaxed text-[#5B6573]">
-                Esta es la pantalla real que verá apenas entre: nuestros servicios, su regalo de bienvenida, artículos para informarse con calma y la opinión de otros clientes. Cuando iniciemos su proyecto, en este mismo portal aparecen sus planos, su trámite y sus pagos.
+              <p className="mt-3 mb-4 text-[16px] leading-relaxed text-[#5B6573]">
+                Esta es la oficina real de un cliente, con un proyecto de ejemplo: en qué etapa va, quién tiene el próximo paso, sus planos por versión, el expediente que entregamos a la Dirección de Obras y sus pagos.
               </p>
-              <CTA label="Crear mi cuenta gratis" />
+              <p className="mt-0 mb-6 text-[15px] text-[#5B6573]"><b className="text-[#0F172A]">Pruébela:</b> haga clic en Documentos, Pagos o Reuniones.</p>
+              <CTA label="Entrar o crear mi cuenta" />
+              <p className="mt-3 mb-0 text-xs text-[#8A94A1]">Datos de ejemplo, ficticios.</p>
             </div>
-            <div className="rounded-xl border border-[#D5DCE4] bg-white shadow-xl overflow-hidden" aria-hidden="true">
+            <div className="rounded-xl border border-[#D5DCE4] bg-white shadow-xl overflow-hidden">
               <div className="flex items-center gap-2 px-3 py-2 bg-[#EEF1F5] border-b border-[#D5DCE4]">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#F87171]" /><span className="w-2.5 h-2.5 rounded-full bg-[#FBBF24]" /><span className="w-2.5 h-2.5 rounded-full bg-[#34D399]" />
-                <span className="ml-3 text-xs text-[#5B6573] bg-white rounded px-2 py-0.5 truncate">arquitectochile.com/portal-cliente</span>
+                <span className="ml-3 text-xs text-[#5B6573] bg-white rounded px-2 py-0.5 truncate">arquitectochile.com/portal-cliente/mi-proyecto</span>
               </div>
-              {/* La pantalla real, escalada: se actualiza sola cuando cambia el portal */}
-              <div className="relative h-[360px] sm:h-[440px] overflow-hidden pointer-events-none select-none">
-                <div className="absolute top-0 left-0 origin-top-left w-[1280px] scale-[0.27] sm:scale-[0.45] lg:scale-[0.5]">
-                  <ProspectHome name="Juan Pérez" onLogout={() => undefined} />
+              {/* La oficina real, escalada y con datos de ejemplo: se actualiza sola cuando cambia el portal */}
+              <div className="relative h-[420px] sm:h-[560px] overflow-y-auto overflow-x-hidden" role="region" aria-label="Ejemplo de la oficina de un cliente">
+                <div className="origin-top-left w-[1280px] scale-[0.27] sm:scale-[0.45] lg:scale-[0.5]" style={{ marginBottom: "-50%" }}>
+                  <PortalEjemploProvider><OficinaCliente demo /></PortalEjemploProvider>
                 </div>
               </div>
             </div>
