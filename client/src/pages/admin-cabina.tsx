@@ -230,7 +230,7 @@ export default function AdminCabina({ go }: { go: (tab: string) => void }) {
             { l: "Por pagar", v: plata(k.payable), n: "Honorarios de colaboradores" },
             { l: "Proyectos activos", v: k.activeProjects, n: `${k.permitsInProcess} permisos en la DOM` },
             { l: "Leads del mes", v: k.leadsMonth, n: `Pipeline ${plata(k.pipelineValue)}` },
-            { l: "Tasa de cierre", v: k.winRate === null ? "—" : `${k.winRate} %`, n: k.winRate === null ? "Aún sin leads cerrados" : "Ganados ÷ cerrados" },
+            { l: "Tasa de cierre", v: k.winRate === null ? "—" : `${k.winRate} %`, n: k.winRate === null ? "Aún sin datos" : "Proyectos ÷ (proyectos + perdidos)" },
           ].map((t) => (
             <div key={t.l} style={{ ...card, padding: "18px 20px", display: "flex", flexDirection: "column", gap: 6 }}>
               <div style={lbl}>{t.l}</div><div style={{ fontSize: 30, fontWeight: 800, color: K.navy, lineHeight: "34px" }}>{t.v}</div><div style={{ fontSize: 12, fontWeight: 600, color: t.warn ? K.orangeText : K.muted }}>{t.n}</div>

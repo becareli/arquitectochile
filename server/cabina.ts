@@ -22,7 +22,8 @@ export const LEAD_STAGES = ["nuevo", "contactado", "diagnostico", "cotizado", "n
 export const SERVICE_LINES: Record<string, string> = {
   permiso: "Permiso de Edificación", recepcion: "Recepción Final", regularizacion: "Regularización",
   revisor: "Revisor Independiente", subdivision: "Subdivisión y fusión", asesoria: "Asesorías",
-  diseno: "Diseño", inspeccion: "Inspección técnica", otro: "Otros",
+  diseno: "Diseño", inspeccion: "Inspección técnica", informes: "Informes técnicos e ITO",
+  obra: "Construcción y obras", infraestructura: "Infraestructura y licitaciones", publicidad: "Letreros y patentes", otro: "Otros",
 };
 
 // Lo que falta y lo hecho según el mapa 00 del proyecto (se carga una sola vez si la tabla está vacía)
@@ -153,8 +154,9 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
     leadsMonth.forEach((l) => sources.set(l.source, (sources.get(l.source) ?? 0) + 1));
     const referralsMonth = referrals.filter((r) => new Date(r.createdAt) >= monthStart).length;
     if (referralsMonth) sources.set("referido del portal", (sources.get("referido del portal") ?? 0) + referralsMonth);
-    const closed = leadRows.filter((l) => ["ganado", "perdido"].includes(stageOf(l.status)));
-    const winRate = pct(closed.filter((l) => stageOf(l.status) === "ganado").length, closed.length);
+    // Tasa de cierre: cada proyecto es un trabajo ganado; los perdidos son los presupuestos que no se cerraron
+    const lostCount = leadRows.filter((l) => stageOf(l.status) === "perdido").length;
+    const winRate = pct(projects.length, projects.length + lostCount);
     const pipelineValue = live.filter((l) => ["diagnostico", "cotizado", "negociacion"].includes(stageOf(l.status))).reduce((a, l) => a + Number(l.estimatedValue ?? 0), 0);
 
     // ---------- Operaciones ----------

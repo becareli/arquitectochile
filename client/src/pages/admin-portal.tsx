@@ -21,7 +21,7 @@ type Hito = { id: number; title: string; date: string; status: string };
 type PermitEvent = { id: number; kind: string; date: string; comuna: string | null; note: string | null };
 type Full = { project: Project; documents: Doc[]; payments: Pay[]; timeline: Hito[]; permitEvents?: PermitEvent[] };
 const PERMIT_LABEL: Record<string, string> = { ingresado: "Ingreso a la DOM", observado: "Observaciones de la DOM", reingresado: "Reingreso con respuestas", aprobado: "Permiso aprobado", recepcion: "Recepción final" };
-const SERVICE_LINE_OPTIONS: [string, string][] = [["permiso", "Permiso de Edificación"], ["recepcion", "Recepción Final"], ["regularizacion", "Regularización"], ["revisor", "Revisor Independiente"], ["subdivision", "Subdivisión y fusión"], ["asesoria", "Asesorías"], ["diseno", "Diseño"], ["inspeccion", "Inspección técnica"], ["otro", "Otros"]];
+const SERVICE_LINE_OPTIONS: [string, string][] = [["permiso", "Permiso de Edificación"], ["recepcion", "Recepción Final"], ["regularizacion", "Regularización"], ["revisor", "Revisor Independiente"], ["subdivision", "Subdivisión y fusión"], ["asesoria", "Asesorías"], ["diseno", "Diseño"], ["inspeccion", "Inspección técnica"], ["informes", "Informes técnicos e ITO"], ["obra", "Construcción y obras"], ["infraestructura", "Infraestructura y licitaciones"], ["publicidad", "Letreros y patentes"], ["otro", "Otros"]];
 const hoyISO = () => new Date().toLocaleDateString("en-CA");
 
 const get = async <T,>(url: string): Promise<T> => {

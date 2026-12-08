@@ -6,3 +6,6 @@ vite.config.ts.*
 *.tar.gz
 # Adjuntos y pegados del chat de Replit (pueden contener documentos personales)
 attached_assets/
+
+# Datos de clientes importados de Trello: nunca al repositorio (es público)
+deploy/trello/datos.json
