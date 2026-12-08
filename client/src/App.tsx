@@ -14,7 +14,6 @@ import ServiciosADomicilio from "@/pages/servicios-a-domicilio";
 import Colaboradores from "@/pages/colaboradores";
 import ColaboradorProfile from "@/pages/colaborador-profile";
 import PortalClienteLogin from "@/pages/portal-cliente-login";
-import PortalClienteDemo from "@/pages/portal-cliente-demo";
 import PortalClienteAcceso from "@/pages/portal-cliente-acceso";
 import PortalClienteMiProyecto from "@/pages/portal-cliente-mi-proyecto";
 import PortalClienteBienvenida from "@/pages/portal-cliente-bienvenida";
@@ -107,7 +106,8 @@ function Router() {
       <Route path="/colaboradores" component={Colaboradores} />
       <Route path="/colaboradores/:slug" component={ColaboradorProfile} />
       <Route path="/portal-cliente/login" component={PortalClienteLogin} />
-      <Route path="/portal-cliente/demo" component={PortalClienteDemo} />
+      {/* La demo con datos ficticios se retiró: la presentación muestra el portal real */}
+      <Route path="/portal-cliente/demo">{() => <Redirect to="/portal-cliente" />}</Route>
       <Route path="/portal-cliente/acceso" component={PortalClienteAcceso} />
       <Route path="/portal-cliente/mi-proyecto" component={PortalClienteMiProyecto} />
       <Route path="/portal-cliente/bienvenida" component={PortalClienteBienvenida} />
