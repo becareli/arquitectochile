@@ -440,10 +440,11 @@ export default function AdminCabina({ go }: { go: (tab: string) => void }) {
           <div style={{ ...card, display: "flex", flexDirection: "column", gap: 4 }}>
             <H3 aside={<Chip bg="#E8F2FA" fg="#155E9A">{done.length} hitos</Chip>}>Ya ejecutado</H3>
             {done.map((t) => (
-              <label key={t.id} style={{ display: "flex", gap: 10, alignItems: "flex-start", padding: "8px 0", borderBottom: `1px solid ${K.soft}`, fontSize: 13, cursor: "pointer" }}>
-                <input type="checkbox" checked onChange={() => send("PATCH", `/api/office/admin/plan/${t.id}`, { done: false })} style={{ marginTop: 2, width: 16, height: 16, accentColor: K.blue }} />
+              <div key={t.id} style={{ display: "flex", gap: 10, alignItems: "flex-start", padding: "8px 0", borderBottom: `1px solid ${K.soft}`, fontSize: 13 }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={K.blue} strokeWidth="3" style={{ flex: "none", marginTop: 1 }} aria-hidden="true"><path d="M4 12l5 5L20 6" /></svg>
                 <span style={{ flex: 1 }}>{t.text}</span><span style={{ color: K.muted, fontSize: 12 }}>{t.doneAt ? new Date(t.doneAt).toLocaleDateString("es-CL", { month: "short", year: "2-digit" }) : ""}</span>
-              </label>
+                <button type="button" title="Volver a pendientes" onClick={() => { if (window.confirm(`¿Volver «${t.text}» a la lista de pendientes?`)) send("PATCH", `/api/office/admin/plan/${t.id}`, { done: false }); }} style={{ background: "none", border: 0, color: K.muted, fontSize: 12, cursor: "pointer", textDecoration: "underline", padding: 0 }}>deshacer</button>
+              </div>
             ))}
           </div>
         </div>
