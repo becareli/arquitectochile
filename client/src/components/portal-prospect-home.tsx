@@ -38,20 +38,40 @@ function ReviewCard({ r }: { r: Review }) {
   );
 }
 
+/** Carrusel continuo de reseñas reales de Google (derecha a izquierda; pausa con el mouse). */
+export function ReviewsMarquee({ title = "Lo que dicen nuestros clientes" }: { title?: string }) {
+  const reviews = (GOOGLE_REVIEWS as Review[]).filter((r) => r.isGoogleReview && r.content);
+  if (!reviews.length) return null;
+  return (
+    <section aria-label="Opiniones de clientes" className="space-y-3">
+      <style>{`
+        @keyframes ac-marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+        .ac-marquee { animation: ac-marquee 70s linear infinite; }
+        .ac-marquee:hover { animation-play-state: paused; }
+        @media (prefers-reduced-motion: reduce) { .ac-marquee { animation: none; } }
+      `}</style>
+      <h2 className="m-0 px-1 text-lg sm:text-xl font-bold text-[#0F172A] flex items-center gap-2">
+        <Star className="w-5 h-5 fill-[#F5B400] text-[#F5B400]" aria-hidden="true" />{title}
+      </h2>
+      <div className="overflow-hidden rounded-2xl" style={{ maskImage: "linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)", WebkitMaskImage: "linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)" }}>
+        <div className="ac-marquee flex gap-4 w-max py-1">
+          {/* Dos copias seguidas: al llegar a la mitad vuelve al inicio sin que se note el salto */}
+          {[...reviews, ...reviews].map((r, i) => <ReviewCard key={`${r.id}-${i}`} r={r} />)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function ProspectHome({ name, onLogout }: { name: string; onLogout: () => void }) {
   const first = name.split(" ")[0] || name;
   const articulos = [...getAllPosts()].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 3);
-  const reviews = (GOOGLE_REVIEWS as Review[]).filter((r) => r.isGoogleReview && r.content);
   const wa = `https://wa.me/${WHATSAPP_EMPRESA}?text=${encodeURIComponent(`Hola, soy ${name}. Creé mi cuenta en el portal de ArquitectoChile.com y quiero hacer una consulta.`)}`;
 
   return (
     <div className="min-h-screen bg-[#F4F7FA] text-[#263238]">
       {/* Carrusel continuo de derecha a izquierda; se detiene al pasar el mouse y respeta "reducir movimiento" */}
       <style>{`
-        @keyframes ac-marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
-        .ac-marquee { animation: ac-marquee 70s linear infinite; }
-        .ac-marquee:hover { animation-play-state: paused; }
-        @media (prefers-reduced-motion: reduce) { .ac-marquee { animation: none; } }
         /* Ebook como librillo en perspectiva: portada inclinada + canto de páginas */
         .ac-book-wrap { perspective: 1100px; display: block; }
         .ac-book { position: relative; width: 210px; transform-style: preserve-3d; transform: rotateY(-28deg) rotateX(4deg); transition: transform .5s ease; }
@@ -158,19 +178,7 @@ export default function ProspectHome({ name, onLogout }: { name: string; onLogou
         </Panel>
 
         {/* 6. Testimonios en movimiento */}
-        {reviews.length > 0 && (
-          <section aria-label="Opiniones de clientes" className="space-y-3">
-            <h2 className="m-0 px-1 text-lg sm:text-xl font-bold text-[#0F172A] flex items-center gap-2">
-              <Star className="w-5 h-5 fill-[#F5B400] text-[#F5B400]" aria-hidden="true" />Lo que dicen nuestros clientes
-            </h2>
-            <div className="overflow-hidden rounded-2xl" style={{ maskImage: "linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)", WebkitMaskImage: "linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)" }}>
-              <div className="ac-marquee flex gap-4 w-max py-1">
-                {/* Dos copias seguidas: al llegar a la mitad vuelve al inicio sin que se note el salto */}
-                {[...reviews, ...reviews].map((r, i) => <ReviewCard key={`${r.id}-${i}`} r={r} />)}
-              </div>
-            </div>
-          </section>
-        )}
+        <ReviewsMarquee />
       </main>
       <Footer />
     </div>
