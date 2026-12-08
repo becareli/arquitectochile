@@ -140,6 +140,11 @@ export const clientProjects = pgTable("client_projects", {
   code: text("code").unique(), // AC-2026-014: identifica el proyecto en carpetas, archivos y expedientes
   address: text("address"), // calle y número, para nombrar la carpeta
   comuna: text("comuna"), // comuna cuya DOM revisa el expediente (Radar DOM)
+  // Tablero de obra: etapa del flujo real (elaboracion, revision_cliente, dom, observado, derechos, aprobado, pausa, ejecutado)
+  boardStage: text("board_stage"),
+  stageChangedAt: timestamp("stage_changed_at"),
+  domDays: integer("dom_days"), // plazo que tiene la DOM para responder (lo define el arquitecto)
+  domBusinessDays: boolean("dom_business_days").notNull().default(true), // true = días hábiles
   serviceLine: text("service_line"), // línea de negocio: permiso, recepcion, regularizacion, revisor, subdivision, asesoria, diseno, inspeccion, otro
   bimRequired: boolean("bim_required").notNull().default(false), // proyecto con modelo BIM/3D de instalaciones
   createdAt: timestamp("created_at").defaultNow().notNull(),
@@ -173,6 +178,8 @@ export const clientPayments = pgTable("client_payments", {
   receiptType: text("receipt_type"), // boleta, factura
   receiptNumber: text("receipt_number"),
   receiptUrl: text("receipt_url"), // ruta del PDF en almacenamiento privado
+  triggerStage: text("trigger_stage"), // la cuota se cobra cuando el proyecto llega a esta etapa (p. ej. derechos)
+  triggeredAt: timestamp("triggered_at"), // cuándo se activó el cobro
 });
 
 export const clientTimeline = pgTable("client_timeline", {

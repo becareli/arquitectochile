@@ -2,6 +2,7 @@ import { useState, type CSSProperties, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { Drawer } from "@/components/BrandUI";
+import TableroObra, { waLink as waText } from "@/pages/admin-obra";
 
 /**
  * Cabina de mando: una sola página con todo el negocio.
@@ -29,6 +30,7 @@ type Cabina = {
   plan: { id: number; axis: string; text: string; urgent: boolean; done: boolean; doneAt: string | null }[];
   briefing: { tone: "red" | "orange" | "blue"; axis: string; title: string; detail: string; action: string; href: string }[];
   feed: { at: string; who: string; what: string }[];
+  money: { id: number; projectId: number; project: string; projectName: string; client: string; phone: string | null; email: string | null; description: string; amount: number; dueDate: string; triggerStage: string | null; triggeredAt: string | null; ready: boolean; late: boolean }[];
 };
 
 const K = { navy: "#1D2530", orange: "#F97015", orangeText: "#C2410C", blue: "#1E7DBE", blueLight: "#4FA3DB", deep: "#1E4E86", ink: "#263238", muted: "#5B6573", line: "#E3E8EE", soft: "#EEF2F6", surface: "#F4F7FA", red: "#B91C1C" };
@@ -173,7 +175,7 @@ export default function AdminCabina({ go }: { go: (tab: string) => void }) {
   const btn: CSSProperties = { background: K.orange, color: K.navy, border: 0, borderRadius: 8, padding: "10px 14px", font: "700 13px Inter, sans-serif", minHeight: 44, cursor: "pointer" };
   const ghost: CSSProperties = { background: "#fff", color: K.navy, border: `1px solid #C9D3DE`, borderRadius: 8, padding: "8px 12px", font: "600 13px Inter, sans-serif", cursor: "pointer" };
   const input: CSSProperties = { border: `1px solid #C9D3DE`, borderRadius: 8, padding: "10px 12px", font: "14px Inter, sans-serif", minWidth: 0 };
-  const NAV = [["resumen", "Resumen"], ["ventas", "Ventas y finanzas"], ["marketing", "Marketing"], ["leads", "Leads y viaje del cliente"], ["operaciones", "Operaciones"], ["sop", "SOP y colaboradores"], ["desarrollo", "Desarrollo"], ["mapa", "Mapa del negocio"], ["agentes", "Agentes"], ["mision", "Misión y visión"]];
+  const NAV = [["resumen", "Resumen"], ["dinero", "Sigue el dinero"], ["ventas", "Ventas y finanzas"], ["marketing", "Marketing"], ["leads", "Leads y viaje del cliente"], ["operaciones", "Operaciones"], ["sop", "SOP y colaboradores"], ["desarrollo", "Desarrollo"], ["mapa", "Mapa del negocio"], ["agentes", "Agentes"], ["mision", "Misión y visión"]];
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 48, fontFamily: "Inter, system-ui, sans-serif", color: K.ink }}>
@@ -234,6 +236,24 @@ export default function AdminCabina({ go }: { go: (tab: string) => void }) {
               <div style={lbl}>{t.l}</div><div style={{ fontSize: 30, fontWeight: 800, color: K.navy, lineHeight: "34px" }}>{t.v}</div><div style={{ fontSize: 12, fontWeight: 600, color: t.warn ? K.orangeText : K.muted }}>{t.n}</div>
             </div>
           ))}
+        </div>
+        <div id="dinero" style={{ ...card, display: "flex", flexDirection: "column", gap: 12, scrollMarginTop: 16, border: `2px solid ${K.orange}` }}>
+          <H3 aside={<span style={{ fontSize: 13, color: K.muted }}>Próximos 30 días: <b style={{ color: K.navy }}>{plata(data.money.filter((m) => m.ready || new Date(m.dueDate).getTime() <= Date.now() + 30 * 86_400_000).reduce((a, m) => a + m.amount, 0))}</b></span>}>Sigue el dinero · quién le paga y cuándo</H3>
+          {data.money.length === 0 && <p style={{ margin: 0, fontSize: 14, color: K.muted }}>No hay cuotas pendientes. Al crear un proyecto, agregue sus cuotas en Clientes → proyecto → Pagos; puede ligar cada una a una etapa (por ejemplo «Cálculo de derechos») para que se active sola.</p>}
+          {data.money.slice(0, 6).map((m) => {
+            const reminder = `Estimado/a ${m.client}: le recordamos la cuota «${m.description}» del proyecto ${m.projectName}, por ${plata(m.amount)}. Quedamos atentos a su pago y le enviamos la boleta de honorarios correspondiente.\n\nSaludos cordiales,\nArquitectoChile.com`;
+            return (
+              <div key={m.id} style={{ display: "flex", gap: 12, alignItems: "center", padding: "10px 12px", borderRadius: 10, background: m.late ? "#FEF2F2" : m.ready ? "#FFF7ED" : K.surface, flexWrap: "wrap" }}>
+                <Dot c={m.late ? K.red : m.ready ? K.orange : "#8A94A0"} s={12} />
+                <div style={{ flex: 1, minWidth: 220 }}>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: K.navy }}>{m.client} · {m.description}</div>
+                  <div style={{ fontSize: 12, color: K.muted }}>{m.project} · {m.triggeredAt ? `cobro activado el ${new Date(m.triggeredAt).toLocaleDateString("es-CL")}` : m.triggerStage ? "se activa al llegar a su etapa" : `vence el ${new Date(m.dueDate).toLocaleDateString("es-CL")}`}{m.late ? " · vencido" : ""}</div>
+                </div>
+                <b style={{ fontSize: 16, color: K.navy }}>{plata(m.amount)}</b>
+                {m.phone && (m.ready || m.late) && <a href={waText(m.phone, reminder)} target="_blank" rel="noreferrer" style={{ ...btn, textDecoration: "none", display: "inline-flex", alignItems: "center" }}>Recordar por WhatsApp</a>}
+              </div>
+            );
+          })}
         </div>
       </Section>
 
@@ -412,6 +432,7 @@ export default function AdminCabina({ go }: { go: (tab: string) => void }) {
 
       {/* 4 · Operaciones */}
       <Section id="operaciones" title="Operaciones" source="Fuente: proyectos, tareas e hitos del permiso">
+        <TableroObra go={go} />
         <div style={{ ...card, display: "flex", flexDirection: "column", gap: 12 }}>
           <H3 aside={<div style={{ display: "flex", gap: 14, fontSize: 12, flexWrap: "wrap" }}><span><Dot c={K.blue} /> En plazo</span><span><Dot c={K.orange} /> En riesgo</span><span><Dot c={K.red} /> Atrasado</span></div>}>Proyectos en ejecución</H3>
           {data.gantt.length === 0 ? <Pending what="No hay proyectos activos. Cree el proyecto desde Clientes, con fecha de inicio, término estimado y avance." /> : (

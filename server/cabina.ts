@@ -7,6 +7,7 @@ import {
   officeQuotes, officeRfqs, officeTasks, permitEvents, planTasks, projectLedger,
 } from "@shared/schema";
 import { domReviews, type PermitRow } from "./office-dashboard";
+import { loadFollowTheMoney } from "./obra";
 
 /**
  * Cabina de mando: una sola respuesta con todo lo que la página única necesita.
@@ -187,6 +188,7 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
     const briefing: { tone: "red" | "orange" | "blue"; axis: string; title: string; detail: string; action: string; href: string }[] = [];
     unpaid.filter((r) => new Date(r.p.dueDate).getTime() < now).forEach((r) => briefing.push({ tone: "red", axis: "Finanzas", title: `Cobro vencido: ${r.p.description}`, detail: `${r.code ?? r.name} · $${Math.round(Number(r.p.amount)).toLocaleString("es-CL")} · vencía el ${new Date(r.p.dueDate).toLocaleDateString("es-CL")}`, action: "Ver cliente", href: "clientes" }));
     active.filter((p) => p.permitStatus === "observado").forEach((p) => briefing.push({ tone: "red", axis: "Operaciones", title: `Responder observaciones: ${p.code ?? p.name}`, detail: p.comuna ? `DOM ${p.comuna}` : "Sin comuna registrada", action: "Ver proyecto", href: "clientes" }));
+    payments.filter((r) => r.p.status !== "paid" && r.p.triggeredAt && new Date(r.p.dueDate).getTime() >= now).forEach((r) => briefing.unshift({ tone: "orange", axis: "Finanzas", title: `Cobrar ahora: ${r.p.description}`, detail: `${r.code ?? r.name} · $${Math.round(Number(r.p.amount)).toLocaleString("es-CL")} · el proyecto llegó a la etapa de cobro`, action: "Ver cobro", href: "#dinero" }));
     overdueTasks.forEach((r) => briefing.push({ tone: "red", axis: "Colaboradores", title: `Entrega atrasada: ${r.t.title}`, detail: `${r.who ?? "Colaborador"} · vencía el ${new Date(r.t.dueDate!).toLocaleDateString("es-CL")}`, action: "Ver tarea", href: "oficina" }));
     leadCards.filter((l) => ["cotizado", "negociacion"].includes(l.stage) && l.days >= 3).forEach((l) => briefing.push({ tone: "orange", axis: "Ventas", title: `Seguimiento: ${l.name}`, detail: `${l.stage === "cotizado" ? "Cotización enviada" : "En negociación"} hace ${l.days} días${l.nextAction ? ` · ${l.nextAction}` : ""}`, action: "Ver lead", href: "#leads" }));
     leadCards.filter((l) => l.stage === "nuevo" && l.days >= 1).forEach((l) => briefing.push({ tone: "orange", axis: "Ventas", title: `Lead sin contactar: ${l.name}`, detail: `Llegó hace ${l.days} días${l.service ? ` · ${l.service}` : ""}`, action: "Ver lead", href: "#leads" }));
@@ -215,6 +217,7 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
       collab: { active: activeCollabs.length, onboarding: activeCollabs.filter((c) => !c.onboardedAt).length, dueWeek: open.filter((r) => r.t.dueDate && new Date(r.t.dueDate).getTime() < now + 7 * DAY).length, overdue: overdueTasks.length, payable, invoices: feesUnpaid.filter((r) => r.t.feeStatus === "invoiced").length, openRfqs: rfqs.length, quotes: quotes[0]?.n ?? 0, capacity },
       plan,
       briefing: briefing.slice(0, 6),
+      money: await loadFollowTheMoney(),
       feed: ledger.map((l) => ({ at: l.createdAt, who: l.actorName, what: `${l.action}${l.projectCode ? ` · ${l.projectCode}` : ""}` })),
     });
   });

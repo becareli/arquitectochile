@@ -269,6 +269,7 @@ const paymentInput = z.object({
   receiptNumber: z.string().nullable().optional(),
   receiptUrl: z.string().startsWith("/objects/client-files/").nullable().optional(),
   notify: z.boolean().optional(), // al marcar pagado, envía el comprobante al cliente
+  triggerStage: z.enum(["elaboracion", "revision_cliente", "dom", "observado", "derechos", "aprobado", "ejecutado"]).nullable().optional(),
 });
 
 const timelineInput = z.object({

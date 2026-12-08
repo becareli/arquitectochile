@@ -59,7 +59,7 @@ function ProjectPanel({ clientId, projectId }: { clientId: number; projectId: nu
   const [st, setSt] = useState<Partial<Project> | null>(null);
   const [doc, setDoc] = useState({ name: "", type: "plans", version: 1, visible: true, discipline: "", docKind: "" });
   const [docFile, setDocFile] = useState<File | null>(null);
-  const [pay, setPay] = useState({ description: "", amount: "", dueDate: "" });
+  const [pay, setPay] = useState({ description: "", amount: "", dueDate: "", triggerStage: "" });
   const [permitForm, setPermitForm] = useState({ kind: "ingresado", date: hoyISO(), note: "" });
   const [hito, setHito] = useState({ title: "", date: "", status: "upcoming" });
   const [mail, setMail] = useState({ subject: "", body: "", kind: "official" });
@@ -205,11 +205,15 @@ function ProjectPanel({ clientId, projectId }: { clientId: number; projectId: nu
           ))}
           <div className="grid sm:grid-cols-3 gap-2">
             <Input placeholder="Descripción" value={pay.description} onChange={(e) => setPay({ ...pay, description: e.target.value })} />
+            <select className={sel} aria-label="Se cobra al llegar a" value={pay.triggerStage} onChange={(e) => setPay({ ...pay, triggerStage: e.target.value })}>
+              <option value="">Se cobra en la fecha indicada</option>
+              {[["elaboracion", "En elaboración"], ["revision_cliente", "Revisión del cliente"], ["dom", "Ingreso a la DOM"], ["observado", "Observado"], ["derechos", "Cálculo de derechos"], ["aprobado", "Permiso aprobado"], ["ejecutado", "Proyecto ejecutado"]].map(([v, l]) => <option key={v} value={v}>Se cobra al llegar a: {l}</option>)}
+            </select>
             <Input placeholder="Monto (solo números)" value={pay.amount} onChange={(e) => setPay({ ...pay, amount: e.target.value })} />
             <Input type="date" value={pay.dueDate} onChange={(e) => setPay({ ...pay, dueDate: e.target.value })} />
           </div>
           <Button disabled={!pay.description || !pay.amount || !pay.dueDate} onClick={() => run(async () => {
-            await send("POST", `/api/portal/admin/projects/${projectId}/payments`, pay); setPay({ description: "", amount: "", dueDate: "" });
+            await send("POST", `/api/portal/admin/projects/${projectId}/payments`, { description: pay.description, amount: pay.amount, dueDate: pay.dueDate, ...(pay.triggerStage ? { triggerStage: pay.triggerStage } : {}) }); setPay({ description: "", amount: "", dueDate: "", triggerStage: "" });
           }, "Pago agregado")}>Agregar cobro</Button>
         </CardContent>
       </Card>
