@@ -24,7 +24,7 @@ export default function OficinaAcceso() {
     <div className="min-h-screen bg-[#F4F7FA] flex items-center justify-center p-4">
       <Card className="w-full max-w-md text-center">
         <CardHeader>
-          <div className="mx-auto mb-4">{error ? <AlertTriangle className="w-10 h-10 text-yellow-600" /> : <Loader2 className="w-10 h-10 text-[#1D2530] animate-spin" />}</div>
+          <div className="mx-auto mb-4">{error ? <AlertTriangle className="w-10 h-10 text-yellow-600" /> : <Loader2 className="w-10 h-10 text-[#0F172A] animate-spin" />}</div>
           <CardTitle>{error ? "No pudimos validar tu acceso" : "Validando tu acceso..."}</CardTitle>
         </CardHeader>
         {error && (

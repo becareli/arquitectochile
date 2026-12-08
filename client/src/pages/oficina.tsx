@@ -60,7 +60,7 @@ function Login() {
       {state === "sent" ? (
         <div className="rounded-2xl bg-[#F4F7FA] p-6 text-center space-y-2">
           <CheckCircle className="w-10 h-10 text-[#15803D] mx-auto" aria-hidden="true" />
-          <p className="font-semibold text-[#1D2530]">Revise su correo</p>
+          <p className="font-semibold text-[#0F172A]">Revise su correo</p>
           <p className="text-sm text-[#5B6573]">Si {email} está registrado, le enviamos un botón para entrar. Vence en 20 minutos. Mire también en spam.</p>
         </div>
       ) : (
@@ -69,9 +69,9 @@ function Login() {
           {gErr && <p className="text-sm text-[#991B1B]">{gErr}</p>}
           {gReady && <div className="flex items-center gap-3 text-[13px] text-[#8A94A1]"><span className="flex-1 h-px bg-[#E3E8EE]" />o con su correo<span className="flex-1 h-px bg-[#E3E8EE]" /></div>}
           <form onSubmit={submit} className="flex flex-col gap-3">
-            <label htmlFor="correo" className="text-sm font-semibold text-[#1D2530]">Correo electrónico</label>
+            <label htmlFor="correo" className="text-sm font-semibold text-[#0F172A]">Correo electrónico</label>
             <input id="correo" type="email" required placeholder="nombre@correo.cl" value={email} onChange={(e) => setEmail(e.target.value)}
-              className="h-[50px] rounded-[10px] border-[1.5px] border-[#D5DCE4] px-3.5 text-base text-[#1D2530] focus:outline-none focus:border-[#1D2530]" />
+              className="h-[50px] rounded-[10px] border-[1.5px] border-[#D5DCE4] px-3.5 text-base text-[#0F172A] focus:outline-none focus:border-[#0F172A]" />
             <PrimaryButton type="submit" disabled={state === "sending"} className="h-[52px]">{state === "sending" ? "Enviando..." : "Enviarme el enlace de ingreso"}</PrimaryButton>
             <p className="text-[13px] text-[#5B6573] m-0">Su sesión queda abierta 90 días en este equipo.</p>
           </form>
@@ -140,14 +140,14 @@ function TaskPanel({ id, onChange }: { id: number; onChange: () => void }) {
 
       {t.description && <Panel title="Requerimientos"><p className="text-[15px] leading-relaxed whitespace-pre-wrap m-0">{t.description}</p></Panel>}
 
-      <Panel title="Entregas" aside={t.fee ? <span className="text-sm text-[#5B6573]">Honorario <b className="text-[#1D2530]">{clp(t.fee)}</b> · {FEE[t.feeStatus]}</span> : undefined}>
+      <Panel title="Entregas" aside={t.fee ? <span className="text-sm text-[#5B6573]">Honorario <b className="text-[#0F172A]">{clp(t.fee)}</b> · {FEE[t.feeStatus]}</span> : undefined}>
         {data.files.length === 0 && <p className="text-sm text-[#5B6573] mt-0">Todavía no hay archivos. Suba su primera entrega abajo.</p>}
         <div className="grid sm:grid-cols-2 gap-3">
           {data.files.map((f) => (
-            <a key={f.id} href={`/api/office/files/${f.id}/download`} className="flex gap-3 items-center rounded-xl border border-[#E3E8EE] p-3 hover:border-[#1D2530] bg-white">
+            <a key={f.id} href={`/api/office/files/${f.id}/download`} className="flex gap-3 items-center rounded-xl border border-[#E3E8EE] p-3 hover:border-[#0F172A] bg-white">
               <FileGlyph name={f.stdName ?? f.name} />
               <div className="min-w-0 flex-1">
-                <div className="text-sm font-semibold text-[#1D2530] truncate">{f.stdName ?? f.name}</div>
+                <div className="text-sm font-semibold text-[#0F172A] truncate">{f.stdName ?? f.name}</div>
                 <div className="text-xs text-[#5B6573]">{f.kind === "invoice" ? "Boleta o factura" : `Versión ${f.version}`} · {fecha(f.uploadedAt)}</div>
                 <div className="mt-1">{f.kind === "invoice" ? <Pill tone="gray">Boleta</Pill> : f.approvedBy ? <Pill tone="green">Aprobado</Pill> : f.returnedNote ? <Pill tone="red">Devuelto</Pill> : <Pill tone="blue">En revisión</Pill>}</div>
                 {f.returnedNote && <div className="text-xs text-[#991B1B] mt-1">“{f.returnedNote}”</div>}
@@ -174,7 +174,7 @@ function TaskPanel({ id, onChange }: { id: number; onChange: () => void }) {
               </div>
             )}
             <div className="flex flex-wrap gap-3 items-center">
-              <label className="cursor-pointer inline-flex items-center gap-2 bg-[#F97015] text-[#1D2530] font-bold px-4 py-2.5 rounded-[10px]">
+              <label className="cursor-pointer inline-flex items-center gap-2 bg-[#F97316] text-white font-bold px-4 py-2.5 rounded-[10px]">
                 <Upload className="w-4 h-4" aria-hidden="true" />{busy ? "Subiendo..." : "Subir entrega"}
                 <input type="file" className="sr-only" disabled={busy} onChange={(e) => { const f = e.target.files?.[0]; if (f) upload(f); e.target.value = ""; }} />
               </label>
@@ -209,11 +209,11 @@ function TaskPanel({ id, onChange }: { id: number; onChange: () => void }) {
       </Panel>
 
       <Panel title="Historial">
-        <ol className="border-l-2 border-[#F97015] pl-4 space-y-2 text-sm m-0">
+        <ol className="border-l-2 border-[#F97316] pl-4 space-y-2 text-sm m-0">
           {data.events.map((ev) => <li key={ev.id}><span className="text-[#5B6573]">{fecha(ev.createdAt)}</span> · {ev.text}</li>)}
         </ol>
       </Panel>
-      {msg && <p className="text-sm font-semibold text-[#1D2530] bg-white rounded-xl border p-3">{msg}</p>}
+      {msg && <p className="text-sm font-semibold text-[#0F172A] bg-white rounded-xl border p-3">{msg}</p>}
     </div>
   );
 }
@@ -244,17 +244,17 @@ function RfqForm({ id, onDone }: { id: number; onDone: () => void }) {
         <div className="flex flex-wrap gap-2 mt-3"><Pill tone={st.tone}>{st.label}</Pill><Pill tone="blue">{data.rfq.deliverableFormat === "3d" ? "Entrega 3D" : "Entrega 2D"}</Pill>{data.rfq.quoteDeadline && <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-white text-[#C2410C]">Ofertar antes del {fecha(data.rfq.quoteDeadline, { day: "numeric", month: "long" })}</span>}</div>
       </div>
       <Panel title="Lo que se necesita"><p className="text-[15px] leading-relaxed whitespace-pre-wrap m-0">{data.rfq.requirements}</p>
-        {data.files.length > 0 && <div className="grid sm:grid-cols-2 gap-3 mt-4">{data.files.map((fl) => <a key={fl.id} href={`/api/office/rfq-files/${fl.id}/download`} className="flex gap-3 items-center rounded-xl border border-[#E3E8EE] p-3 hover:border-[#1D2530]"><FileGlyph name={fl.name} size="sm" /><span className="text-sm font-semibold text-[#1D2530] truncate">{fl.name}</span></a>)}</div>}
+        {data.files.length > 0 && <div className="grid sm:grid-cols-2 gap-3 mt-4">{data.files.map((fl) => <a key={fl.id} href={`/api/office/rfq-files/${fl.id}/download`} className="flex gap-3 items-center rounded-xl border border-[#E3E8EE] p-3 hover:border-[#0F172A]"><FileGlyph name={fl.name} size="sm" /><span className="text-sm font-semibold text-[#0F172A] truncate">{fl.name}</span></a>)}</div>}
       </Panel>
       {open ? (
         <Panel title="Su oferta">
           <div className="grid sm:grid-cols-3 gap-3">
-            <label className="text-sm font-semibold text-[#1D2530]">Monto total (CLP)<Input type="number" min={1} value={form.amount} onChange={(e) => setF({ ...form, amount: e.target.value })} className="mt-1" /></label>
-            <label className="text-sm font-semibold text-[#1D2530]">Plazo en días<Input type="number" min={1} value={form.days} onChange={(e) => setF({ ...form, days: e.target.value })} className="mt-1" /></label>
-            <label className="text-sm font-semibold text-[#1D2530]">Anticipo %<Input type="number" min={0} max={100} value={form.advance} onChange={(e) => setF({ ...form, advance: e.target.value })} className="mt-1" /></label>
+            <label className="text-sm font-semibold text-[#0F172A]">Monto total (CLP)<Input type="number" min={1} value={form.amount} onChange={(e) => setF({ ...form, amount: e.target.value })} className="mt-1" /></label>
+            <label className="text-sm font-semibold text-[#0F172A]">Plazo en días<Input type="number" min={1} value={form.days} onChange={(e) => setF({ ...form, days: e.target.value })} className="mt-1" /></label>
+            <label className="text-sm font-semibold text-[#0F172A]">Anticipo %<Input type="number" min={0} max={100} value={form.advance} onChange={(e) => setF({ ...form, advance: e.target.value })} className="mt-1" /></label>
           </div>
-          <label className="block text-sm font-semibold text-[#1D2530] mt-3">Forma de pago<Input placeholder="Ej. 50% al inicio y 50% contra entrega" value={form.pay} onChange={(e) => setF({ ...form, pay: e.target.value })} className="mt-1" /></label>
-          <label className="block text-sm font-semibold text-[#1D2530] mt-3">Observaciones<Textarea rows={3} placeholder="Qué incluye su oferta y qué necesita del cliente" value={form.notes} onChange={(e) => setF({ ...form, notes: e.target.value })} className="mt-1" /></label>
+          <label className="block text-sm font-semibold text-[#0F172A] mt-3">Forma de pago<Input placeholder="Ej. 50% al inicio y 50% contra entrega" value={form.pay} onChange={(e) => setF({ ...form, pay: e.target.value })} className="mt-1" /></label>
+          <label className="block text-sm font-semibold text-[#0F172A] mt-3">Observaciones<Textarea rows={3} placeholder="Qué incluye su oferta y qué necesita del cliente" value={form.notes} onChange={(e) => setF({ ...form, notes: e.target.value })} className="mt-1" /></label>
           <p className="text-xs text-[#5B6573]">El plazo corre desde la reunión de inicio. Nadie más ve su oferta.</p>
           <div className="flex flex-wrap gap-2">
             <PrimaryButton disabled={!Number(form.amount) || !Number(form.days)} onClick={submit}>{data.quote ? "Actualizar oferta" : "Enviar oferta"}</PrimaryButton>
@@ -262,7 +262,7 @@ function RfqForm({ id, onDone }: { id: number; onDone: () => void }) {
           </div>
         </Panel>
       ) : data.quote && <Panel title="Su oferta"><p className="m-0 text-[15px]"><b>{clp(data.quote.amount)}</b> en {data.quote.deliveryDays} días.</p></Panel>}
-      {msg && <p className="text-sm font-semibold text-[#1D2530] bg-white rounded-xl border p-3">{msg}</p>}
+      {msg && <p className="text-sm font-semibold text-[#0F172A] bg-white rounded-xl border p-3">{msg}</p>}
     </div>
   );
 }
@@ -326,7 +326,7 @@ function MiSemana({ data, rfqs, openTask, openRfq, goChat }: { data: Me; rfqs: R
           {actions.length === 0 && <p className="text-[15px] text-[#5B6573] m-0">No hay nada pendiente de su parte. Buen trabajo.</p>}
           <div className="flex flex-col gap-3">
             {actions.slice(0, 4).map((a, i) => (
-              <button key={i} type="button" onClick={a.onClick} className={`text-left rounded-xl p-3.5 hover:ring-2 hover:ring-[#1D2530]/20 ${a.tone === "red" ? "bg-[#FEF2F2]" : "bg-[#FFF7ED]"}`}>
+              <button key={i} type="button" onClick={a.onClick} className={`text-left rounded-xl p-3.5 hover:ring-2 hover:ring-[#0F172A]/20 ${a.tone === "red" ? "bg-[#FEF2F2]" : "bg-[#FFF7ED]"}`}>
                 <div className={`text-[15px] font-bold ${a.tone === "red" ? "text-[#991B1B]" : "text-[#9A3412]"}`}>{a.title}</div>
                 <div className="text-sm text-[#263238] mt-1">{a.text}</div>
               </button>
@@ -348,13 +348,13 @@ function MiSemana({ data, rfqs, openTask, openRfq, goChat }: { data: Me; rfqs: R
             {open.map((t) => {
               const d = plazoTexto(t.dueDate);
               return (
-                <button key={t.id} type="button" onClick={() => openTask(t.id)} className="text-left border border-[#E3E8EE] rounded-xl overflow-hidden hover:border-[#1D2530] bg-white">
+                <button key={t.id} type="button" onClick={() => openTask(t.id)} className="text-left border border-[#E3E8EE] rounded-xl overflow-hidden hover:border-[#0F172A] bg-white">
                   <div className="h-24 bg-[#F4F7FA] flex items-center justify-center relative">
                     <FileGlyph name={t.deliverableFormat === "3d" ? "modelo.ifc" : "plano.pdf"} size="lg" />
                     <span className="absolute top-2 right-2">{t.returnedNote ? <Pill tone="red">Devuelto</Pill> : t.status === "review" ? <Pill tone="blue">En revisión</Pill> : t.kickoffRequired && !t.kickoffDoneAt ? <Pill tone="orange">Por arrancar</Pill> : <Pill tone="gray">{STATUS[t.status]}</Pill>}</span>
                   </div>
                   <div className="px-3 py-2.5">
-                    <div className="text-sm font-semibold text-[#1D2530]">{t.title}</div>
+                    <div className="text-sm font-semibold text-[#0F172A]">{t.title}</div>
                     <div className="text-xs text-[#5B6573]">{t.projectCode ?? t.project ?? "Sin proyecto"} · {t.files} archivo{t.files === 1 ? "" : "s"}</div>
                     <div className="text-xs font-bold mt-1" style={{ color: d.color }}>{d.text}</div>
                   </div>
@@ -367,7 +367,7 @@ function MiSemana({ data, rfqs, openTask, openRfq, goChat }: { data: Me; rfqs: R
           <Panel data-tour="honorarios" title="Honorarios">
             {feesTotal === 0 ? <p className="text-sm text-[#5B6573] m-0">Aparecerán aquí cuando se acuerde un honorario.</p> : (
               <>
-                <div className="flex justify-between text-sm"><span className="text-[#5B6573]">Total acordado</span><b className="text-[#1D2530]">{clp(feesTotal)}</b></div>
+                <div className="flex justify-between text-sm"><span className="text-[#5B6573]">Total acordado</span><b className="text-[#0F172A]">{clp(feesTotal)}</b></div>
                 <div className="h-2.5 rounded bg-[#E3E8EE] my-3 overflow-hidden"><div className="h-full bg-[#1E7DBE]" style={{ width: `${(data.fees.paid / feesTotal) * 100}%` }} /></div>
                 <div className="flex justify-between text-[13px] text-[#5B6573]"><span>Pagado {clp(data.fees.paid)}</span><span>Por pagar {clp(data.fees.pending)}</span></div>
               </>
@@ -422,7 +422,7 @@ function MisProyectos({ data, rfqs, openTask, openRfq }: { data: Me; rfqs: RfqIt
       </section>
 
       <section data-tour="oportunidades">
-        <div className="flex items-center gap-3 mb-4">{offers.some((o) => o.inviteStatus === "invited") && <PulseDot />}<h2 className="m-0 text-2xl font-extrabold text-[#1D2530] tracking-tight">Oportunidades para cotizar</h2></div>
+        <div className="flex items-center gap-3 mb-4">{offers.some((o) => o.inviteStatus === "invited") && <PulseDot />}<h2 className="m-0 text-2xl font-extrabold text-[#0F172A] tracking-tight">Oportunidades para cotizar</h2></div>
         {offers.length === 0 && <p className="text-[15px] text-[#5B6573]">Cuando haya un proyecto de su especialidad le llegará un correo y aparecerá aquí.</p>}
         <div className="grid gap-5" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,380px),1fr))" }}>
           {offers.map((o) => {
@@ -430,10 +430,10 @@ function MisProyectos({ data, rfqs, openTask, openRfq }: { data: Me; rfqs: RfqIt
             const urgent = d !== null && d <= 2;
             const st = INVITE[o.inviteStatus] ?? INVITE.invited;
             return (
-              <article key={o.id} className={`bg-white rounded-2xl border-[1.5px] p-6 flex flex-col gap-4 ${o.inviteStatus === "invited" ? "border-[#F97015]" : "border-[#E3E8EE]"}`}>
+              <article key={o.id} className={`bg-white rounded-2xl border-[1.5px] p-6 flex flex-col gap-4 ${o.inviteStatus === "invited" ? "border-[#F97316]" : "border-[#E3E8EE]"}`}>
                 <div className="flex gap-4 items-start">
                   <div className="w-14 h-14 rounded-xl bg-[#E8F2FA] flex items-center justify-center flex-none"><Droplet className="w-7 h-7 text-[#1E7DBE]" aria-hidden="true" /></div>
-                  <div className="flex-1 min-w-0"><div className="text-[19px] font-bold text-[#1D2530]">{o.title}</div><div className="text-sm text-[#5B6573] mt-0.5">{o.project ?? "Proyecto de la oficina"}</div></div>
+                  <div className="flex-1 min-w-0"><div className="text-[19px] font-bold text-[#0F172A]">{o.title}</div><div className="text-sm text-[#5B6573] mt-0.5">{o.project ?? "Proyecto de la oficina"}</div></div>
                   <Pill tone={st.tone}>{st.label}</Pill>
                 </div>
                 {o.myQuote && <div className="bg-[#F4F7FA] rounded-xl px-3.5 py-2.5 text-sm">Su oferta: <b>{clp(o.myQuote.amount)}</b> en {o.myQuote.deliveryDays} días</div>}
@@ -454,7 +454,7 @@ function MisProyectos({ data, rfqs, openTask, openRfq }: { data: Me; rfqs: RfqIt
       </section>
 
       <section>
-        <h2 className="m-0 mb-4 text-2xl font-extrabold text-[#1D2530] tracking-tight">En curso</h2>
+        <h2 className="m-0 mb-4 text-2xl font-extrabold text-[#0F172A] tracking-tight">En curso</h2>
         <div className="bg-white rounded-2xl border border-[#E3E8EE]">
           {open.length === 0 && <p className="p-6 text-[15px] text-[#5B6573] m-0">Sin trabajos en curso.</p>}
           {open.map((t, i) => {
@@ -464,9 +464,9 @@ function MisProyectos({ data, rfqs, openTask, openRfq }: { data: Me; rfqs: RfqIt
             return (
               <button key={t.id} type="button" onClick={() => openTask(t.id)} className={`w-full text-left flex items-center gap-5 px-6 py-4 flex-wrap hover:bg-[#F4F7FA] ${i ? "border-t border-[#EEF2F6]" : ""}`}>
                 {t.projectCode && <span className="text-[13px] font-bold text-[#155E9A] bg-[#E8F2FA] px-2.5 py-1 rounded-md">{t.projectCode}</span>}
-                <span className="text-base font-semibold text-[#1D2530] min-w-[200px]">{t.title}</span>
+                <span className="text-base font-semibold text-[#0F172A] min-w-[200px]">{t.title}</span>
                 <span className="flex-1 min-w-[220px] flex items-center gap-3">
-                  <span className="flex-1 h-2 rounded bg-[#E3E8EE] overflow-hidden"><span className="block h-full bg-[#1D2530]" style={{ width: `${pct}%` }} /></span>
+                  <span className="flex-1 h-2 rounded bg-[#E3E8EE] overflow-hidden"><span className="block h-full bg-[#0F172A]" style={{ width: `${pct}%` }} /></span>
                   <span className="text-[13px] text-[#5B6573] min-w-[90px]">{steps.find((s) => s.state === "now")?.label ?? "Listo"}</span>
                 </span>
                 <b className="text-sm min-w-[130px] text-right" style={{ color: d.color }}>{d.text}</b>
@@ -478,7 +478,7 @@ function MisProyectos({ data, rfqs, openTask, openRfq }: { data: Me; rfqs: RfqIt
 
       {(team.data?.length ?? 0) > 0 && (
         <section>
-          <h2 className="m-0 mb-1.5 text-2xl font-extrabold text-[#1D2530] tracking-tight flex items-center gap-2"><Users className="w-6 h-6" aria-hidden="true" />{c.isCoordinator ? "Coordinación BIM" : "Quiénes trabajan con usted"}</h2>
+          <h2 className="m-0 mb-1.5 text-2xl font-extrabold text-[#0F172A] tracking-tight flex items-center gap-2"><Users className="w-6 h-6" aria-hidden="true" />{c.isCoordinator ? "Coordinación BIM" : "Quiénes trabajan con usted"}</h2>
           <p className="text-[15px] text-[#5B6573] mt-0 mb-4">{c.isCoordinator ? "Todas las tareas de los proyectos BIM." : "Las demás especialidades de sus proyectos: así sabe de quién depende su trabajo."}</p>
           <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(min(100%,300px),1fr))" }}>
             {Array.from(new Set(team.data!.map((r) => r.project))).map((p) => (
@@ -487,7 +487,7 @@ function MisProyectos({ data, rfqs, openTask, openRfq }: { data: Me; rfqs: RfqIt
                   {team.data!.filter((r) => r.project === p).map((r) => (
                     <li key={r.id} className="flex items-center gap-3 text-sm">
                       <span className="w-8 h-8 rounded-full bg-[#1E7DBE] text-white text-xs font-bold flex items-center justify-center flex-none">{iniciales(r.collaborator)}</span>
-                      <span className="flex-1 min-w-0"><b className="text-[#1D2530]">{r.specialty}</b><span className="block text-xs text-[#5B6573] truncate">{r.title}</span></span>
+                      <span className="flex-1 min-w-0"><b className="text-[#0F172A]">{r.specialty}</b><span className="block text-xs text-[#5B6573] truncate">{r.title}</span></span>
                       <Pill tone={r.status === "done" ? "green" : r.status === "review" ? "blue" : "gray"}>{STATUS[r.status]}</Pill>
                     </li>
                   ))}
@@ -500,17 +500,17 @@ function MisProyectos({ data, rfqs, openTask, openRfq }: { data: Me; rfqs: RfqIt
 
       <section>
         <div className="flex items-baseline justify-between mb-4 flex-wrap gap-2">
-          <h2 className="m-0 text-2xl font-extrabold text-[#1D2530] tracking-tight">Trabajos realizados</h2>
+          <h2 className="m-0 text-2xl font-extrabold text-[#0F172A] tracking-tight">Trabajos realizados</h2>
           {done.length > 0 && <span className="text-sm text-[#5B6573]">{done.length} aprobado{done.length === 1 ? "" : "s"}</span>}
         </div>
         {done.length === 0 && <p className="text-[15px] text-[#5B6573]">Aquí se irá armando su portafolio con cada trabajo aprobado.</p>}
         <div className="grid gap-5" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(min(100%,270px),1fr))" }}>
           {done.map((t) => (
-            <button key={t.id} type="button" onClick={() => openTask(t.id)} className="text-left bg-white rounded-2xl border border-[#E3E8EE] overflow-hidden hover:border-[#1D2530]">
+            <button key={t.id} type="button" onClick={() => openTask(t.id)} className="text-left bg-white rounded-2xl border border-[#E3E8EE] overflow-hidden hover:border-[#0F172A]">
               <div className="h-[150px] flex items-center justify-center" style={blueprintBg(16)}><MiniPlan seed={t.id} /></div>
               <div className="px-4.5 py-4 px-4">
                 <div className="flex justify-between items-center"><span className="text-[13px] font-bold text-[#155E9A]">{t.projectCode ?? "Trabajo"}</span><Pill tone="green">Aprobado</Pill></div>
-                <div className="text-base font-bold text-[#1D2530] mt-2">{t.title}</div>
+                <div className="text-base font-bold text-[#0F172A] mt-2">{t.title}</div>
                 <div className="text-sm text-[#5B6573] mt-0.5">{t.project ?? ""}{t.completedAt ? `, ${fecha(t.completedAt, { month: "long", year: "numeric" })}` : ""}</div>
               </div>
             </button>
@@ -542,11 +542,11 @@ function CredentialRow({ kind, label, hint, accept, current, onDone, setMsg }: {
     <div className="flex items-center gap-3 rounded-xl border border-[#E3E8EE] p-3">
       <FileGlyph name={typeof current === "string" ? current : kind === "photo" ? "foto.jpg" : "doc.pdf"} size="sm" />
       <div className="flex-1 min-w-0">
-        <div className="text-sm font-semibold text-[#1D2530] flex items-center gap-2">{label} {current ? <Pill tone="green">Subido</Pill> : <Pill tone="orange">Pendiente</Pill>}</div>
+        <div className="text-sm font-semibold text-[#0F172A] flex items-center gap-2">{label} {current ? <Pill tone="green">Subido</Pill> : <Pill tone="orange">Pendiente</Pill>}</div>
         <div className="text-xs text-[#5B6573] truncate">{typeof current === "string" ? current : hint}</div>
       </div>
       {current && <a className="text-sm font-semibold text-[#C2410C]" href={`/api/office/credentials/${kind}/download`}>Ver</a>}
-      <label className="cursor-pointer text-sm font-semibold rounded-lg border-[1.5px] border-[#D5DCE4] px-3 py-1.5 hover:border-[#1D2530]">
+      <label className="cursor-pointer text-sm font-semibold rounded-lg border-[1.5px] border-[#D5DCE4] px-3 py-1.5 hover:border-[#0F172A]">
         {busy ? "Subiendo..." : current ? "Reemplazar" : "Subir"}
         <input type="file" accept={accept} className="sr-only" disabled={busy} onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ""; }} />
       </label>
@@ -569,9 +569,9 @@ function MiPerfil({ me, onSaved }: { me: Collab; onSaved: () => void }) {
     <div className="grid lg:grid-cols-2 gap-6 items-start">
       <Panel title="Datos de contacto">
         <div className="space-y-3">
-          <label className="block text-sm font-semibold text-[#1D2530]">Teléfono<Input value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} className="mt-1" /></label>
-          <label className="block text-sm font-semibold text-[#1D2530]">LinkedIn<Input placeholder="https://www.linkedin.com/in/..." value={f.linkedinUrl} onChange={(e) => setF({ ...f, linkedinUrl: e.target.value })} className="mt-1" /></label>
-          <label className="block text-sm font-semibold text-[#1D2530]">Experiencia y software<Textarea rows={4} placeholder="Especialidad, años de experiencia y programas (AutoCAD, Revit, ArchiCAD...)" value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} className="mt-1" /></label>
+          <label className="block text-sm font-semibold text-[#0F172A]">Teléfono<Input value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} className="mt-1" /></label>
+          <label className="block text-sm font-semibold text-[#0F172A]">LinkedIn<Input placeholder="https://www.linkedin.com/in/..." value={f.linkedinUrl} onChange={(e) => setF({ ...f, linkedinUrl: e.target.value })} className="mt-1" /></label>
+          <label className="block text-sm font-semibold text-[#0F172A]">Experiencia y software<Textarea rows={4} placeholder="Especialidad, años de experiencia y programas (AutoCAD, Revit, ArchiCAD...)" value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} className="mt-1" /></label>
           <PrimaryButton onClick={save}>Guardar perfil</PrimaryButton>
         </div>
       </Panel>
@@ -586,12 +586,12 @@ function MiPerfil({ me, onSaved }: { me: Collab; onSaved: () => void }) {
         </Panel>
         <Panel title="Perfil público">
           <label className="flex items-start gap-3 cursor-pointer text-sm leading-relaxed">
-            <input type="checkbox" className="mt-1 w-4 h-4 accent-[#F97015]" checked={me.publishConsent} onChange={(e) => consent(e.target.checked)} />
+            <input type="checkbox" className="mt-1 w-4 h-4 accent-[#F97316]" checked={me.publishConsent} onChange={(e) => consent(e.target.checked)} />
             <span>Autorizo que ArquitectoChile.com muestre mi nombre, especialidad, foto y LinkedIn en la red de colaboradores y en su sitio web. Mi CV, título y datos de contacto nunca se publican. Puedo retirar esta autorización cuando quiera.</span>
           </label>
         </Panel>
       </div>
-      {msg && <p className="lg:col-span-2 text-sm font-semibold text-[#1D2530] bg-white rounded-xl border p-3 m-0">{msg}</p>}
+      {msg && <p className="lg:col-span-2 text-sm font-semibold text-[#0F172A] bg-white rounded-xl border p-3 m-0">{msg}</p>}
     </div>
   );
 }
@@ -622,7 +622,7 @@ function Compromisos({ me, onDone }: { me: Collab; onDone: () => void }) {
     catch (e) { setMsg(`No se pudo guardar: ${(e as Error).message}`); }
   };
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-[#1D2530]/60 backdrop-blur-[3px]" role="dialog" aria-modal="true" aria-label="Compromisos de trabajo">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-[#0F172A]/60 backdrop-blur-[3px]" role="dialog" aria-modal="true" aria-label="Compromisos de trabajo">
       <div className="bg-white rounded-2xl w-full max-w-[560px] max-h-[90vh] overflow-y-auto shadow-2xl">
         <div className="p-6 text-white rounded-t-2xl" style={blueprintBg(24)}>
           <div className="text-sm text-[#D6E4F2]">Último paso</div>
@@ -630,15 +630,15 @@ function Compromisos({ me, onDone }: { me: Collab; onDone: () => void }) {
         </div>
         <div className="p-6 space-y-5">
           <div className="grid sm:grid-cols-2 gap-3">
-            <label className="text-sm font-semibold text-[#1D2530]">Teléfono<Input value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} className="mt-1" /></label>
-            <label className="text-sm font-semibold text-[#1D2530]">LinkedIn (opcional)<Input value={f.linkedinUrl} onChange={(e) => setF({ ...f, linkedinUrl: e.target.value })} className="mt-1" /></label>
+            <label className="text-sm font-semibold text-[#0F172A]">Teléfono<Input value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} className="mt-1" /></label>
+            <label className="text-sm font-semibold text-[#0F172A]">LinkedIn (opcional)<Input value={f.linkedinUrl} onChange={(e) => setF({ ...f, linkedinUrl: e.target.value })} className="mt-1" /></label>
           </div>
-          <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="w-4 h-4 accent-[#F97015]" checked={f.canDo3d} onChange={(e) => setF({ ...f, canDo3d: e.target.checked })} />También entrego en 3D o modelo BIM</label>
+          <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="w-4 h-4 accent-[#F97316]" checked={f.canDo3d} onChange={(e) => setF({ ...f, canDo3d: e.target.checked })} />También entrego en 3D o modelo BIM</label>
           <div>
-            <h3 className="m-0 mb-2 text-base font-bold text-[#1D2530]">Compromisos de trabajo</h3>
+            <h3 className="m-0 mb-2 text-base font-bold text-[#0F172A]">Compromisos de trabajo</h3>
             <ol className="m-0 pl-5 space-y-1.5 text-sm leading-relaxed">{COMMITMENTS.map((c) => <li key={c}>{c}</li>)}</ol>
           </div>
-          <label className="flex items-start gap-2 text-sm font-semibold text-[#1D2530]"><input type="checkbox" className="mt-0.5 w-4 h-4 accent-[#F97015]" checked={ok} onChange={(e) => setOk(e.target.checked)} />Leí y acepto estos compromisos.</label>
+          <label className="flex items-start gap-2 text-sm font-semibold text-[#0F172A]"><input type="checkbox" className="mt-0.5 w-4 h-4 accent-[#F97316]" checked={ok} onChange={(e) => setOk(e.target.checked)} />Leí y acepto estos compromisos.</label>
           <PrimaryButton disabled={!ok} onClick={finish} className="w-full">Entrar a la oficina</PrimaryButton>
           {msg && <p className="text-sm text-[#991B1B] m-0">{msg}</p>}
         </div>

@@ -35,7 +35,7 @@ export function ProjectChat({ base, admin = false }: { base: string; admin?: boo
     <div className="grid md:grid-cols-[220px_1fr] gap-4">
       <div className="space-y-2">
         {projects.data.map((p) => (
-          <button key={p.id} onClick={() => setSel(p.id)} className={`w-full text-left rounded-md border p-2 bg-white text-sm hover:border-[#F97015] ${sel === p.id ? "border-[#F97015]" : ""}`}>
+          <button key={p.id} onClick={() => setSel(p.id)} className={`w-full text-left rounded-md border p-2 bg-white text-sm hover:border-[#F97316] ${sel === p.id ? "border-[#F97316]" : ""}`}>
             <div className="font-medium">{p.name}</div>
             {(p.code || p.messages !== undefined) && <div className="text-xs text-gray-500">{p.code ?? ""}{p.messages !== undefined ? ` · ${p.messages} mensajes` : ""}</div>}
           </button>
@@ -53,7 +53,7 @@ export function ProjectChat({ base, admin = false }: { base: string; admin?: boo
                 {!thread.data.messages.length && <p className="text-gray-500 text-center py-4">Aún no hay mensajes. Escriba el primero.</p>}
                 {thread.data.messages.map((m) => (
                   <div key={m.id} className={`flex ${m.mine ? "justify-end" : ""}`}>
-                    <div className={`max-w-[85%] rounded-lg px-3 py-2 ${m.mine ? "bg-[#1D2530] text-white" : "bg-white border"}`}>
+                    <div className={`max-w-[85%] rounded-lg px-3 py-2 ${m.mine ? "bg-[#0F172A] text-white" : "bg-white border"}`}>
                       <div className={`text-xs ${m.mine ? "text-gray-300" : "text-gray-500"}`}>{m.author}{m.admin ? " · ArquitectoChile" : ""} · {new Date(m.createdAt).toLocaleString("es-CL", { dateStyle: "short", timeStyle: "short" })}</div>
                       <div className="whitespace-pre-wrap">{m.body}</div>
                       {admin && <button className="text-xs underline opacity-70" onClick={() => remove(m.id)}>borrar</button>}
