@@ -144,7 +144,7 @@ export default function Cotizaciones({ collabs, clients }: { collabs: Collab[]; 
       <div className="grid lg:grid-cols-5 gap-4">
         <div className="lg:col-span-2 space-y-2">
           {(list.data ?? []).map((r) => (
-            <button key={r.id} onClick={() => setSel1(r.id)} className={`w-full text-left rounded-md border p-3 bg-white hover:border-[#F97015] ${sel1 === r.id ? "border-[#F97015]" : ""}`}>
+            <button key={r.id} onClick={() => setSel1(r.id)} className={`w-full text-left rounded-md border p-3 bg-white hover:border-[#F97316] ${sel1 === r.id ? "border-[#F97316]" : ""}`}>
               <div className="font-medium text-sm">{r.title}</div>
               <div className="text-xs text-gray-500">{r.discipline} · {r.quoted} de {r.invited} cotizaron · {r.status === "open" ? "abierta" : r.status === "awarded" ? "adjudicada" : "cerrada"}</div>
             </button>

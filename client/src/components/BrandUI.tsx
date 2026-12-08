@@ -4,11 +4,11 @@ import logoImg from "@assets/ArquitectoChile.com_Logo_1771886286621.webp";
 
 /**
  * Piezas visuales comunes de los paneles (administración, colaboradores y clientes).
- * Lenguaje: el "plano azul" del manual de marca (azul #1E4E86 con grilla blanca),
- * marino #1D2530 para textos fuertes y naranjo #F97015 solo para acciones.
+ * Colores del sitio web (DESIGN.md): "plano azul" #1E4E86 con grilla blanca,
+ * azul oscuro #0F172A para textos fuertes y naranjo #F97316 (texto blanco) solo para acciones.
  */
 export const C = {
-  navy: "#1D2530", orange: "#F97015", orangeText: "#C2410C", blueprint: "#1E4E86", blue: "#1E7DBE",
+  navy: "#0F172A", orange: "#F97316", orangeText: "#C2410C", blueprint: "#1E4E86", blue: "#1E7DBE",
   ink: "#263238", muted: "#5B6573", surface: "#F4F7FA", line: "#E3E8EE", red: "#DC2626",
 };
 
@@ -38,20 +38,23 @@ export function BrandHeader({ nav, active, onNav, badge, initials, avatarColor =
   return (
     <header className="bg-white border-b border-[#E3E8EE] sticky top-0 z-30">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-8 py-3 flex items-center gap-4 sm:gap-7 flex-wrap">
-        <a href="/" aria-label="Ir al sitio de ArquitectoChile.com"><img src={logoImg} alt="ArquitectoChile.com" className="h-11 sm:h-12 w-auto" /></a>
-        {badge && <span className="hidden sm:inline text-[13px] font-semibold text-[#155E9A] bg-[#E8F2FA] px-2.5 py-1 rounded-full">{badge}</span>}
+        {/* Nombre de marca en texto: el logo a tamaño de barra se ve diminuto (mínimo 120 px según la guía) */}
+        <a href="/" aria-label="Ir al sitio de ArquitectoChile.com" className="text-[19px] sm:text-[21px] font-extrabold tracking-tight text-[#0F172A] whitespace-nowrap leading-none">
+          ArquitectoChile<span className="text-[#F97316]">.com</span>
+        </a>
+        {badge && <span className="hidden sm:inline ml-2 text-[13px] font-semibold text-[#155E9A] bg-[#E8F2FA] px-2.5 py-1 rounded-full">{badge}</span>}
         {nav && (
           <nav data-tour={navTour} className="flex gap-1 flex-wrap order-3 sm:order-none w-full sm:w-auto" aria-label="Secciones">
             {nav.map((n) => (
               <button key={n.key} type="button" onClick={() => onNav?.(n.key)} aria-current={active === n.key ? "page" : undefined}
-                className={`px-3.5 py-2 rounded-lg text-[15px] font-semibold transition-colors ${active === n.key ? "text-[#1D2530] bg-[#F4F7FA] shadow-[inset_0_-3px_0_#F97015]" : "text-[#5B6573] hover:text-[#1D2530]"}`}>
+                className={`px-3.5 py-2 rounded-lg text-[15px] font-semibold transition-colors ${active === n.key ? "text-[#0F172A] bg-[#F4F7FA] shadow-[inset_0_-3px_0_#F97316]" : "text-[#5B6573] hover:text-[#0F172A]"}`}>
                 {n.label}
               </button>
             ))}
           </nav>
         )}
         <div className="ml-auto flex items-center gap-4 text-sm">
-          <a href="/" className="text-[#5B6573] hover:text-[#1D2530] flex items-center gap-1"><ChevronLeft className="w-4 h-4" aria-hidden="true" />Volver al sitio</a>
+          <a href="/" className="text-[#5B6573] hover:text-[#0F172A] flex items-center gap-1"><ChevronLeft className="w-4 h-4" aria-hidden="true" />Volver al sitio</a>
           {initials && (
             <div className="relative">
               <button type="button" onClick={() => setMenu(!menu)} aria-label="Mi cuenta" aria-expanded={menu}
@@ -123,7 +126,7 @@ export function BigTimeline({ steps }: { steps: { label: string; date: string; s
     <div className="relative mt-2 overflow-x-auto">
       <div className="relative min-w-[560px]">
         <div className="absolute left-6 right-6 top-[22px] h-[3px] bg-[#E3E8EE]" />
-        <div className="absolute left-6 top-[22px] h-[3px] bg-[#1D2530]" style={{ width: `calc((100% - 48px) * ${pct / 100})` }} />
+        <div className="absolute left-6 top-[22px] h-[3px] bg-[#0F172A]" style={{ width: `calc((100% - 48px) * ${pct / 100})` }} />
         <ol className="relative grid gap-2" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0,1fr))` }}>
           {steps.map((s, i) => (
             <li key={s.label} className="flex flex-col items-center text-center gap-2" aria-current={s.state === "now" ? "step" : undefined}>
@@ -131,7 +134,7 @@ export function BigTimeline({ steps }: { steps: { label: string; date: string; s
                 style={s.state === "done" ? { background: C.navy, borderColor: C.navy, color: "#fff" } : s.state === "now" ? { background: "#fff", borderColor: C.orange, color: C.orangeText } : { background: "#fff", borderColor: C.line, color: "#8A94A1" }}>
                 {s.state === "done" ? "✓" : i + 1}
               </div>
-              <div className="text-sm font-bold text-[#1D2530]">{s.label}</div>
+              <div className="text-sm font-bold text-[#0F172A]">{s.label}</div>
               <div className="text-xs text-[#5B6573]">{s.date}</div>
             </li>
           ))}
@@ -146,7 +149,7 @@ export function Panel({ title, aside, children, tone, className = "", ...rest }:
     <section {...rest} className={`bg-white rounded-2xl border p-5 sm:p-6 ${tone === "alert" ? "border-[#F5C2C2]" : "border-[#E3E8EE]"} ${className}`}>
       {(title || aside) && (
         <div className="flex items-baseline justify-between gap-3 mb-4 flex-wrap">
-          {title && <h2 className="m-0 text-lg sm:text-xl font-bold text-[#1D2530] flex items-center gap-2.5">{title}</h2>}
+          {title && <h2 className="m-0 text-lg sm:text-xl font-bold text-[#0F172A] flex items-center gap-2.5">{title}</h2>}
           {aside}
         </div>
       )}
@@ -166,10 +169,10 @@ export function Stat({ value, label, note, accent }: { value: ReactNode; label: 
 }
 
 export function PrimaryButton({ children, className = "", ...rest }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
-  return <button type="button" {...rest} className={`bg-[#F97015] text-[#1D2530] font-bold text-[15px] px-5 py-3 rounded-[10px] hover:bg-[#EA6A12] disabled:opacity-50 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#1D2530] ${className}`}>{children}</button>;
+  return <button type="button" {...rest} className={`bg-[#F97316] text-white font-bold text-[15px] px-5 py-3 rounded-[10px] hover:bg-[#EA580C] disabled:opacity-50 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#0F172A] ${className}`}>{children}</button>;
 }
 export function GhostButton({ children, className = "", ...rest }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
-  return <button type="button" {...rest} className={`bg-white border-[1.5px] border-[#D5DCE4] text-[#1D2530] font-semibold text-[15px] px-4 py-2.5 rounded-[10px] hover:border-[#1D2530] disabled:opacity-50 ${className}`}>{children}</button>;
+  return <button type="button" {...rest} className={`bg-white border-[1.5px] border-[#D5DCE4] text-[#0F172A] font-semibold text-[15px] px-4 py-2.5 rounded-[10px] hover:border-[#0F172A] disabled:opacity-50 ${className}`}>{children}</button>;
 }
 
 /** Panel lateral que se desliza (detalle de una tarea o cotización). */
@@ -183,11 +186,11 @@ export function Drawer({ open, onClose, title, children }: { open: boolean; onCl
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label={title}>
-      <div className="absolute inset-0 bg-[#1D2530]/50 backdrop-blur-[2px]" onClick={onClose} />
+      <div className="absolute inset-0 bg-[#0F172A]/50 backdrop-blur-[2px]" onClick={onClose} />
       <div className="relative w-full max-w-[640px] h-full bg-[#F4F7FA] overflow-y-auto shadow-2xl motion-safe:animate-[slidein_.25s_ease-out]">
         <div className="sticky top-0 bg-white border-b border-[#E3E8EE] px-6 py-4 flex items-center justify-between z-10">
-          <h2 className="m-0 text-lg font-bold text-[#1D2530]">{title}</h2>
-          <button type="button" onClick={onClose} className="text-[#5B6573] hover:text-[#1D2530] text-sm font-semibold">Cerrar</button>
+          <h2 className="m-0 text-lg font-bold text-[#0F172A]">{title}</h2>
+          <button type="button" onClick={onClose} className="text-[#5B6573] hover:text-[#0F172A] text-sm font-semibold">Cerrar</button>
         </div>
         <div className="p-6">{children}</div>
       </div>
@@ -232,7 +235,7 @@ export function GuidedTour({ steps, onFinish, finishLabel = "Comenzar" }: { step
     cx = Math.min(Math.max(16, cx), vw - cardW - 16);
     cy = Math.min(Math.max(16, cy), vh - 270);
   } else { cx = (vw - cardW) / 2; cy = vh / 3; }
-  const veil = "absolute bg-[#1D2530]/60 backdrop-blur-[3px] transition-all duration-300";
+  const veil = "absolute bg-[#0F172A]/60 backdrop-blur-[3px] transition-all duration-300";
   return (
     <div className="fixed inset-0 z-[60]" aria-live="polite">
       {r ? (
@@ -241,16 +244,16 @@ export function GuidedTour({ steps, onFinish, finishLabel = "Comenzar" }: { step
           <div className={veil} style={{ left: 0, top: r.y + r.h, width: "100%", bottom: 0 }} />
           <div className={veil} style={{ left: 0, top: r.y, width: Math.max(0, r.x), height: r.h }} />
           <div className={veil} style={{ left: r.x + r.w, top: r.y, right: 0, height: r.h }} />
-          <div className="absolute rounded-2xl pointer-events-none transition-all duration-300" style={{ left: r.x, top: r.y, width: r.w, height: r.h, boxShadow: "0 0 0 4px #F97015" }} />
+          <div className="absolute rounded-2xl pointer-events-none transition-all duration-300" style={{ left: r.x, top: r.y, width: r.w, height: r.h, boxShadow: "0 0 0 4px #F97316" }} />
         </>
       ) : <div className={`${veil} inset-0`} />}
       <div ref={card} tabIndex={-1} role="dialog" aria-label={`Paso ${i + 1} de ${steps.length}: ${step.title}`}
         className="absolute bg-white rounded-2xl p-6 shadow-2xl outline-none motion-safe:animate-[fadeup_.3s_ease-out]" style={{ left: cx, top: cy, width: cardW }}>
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold text-[#C2410C] bg-[#FFF1E6] px-2.5 py-1 rounded-full">Paso {i + 1} de {steps.length}</span>
-          <button type="button" onClick={onFinish} className="text-[13px] text-[#5B6573] hover:text-[#1D2530]">Saltar guía</button>
+          <button type="button" onClick={onFinish} className="text-[13px] text-[#5B6573] hover:text-[#0F172A]">Saltar guía</button>
         </div>
-        <h3 className="mt-3.5 mb-1.5 text-[22px] font-extrabold text-[#1D2530]">{step.title}</h3>
+        <h3 className="mt-3.5 mb-1.5 text-[22px] font-extrabold text-[#0F172A]">{step.title}</h3>
         <p className="m-0 text-[15px] leading-relaxed text-[#263238]">{step.body}</p>
         <div className="flex items-center gap-2 mt-5">
           {steps.map((_, k) => <span key={k} className="h-2 rounded transition-all" style={{ width: k === i ? 22 : 8, background: k === i ? C.orange : k < i ? C.navy : C.line }} />)}
@@ -315,7 +318,7 @@ export function BlueprintHouse() {
       <path d="M110 368v14M390 368v14" strokeWidth="1" />
       <path d="M572 64v-34M572 30l-8 16M572 30l8 16" strokeWidth="2" />
       <circle cx="572" cy="56" r="20" strokeWidth="1.2" />
-      <g transform="rotate(-12 505 118)"><rect x="440" y="94" width="130" height="48" rx="8" stroke="#F97015" strokeWidth="3" /><path d="M458 118l14 12 24-26" stroke="#F97015" strokeWidth="3.5" /><path d="M510 112h44M510 126h30" stroke="#F97015" strokeWidth="3" /></g>
+      <g transform="rotate(-12 505 118)"><rect x="440" y="94" width="130" height="48" rx="8" stroke="#F97316" strokeWidth="3" /><path d="M458 118l14 12 24-26" stroke="#F97316" strokeWidth="3.5" /><path d="M510 112h44M510 126h30" stroke="#F97316" strokeWidth="3" /></g>
     </svg>
   );
 }
@@ -335,11 +338,11 @@ export function AccessLayout({ title, intro, children }: { title: string; intro:
         <div className="w-full max-w-[400px] flex flex-col gap-5">
           <img src={logoImg} alt="ArquitectoChile.com" className="h-20 w-auto self-start -ml-1" />
           <div>
-            <h2 className="m-0 text-[28px] font-extrabold text-[#1D2530] tracking-tight">{title}</h2>
+            <h2 className="m-0 text-[28px] font-extrabold text-[#0F172A] tracking-tight">{title}</h2>
             <p className="mt-2 text-[15px] leading-relaxed text-[#5B6573]">{intro}</p>
           </div>
           {children}
-          <a href="/" className="text-sm font-semibold text-[#5B6573] hover:text-[#1D2530] flex items-center gap-1 mt-1"><ChevronLeft className="w-4 h-4" aria-hidden="true" />Volver a arquitectochile.com</a>
+          <a href="/" className="text-sm font-semibold text-[#5B6573] hover:text-[#0F172A] flex items-center gap-1 mt-1"><ChevronLeft className="w-4 h-4" aria-hidden="true" />Volver a arquitectochile.com</a>
         </div>
       </section>
     </div>

@@ -33,7 +33,7 @@ type Cabina = {
   money: { id: number; projectId: number; project: string; projectName: string; client: string; phone: string | null; email: string | null; description: string; amount: number; dueDate: string; triggerStage: string | null; triggeredAt: string | null; ready: boolean; late: boolean }[];
 };
 
-const K = { navy: "#1D2530", orange: "#F97015", orangeText: "#C2410C", blue: "#1E7DBE", blueLight: "#4FA3DB", deep: "#1E4E86", ink: "#263238", muted: "#5B6573", line: "#E3E8EE", soft: "#EEF2F6", surface: "#F4F7FA", red: "#B91C1C" };
+const K = { navy: "#0F172A", orange: "#F97316", orangeText: "#C2410C", blue: "#1E7DBE", blueLight: "#4FA3DB", deep: "#1E4E86", ink: "#263238", muted: "#5B6573", line: "#E3E8EE", soft: "#EEF2F6", surface: "#F4F7FA", red: "#B91C1C" };
 const PALETTE = [K.navy, K.blue, K.orange, K.blueLight, "#8A94A0", "#C9D3DE", K.deep, "#FDBA74"];
 const plata = (n: number) => (Math.abs(n) >= 1_000_000 ? `$${(n / 1_000_000).toLocaleString("es-CL", { maximumFractionDigits: 1 })} M` : `$${Math.round(n).toLocaleString("es-CL")}`);
 const AXES: Record<string, string> = { "00": "Dirección", "01": "Operaciones", "02": "Ventas", "03": "Marketing", "04": "Equipo", "05": "Tecnología" };

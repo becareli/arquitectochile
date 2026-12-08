@@ -52,7 +52,7 @@ export default function AdminInicio({ go }: { go: (tab: string) => void }) {
               <div key={p.id} className={`py-4 ${i ? "border-t border-[#EEF2F6]" : ""}`}>
                 <div className="flex items-center gap-3 flex-wrap">
                   {p.code && <span className="text-xs font-bold text-[#155E9A] bg-[#E8F2FA] px-2 py-0.5 rounded-md">{p.code}</span>}
-                  <span className="text-base font-semibold text-[#1D2530]">{p.name}</span>
+                  <span className="text-base font-semibold text-[#0F172A]">{p.name}</span>
                   {p.bim && <span className="text-[13px] text-[#5B6573]">BIM</span>}
                   <span className="ml-auto text-[13px] font-bold" style={{ color: p.nextDue ? d.color : C.muted }}>{p.nextDue ? d.text : `${p.openTasks} tarea${p.openTasks === 1 ? "" : "s"} sin fecha`}</span>
                 </div>
@@ -69,7 +69,7 @@ export default function AdminInicio({ go }: { go: (tab: string) => void }) {
               {data.attention.map((a, i) => (
                 <div key={i} className={`flex gap-3 items-center p-3 rounded-xl ${a.tone === "red" ? "bg-[#FEF2F2]" : "bg-[#FFF7ED]"}`}>
                   <div className="flex-1 min-w-0"><div className={`text-sm font-semibold ${a.tone === "red" ? "text-[#991B1B]" : "text-[#9A3412]"}`}>{a.title}</div><div className="text-[13px] text-[#5B6573]">{a.detail}</div></div>
-                  <button type="button" onClick={() => go(a.tab)} className="text-[13px] font-bold bg-[#1D2530] text-white px-3 py-2 rounded-lg">{a.action}</button>
+                  <button type="button" onClick={() => go(a.tab)} className="text-[13px] font-bold bg-[#0F172A] text-white px-3 py-2 rounded-lg">{a.action}</button>
                 </div>
               ))}
             </div>
@@ -82,7 +82,7 @@ export default function AdminInicio({ go }: { go: (tab: string) => void }) {
                 <div key={p.id} className={`flex gap-3 items-center py-2.5 ${i ? "border-t border-[#EEF2F6]" : ""}`}>
                   <span className={`w-2.5 h-2.5 rounded-full flex-none ${ours ? "bg-[#C2410C]" : "bg-[#1E7DBE]"}`} aria-hidden="true" />
                   <div className="min-w-0 flex-1">
-                    <div className="text-[13px] font-semibold text-[#1D2530] truncate">{p.code ? `${p.code} · ` : ""}{p.name}</div>
+                    <div className="text-[13px] font-semibold text-[#0F172A] truncate">{p.code ? `${p.code} · ` : ""}{p.name}</div>
                     <div className="text-xs text-[#5B6573]">{p.comuna ? `DOM ${p.comuna} · ` : ""}{ours ? "Esperan nuestra respuesta" : "En revisión de la DOM"}</div>
                   </div>
                   <span className={`text-[13px] font-bold ${ours ? "text-[#C2410C]" : "text-[#155E9A]"}`}>{p.days === null ? "sin fecha" : `${p.days} días`}</span>
@@ -99,9 +99,9 @@ export default function AdminInicio({ go }: { go: (tab: string) => void }) {
                 <tbody>
                   {data.radar.map((r) => (
                     <tr key={r.comuna} className="border-t border-[#EEF2F6]">
-                      <td className="py-2 font-semibold text-[#1D2530]">{r.comuna} <span className="font-normal text-[#5B6573]">({r.reviews})</span></td>
+                      <td className="py-2 font-semibold text-[#0F172A]">{r.comuna} <span className="font-normal text-[#5B6573]">({r.reviews})</span></td>
                       <td className="py-2 text-right font-bold text-[#155E9A]">{r.avgDays}</td>
-                      <td className="py-2 text-right font-bold" style={{ color: r.observedPct >= 50 ? "#C2410C" : "#1D2530" }}>{r.observedPct}%</td>
+                      <td className="py-2 text-right font-bold" style={{ color: r.observedPct >= 50 ? "#C2410C" : "#0F172A" }}>{r.observedPct}%</td>
                     </tr>
                   ))}
                 </tbody>
@@ -113,14 +113,14 @@ export default function AdminInicio({ go }: { go: (tab: string) => void }) {
             {data.recentFiles.map((f, i) => (
               <div key={f.id} className={`flex gap-3 items-center py-2.5 ${i ? "border-t border-[#EEF2F6]" : ""}`}>
                 <FileGlyph name={f.name} size="sm" />
-                <div className="min-w-0 flex-1"><div className="text-[13px] font-semibold text-[#1D2530] truncate">{f.name}</div><div className="text-xs text-[#5B6573]">{f.kind === "invoice" ? "Boleta" : f.who} · {fecha(f.at)}</div></div>
+                <div className="min-w-0 flex-1"><div className="text-[13px] font-semibold text-[#0F172A] truncate">{f.name}</div><div className="text-xs text-[#5B6573]">{f.kind === "invoice" ? "Boleta" : f.who} · {fecha(f.at)}</div></div>
               </div>
             ))}
           </Panel>
           {first && (
             <section className="bg-[#E8F2FA] rounded-2xl p-5 flex gap-3.5 items-start">
               <Sparkles className="w-7 h-7 text-[#1E7DBE] flex-none" aria-hidden="true" />
-              <div><div className="text-sm font-bold text-[#1D2530]">Siguiente paso sugerido</div><div className="text-sm text-[#263238] mt-1">{first.title}. {first.detail}.</div>
+              <div><div className="text-sm font-bold text-[#0F172A]">Siguiente paso sugerido</div><div className="text-sm text-[#263238] mt-1">{first.title}. {first.detail}.</div>
                 <button type="button" onClick={() => go(first.tab)} className="mt-2.5 text-sm font-bold text-[#C2410C]">{first.action} ahora</button></div>
             </section>
           )}

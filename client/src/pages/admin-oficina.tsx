@@ -134,7 +134,7 @@ function TaskDetail({ id, onChange }: { id: number; onChange: () => void }) {
         </div>
         <div>
           <h4 className="font-semibold mb-1">Línea de tiempo</h4>
-          <ol className="border-l-2 border-[#F97015] pl-3 space-y-1">
+          <ol className="border-l-2 border-[#F97316] pl-3 space-y-1">
             {data.events.map((ev) => <li key={ev.id}><span className="text-gray-400">{day(ev.createdAt)}</span> · {ev.text}</li>)}
           </ol>
         </div>
@@ -355,7 +355,7 @@ export default function OfficeTab() {
             ))}
           </div>
           {(tasks.data ?? []).map((k) => (
-            <button key={k.id} onClick={() => setSelTask(k.id)} className={`w-full text-left rounded-md border p-3 bg-white hover:border-[#F97015] ${selTask === k.id ? "border-[#F97015]" : ""}`}>
+            <button key={k.id} onClick={() => setSelTask(k.id)} className={`w-full text-left rounded-md border p-3 bg-white hover:border-[#F97316] ${selTask === k.id ? "border-[#F97316]" : ""}`}>
               <div className="font-medium text-sm">{k.title}</div>
               <div className="text-xs text-gray-500">{k.collaborator} · {k.project ?? "interna"} · {STATUS[k.status]} · entrega {day(k.dueDate)}</div>
             </button>
@@ -367,7 +367,7 @@ export default function OfficeTab() {
         </div>
       </div>
       <div className="space-y-2">
-        <h3 className="text-base font-semibold text-[#1D2530]">Conversaciones por proyecto</h3>
+        <h3 className="text-base font-semibold text-[#0F172A]">Conversaciones por proyecto</h3>
         <ProjectChat base="/api/office/admin/chats" admin />
       </div>
     </div>

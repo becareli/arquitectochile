@@ -227,7 +227,7 @@ export default function PortalClienteMiProyecto() {
         {me.data.projects.length > 1 && (
           <div className="flex flex-wrap gap-2">
             {me.data.projects.map((p) => (
-              <button key={p.id} type="button" onClick={() => setSelected(p.id)} className={`px-4 py-2 rounded-full text-sm font-semibold border-[1.5px] ${p.id === projectId ? "bg-[#1D2530] text-white border-[#1D2530]" : "bg-white text-[#1D2530] border-[#D5DCE4]"}`}>{p.name}</button>
+              <button key={p.id} type="button" onClick={() => setSelected(p.id)} className={`px-4 py-2 rounded-full text-sm font-semibold border-[1.5px] ${p.id === projectId ? "bg-[#0F172A] text-white border-[#0F172A]" : "bg-white text-[#0F172A] border-[#D5DCE4]"}`}>{p.name}</button>
             ))}
           </div>
         )}
@@ -249,7 +249,7 @@ export default function PortalClienteMiProyecto() {
                 </div>
               </div>
               {steps.length > 0 ? <StageBars stages={steps} current={curStep} dark /> : (
-                <div className="h-2 rounded bg-white/25 overflow-hidden"><div className="h-full bg-[#F97015]" style={{ width: `${pct}%` }} /></div>
+                <div className="h-2 rounded bg-white/25 overflow-hidden"><div className="h-full bg-[#F97316]" style={{ width: `${pct}%` }} /></div>
               )}
             </section>
 
@@ -257,15 +257,15 @@ export default function PortalClienteMiProyecto() {
               <div className="flex flex-wrap gap-6 items-start">
                 <div className="flex-[999_1_560px] min-w-0 flex flex-col gap-6">
                   {overdue.length > 0 ? (
-                    <section className="bg-white rounded-2xl border-2 border-[#F97015] px-6 py-5 flex gap-4 items-center flex-wrap">
+                    <section className="bg-white rounded-2xl border-2 border-[#F97316] px-6 py-5 flex gap-4 items-center flex-wrap">
                       <PulseDot />
-                      <div className="flex-1 min-w-[240px]"><div className="text-[17px] font-bold text-[#1D2530]">Tiene {overdue.length === 1 ? "un pago atrasado" : `${overdue.length} pagos atrasados`}</div><div className="text-sm text-[#5B6573] mt-1">{overdue[0].description}, {clp(overdue[0].amount)}. Sin él no podemos avanzar a la siguiente etapa.</div></div>
+                      <div className="flex-1 min-w-[240px]"><div className="text-[17px] font-bold text-[#0F172A]">Tiene {overdue.length === 1 ? "un pago atrasado" : `${overdue.length} pagos atrasados`}</div><div className="text-sm text-[#5B6573] mt-1">{overdue[0].description}, {clp(overdue[0].amount)}. Sin él no podemos avanzar a la siguiente etapa.</div></div>
                       <PrimaryButton onClick={() => setTab("pagos")}>Ver pagos</PrimaryButton>
                     </section>
                   ) : d.timeline[curStep] && d.timeline[curStep].status !== "completed" ? (
-                    <section className="bg-white rounded-2xl border-2 border-[#F97015] px-6 py-5 flex gap-4 items-center flex-wrap">
+                    <section className="bg-white rounded-2xl border-2 border-[#F97316] px-6 py-5 flex gap-4 items-center flex-wrap">
                       <PulseDot color={C.orange} />
-                      <div className="flex-1 min-w-[240px]"><div className="text-[17px] font-bold text-[#1D2530]">Ahora estamos en: {d.timeline[curStep].title}</div><div className="text-sm text-[#5B6573] mt-1">{d.timeline[curStep].description ?? "Le avisaremos por correo cuando haya algo que usted deba hacer."}</div></div>
+                      <div className="flex-1 min-w-[240px]"><div className="text-[17px] font-bold text-[#0F172A]">Ahora estamos en: {d.timeline[curStep].title}</div><div className="text-sm text-[#5B6573] mt-1">{d.timeline[curStep].description ?? "Le avisaremos por correo cuando haya algo que usted deba hacer."}</div></div>
                     </section>
                   ) : null}
 
@@ -273,12 +273,12 @@ export default function PortalClienteMiProyecto() {
                     {docTiles.length === 0 && <p className="m-0 text-[15px] text-[#5B6573]">Aquí aparecerán sus planos, especificaciones y renders en cuanto los publiquemos.</p>}
                     <div className="grid gap-3.5" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(min(100%,170px),1fr))" }}>
                       {docTiles.slice(0, 8).map((doc) => (
-                        <a key={doc.id} href={`/api/portal/documents/${doc.id}/download`} className="border border-[#E3E8EE] rounded-xl overflow-hidden hover:border-[#1D2530] bg-white">
+                        <a key={doc.id} href={`/api/portal/documents/${doc.id}/download`} className="border border-[#E3E8EE] rounded-xl overflow-hidden hover:border-[#0F172A] bg-white">
                           <div className="h-[104px] bg-[#F4F7FA] flex items-center justify-center relative">
                             <FileGlyph name={doc.name} size="lg" />
-                            {isNew(doc.uploadDate) && <span className="absolute top-2 left-2 text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#F97015] text-[#1D2530]">Nuevo</span>}
+                            {isNew(doc.uploadDate) && <span className="absolute top-2 left-2 text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#F97316] text-white">Nuevo</span>}
                           </div>
-                          <div className="px-3 py-2.5"><div className="text-sm font-semibold text-[#1D2530] line-clamp-2">{doc.name}</div><div className="text-xs text-[#5B6573]">{DOC_LABEL[doc.type] ?? doc.type} · versión {doc.version}</div></div>
+                          <div className="px-3 py-2.5"><div className="text-sm font-semibold text-[#0F172A] line-clamp-2">{doc.name}</div><div className="text-xs text-[#5B6573]">{DOC_LABEL[doc.type] ?? doc.type} · versión {doc.version}</div></div>
                         </a>
                       ))}
                     </div>
@@ -291,11 +291,11 @@ export default function PortalClienteMiProyecto() {
                     {d.paymentSummary.totalContract === 0 ? <p className="m-0 text-sm text-[#5B6573]">Aún no hay pagos registrados.</p> : (
                       <div className="flex items-center gap-5">
                         <div className="w-[88px] h-[88px] rounded-full flex items-center justify-center flex-none" style={{ background: `conic-gradient(${C.navy} 0 ${paidPct}%, ${C.line} ${paidPct}% 100%)` }} role="img" aria-label={`${paidPct}% pagado`}>
-                          <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center text-[17px] font-extrabold text-[#1D2530]">{paidPct}%</div>
+                          <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center text-[17px] font-extrabold text-[#0F172A]">{paidPct}%</div>
                         </div>
                         <div className="text-sm leading-7">
-                          <div><span className="text-[#5B6573]">Pagado</span> <b className="text-[#1D2530]">{clp(d.paymentSummary.totalPaid)}</b></div>
-                          <div><span className="text-[#5B6573]">Pendiente</span> <b className="text-[#1D2530]">{clp(d.paymentSummary.totalPending)}</b></div>
+                          <div><span className="text-[#5B6573]">Pagado</span> <b className="text-[#0F172A]">{clp(d.paymentSummary.totalPaid)}</b></div>
+                          <div><span className="text-[#5B6573]">Pendiente</span> <b className="text-[#0F172A]">{clp(d.paymentSummary.totalPending)}</b></div>
                           {nextPay && <div className="text-[13px] text-[#5B6573] leading-snug">Próximo: {nextPay.description}, {fecha(nextPay.dueDate)}</div>}
                         </div>
                       </div>
@@ -308,13 +308,13 @@ export default function PortalClienteMiProyecto() {
                       {d.messages.slice(0, 4).map((m, i) => (
                         <button key={m.id} type="button" onClick={() => setTab("mensajes")} className="flex gap-3 text-left">
                           <span className="w-2 h-2 rounded-full mt-[7px] flex-none" style={{ background: i === 0 ? C.orange : C.blue }} />
-                          <span><b className="text-sm text-[#1D2530]">{m.subject}</b><span className="block text-[13px] text-[#5B6573]">{fecha(m.createdAt)} · {MSG_LABEL[m.kind]}</span></span>
+                          <span><b className="text-sm text-[#0F172A]">{m.subject}</b><span className="block text-[13px] text-[#5B6573]">{fecha(m.createdAt)} · {MSG_LABEL[m.kind]}</span></span>
                         </button>
                       ))}
                     </div>
                   </Panel>
                   <section className="bg-[#E8F2FA] rounded-2xl p-5">
-                    <div className="text-sm font-bold text-[#1D2530]">¿Tiene una duda?</div>
+                    <div className="text-sm font-bold text-[#0F172A]">¿Tiene una duda?</div>
                     <div className="text-sm text-[#263238] mt-1">Escríbanos y el equipo de ArquitectoChile.com le responde en el día.</div>
                     <a href="https://wa.me/56950286387" target="_blank" rel="noreferrer" className="inline-block mt-2.5 text-sm font-bold text-[#C2410C]">Escribir por WhatsApp</a>
                   </section>
@@ -327,15 +327,15 @@ export default function PortalClienteMiProyecto() {
                 {d.documents.length === 0 && <p className="m-0 text-[15px] text-[#5B6573]">Todavía no hay documentos publicados.</p>}
                 {DOC_ORDER.filter((tp) => d.documents.some((x) => x.type === tp) || (tp === "other" && d.documents.some((x) => !DOC_ORDER.includes(x.type)))).map((tp) => (
                   <div key={tp} className="mb-6 last:mb-0">
-                    <h3 className="text-base font-bold text-[#1D2530] mb-3 mt-0">{DOC_LABEL[tp]}</h3>
+                    <h3 className="text-base font-bold text-[#0F172A] mb-3 mt-0">{DOC_LABEL[tp]}</h3>
                     <div className="grid gap-3.5" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(min(100%,180px),1fr))" }}>
                       {d.documents.filter((x) => x.type === tp || (tp === "other" && !DOC_ORDER.includes(x.type))).map((doc) => (
-                        <a key={doc.id} href={`/api/portal/documents/${doc.id}/download`} className="border border-[#E3E8EE] rounded-xl overflow-hidden hover:border-[#1D2530] bg-white">
+                        <a key={doc.id} href={`/api/portal/documents/${doc.id}/download`} className="border border-[#E3E8EE] rounded-xl overflow-hidden hover:border-[#0F172A] bg-white">
                           <div className="h-[104px] bg-[#F4F7FA] flex items-center justify-center relative">
                             <FileGlyph name={doc.name} size="lg" />
-                            {isNew(doc.uploadDate) && <span className="absolute top-2 left-2 text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#F97015] text-[#1D2530]">Nuevo</span>}
+                            {isNew(doc.uploadDate) && <span className="absolute top-2 left-2 text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#F97316] text-white">Nuevo</span>}
                           </div>
-                          <div className="px-3 py-2.5"><div className="text-sm font-semibold text-[#1D2530] line-clamp-2">{doc.name}</div><div className="text-xs text-[#5B6573]">Versión {doc.version} · {fecha(doc.uploadDate)}{size(doc.fileSize) ? ` · ${size(doc.fileSize)}` : ""}</div></div>
+                          <div className="px-3 py-2.5"><div className="text-sm font-semibold text-[#0F172A] line-clamp-2">{doc.name}</div><div className="text-xs text-[#5B6573]">Versión {doc.version} · {fecha(doc.uploadDate)}{size(doc.fileSize) ? ` · ${size(doc.fileSize)}` : ""}</div></div>
                         </a>
                       ))}
                     </div>

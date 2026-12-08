@@ -17,7 +17,7 @@ type Card = {
 };
 type Obra = { stages: { key: string; label: string; turn: string }[]; defaultDomDays: number; cards: Card[] };
 
-const K = { navy: "#1D2530", orange: "#F97015", orangeText: "#C2410C", blue: "#1E7DBE", blueLight: "#4FA3DB", deep: "#1E4E86", muted: "#5B6573", line: "#E3E8EE", soft: "#EEF2F6", surface: "#F4F7FA", red: "#B91C1C" };
+const K = { navy: "#0F172A", orange: "#F97316", orangeText: "#C2410C", blue: "#1E7DBE", blueLight: "#4FA3DB", deep: "#1E4E86", muted: "#5B6573", line: "#E3E8EE", soft: "#EEF2F6", surface: "#F4F7FA", red: "#B91C1C" };
 const STAGE_COLOR: Record<string, string> = { elaboracion: K.blue, revision_cliente: K.blueLight, dom: K.deep, observado: K.red, derechos: K.orange, aprobado: K.navy, ejecutado: "#8A94A0", pausa: "#8A94A0" };
 const TURN_STYLE: Record<string, { bg: string; fg: string }> = { Nosotros: { bg: "#FFF1E6", fg: "#9A3412" }, Cliente: { bg: "#E8F2FA", fg: "#155E9A" }, DOM: { bg: K.soft, fg: K.navy } };
 const BOARD = ["elaboracion", "revision_cliente", "dom", "observado", "derechos", "aprobado"];

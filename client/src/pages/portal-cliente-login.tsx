@@ -141,19 +141,19 @@ export default function PortalClienteLogin() {
         <div className="flex flex-col gap-4">
           <div className="rounded-2xl bg-[#F4F7FA] p-6 text-center space-y-2" role="status">
             <CheckCircle className="w-10 h-10 text-[#15803D] mx-auto" aria-hidden="true" />
-            <p className="font-semibold text-[#1D2530] m-0">Revise su correo</p>
+            <p className="font-semibold text-[#0F172A] m-0">Revise su correo</p>
             <p className="text-sm text-[#5B6573] m-0">
-              Le enviamos a <strong className="text-[#1D2530]">{email}</strong> un botón para entrar. Vence en 20 minutos y funciona una sola vez. Si no lo ve, revise la carpeta de spam o promociones.
+              Le enviamos a <strong className="text-[#0F172A]">{email}</strong> un botón para entrar. Vence en 20 minutos y funciona una sola vez. Si no lo ve, revise la carpeta de spam o promociones.
             </p>
           </div>
           {inbox && (
             <a href={inbox.url} target="_blank" rel="noopener noreferrer"
-              className="h-[52px] rounded-full bg-[#1D2530] text-white font-semibold flex items-center justify-center gap-2 hover:opacity-90">
+              className="h-[52px] rounded-full bg-[#0F172A] text-white font-semibold flex items-center justify-center gap-2 hover:opacity-90">
               {inbox.label}<ExternalLink className="w-4 h-4" aria-hidden="true" />
             </a>
           )}
           <div className="flex items-center justify-between text-sm">
-            <button type="button" onClick={() => setStatus("idle")} className="font-semibold text-[#5B6573] hover:text-[#1D2530]">Usar otro correo</button>
+            <button type="button" onClick={() => setStatus("idle")} className="font-semibold text-[#5B6573] hover:text-[#0F172A]">Usar otro correo</button>
             <button type="button" disabled={cooldown > 0} onClick={() => sendLink()}
               className="font-semibold text-[#C2410C] disabled:text-[#8A94A1] disabled:cursor-not-allowed">
               {cooldown > 0 ? `Reenviar en ${cooldown} s` : "Reenviar enlace"}
@@ -175,9 +175,9 @@ export default function PortalClienteLogin() {
             </div>
           )}
           <form onSubmit={sendLink} className="flex flex-col gap-3">
-            <label htmlFor="correo-cliente" className="text-sm font-semibold text-[#1D2530]">Correo electrónico</label>
+            <label htmlFor="correo-cliente" className="text-sm font-semibold text-[#0F172A]">Correo electrónico</label>
             <input id="correo-cliente" type="email" required autoComplete="email" inputMode="email" placeholder="nombre@correo.cl" value={email} onChange={(e) => setEmail(e.target.value)}
-              className="h-[50px] rounded-[10px] border-[1.5px] border-[#D5DCE4] px-3.5 text-base text-[#1D2530] focus:outline-none focus:border-[#1D2530]" />
+              className="h-[50px] rounded-[10px] border-[1.5px] border-[#D5DCE4] px-3.5 text-base text-[#0F172A] focus:outline-none focus:border-[#0F172A]" />
             {status === "error" && <p className="text-sm text-[#991B1B] m-0" role="alert">No pudimos enviar la solicitud. Inténtelo de nuevo en unos minutos.</p>}
             <PrimaryButton type="submit" disabled={status === "sending"} className="h-[52px]">{status === "sending" ? "Enviando..." : "Enviarme el enlace de ingreso"}</PrimaryButton>
           </form>
