@@ -8,6 +8,7 @@ import { Calendar, CheckCircle, Clock, CreditCard, Download, FileText, Home, Loa
 import { useSEO } from "@/hooks/useSEO";
 import { BrandHeader, C, FileGlyph, Panel, PrimaryButton, PulseDot, StageBars, blueprintBg, iniciales } from "@/components/BrandUI";
 import { apiRequest } from "@/lib/queryClient";
+import ProspectHome from "@/components/portal-prospect-home";
 
 type Project = {
   id: number;
@@ -20,7 +21,7 @@ type Project = {
   permitFileNumber: string | null;
   permitStatus: string | null;
 };
-type Me = { client: { id: number; name: string; email: string; welcomeSeen: boolean }; projects: Project[] };
+type Me = { client: { id: number; name: string; email: string; welcomeSeen: boolean; status?: string }; projects: Project[] };
 type Msg = { id: number; kind: "official" | "receipt" | "notice"; subject: string; body: string; hasAttachment: boolean; createdAt: string };
 type Doc = { id: number; name: string; type: string; fileSize: number | null; version: number; uploadDate: string };
 type Payment = {
@@ -146,6 +147,11 @@ export default function PortalClienteMiProyecto() {
     // Sin sesión: se pide un enlace nuevo
     setTimeout(() => setLocation("/portal-cliente/login"), 0);
     return null;
+  }
+
+  // Prospecto (aún no contrata): ve la sala de ventas, nunca proyectos
+  if (me.data.client.status === "prospect") {
+    return <ProspectHome name={me.data.client.name} onLogout={logout} />;
   }
 
   if (!me.data.client.welcomeSeen) {

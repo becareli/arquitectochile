@@ -58,6 +58,7 @@ function saveSession(req: Request): Promise<void> {
 }
 
 async function startPortalSession(req: Request, clientId: number) {
+  const [before] = await db.select().from(clients).where(eq(clients.id, clientId)).limit(1);
   await regenerateSession(req);
   const s = getSession(req);
   s.portalClientId = clientId;
@@ -65,6 +66,40 @@ async function startPortalSession(req: Request, clientId: number) {
   s.cookie.maxAge = SESSION_DAYS * 24 * 60 * 60 * 1000;
   await saveSession(req);
   await db.update(clients).set({ lastLogin: new Date() }).where(eq(clients.id, clientId));
+  // Primer ingreso de un prospecto: aviso a la oficina (nuevo lead con correo verificado)
+  if (before && before.status === "prospect" && !before.lastLogin) {
+    sendEmail(
+      NOTIFY_EMAIL,
+      `Nuevo prospecto en el portal: ${before.name}`,
+      emailShell(`<h2 style="color:#1e3a5f">Nuevo prospecto registrado</h2>
+        <p><b>${escapeHtml(before.name)}</b> · ${escapeHtml(before.email)}</p>
+        <p>Creó su cuenta en el portal de clientes. Si lo contrata, conviértalo en cliente desde el panel del portal.</p>`),
+    ).catch(() => undefined);
+  }
+}
+
+/** Los prospectos no ven el video de bienvenida del portal: van directo a la sala de ventas. */
+const welcomeDone = (c: { welcomeSeenAt: Date | null; status: string }) => Boolean(c.welcomeSeenAt) || c.status === "prospect";
+
+/** Crea (o devuelve) la cuenta de un prospecto: quien entra por primera vez sin ser cliente. */
+async function findOrCreateProspect(email: string, name: string) {
+  const clean = normalizeEmail(email);
+  const [existing] = await db.select().from(clients).where(eq(clients.email, clean)).limit(1);
+  if (existing) return existing;
+  const [created] = await db
+    .insert(clients)
+    .values({
+      name: name.trim().slice(0, 120) || clean.split("@")[0],
+      email: clean,
+      password: crypto.randomBytes(32).toString("hex"), // el portal no usa contraseñas
+      status: "prospect",
+      referralCode: newReferralCode(),
+    })
+    .onConflictDoNothing()
+    .returning();
+  if (created) return created;
+  const [again] = await db.select().from(clients).where(eq(clients.email, clean)).limit(1);
+  return again;
 }
 
 export const requirePortalClient: RequestHandler = async (req, res, next) => {
@@ -358,16 +393,13 @@ export function registerPortalRoutes(app: Express, isAdmin: RequestHandler) {
 
   app.post("/api/portal/auth/request", loginLimiter, async (req, res) => {
     // Respuesta idéntica exista o no el correo, para no revelar quién es cliente
-    const generic = { ok: true, message: "Si tu correo está registrado, te enviamos un enlace de acceso." };
+    const generic = { ok: true, message: "Te enviamos un enlace de acceso a tu correo." };
     try {
       const parsed = z.object({ email: z.string().email() }).safeParse(req.body);
       if (!parsed.success) return res.json(generic);
 
-      const [client] = await db
-        .select()
-        .from(clients)
-        .where(eq(clients.email, normalizeEmail(parsed.data.email)))
-        .limit(1);
+      // Quien no es cliente queda como prospecto (sala de ventas del portal)
+      const client = await findOrCreateProspect(parsed.data.email, "");
       if (client && client.status !== "inactive") {
         const link = await createLoginLink(client.id);
         await sendLoginEmail(client.email, client.name, link);
@@ -402,7 +434,7 @@ export function registerPortalRoutes(app: Express, isAdmin: RequestHandler) {
       if (!client || client.status === "inactive") return res.status(403).json({ error: "Acceso no disponible." });
 
       await startPortalSession(req, client.id);
-      return res.json({ ok: true, name: client.name, welcomeSeen: Boolean(client.welcomeSeenAt) });
+      return res.json({ ok: true, name: client.name, welcomeSeen: welcomeDone(client), prospect: client.status === "prospect" });
     } catch (err) {
       console.error("portal verify error:", (err as Error).message);
       return res.status(500).json({ error: "No pudimos iniciar tu sesión." });
@@ -429,7 +461,8 @@ export function registerPortalRoutes(app: Express, isAdmin: RequestHandler) {
         id: client.id,
         name: client.name,
         email: client.email,
-        welcomeSeen: Boolean(client.welcomeSeenAt),
+        welcomeSeen: welcomeDone(client),
+        status: client.status,
         newsletterOptIn: client.newsletterOptIn,
       },
       projects,
@@ -567,13 +600,13 @@ export function registerPortalRoutes(app: Express, isAdmin: RequestHandler) {
       if (!payload?.email || !payload.email_verified) {
         return res.status(401).json({ error: "Tu cuenta de Google no tiene el correo verificado." });
       }
-      const [client] = await db.select().from(clients).where(eq(clients.email, normalizeEmail(payload.email))).limit(1);
-      // Solo entran quienes fueron invitados: un correo de Google cualquiera no crea cuentas
+      // Quien no es cliente entra como prospecto: ve servicios y agenda, nunca proyectos ajenos
+      const client = await findOrCreateProspect(payload.email, payload.name ?? "");
       if (!client || client.status === "inactive") {
-        return res.status(403).json({ error: "Ese correo no está registrado como cliente. Escríbenos y te invitamos." });
+        return res.status(403).json({ error: "Esta cuenta no tiene acceso. Escríbanos y lo revisamos." });
       }
       await startPortalSession(req, client.id);
-      return res.json({ ok: true, name: client.name, welcomeSeen: Boolean(client.welcomeSeenAt) });
+      return res.json({ ok: true, name: client.name, welcomeSeen: welcomeDone(client), prospect: client.status === "prospect" });
     } catch (err) {
       console.error("portal google error:", (err as Error).message);
       return res.status(401).json({ error: "No pudimos validar tu cuenta de Google." });
@@ -830,10 +863,23 @@ export function registerPortalRoutes(app: Express, isAdmin: RequestHandler) {
 
   app.patch(`${admin}/clients/:id`, isAdmin, async (req, res) => {
     const id = parseId(req.params.id);
-    const parsed = z.object({ status: z.enum(["active", "inactive", "completed"]) }).safeParse(req.body);
+    const parsed = z.object({ status: z.enum(["prospect", "active", "inactive", "completed"]) }).safeParse(req.body);
     if (!id || !parsed.success) return res.status(400).json({ error: "Datos inválidos." });
+    const [prev] = await db.select().from(clients).where(eq(clients.id, id)).limit(1);
+    if (!prev) return res.status(404).json({ error: "Cliente no encontrado." });
     await db.update(clients).set({ status: parsed.data.status }).where(eq(clients.id, id));
-    res.json({ ok: true });
+    // De prospecto a cliente: se le avisa que su portal de proyecto quedó activo
+    let emailed = false;
+    if (prev.status === "prospect" && parsed.data.status === "active") {
+      emailed = await sendEmail(
+        prev.email,
+        "Su portal de proyecto en ArquitectoChile.com está activo",
+        emailShell(`<h2 style="color:#1e3a5f">Hola ${escapeHtml(prev.name)},</h2>
+          <p>Gracias por confiar en ArquitectoChile.com. Desde ahora, en su portal podrá ver el avance de su proyecto, sus planos, pagos y boletas.</p>
+          <p style="margin:24px 0"><a href="${PORTAL_BASE_URL}/portal-cliente/login" style="background:#1e3a5f;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none">Entrar a mi portal</a></p>`),
+      ).catch(() => false);
+    }
+    res.json({ ok: true, emailed });
   });
 
   app.post(`${admin}/projects`, isAdmin, async (req, res) => {
