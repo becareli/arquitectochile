@@ -39,17 +39,19 @@ app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
-      scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https://cdn.jsdelivr.net", "https://unpkg.com"],
-      styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+      // accounts.google.com: botón "Continuar con Google" del portal de clientes
+      scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https://cdn.jsdelivr.net", "https://unpkg.com", "https://accounts.google.com"],
+      styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://accounts.google.com"],
       fontSrc: ["'self'", "https://fonts.gstatic.com", "data:"],
       imgSrc: ["'self'", "data:", "https:", "blob:"],
-      connectSrc: ["'self'", "https://api.unsplash.com", "wss:", "ws:"],
-      frameSrc: ["'self'", "https://www.google.com", "https://www.youtube-nocookie.com"],
+      connectSrc: ["'self'", "https://api.unsplash.com", "https://accounts.google.com", "wss:", "ws:"],
+      frameSrc: ["'self'", "https://www.google.com", "https://www.youtube-nocookie.com", "https://accounts.google.com"],
       objectSrc: ["'none'"],
       upgradeInsecureRequests: process.env.NODE_ENV === "production" ? [] : null,
     },
   },
   crossOriginEmbedderPolicy: false, // Allow embedding resources from other origins
+  crossOriginOpenerPolicy: { policy: "same-origin-allow-popups" }, // la ventana de Google debe poder responder
   crossOriginResourcePolicy: { policy: "cross-origin" }, // Allow CORS
 }));
 
