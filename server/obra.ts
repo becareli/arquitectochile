@@ -25,7 +25,7 @@ export const OBRA_STAGES = [
   { key: "ejecutado", label: "Ejecutado", turn: "—" },
   { key: "pausa", label: "En pausa", turn: "—" },
 ] as const;
-type StageKey = (typeof OBRA_STAGES)[number]["key"];
+export type StageKey = (typeof OBRA_STAGES)[number]["key"];
 const STAGE_KEYS = OBRA_STAGES.map((s) => s.key) as [StageKey, ...StageKey[]];
 export const DEFAULT_DOM_DAYS = 30; // plazo por defecto mientras el arquitecto no defina otro en el proyecto
 
@@ -82,7 +82,7 @@ const movePatch = z.object({
 });
 
 /** Etapa que corresponde a un proyecto que aún no tiene una en el tablero (se deduce de su estado actual). */
-function inferStage(p: typeof clientProjects.$inferSelect): StageKey {
+export function inferStage(p: typeof clientProjects.$inferSelect): StageKey {
   if (p.boardStage && (STAGE_KEYS as string[]).includes(p.boardStage)) return p.boardStage as StageKey;
   if (p.status === "completed") return "ejecutado";
   if (p.permitStatus === "observado") return "observado";
@@ -107,6 +107,41 @@ export async function loadFollowTheMoney() {
       late: new Date(r.p.dueDate).getTime() < now,
     }))
     .sort((a, b) => Number(b.ready) - Number(a.ready) || new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime());
+}
+
+/** Hook que la sincronización con Trello reemplaza al activarse (evita una dependencia circular). */
+export let onProjectChanged: (projectId: number) => void = () => {};
+export let onProjectNote: (projectId: number, text: string) => void = () => {};
+export function setObraHooks(h: { changed: (id: number) => void; note: (id: number, text: string) => void }) { onProjectChanged = h.changed; onProjectNote = h.note; }
+
+/**
+ * Mueve un proyecto a otra etapa con todo lo que eso implica: hitos del Radar DOM,
+ * cuotas que se activan y registro en la bitácora. La usan el tablero y la sincronización con Trello.
+ */
+export async function moveProjectStage(id: number, stage: StageKey, when: Date, source: "admin" | "trello") {
+  const [p] = await db.select().from(clientProjects).where(eq(clientProjects.id, id)).limit(1);
+  if (!p) return null;
+  const from = inferStage(p);
+  if (stage === from) return p;
+  const set: Partial<typeof clientProjects.$inferInsert> = { boardStage: stage, stageChangedAt: when };
+  if (stage === "ejecutado") { set.status = "completed"; set.progress = 100; }
+  else if (from === "ejecutado") set.status = "permits";
+  let kind: string | null = null;
+  if (stage === "dom") {
+    const prior = await db.select({ id: permitEvents.id }).from(permitEvents).where(and(eq(permitEvents.projectId, id), inArray(permitEvents.kind, ["ingresado", "reingresado"]))).limit(1);
+    kind = prior.length ? "reingresado" : "ingresado";
+  } else if (stage === "observado") kind = "observado";
+  else if (stage === "aprobado") kind = "aprobado";
+  if (kind) {
+    await db.insert(permitEvents).values({ projectId: id, kind, date: when, comuna: p.comuna });
+    set.permitStatus = kind;
+  }
+  const toTrigger = await db.select().from(clientPayments).where(and(eq(clientPayments.projectId, id), eq(clientPayments.triggerStage, stage), isNull(clientPayments.triggeredAt), inArray(clientPayments.status, ["pending", "overdue"])));
+  for (const pay of toTrigger) await db.update(clientPayments).set({ triggeredAt: when, dueDate: new Date(when.getTime() + 7 * DAY) }).where(eq(clientPayments.id, pay.id)); // se cobra con 7 días para pagar
+  const fromLabel = OBRA_STAGES.find((s) => s.key === from)!.label, toLabel = OBRA_STAGES.find((s) => s.key === stage)!.label;
+  await recordLedger({ projectId: id, action: `Pasó a «${toLabel}»`, role: "Aprobó", actorType: source === "trello" ? "system" : "admin", actorName: source === "trello" ? "Trello" : ADMIN_NAME, detail: `Desde «${fromLabel}» el ${when.toLocaleDateString("es-CL")}${toTrigger.length ? ` · cobro activado: ${toTrigger.map((t) => t.description).join(", ")}` : ""}` });
+  const [updated] = await db.update(clientProjects).set(set).where(eq(clientProjects.id, id)).returning();
+  return updated;
 }
 
 export function registerObraRoutes(app: Express, isAdmin: RequestHandler) {
@@ -152,39 +187,14 @@ export function registerObraRoutes(app: Express, isAdmin: RequestHandler) {
     const id = Number(req.params.id);
     const parsed = movePatch.safeParse(req.body);
     if (!Number.isInteger(id) || !parsed.success) return res.status(400).json({ error: "Datos inválidos." });
-    const [p] = await db.select().from(clientProjects).where(eq(clientProjects.id, id)).limit(1);
-    if (!p) return res.status(404).json({ error: "Proyecto no encontrado." });
     const d = parsed.data;
-    const when = d.date ?? new Date();
-    const from = inferStage(p);
     const set: Partial<typeof clientProjects.$inferInsert> = {};
     if (d.domDays !== undefined) set.domDays = d.domDays;
     if (d.domBusinessDays !== undefined) set.domBusinessDays = d.domBusinessDays;
-
-    if (d.stage && d.stage !== from) {
-      set.boardStage = d.stage;
-      set.stageChangedAt = when;
-      if (d.stage === "ejecutado") { set.status = "completed"; set.progress = 100; }
-      else if (from === "ejecutado") set.status = "permits";
-      // Hitos del permiso para el Radar DOM
-      let kind: string | null = null;
-      if (d.stage === "dom") {
-        const prior = await db.select({ id: permitEvents.id }).from(permitEvents).where(and(eq(permitEvents.projectId, id), inArray(permitEvents.kind, ["ingresado", "reingresado"]))).limit(1);
-        kind = prior.length ? "reingresado" : "ingresado";
-      } else if (d.stage === "observado") kind = "observado";
-      else if (d.stage === "aprobado") kind = "aprobado";
-      if (kind) {
-        await db.insert(permitEvents).values({ projectId: id, kind, date: when, comuna: p.comuna });
-        set.permitStatus = kind;
-      }
-      // Cuotas que se cobran al llegar a esta etapa
-      const toTrigger = await db.select().from(clientPayments).where(and(eq(clientPayments.projectId, id), eq(clientPayments.triggerStage, d.stage), isNull(clientPayments.triggeredAt), inArray(clientPayments.status, ["pending", "overdue"])));
-      for (const pay of toTrigger) await db.update(clientPayments).set({ triggeredAt: when, dueDate: new Date(when.getTime() + 7 * DAY) }).where(eq(clientPayments.id, pay.id)); // se cobra con 7 días para pagar
-      const fromLabel = OBRA_STAGES.find((s) => s.key === from)!.label, toLabel = OBRA_STAGES.find((s) => s.key === d.stage)!.label;
-      await recordLedger({ projectId: id, action: `Pasó a «${toLabel}»`, role: "Aprobó", actorType: "admin", actorName: ADMIN_NAME, detail: `Desde «${fromLabel}» el ${when.toLocaleDateString("es-CL")}${toTrigger.length ? ` · cobro activado: ${toTrigger.map((t) => t.description).join(", ")}` : ""}` });
-    }
-    if (!Object.keys(set).length) return res.json({ ok: true });
-    const [updated] = await db.update(clientProjects).set(set).where(eq(clientProjects.id, id)).returning();
+    if (Object.keys(set).length) await db.update(clientProjects).set(set).where(eq(clientProjects.id, id));
+    const updated = d.stage ? await moveProjectStage(id, d.stage, d.date ?? new Date(), "admin") : (await db.select().from(clientProjects).where(eq(clientProjects.id, id)).limit(1))[0];
+    if (!updated) return res.status(404).json({ error: "Proyecto no encontrado." });
+    onProjectChanged(id); // espejo en Trello (si está conectado)
     res.json(updated);
   });
 
@@ -194,6 +204,7 @@ export function registerObraRoutes(app: Express, isAdmin: RequestHandler) {
     const parsed = z.object({ text: z.string().min(2).max(2000) }).safeParse(req.body);
     if (!Number.isInteger(id) || !parsed.success) return res.status(400).json({ error: "Datos inválidos." });
     await recordLedger({ projectId: id, action: "Nota", role: "Diseñó / ejecutó", actorType: "admin", actorName: ADMIN_NAME, detail: parsed.data.text });
+    onProjectNote(id, parsed.data.text);
     res.status(201).json({ ok: true });
   });
 }

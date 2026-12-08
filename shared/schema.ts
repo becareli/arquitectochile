@@ -58,6 +58,7 @@ export const leads = pgTable("leads", {
   // Cabina de mando: tablero de leads (status: nuevo, contactado, diagnostico, cotizado, negociacion, ganado, perdido)
   estimatedValue: decimal("estimated_value", { precision: 12, scale: 2 }),
   nextAction: text("next_action"),
+  trelloCardId: text("trello_card_id"),
   stageChangedAt: timestamp("stage_changed_at"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
@@ -142,6 +143,7 @@ export const clientProjects = pgTable("client_projects", {
   comuna: text("comuna"), // comuna cuya DOM revisa el expediente (Radar DOM)
   // Tablero de obra: etapa del flujo real (elaboracion, revision_cliente, dom, observado, derechos, aprobado, pausa, ejecutado)
   boardStage: text("board_stage"),
+  trelloCardId: text("trello_card_id"), // tarjeta espejo en Trello (sincronización en ambos sentidos)
   stageChangedAt: timestamp("stage_changed_at"),
   domDays: integer("dom_days"), // plazo que tiene la DOM para responder (lo define el arquitecto)
   domBusinessDays: boolean("dom_business_days").notNull().default(true), // true = días hábiles

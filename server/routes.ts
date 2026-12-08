@@ -25,6 +25,7 @@ import { registerChatRoutes } from "./office-chat";
 import { registerDashboardRoutes } from "./office-dashboard";
 import { registerCabinaRoutes } from "./cabina";
 import { registerObraRoutes } from "./obra";
+import { registerTrelloSync } from "./trello-sync";
 import crypto from "crypto";
 import path from "path";
 import fs from "fs";
@@ -319,6 +320,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   registerDashboardRoutes(app, isAdminSession);
   registerCabinaRoutes(app, isAdminSession);
   registerObraRoutes(app, isAdminSession);
+  registerTrelloSync(app, isAdminSession);
 
   // Admin session endpoints (password verified server-side; credential never sent back to client)
   // Simple in-memory rate limiter: max 5 attempts per IP per 15 minutes

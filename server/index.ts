@@ -87,6 +87,7 @@ app.use('/api/auth/login', strictLimiter); // Login attempts rate limit
 // Raw body capture middleware for webhook HMAC verification
 app.use('/api/webhooks', express.raw({ type: 'application/json' }), (req, res, next) => {
   // Store raw body for HMAC verification and parse JSON manually
+  if (req.method !== 'POST') return next(); // Trello comprueba la dirección con un HEAD sin cuerpo
   (req as any).rawBody = req.body;
   try {
     req.body = JSON.parse(req.body.toString());

@@ -51,6 +51,8 @@ export default function TableroObra({ go }: { go: (tab: string) => void }) {
   const [note, setNote] = useState("");
   const [plazo, setPlazo] = useState<{ days: string; business: boolean } | null>(null);
   const refresh = () => { qc.invalidateQueries({ queryKey: ["obra"] }); qc.invalidateQueries({ queryKey: ["cabina"] }); };
+  const { data: trello } = useQuery({ queryKey: ["trello-estado"], queryFn: async () => { const r = await fetch("/api/office/admin/trello", { credentials: "include" }); return r.ok ? (r.json() as Promise<{ enabled: boolean; verified: boolean; webhook: boolean; missingLists: string[]; error?: string }>) : null; } });
+  const [trelloMsg, setTrelloMsg] = useState<string | null>(null);
   const patch = async (id: number, body: object) => { await apiRequest("PATCH", `/api/office/admin/obra/${id}`, body); refresh(); };
 
   if (!data) return <p style={{ color: K.muted }}>Cargando el tablero de obra…</p>;
@@ -103,6 +105,12 @@ export default function TableroObra({ go }: { go: (tab: string) => void }) {
         <h3 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: K.navy }}>Tablero de obra</h3>
         <div style={{ display: "flex", gap: 12, fontSize: 12, color: K.muted, flexWrap: "wrap", alignItems: "center" }}>
           <span>Arrastre cada proyecto a su etapa · el reloj DOM y los cobros se actualizan solos</span>
+          {trello && (trello.enabled && trello.webhook
+            ? <span style={{ fontWeight: 700, color: "#155E9A" }} title={trello.missingLists.length ? `Faltan columnas en Trello: ${trello.missingLists.join(", ")}` : "Los cambios se reflejan en ambos lados"}>⇄ Sincronizado con Trello{trello.missingLists.length ? " (revisar columnas)" : ""}</span>
+            : trello.enabled
+              ? <button type="button" style={{ ...btn, minHeight: 0, padding: "4px 10px", fontSize: 12 }} onClick={() => apiRequest("POST", "/api/office/admin/trello/conectar").then(() => { setTrelloMsg("Trello conectado"); qc.invalidateQueries({ queryKey: ["trello-estado"] }); }).catch((e) => setTrelloMsg(`No se pudo conectar: ${(e as Error).message}`))}>Activar sincronización con Trello</button>
+              : <span title="Falta guardar la llave de Trello en el servidor">Trello: sin conectar</span>)}
+          {trelloMsg && <span style={{ color: K.orangeText }}>{trelloMsg}</span>}
           <label style={{ display: "flex", gap: 6, alignItems: "center" }}>Fecha del movimiento <input type="date" value={moveDate} max={new Date().toLocaleDateString("en-CA")} onChange={(e) => setMoveDate(e.target.value)} style={{ ...input, padding: "4px 8px", fontSize: 12 }} /></label>
         </div>
       </div>

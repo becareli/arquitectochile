@@ -72,7 +72,11 @@ const leadPatch = z.object({
   message: z.string().max(4000).optional(), // notas del lead
 });
 
-const stageOf = (s: string | null) => (s === "new" || !s ? "nuevo" : s === "contacted" ? "contactado" : s);
+/** Hook que la sincronización con Trello reemplaza al activarse. */
+export let onLeadChanged: (leadId: number) => void = () => {};
+export function setLeadHook(fn: (leadId: number) => void) { onLeadChanged = fn; }
+
+export const stageOf = (s: string | null) => (s === "new" || !s ? "nuevo" : s === "contacted" ? "contactado" : s);
 const monthKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
 const pct = (a: number, b: number) => (b > 0 ? Math.round((100 * a) / b) : null);
 
@@ -233,6 +237,7 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
       name: d.name, email: d.email ?? "", phone: d.phone ?? "", comuna: d.comuna, helpType: d.helpType, source: d.source,
       status: "nuevo", estimatedValue: d.estimatedValue !== undefined ? String(d.estimatedValue) : null, nextAction: d.nextAction, stageChangedAt: new Date(),
     }).returning();
+    onLeadChanged(created.id);
     res.status(201).json(created);
   });
 
@@ -253,6 +258,7 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
       ...(d.message !== undefined ? { message: d.message } : {}),
     }).where(eq(leads.id, id)).returning();
     if (!updated) return res.status(404).json({ error: "Lead no encontrado." });
+    onLeadChanged(id);
     res.json(updated);
   });
 

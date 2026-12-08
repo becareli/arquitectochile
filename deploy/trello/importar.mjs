@@ -33,9 +33,9 @@ async function ledger(projectId, detail) {
 async function addProject(p, clientId, { stage, status, progress }) {
   if (await projectExists(p.card)) { created.omitidos++; return null; }
   const r = await db.query(
-    `insert into client_projects(client_id, name, description, status, progress, start_date, comuna, service_line, permit_file_number, board_stage, stage_changed_at, created_at)
-     values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) returning id`,
-    [clientId, p.name, `${p.note ?? ""}\n[${tag(p.card)}]`.trim(), status, progress, p.start ?? p.created, p.comuna ?? null, p.line ?? null, p.file ?? null, stage, p.event?.[1] ?? p.created, p.created],
+    `insert into client_projects(client_id, name, description, status, progress, start_date, comuna, service_line, permit_file_number, board_stage, stage_changed_at, created_at, trello_card_id)
+     values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13) returning id`,
+    [clientId, p.name, `${p.note ?? ""}\n[${tag(p.card)}]`.trim(), status, progress, p.start ?? p.created, p.comuna ?? null, p.line ?? null, p.file ?? null, stage, p.event?.[1] ?? p.created, p.created, p.card],
   );
   created.proyectos++;
   const id = r.rows[0].id;
@@ -69,7 +69,7 @@ try {
   for (const [l, stage] of leads) {
     const exists = await db.query("select id from leads where message like $1 limit 1", [`%${tag(l.card)}%`]);
     if (exists.rows[0]) { created.omitidos++; continue; }
-    await db.query("insert into leads(name, email, phone, source, status, message, created_at, stage_changed_at) values ($1, '', '', 'Trello', $2, $3, $4, $4)", [l.name, stage, `Importado de Trello [${tag(l.card)}]`, l.created]);
+    await db.query("insert into leads(name, email, phone, source, status, message, created_at, stage_changed_at, trello_card_id) values ($1, '', '', 'Trello', $2, $3, $4, $4, $5)", [l.name, stage, `Importado de Trello [${tag(l.card)}]`, l.created, stage === "ganado" ? null : l.card]);
     created.leads++;
   }
   await db.query("commit");
