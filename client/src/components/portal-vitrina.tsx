@@ -23,11 +23,11 @@ type Nota = {
 
 const NOTAS: Nota[] = [
   // Puntos medidos sobre la captura A4 (1400 × 1980): seguimiento, render, plano, pagos y reunión
-  { id: "dom", titulo: "Su expediente en la DOM", texto: "En qué etapa va el trámite, como el seguimiento de un pedido.", lado: "der", fx: 0.57, fy: 0.18, top: 10, left: 910, giro: 3 },
-  { id: "renders", titulo: "Imágenes y renders", texto: "El render de cada versión, para ver su proyecto antes de construirlo.", lado: "izq", fx: 0.3, fy: 0.47, top: 230, left: 0, giro: -2.5 },
-  { id: "pagos", titulo: "Pagos y boletas", texto: "Lo pagado, lo pendiente y sus boletas, sin preguntar.", lado: "der", fx: 0.74, fy: 0.46, top: 390, left: 940, giro: -2 },
-  { id: "planos", titulo: "Planos y documentos", texto: "Siempre la versión vigente arriba, lista para descargar.", lado: "izq", fx: 0.3, fy: 0.61, top: 560, left: 20, giro: 2 },
-  { id: "actas", titulo: "Actas y minutas", texto: "Lo que se acordó en cada reunión, por escrito.", lado: "der", fx: 0.33, fy: 0.72, top: 720, left: 900, giro: -2.5 },
+  { id: "dom", titulo: "Su expediente en la DOM", texto: "En qué etapa va el trámite, como el seguimiento de un pedido.", lado: "der", fx: 0.57, fy: 0.18, top: 0, left: 950, giro: 3 },
+  { id: "renders", titulo: "Imágenes y renders", texto: "El render de cada versión, para ver su proyecto antes de construirlo.", lado: "izq", fx: 0.3, fy: 0.47, top: 270, left: -20, giro: -2.5 },
+  { id: "pagos", titulo: "Pagos y boletas", texto: "Lo pagado, lo pendiente y sus boletas, sin preguntar.", lado: "der", fx: 0.74, fy: 0.46, top: 460, left: 960, giro: -2 },
+  { id: "planos", titulo: "Planos y documentos", texto: "Siempre la versión vigente arriba, lista para descargar.", lado: "izq", fx: 0.3, fy: 0.61, top: 650, left: -10, giro: 2 },
+  { id: "actas", titulo: "Actas y minutas", texto: "Lo que se acordó en cada reunión, por escrito.", lado: "der", fx: 0.33, fy: 0.72, top: 830, left: 940, giro: -2.5 },
 ];
 
 type Flecha = { id: string; d: string; head: string };
@@ -87,8 +87,8 @@ export default function PortalVitrina() {
       <style>{`.ac-mano{font-family:'Caveat',cursive;}`}</style>
 
       {/* Escritorio: imagen inclinada al centro, notas a los lados, flechas medidas */}
-      <div ref={lienzo} className="relative hidden lg:block mx-auto" style={{ maxWidth: 1180, height: 940 }}>
-        <div className="absolute left-1/2 top-[30px] -translate-x-1/2" style={{ width: 590, perspective: "2400px" }}>
+      <div ref={lienzo} className="relative hidden lg:block mx-auto" style={{ maxWidth: 1180, height: 1040 }}>
+        <div className="absolute left-1/2 top-[8px] -translate-x-1/2" style={{ width: 690, perspective: "2600px" }}>
           <div ref={imagen} className="relative rounded-2xl overflow-hidden bg-white" style={{ transform: "rotateX(9deg) rotateY(14deg) rotateZ(-3deg)", backfaceVisibility: "hidden", transformStyle: "preserve-3d", boxShadow: "-40px 60px 80px -20px rgba(15,23,42,.45), 0 0 0 1px rgba(15,23,42,.08)" }}>
             <img src={oficinaImg} alt="Oficina del cliente en el portal de ArquitectoChile.com, con un proyecto de ejemplo" className="block w-full h-auto" />
             {NOTAS.map((n) => (
