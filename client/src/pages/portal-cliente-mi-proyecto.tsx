@@ -145,6 +145,7 @@ const BALL = {
   cliente: { label: "Le toca a usted", icon: Hand, color: "#C2410C", bg: "#FFF4EC", border: "#F97316" },
   oficina: { label: "Lo estamos haciendo", icon: Wrench, color: "#1E4E86", bg: "#EEF4FA", border: "#1E7DBE" },
   dom: { label: "Esperando a la Dirección de Obras", icon: Hourglass, color: "#475569", bg: "#F1F5F9", border: "#94A3B8" },
+  pago: { label: "Recordatorio de pago", icon: CreditCard, color: "#1E4E86", bg: "#F8FAFC", border: "#CBD5E1" },
 } as const;
 
 function NextStep({ owner, title, text, date, action }: { owner: keyof typeof BALL; title: string; text?: string | null; date?: string | null; action?: ReactNode }) {
@@ -324,7 +325,7 @@ export function OficinaCliente({ demo = false }: { demo?: boolean }) {
   // Próximo paso: un pago atrasado manda; si no, lo que la oficina definió; si no, la etapa en curso
   const next = (() => {
     if (!d) return null;
-    if (overdue.length) return { owner: "cliente" as const, title: overdue.length === 1 ? "Tiene un pago atrasado" : `Tiene ${overdue.length} pagos atrasados`, text: `${overdue[0].description}, ${clp(overdue[0].amount)}. Con él al día seguimos a la siguiente etapa.`, date: null, pay: true };
+    if (overdue.length) return { owner: "pago" as const, title: overdue.length === 1 ? `${overdue[0].description} · ${clp(overdue[0].amount)}` : `${overdue.length} pagos pendientes`, text: `Tenía fecha el ${fecha(overdue[0].dueDate)}. Si ya lo realizó, muchas gracias: avísenos y lo registramos. Cualquier duda, conversemos.`, date: null, pay: true };
     if (d.project.nextStep) return { owner: (d.project.ballOwner ?? "oficina") as keyof typeof BALL, title: d.project.nextStep, text: null, date: d.project.nextStepDate ?? null, pay: false };
     const cur = tl[curIdx];
     if (cur) return { owner: (d.project.ballOwner ?? "oficina") as keyof typeof BALL, title: cur.title, text: cur.description, date: cur.date, pay: false };
@@ -378,7 +379,7 @@ export function OficinaCliente({ demo = false }: { demo?: boolean }) {
                 <div className="flex-[999_1_560px] min-w-0 flex flex-col gap-6">
                   {next && (
                     <NextStep owner={next.owner} title={next.title} text={next.text} date={next.date}
-                      action={next.pay ? <PrimaryButton onClick={() => setTab("pagos")}>Ver pagos</PrimaryButton> : next.owner === "cliente" ? <a href={WHATSAPP_EMPRESA} target="_blank" rel="noreferrer" className="self-center inline-flex items-center gap-2 bg-[#F97316] text-white font-bold text-[15px] px-5 py-3 rounded-[10px] hover:bg-[#EA580C]"><MessageCircle className="w-5 h-5" aria-hidden="true" />Responder</a> : undefined} />
+                      action={next.pay ? <button type="button" onClick={() => setTab("pagos")} className="self-center inline-flex items-center gap-2 border-[1.5px] border-[#1E4E86] text-[#1E4E86] font-bold text-[15px] px-5 py-2.5 rounded-[10px] hover:bg-[#EEF4FA]">Ver detalle</button> : next.owner === "cliente" ? <a href={WHATSAPP_EMPRESA} target="_blank" rel="noreferrer" className="self-center inline-flex items-center gap-2 bg-[#F97316] text-white font-bold text-[15px] px-5 py-3 rounded-[10px] hover:bg-[#EA580C]"><MessageCircle className="w-5 h-5" aria-hidden="true" />Responder</a> : undefined} />
                   )}
 
                   {/* Hitos: el permiso es el gran logro; la recepción aparece solo cuando existe */}
@@ -527,7 +528,7 @@ export function OficinaCliente({ demo = false }: { demo?: boolean }) {
                       {pending.map((p) => (
                         <li key={p.id} className="py-3 flex flex-wrap gap-3 items-center justify-between">
                           <div><div className="font-semibold text-[#0F172A]">{p.description}</div><div className="text-sm text-[#5B6573]">{p.triggerStage ? `Se paga ${TRIGGER_LABEL[p.triggerStage] ?? "al avanzar de etapa"} · estimado ${fecha(p.dueDate)}` : `Fecha estimada: ${fecha(p.dueDate)}`}</div></div>
-                          <div className="flex items-center gap-3"><span className="font-bold tabular-nums">{clp(p.amount)}</span><span className={`text-xs font-bold px-2.5 py-1 rounded-full ${p.status === "overdue" ? "bg-[#FEE2E2] text-[#B91C1C]" : "bg-[#FFF7ED] text-[#C2410C]"}`}>{p.status === "overdue" ? "Atrasado" : "Pendiente"}</span></div>
+                          <div className="flex items-center gap-3"><span className="font-bold tabular-nums">{clp(p.amount)}</span><span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#FFF7ED] text-[#C2410C]">{p.status === "overdue" ? "Fecha cumplida" : "Pendiente"}</span></div>
                         </li>
                       ))}
                     </ul>
