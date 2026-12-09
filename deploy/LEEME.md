@@ -26,7 +26,7 @@ El CRM de WhatsApp (crm.arquitectochile.com) sigue aparte, sin cambios.
 7. Recién ahí unir la rama `portal-v1` a `main` en GitHub: Vercel publica y el puente apunta al VPS.
 
 ## Día a día
-- Actualizar tras cambios en GitHub: `bash /opt/portal/app/deploy/actualizar.sh`
+- Actualizar tras cambios en GitHub: `bash /opt/portal/app/deploy/actualizar.sh` (ya incluye la sincronización de la base de datos, después de bajar el código nuevo)
 - Estado: `systemctl is-active portal` · Registro: `journalctl -u portal --since "30 min ago" --no-pager`
 - Respaldos: `/opt/portal/respaldos/`
 - Volver atrás Caddy: `cp /etc/caddy/Caddyfile.antes-del-portal /etc/caddy/Caddyfile && systemctl reload caddy`
