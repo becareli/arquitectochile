@@ -1,4 +1,5 @@
 import { ArrowRight, FileText, Landmark, Receipt, ClipboardList, KeyRound, ShieldCheck, Smartphone, UserPlus, Compass, FolderOpen } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
 import { useSEO } from "@/hooks/useSEO";
 import Navigation from "@/components/navigation";
 import Footer from "@/components/footer";
@@ -34,12 +35,38 @@ const SEGURIDAD = [
   { icon: Smartphone, text: "Funciona en el celular y en el computador, y su sesión queda abierta en su equipo." },
 ];
 
-function CTA({ label = "Entrar o crear mi cuenta", className = "" }: { label?: string; className?: string }) {
-  return (
-    <a href={LOGIN} className={`inline-flex items-center gap-2 bg-[#F97316] text-white font-bold text-[16px] px-6 py-3.5 rounded-[10px] hover:bg-[#EA580C] transition-colors ${className}`}>
-      {label}<ArrowRight className="w-5 h-5" aria-hidden="true" />
+/** ¿Tiene sesión abierta? (no redirige: solo cambia el botón) */
+function useHasSession() {
+  const q = useQuery({
+    queryKey: ["portal-session-check"],
+    queryFn: async () => { const r = await fetch("/api/portal/me", { credentials: "include" }); return r.ok; },
+    retry: false,
+    staleTime: 60_000,
+  });
+  return q.data === true;
+}
+
+/**
+ * Llamado principal con dos estados, para que no compita con "Arquitecto a Domicilio" (naranjo):
+ * visitante → VERDE "Crear mi cuenta gratis" · con sesión abierta → NARANJO "Entrar a mi portal".
+ */
+function CTA({ className = "" }: { className?: string }) {
+  const has = useHasSession();
+  return has ? (
+    <a href="/portal-cliente/mi-proyecto" className={`inline-flex items-center gap-2 bg-[#F97316] text-white font-bold text-[16px] px-6 py-3.5 rounded-[10px] hover:bg-[#EA580C] transition-colors ${className}`}>
+      Entrar a mi portal<ArrowRight className="w-5 h-5" aria-hidden="true" />
+    </a>
+  ) : (
+    <a href={LOGIN} className={`inline-flex items-center gap-2 bg-[#15803D] text-white font-bold text-[16px] px-6 py-3.5 rounded-[10px] hover:bg-[#166534] transition-colors ${className}`}>
+      Crear mi cuenta gratis<ArrowRight className="w-5 h-5" aria-hidden="true" />
     </a>
   );
+}
+
+function YaTieneCuenta({ light = false }: { light?: boolean }) {
+  const has = useHasSession();
+  if (has) return null;
+  return <p className={`mt-3 mb-0 text-sm ${light ? "text-[#D6E4F2]" : "text-[#5B6573]"}`}>¿Ya tiene cuenta? <a href={LOGIN} className={`font-semibold underline ${light ? "text-white" : "text-[#0F172A]"}`}>Ingrese aquí</a></p>;
 }
 
 export default function ClientPortal() {
@@ -66,7 +93,7 @@ export default function ClientPortal() {
                 Planos, trámite en la Dirección de Obras, pagos y boletas en un solo lugar. Entre con Google o su correo, sin contraseñas.
               </p>
               <CTA />
-              <p className="mt-3 mb-0 text-sm text-[#D6E4F2]">¿Ya es cliente? Use el mismo botón: su proyecto aparece al entrar.</p>
+              <YaTieneCuenta light />
             </div>
             <div className="self-center shrink-0 w-44 h-44 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-full bg-white shadow-2xl ring-8 ring-white/15 flex items-center justify-center">
               <img src={logoImg} alt="ArquitectoChile.com" className="w-[82%] h-auto" />
@@ -98,7 +125,8 @@ export default function ClientPortal() {
                 Esta es la oficina real de un cliente, con un proyecto de ejemplo: en qué etapa va, quién tiene el próximo paso, sus planos por versión, el expediente que entregamos a la Dirección de Obras y sus pagos.
               </p>
               <p className="mt-0 mb-6 text-[15px] text-[#5B6573]"><b className="text-[#0F172A]">Pruébela:</b> haga clic en Documentos, Pagos o Reuniones.</p>
-              <CTA label="Entrar o crear mi cuenta" />
+              <CTA />
+              <YaTieneCuenta />
               <p className="mt-3 mb-0 text-xs text-[#8A94A1]">Datos de ejemplo, ficticios.</p>
             </div>
             <div className="rounded-xl border border-[#D5DCE4] bg-white shadow-xl overflow-hidden">
