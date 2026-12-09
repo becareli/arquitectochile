@@ -3,7 +3,7 @@ import logoImg from "@assets/ArquitectoChile.com_Logo_1771886286621.webp";
 
 export default function Footer() {
   return (
-    <footer className="bg-blueprint-dark text-white py-16">
+    <footer className="bg-navy-grid text-white py-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           <div>

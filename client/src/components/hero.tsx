@@ -13,7 +13,7 @@ export default function Hero() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div>
-            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#f97316] mb-6">
+            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#FDBA74] mb-6">
               Oficina Técnica de Arquitectura · Santiago, Chile
             </p>
 
@@ -21,7 +21,7 @@ export default function Hero() {
               Diseño, permisos y construcción con respaldo profesional de la Universidad de Chile.
             </h1>
 
-            <p className="text-lg mb-8 text-gray-300 leading-relaxed max-w-lg">
+            <p className="text-lg mb-8 text-blue-50/90 leading-relaxed max-w-lg">
               Más de 27 años de experiencia en arquitectura residencial, gestión normativa municipal y soluciones corporativas.
             </p>
 
@@ -32,8 +32,8 @@ export default function Hero() {
                 "Acompañamiento integral hasta la entrega final",
               ].map((item) => (
                 <div key={item} className="flex items-start gap-3">
-                  <CheckCircle className="w-4 h-4 text-[#f97316] flex-shrink-0 mt-0.5" strokeWidth={1.5} />
-                  <p className="text-sm text-gray-300">{item}</p>
+                  <CheckCircle className="w-4 h-4 text-[#FDBA74] flex-shrink-0 mt-0.5" strokeWidth={1.5} />
+                  <p className="text-sm text-blue-50/90">{item}</p>
                 </div>
               ))}
             </div>
@@ -48,20 +48,20 @@ export default function Hero() {
               </button>
               <button
                 onClick={() => scrollToSection('servicios')}
-                className="border border-white/20 text-white px-8 py-3.5 rounded-lg text-sm font-medium hover:bg-white/5 transition-all duration-200"
+                className="border border-white/40 text-white px-8 py-3.5 rounded-lg text-sm font-medium hover:bg-white/10 transition-all duration-200"
               >
                 Ver Servicios
               </button>
             </div>
 
-            <p className="text-xs text-gray-500 mt-6">
+            <p className="text-xs text-blue-100/70 mt-6">
               Arquitecto Patricio Becar Elissegaray · U. de Chile · Revisor Independiente MINVU
             </p>
           </div>
 
           <div className="hidden lg:flex items-center justify-center">
             <div className="w-full max-w-sm">
-              <div className="border border-white/10 rounded-md p-8 bg-white/5 backdrop-blur-sm">
+              <div className="border border-white/10 rounded-md p-8 bg-[#0F172A] shadow-2xl shadow-black/30">
                 <p className="text-xs font-semibold tracking-[0.15em] uppercase text-[#f97316] mb-4">
                   Servicio Destacado
                 </p>

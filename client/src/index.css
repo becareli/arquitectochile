@@ -93,7 +93,17 @@
   background-size: 20px 20px;
 }
 
+/* Portadas: azul plano de arquitecto, igual que el portal (#1E4E86). */
 .bg-blueprint-dark {
+  background-color: #1e4e86;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Azul marino oscuro (antiguo fondo): footer y piezas de contraste. */
+.bg-navy-grid {
   background-color: var(--navy);
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
