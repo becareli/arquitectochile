@@ -99,12 +99,10 @@ export default function ClientPortal() {
             <div className="text-center max-w-[680px] mx-auto">
               <h2 className="m-0 text-[30px] sm:text-[34px] font-extrabold text-[#0F172A]">Así se ve por dentro</h2>
               <p className="mt-3 mb-0 text-[17px] leading-relaxed text-[#5B6573]">La oficina de un cliente con un proyecto de ejemplo: todo lo que normalmente queda repartido entre correos, WhatsApp y carpetas, ordenado en un solo lugar.</p>
+              <div className="mt-7"><CTA /></div>
             </div>
-            <div className="mt-10"><PortalVitrina /></div>
-            <div className="mt-8 text-center">
-              <CTA />
-              <p className="mt-3 mb-0 text-xs text-[#8A94A1]">Imagen con datos de ejemplo, ficticios.</p>
-            </div>
+            <div className="mt-12"><PortalVitrina /></div>
+            <p className="mt-6 mb-0 text-center text-xs text-[#8A94A1]">Imagen con datos de ejemplo, ficticios.</p>
           </div>
         </section>
 
