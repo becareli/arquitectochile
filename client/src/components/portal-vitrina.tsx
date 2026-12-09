@@ -4,7 +4,7 @@ import "@fontsource/caveat/700.css"; // letra "a mano", incluida en el sitio (no
 
 /**
  * Vitrina del portal: la oficina del cliente como un producto (imagen grande, inclinada, con sombra)
- * y alrededor tarjetas sueltas con flechas rojas curvas "a mano alzada" que señalan cada parte.
+ * como una página A4, y alrededor tarjetas sueltas con flechas rojas curvas (trazo continuo) que entran a la página.
  * Las flechas se calculan en el navegador: miden dónde queda cada punto de la imagen YA inclinada.
  */
 type Nota = {
@@ -22,11 +22,12 @@ type Nota = {
 };
 
 const NOTAS: Nota[] = [
-  { id: "dom", titulo: "Su expediente en la DOM", texto: "En qué etapa va el trámite, como el seguimiento de un pedido.", lado: "izq", fx: 0.5, fy: 0.22, top: 0, left: 40, giro: -3 },
-  { id: "renders", titulo: "Imágenes y renders", texto: "El render de cada versión, para ver su proyecto antes de construirlo.", lado: "izq", fx: 0.3, fy: 0.6, top: 330, left: 0, giro: 2 },
-  { id: "planos", titulo: "Planos y documentos", texto: "Siempre la versión vigente arriba, lista para descargar.", lado: "izq", fx: 0.3, fy: 0.79, top: 610, left: 60, giro: -2 },
-  { id: "pagos", titulo: "Pagos y boletas", texto: "Lo pagado, lo pendiente y sus boletas, sin preguntar.", lado: "der", fx: 0.76, fy: 0.6, top: 200, left: 930, giro: 3 },
-  { id: "actas", titulo: "Actas y minutas", texto: "Lo que se acordó en cada reunión, por escrito.", lado: "der", fx: 0.35, fy: 0.93, top: 640, left: 860, giro: -2.5 },
+  // Puntos medidos sobre la captura A4 (1400 × 1980): seguimiento, render, plano, pagos y reunión
+  { id: "dom", titulo: "Su expediente en la DOM", texto: "En qué etapa va el trámite, como el seguimiento de un pedido.", lado: "der", fx: 0.57, fy: 0.18, top: 20, left: 880, giro: 3 },
+  { id: "renders", titulo: "Imágenes y renders", texto: "El render de cada versión, para ver su proyecto antes de construirlo.", lado: "izq", fx: 0.3, fy: 0.47, top: 210, left: 20, giro: -2.5 },
+  { id: "pagos", titulo: "Pagos y boletas", texto: "Lo pagado, lo pendiente y sus boletas, sin preguntar.", lado: "der", fx: 0.74, fy: 0.46, top: 330, left: 930, giro: -2 },
+  { id: "planos", titulo: "Planos y documentos", texto: "Siempre la versión vigente arriba, lista para descargar.", lado: "izq", fx: 0.3, fy: 0.61, top: 500, left: 50, giro: 2 },
+  { id: "actas", titulo: "Actas y minutas", texto: "Lo que se acordó en cada reunión, por escrito.", lado: "der", fx: 0.33, fy: 0.72, top: 640, left: 870, giro: -2.5 },
 ];
 
 type Flecha = { id: string; d: string; head: string };
@@ -86,8 +87,8 @@ export default function PortalVitrina() {
       <style>{`.ac-mano{font-family:'Caveat',cursive;}`}</style>
 
       {/* Escritorio: imagen inclinada al centro, notas a los lados, flechas medidas */}
-      <div ref={lienzo} className="relative hidden lg:block mx-auto" style={{ maxWidth: 1180, height: 860 }}>
-        <div className="absolute left-1/2 top-[70px] -translate-x-1/2" style={{ width: 600, perspective: "2000px" }}>
+      <div ref={lienzo} className="relative hidden lg:block mx-auto" style={{ maxWidth: 1180, height: 840 }}>
+        <div className="absolute left-1/2 top-[60px] -translate-x-1/2" style={{ width: 500, perspective: "2000px" }}>
           <div ref={imagen} className="relative rounded-2xl overflow-hidden bg-white" style={{ transform: "rotateX(12deg) rotateY(18deg) rotateZ(-4deg)", transformStyle: "preserve-3d", boxShadow: "-40px 60px 80px -20px rgba(15,23,42,.45), 0 0 0 1px rgba(15,23,42,.08)" }}>
             <img src={oficinaImg} alt="Oficina del cliente en el portal de ArquitectoChile.com, con un proyecto de ejemplo" className="block w-full h-auto" />
             {NOTAS.map((n) => (
@@ -106,14 +107,7 @@ export default function PortalVitrina() {
         ))}
 
         <svg className="absolute inset-0 pointer-events-none z-[3]" width="100%" height="100%" viewBox={`0 0 ${size.w} ${size.h}`} aria-hidden="true">
-          <defs>
-            {/* Leve temblor del trazo para que parezca dibujado a mano */}
-            <filter id="ac-plumon" x="-5%" y="-5%" width="110%" height="110%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" />
-              <feDisplacementMap in="SourceGraphic" scale="3.5" />
-            </filter>
-          </defs>
-          <g filter="url(#ac-plumon)" fill="none" stroke="#DC2626" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
+          <g fill="none" stroke="#DC2626" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
             {flechas.map((f) => (
               <g key={f.id}><path d={f.d} /><path d={f.head} /></g>
             ))}
