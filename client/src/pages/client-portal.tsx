@@ -1,12 +1,11 @@
-import { ArrowRight, FileText, Landmark, Receipt, ClipboardList, KeyRound, ShieldCheck, Smartphone, UserPlus, Compass, FolderOpen } from "lucide-react";
+import { ArrowRight, KeyRound, ShieldCheck, Smartphone, UserPlus, Compass, FolderOpen } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useSEO } from "@/hooks/useSEO";
 import Navigation from "@/components/navigation";
 import Footer from "@/components/footer";
 import { blueprintBg } from "@/components/BrandUI";
 import { ReviewsMarquee } from "@/components/portal-prospect-home";
-import { OficinaCliente } from "@/pages/portal-cliente-mi-proyecto";
-import { PortalEjemploProvider } from "@/components/portal-ejemplo";
+import PortalVitrina from "@/components/portal-vitrina";
 import logoImg from "@assets/ArquitectoChile.com_Logo_1771886286621.webp";
 
 /**
@@ -15,13 +14,6 @@ import logoImg from "@assets/ArquitectoChile.com_Logo_1771886286621.webp";
  * Colores del sitio (DESIGN.md): #0F172A, naranjo #F97316 con texto blanco, plano azul #1E4E86.
  */
 const LOGIN = "/portal-cliente/login";
-
-const INCLUYE = [
-  { icon: FileText, title: "Planos y documentos", text: "Planos, especificaciones, renders y certificados de su proyecto, siempre en su última versión y listos para descargar." },
-  { icon: Landmark, title: "Su expediente en la DOM", text: "Una línea de tiempo con cada etapa del trámite en la Dirección de Obras: ingreso, observaciones, respuesta y aprobación." },
-  { icon: Receipt, title: "Pagos y boletas", text: "Qué está pagado, qué falta y cuándo vence, con sus boletas descargables." },
-  { icon: ClipboardList, title: "Actas y minutas", text: "Las observaciones de la DOM y lo acordado en cada reunión, por escrito y ordenado." },
-];
 
 const PASOS = [
   { icon: UserPlus, title: "Entre en un clic", text: "Con su cuenta de Google o con un enlace que le llega al correo. Sin contraseñas que recordar." },
@@ -101,50 +93,22 @@ export default function ClientPortal() {
           </div>
         </section>
 
-        {/* 2. Qué incluye (solo lo que el portal hace de verdad) */}
-        <section className="max-w-[1180px] mx-auto px-4 sm:px-8 py-14 sm:py-16">
-          <h2 className="m-0 text-[28px] font-bold text-[#0F172A]">Qué encontrará en su portal</h2>
-          <p className="mt-2 mb-8 text-[16px] text-[#5B6573] max-w-[640px]">Todo lo que normalmente queda repartido entre correos, WhatsApp y carpetas, ordenado por proyecto.</p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {INCLUYE.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="rounded-2xl border border-[#E3E8EE] p-6 flex flex-col gap-3">
-                <span className="w-11 h-11 rounded-lg bg-[#EEF4FA] flex items-center justify-center"><Icon className="w-6 h-6 text-[#1E4E86]" aria-hidden="true" /></span>
-                <h3 className="m-0 text-[18px] font-bold text-[#0F172A]">{title}</h3>
-                <p className="m-0 text-[15px] leading-relaxed text-[#5B6573]">{text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* 3. Así se ve por dentro: la oficina real del cliente con un proyecto de ejemplo, recorrible */}
-        <section className="bg-[#F4F7FA]">
-          <div className="max-w-[1180px] mx-auto px-4 sm:px-8 py-14 sm:py-16 grid lg:grid-cols-[1fr_1.35fr] gap-10 items-center">
-            <div>
-              <h2 className="m-0 text-[28px] font-bold text-[#0F172A]">Así se ve por dentro</h2>
-              <p className="mt-3 mb-4 text-[16px] leading-relaxed text-[#5B6573]">
-                Esta es la oficina real de un cliente, con un proyecto de ejemplo: en qué etapa va, quién tiene el próximo paso, sus planos por versión, el expediente que entregamos a la Dirección de Obras y sus pagos.
-              </p>
-              <p className="mt-0 mb-6 text-[15px] text-[#5B6573]"><b className="text-[#0F172A]">Pruébela:</b> haga clic en Documentos, Pagos o Reuniones.</p>
+        {/* 2. Así se ve por dentro: la oficina como producto, con notas y flechas a mano alzada */}
+        <section className="bg-[#F4F7FA] overflow-hidden">
+          <div className="max-w-[1180px] mx-auto px-4 sm:px-8 pt-14 sm:pt-16 pb-12">
+            <div className="text-center max-w-[680px] mx-auto">
+              <h2 className="m-0 text-[30px] sm:text-[34px] font-extrabold text-[#0F172A]">Así se ve por dentro</h2>
+              <p className="mt-3 mb-0 text-[17px] leading-relaxed text-[#5B6573]">La oficina de un cliente con un proyecto de ejemplo: todo lo que normalmente queda repartido entre correos, WhatsApp y carpetas, ordenado en un solo lugar.</p>
+            </div>
+            <div className="mt-10"><PortalVitrina /></div>
+            <div className="mt-8 text-center">
               <CTA />
-              <YaTieneCuenta />
-              <p className="mt-3 mb-0 text-xs text-[#8A94A1]">Datos de ejemplo, ficticios.</p>
-            </div>
-            <div className="rounded-xl border border-[#D5DCE4] bg-white shadow-xl overflow-hidden">
-              <div className="flex items-center gap-2 px-3 py-2 bg-[#EEF1F5] border-b border-[#D5DCE4]">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#F87171]" /><span className="w-2.5 h-2.5 rounded-full bg-[#FBBF24]" /><span className="w-2.5 h-2.5 rounded-full bg-[#34D399]" />
-                <span className="ml-3 text-xs text-[#5B6573] bg-white rounded px-2 py-0.5 truncate">arquitectochile.com/portal-cliente/mi-proyecto</span>
-              </div>
-              {/* La oficina real, escalada y con datos de ejemplo: se actualiza sola cuando cambia el portal */}
-              <div className="relative h-[420px] sm:h-[560px] overflow-y-auto overflow-x-hidden" role="region" aria-label="Ejemplo de la oficina de un cliente">
-                <div className="origin-top-left w-[1280px] scale-[0.27] sm:scale-[0.45] lg:scale-[0.5]" style={{ marginBottom: "-50%" }}>
-                  <PortalEjemploProvider><OficinaCliente demo /></PortalEjemploProvider>
-                </div>
-              </div>
+              <p className="mt-3 mb-0 text-xs text-[#8A94A1]">Imagen con datos de ejemplo, ficticios.</p>
             </div>
           </div>
         </section>
 
-        {/* 4. Cómo funciona */}
+        {/* 3. Cómo funciona */}
         <section className="max-w-[1180px] mx-auto px-4 sm:px-8 py-14 sm:py-16">
           <h2 className="m-0 mb-8 text-[28px] font-bold text-[#0F172A]">Cómo funciona</h2>
           <ol className="m-0 p-0 list-none grid md:grid-cols-3 gap-6">
@@ -161,7 +125,7 @@ export default function ClientPortal() {
           </ol>
         </section>
 
-        {/* 5. Seguridad, dicha en simple */}
+        {/* 4. Seguridad, dicha en simple */}
         <section className="bg-[#0F172A] text-white">
           <div className="max-w-[1180px] mx-auto px-4 sm:px-8 py-14 grid md:grid-cols-[1fr_1.4fr] gap-10 items-start">
             <div>
@@ -178,7 +142,7 @@ export default function ClientPortal() {
           </div>
         </section>
 
-        {/* 6. Reseñas reales + cierre */}
+        {/* 5. Reseñas reales + cierre */}
         <section className="max-w-[1180px] mx-auto px-4 sm:px-8 py-14 sm:py-16 space-y-12">
           <ReviewsMarquee />
           <div className="rounded-2xl text-white px-6 sm:px-10 py-10 text-center" style={blueprintBg(24)}>

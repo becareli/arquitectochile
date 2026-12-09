@@ -30,7 +30,7 @@ const DATA_A = {
     { id: 4, name: "Especificaciones técnicas", type: "specifications", fileSize: 420_000, version: 2, uploadDate: d(-22) },
     { id: 8, name: "Planta segundo piso – Lámina 1", type: "plans", fileSize: 2_100_000, version: 1, uploadDate: d(-50) },
     { id: 9, name: "Cortes y elevaciones – Lámina 2", type: "plans", fileSize: 1_700_000, version: 1, uploadDate: d(-50) },
-    { id: 3, name: "Render fachada norte", type: "renders", fileSize: 3_100_000, version: 1, uploadDate: d(-40) },
+    { id: 3, name: "Render fachada norte – presentación", type: "renders", fileSize: 3_100_000, version: 2, uploadDate: d(-1) },
     { id: 6, name: "Presupuesto aprobado", type: "budget", fileSize: 250_000, version: 1, uploadDate: d(-76) },
     { id: 10, name: "Escritura y certificado de informaciones previas", type: "owner", fileSize: 900_000, version: 1, uploadDate: d(-74) },
   ],
