@@ -24,6 +24,12 @@ export class DiskFile {
 }
 export type StoredFile = File | DiskFile;
 
+// Tipo de contenido de un archivo guardado (sirve para ponerle extensión al descargar)
+export async function contentTypeOf(file: StoredFile): Promise<string> {
+  if (file instanceof DiskFile) return readMeta(file.fullPath).contentType;
+  try { const [m] = await file.getMetadata(); return m.contentType || "application/octet-stream"; } catch { return "application/octet-stream"; }
+}
+
 function sign(payload: string) {
   return createHmac("sha256", SIGNING_SECRET).update(payload).digest("base64url");
 }

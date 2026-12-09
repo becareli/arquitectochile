@@ -18,7 +18,7 @@ import {
   clientReferrals,
   permitEvents,
 } from "@shared/schema";
-import { ObjectStorageService, ObjectNotFoundError } from "./objectStorage";
+import { ObjectStorageService, ObjectNotFoundError, contentTypeOf } from "./objectStorage";
 import { assignProjectCode, nextDocVersion } from "./classification";
 import { recordLedger, ADMIN_NAME } from "./ledger";
 import { DISCIPLINE_CODES, DOC_KIND_CODES, extensionOf, slugify, stdFileName } from "@shared/classification";
@@ -296,6 +296,7 @@ const documentInput = z.object({
   visibleToClient: z.boolean().default(true),
   discipline: z.enum(DISCIPLINE_CODES).optional(),
   docKind: z.enum(DOC_KIND_CODES).optional(),
+  fileName: z.string().max(255).optional(), // nombre original del archivo subido (da la extensión)
 });
 
 const paymentInput = z.object({
@@ -537,9 +538,19 @@ export function registerPortalRoutes(app: Express, isAdmin: RequestHandler) {
     });
   });
 
+  const EXT_BY_TYPE: Record<string, string> = {
+    "application/pdf": "pdf", "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "application/zip": "zip",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "xlsx", "image/vnd.dwg": "dwg", "application/acad": "dwg",
+  };
   async function streamObject(res: Response, objectPath: string, filename: string) {
     try {
       const file = await objectStorage.getObjectEntityFile(objectPath);
+      // Si el nombre no trae extensión (p. ej. "…_V01"), se agrega según el tipo real del archivo
+      if (!/\.[A-Za-z0-9]{1,8}$/.test(filename)) {
+        const ext = EXT_BY_TYPE[(await contentTypeOf(file)).split(";")[0].trim().toLowerCase()];
+        if (ext) filename = `${filename}.${ext}`;
+      }
       res.set("Content-Disposition", `attachment; filename*=UTF-8''${encodeURIComponent(filename)}`);
       await objectStorage.downloadObject(file, res, 0);
     } catch (err) {
@@ -935,7 +946,7 @@ export function registerPortalRoutes(app: Express, isAdmin: RequestHandler) {
     const projectId = parseId(req.params.id);
     const parsed = documentInput.safeParse(req.body);
     if (!projectId || !parsed.success) return res.status(400).json({ error: "Datos inválidos." });
-    const { discipline, docKind, ...rest } = parsed.data;
+    const { discipline, docKind, fileName, ...rest } = parsed.data;
     const [project] = await db.select({ code: clientProjects.code }).from(clientProjects).where(eq(clientProjects.id, projectId)).limit(1);
     if (!project) return res.status(404).json({ error: "Proyecto no encontrado." });
     // Con código de proyecto, disciplina y tipo, el documento queda con nombre estándar
@@ -947,7 +958,7 @@ export function registerPortalRoutes(app: Express, isAdmin: RequestHandler) {
       const description = rest.name.replace(/\.[A-Za-z0-9]{1,8}$/, "");
       docSlug = slugify(description) || "Documento";
       version = await nextDocVersion(projectId, discipline, docKind, docSlug);
-      stdName = stdFileName({ code: project.code, discipline, kind: docKind, description: docSlug, version, ext: extensionOf(rest.name) });
+      stdName = stdFileName({ code: project.code, discipline, kind: docKind, description: docSlug, version, ext: extensionOf(rest.name) || extensionOf(fileName ?? "") });
       // Las versiones anteriores siguen visibles: la oficina del cliente muestra la vigente arriba y las anteriores plegadas
     }
     const [created] = await db.insert(clientDocuments).values({ ...rest, version, projectId, discipline: discipline ?? null, docKind: docKind ?? null, stdName, docSlug }).returning();

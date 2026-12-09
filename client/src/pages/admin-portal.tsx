@@ -208,7 +208,7 @@ function ProjectPanel({ clientId, projectId }: { clientId: number; projectId: nu
           </div>
           <Button disabled={!docFile || doc.name.length < 2} onClick={() => run(async () => {
             const up = await uploadPrivate(docFile!);
-            await send("POST", `/api/portal/admin/projects/${projectId}/documents`, { name: doc.name, type: doc.type, fileUrl: up.path, fileSize: up.size, version: doc.version, visibleToClient: doc.visible, ...(doc.discipline ? { discipline: doc.discipline } : {}), ...(doc.docKind ? { docKind: doc.docKind } : {}) });
+            await send("POST", `/api/portal/admin/projects/${projectId}/documents`, { name: doc.name, fileName: docFile!.name, type: doc.type, fileUrl: up.path, fileSize: up.size, version: doc.version, visibleToClient: doc.visible, ...(doc.discipline ? { discipline: doc.discipline } : {}), ...(doc.docKind ? { docKind: doc.docKind } : {}) });
             setDocFile(null); setDoc({ ...doc, name: "", version: 1 });
           }, "Documento subido")}>Subir documento</Button>
 
@@ -221,7 +221,7 @@ function ProjectPanel({ clientId, projectId }: { clientId: number; projectId: nu
             <Button disabled={expFiles.length === 0} onClick={() => run(async () => {
               const merged = expFiles.length === 1 ? expFiles[0] : await mergePdfs(expFiles);
               const up = await uploadPrivate(merged);
-              await send("POST", `/api/portal/admin/projects/${projectId}/documents`, { name: expName.trim() || `Expediente ingresado${p.permitFileNumber ? ` ${p.permitFileNumber}` : ""}.pdf`, type: "submission", fileUrl: up.path, fileSize: up.size, version: 1, visibleToClient: true });
+              await send("POST", `/api/portal/admin/projects/${projectId}/documents`, { name: expName.trim() || `Expediente ingresado${p.permitFileNumber ? ` ${p.permitFileNumber}` : ""}.pdf`, type: "submission", fileName: "expediente.pdf", fileUrl: up.path, fileSize: up.size, version: 1, visibleToClient: true });
               setExpFiles([]); setExpName("");
             }, "Expediente unido y publicado para el cliente")}>Unir y publicar expediente</Button>
           </div>
