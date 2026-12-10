@@ -2,6 +2,11 @@
 
 Fuente: Manual de Marca v1.0 (nov-2026), con una excepción: los colores del sitio siguen siendo los actuales (ver sección Color). Esta es la guía visual que Claude y Impeccable deben seguir al editar el sitio.
 
+## Regla base: mobile first (Patricio, 10-dic-2026)
+- La mayoría de los visitantes llega desde el celular. Todo se diseña primero para celular y después se amplía a computador.
+- Antes de publicar, revisar cada cambio en 360 px de ancho: la página no puede desbordarse hacia los lados (el ancho de la página tiene que ser igual al de la pantalla).
+- En celular, las filas con texto y botón se apilan en columna y el botón ocupa todo el ancho (`flex-col sm:flex-row`, botón `w-full sm:w-auto`).
+
 ## Esencia
 - Promesa: rigor normativo con trato cercano. "Reviso como revisa la DOM, porque lo fui."
 - Valores: profesionalismo, confianza, cercanía. No es marca de lujo ni de sostenibilidad.
@@ -24,6 +29,7 @@ Reglas:
 - No usar #1D2530 ni #F97015 del manual en el sitio.
 - Prohibido: morado, índigo y degradados de moda.
 - El logo mantiene sus propios colores (azul y verde) y no se recolorea.
+- Nombre escrito junto al logo: "ArquitectoChile" en navy y ".com" en gris (gray-400). El ".com" no va en naranjo: el naranjo es solo para acciones y en texto pequeño sobre blanco se lee mal.
 
 ## Tipografía
 - Inter para todo. Pesos: 800 títulos de impacto, 700 títulos, 600 subtítulos, 400 texto.
@@ -45,7 +51,10 @@ Reglas:
 
 ## Logo
 - No se recolorea, deforma ni lleva efectos. Fondo blanco o surface; sobre navy, usar placa blanca con margen.
-- Ancho mínimo 120 px. Área de respeto: la altura de la ventana del logo por cada lado.
+- Ancho mínimo 120 px en piezas impresas y documentos. En el encabezado de la web manda la altura: mínimo 44 px de alto en celular.
+- Área de respeto: la altura de la ventana del logo por cada lado.
+- En la web se usa el archivo recortado al dibujo, sin margen transparente (`client/src/assets/ArquitectoChile_logo_recortado.webp`). El original cuadrado de 1024 px tiene mucho margen y hace que el logo se vea la mitad de grande.
+- Encabezado (decisión de Patricio, 10-dic-2026): logo completo (techos + "ARQUITECTO Chile.com") y, al lado, el nombre escrito. Se mantiene así aunque el nombre se repita; en celular se ve solo el logo.
 
 ## Tono de los textos
 - Trato de usted, de colega a colega. Frases cortas, un verbo de acción por llamado ("Envíe su expediente").
