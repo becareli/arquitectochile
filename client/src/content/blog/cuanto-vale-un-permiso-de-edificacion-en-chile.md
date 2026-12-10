@@ -82,6 +82,8 @@ Lo que no recomiendo es ahorrar en el proyecto. Lo veo seguido en la DOM: expedi
 
 Al final del trámite de aprobación: cuando la DOM revisó el proyecto y está lista para otorgar el permiso, le entrega el giro para pagar. Sin ese pago, no hay permiso. Y sin permiso, no puede empezar la obra.
 
+Si ya tiene claro el costo, aquí está el [checklist de documentos para la solicitud de Permiso de Edificación](/blog/solicitud-de-permiso-de-edificacion).
+
 ## Mi consejo antes de pedir cotizaciones
 
 1. **Pida un presupuesto total**, no solo el precio del arquitecto: proyecto, especialidades, derechos y certificados.

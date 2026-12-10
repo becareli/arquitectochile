@@ -42,7 +42,7 @@ Aquí está el error que más veo. Ninguna de estas obras aparece en la lista de
 - **El cobertizo metálico para el auto**, ese que se arma en un fin de semana. También necesita permiso.
 - **Cambiar el destino**: transformar el garaje en local comercial u oficina.
 
-Si aumenta la superficie o cambia el uso, necesita **Permiso de Edificación**. Así de corto.
+Si aumenta la superficie o cambia el uso, necesita **Permiso de Edificación**. Así de corto. Si su obra sí lo necesita, revise [qué documentos pide la DOM para la solicitud](/blog/solicitud-de-permiso-de-edificacion).
 
 ## ¿Puedo construir en el antejardín? (y más ojo si vive en esquina)
 
