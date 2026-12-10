@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Menu, X, ChevronDown, Mail, Lock, Users, LayoutDashboard, Star, PlayCircle, Calculator, ArrowRight, ArrowLeft } from "lucide-react";
 import MarqueeBanner from "@/components/marquee-banner";
 import { useLocation } from "wouter";
-import logoImg from "@assets/ArquitectoChile.com_Logo_1771886286621.webp";
+import logoImg from "@assets/ArquitectoChile_logo_recortado.webp";
 
 function TopBar() {
   const linkClass = "flex items-center gap-1.5 text-gray-400 hover:text-white transition-colors";
@@ -175,7 +175,7 @@ export default function Navigation() {
 
             {/* Logo + Brand */}
             <button onClick={navigateToHome} className="flex items-center gap-2 lg:gap-4 hover:opacity-80 transition-opacity flex-shrink-0 min-w-0">
-              <img src={logoImg} alt="ArquitectoChile" className="h-[44px] sm:h-[60px] lg:h-[86px] w-auto flex-shrink-0" />
+              <img src={logoImg} alt="ArquitectoChile.com" className="h-[44px] sm:h-[50px] lg:h-[62px] w-auto flex-shrink-0" />
               <span className="hidden sm:inline lg:hidden text-sm sm:text-base font-bold text-[#0f172a] whitespace-nowrap tracking-tight">ArquitectoChile<span className="text-gray-400">.com</span></span>
               <span className="hidden lg:inline text-lg font-semibold whitespace-nowrap">
                 <span className="text-[#0f172a]">ArquitectoChile</span>
