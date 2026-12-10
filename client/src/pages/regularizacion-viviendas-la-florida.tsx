@@ -302,7 +302,7 @@ export default function RegularizacionViviendasLaFloridaPage() {
               </div>
               <div className="grid grid-cols-3 gap-4">
                 {[
-                  { value: "26+", label: "Años de experiencia" },
+                  { value: "27+", label: "Años de experiencia" },
                   { value: "$45.000", label: "Diagnóstico Técnico" },
                   { value: "100%", label: "Compromiso profesional" },
                 ].map((stat) => (

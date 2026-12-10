@@ -276,7 +276,7 @@ export default function PermisoEdificacionRecepcionFinal() {
               },
               {
                 icon: Award,
-                title: "26+ Años Experiencia",
+                title: "27+ Años Experiencia",
                 description: "150+ proyectos aprobados. Universidad de Chile. Éxito comprobado"
               }
             ].map((benefit, index) => (

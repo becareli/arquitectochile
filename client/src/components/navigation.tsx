@@ -257,7 +257,7 @@ export default function Navigation() {
             {/* CTA + Hamburger */}
             <div className="flex items-center gap-2 flex-shrink-0">
               <a
-                href="/contacto"
+                href="/asesoria-arquitectonica-terreno"
                 className="bg-[#f97316] text-white rounded-lg font-extrabold hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/20 whitespace-nowrap inline-flex items-center justify-center text-sm sm:text-sm lg:text-base px-4 py-2.5 sm:px-5 sm:py-3 lg:py-4 lg:min-w-[220px] tracking-wide"
               >
                 <span className="sm:hidden">Asesoría</span>

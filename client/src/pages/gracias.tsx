@@ -125,10 +125,10 @@ export default function GraciasPage() {
             <p className="text-sm text-slate-600 dark:text-slate-400">
               ¿No recibiste el correo? Contáctanos a{" "}
               <a 
-                href="mailto:contacto@arquitectochile.cl" 
+                href="mailto:contacto@arquitectochile.com" 
                 className="text-primary hover:underline font-semibold"
               >
-                contacto@arquitectochile.cl
+                contacto@arquitectochile.com
               </a>
               {" "}y te lo enviaremos manualmente.
             </p>

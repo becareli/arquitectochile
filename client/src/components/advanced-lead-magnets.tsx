@@ -13,7 +13,7 @@ export default function AdvancedLeadMagnets() {
       icon: CheckSquare,
       title: "Checklist: Permisos Municipales",
       description: "Los documentos y pasos que necesitas para presentar tu proyecto ante la DOM.",
-      cta: "Descargar Checklist",
+      cta: "Pedir Checklist",
       href: "/contacto",
     },
     {

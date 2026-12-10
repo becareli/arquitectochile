@@ -26,7 +26,7 @@ export default function SocialProof() {
   ];
 
   const stats = [
-    { number: "26+", label: "Años de Experiencia" },
+    { number: "27+", label: "Años de Experiencia" },
     { number: "4.9", label: "Google Reviews" },
     { number: "100+", label: "Proyectos Realizados" },
   ];
