@@ -11,7 +11,7 @@ import TableroObra, { waLink as waText } from "@/pages/admin-obra";
  * Solo muestra datos reales; lo que aún no tiene fuente dice "Por conectar".
  */
 
-type Lead = { id: number; name: string; stage: string; service: string | null; comuna: string | null; source: string; value: number | null; nextAction: string | null; days: number; phone: string | null; email: string | null; notes: string | null; createdAt: string };
+type Lead = { id: number; name: string; stage: string; service: string | null; comuna: string | null; source: string; value: number | null; nextAction: string | null; days: number; phone: string | null; email: string | null; notes: string | null; createdAt: string; missing?: string[] };
 type Cabina = {
   generatedAt: string;
   health: { total: number | null; finanzas: number | null; ventas: number | null; operaciones: number | null; marketing: number | null };
@@ -377,6 +377,11 @@ export default function AdminCabina({ go }: { go: (tab: string) => void }) {
                           <span style={{ fontSize: 13, fontWeight: 700, color: K.navy }}>{l.name}</span>
                           <span style={{ fontSize: 12, color: K.muted }}>{[l.service, l.comuna, l.value ? plata(l.value) : null].filter(Boolean).join(" · ") || "Sin detalle"}</span>
                           <span style={{ display: "flex", gap: 6, flexWrap: "wrap" }}><Chip bg="#E8F2FA" fg="#155E9A">{l.source}</Chip><Chip bg={l.days >= 5 ? "#FEF2F2" : l.days >= 3 ? "#FFF1E6" : K.soft} fg={l.days >= 5 ? "#991B1B" : l.days >= 3 ? "#9A3412" : K.navy}>{l.days === 0 ? "hoy" : `${l.days} d`}</Chip>{l.notes ? <Chip>notas</Chip> : null}</span>
+                          {l.missing && (() => { const done = 4 - l.missing.length; const c = done === 4 ? "#15803D" : done >= 2 ? "#B45309" : "#B91C1C"; return (
+                            <span title={l.missing.length ? `Falta: ${l.missing.join(", ")}` : "Ficha completa"} style={{ fontSize: 12, color: c, display: "flex", gap: 6, alignItems: "center" }}>
+                              <span aria-hidden="true" style={{ letterSpacing: 1 }}>{"●".repeat(done)}{"○".repeat(4 - done)}</span>
+                              <span>{l.missing.length ? `Falta: ${l.missing.join(", ")}` : "Ficha completa"}</span>
+                            </span>); })()}
                           {l.nextAction && <span style={{ fontSize: 12, borderTop: `1px solid ${K.soft}`, paddingTop: 6, color: K.ink }}>→ {l.nextAction}</span>}
                         </button>
                         {st.key !== "perdido" && (

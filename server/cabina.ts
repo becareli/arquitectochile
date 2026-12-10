@@ -145,6 +145,13 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
       value: l.estimatedValue ? Number(l.estimatedValue) : null, nextAction: l.nextAction,
       days: Math.floor((now - new Date(l.stageChangedAt ?? l.createdAt).getTime()) / DAY), phone: l.phone,
       email: l.email, notes: l.message, createdAt: l.createdAt,
+      // Ficha completa = contacto, ubicación, motivo y documentos.
+      missing: [
+        !(l.phone || "").trim() ? "teléfono" : null,
+        !(l.comuna || "").trim() && !(l.calle || "").trim() ? "dirección" : null,
+        !(l.helpType || l.projectType) ? "motivo" : null,
+        !Array.isArray(l.attachments) || (l.attachments as unknown[]).length === 0 ? "documentos" : null,
+      ].filter((x): x is string => x !== null),
     }));
     const leadsMonth = leadRows.filter((l) => new Date(l.createdAt) >= monthStart);
     const reached = (s: string, from: string[]) => from.includes(s);
@@ -250,6 +257,27 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
     const parsed = intakeInput.safeParse(req.body);
     if (!parsed.success) return res.status(400).json({ error: "Datos inválidos." });
     const d = parsed.data;
+    // Una sola ficha por cliente: si ya existe un lead abierto con el mismo correo, se completa ese.
+    const correo = (d.email ?? "").trim().toLowerCase();
+    if (correo) {
+      const [prev] = await db.select().from(leads)
+        .where(sql`lower(${leads.email}) = ${correo} and ${leads.status} not in ('ganado','perdido')`)
+        .orderBy(desc(leads.createdAt)).limit(1);
+      if (prev) {
+        const adj = [...((prev.attachments as unknown[]) ?? []), ...(d.attachments ?? [])];
+        const fecha = new Date().toLocaleDateString("es-CL");
+        const [merged] = await db.update(leads).set({
+          phone: prev.phone || d.phone || "",
+          comuna: prev.comuna || d.comuna || null,
+          helpType: prev.helpType || d.helpType || null,
+          message: [prev.message, d.message ? `— ${d.source} (${fecha}) —\n${d.message}` : null].filter(Boolean).join("\n\n"),
+          attachments: adj.length ? adj : null,
+          lastActivity: new Date(),
+        }).where(eq(leads.id, prev.id)).returning();
+        onLeadChanged(merged.id);
+        return res.status(200).json({ ok: true, id: merged.id, merged: true });
+      }
+    }
     const [created] = await db.insert(leads).values({
       name: d.name, email: d.email ?? "", phone: d.phone ?? "", comuna: d.comuna ?? null, helpType: d.helpType ?? null,
       message: d.message ?? null, source: d.source, status: "nuevo", attachments: d.attachments ?? null,

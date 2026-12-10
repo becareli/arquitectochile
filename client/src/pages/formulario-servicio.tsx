@@ -51,6 +51,8 @@ export default function FormularioServicio({ clave }: { clave: string }) {
     if (limpio("correo")) ini.correo = limpio("correo");
     return ini;
   });
+  // Si llegó con correo en la dirección, viene de TidyCal: el teléfono ya lo dio al reservar.
+  const [desdeReserva] = useState(() => typeof window !== "undefined" && new URLSearchParams(window.location.search).has("correo"));
   const [archivos, setArchivos] = useState<Record<string, File[]>>({});
   const [aviso, setAviso] = useState<Record<string, string>>({});
   const [estado, setEstado] = useState<"editando" | "enviando" | "listo" | "error">("editando");
@@ -217,10 +219,14 @@ export default function FormularioServicio({ clave }: { clave: string }) {
                 <label htmlFor="correo" className={labelCls}>Correo electrónico *</label>
                 <input id="correo" type="email" required className={inputCls} value={valores.correo || ""} onChange={(e) => set("correo", e.target.value)} />
               </div>
-              <div>
-                <label htmlFor="telefono" className={labelCls}>Teléfono / WhatsApp *</label>
-                <input id="telefono" type="tel" required className={inputCls} value={valores.telefono || ""} onChange={(e) => set("telefono", e.target.value)} />
-              </div>
+              {desdeReserva ? (
+                <p className="text-xs text-[#5B6573]">Su teléfono y dirección ya los tengo de la reserva.</p>
+              ) : (
+                <div>
+                  <label htmlFor="telefono" className={labelCls}>Teléfono / WhatsApp *</label>
+                  <input id="telefono" type="tel" required className={inputCls} value={valores.telefono || ""} onChange={(e) => set("telefono", e.target.value)} />
+                </div>
+              )}
               {/* Trampa para robots: las personas no ven este campo. */}
               <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0" value={valores.empresa_web || ""} onChange={(e) => set("empresa_web", e.target.value)} />
               <label className="flex items-start gap-3 text-sm text-[#263238]">

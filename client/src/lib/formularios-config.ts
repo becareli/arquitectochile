@@ -54,8 +54,6 @@ export const FORMULARIOS: Record<string, FormularioServicio> = {
         ],
       },
       { name: "detalle", label: "Cuénteme brevemente la situación", tipo: "largo", requerido: true },
-      DIRECCION,
-      COMUNA,
       {
         name: "documentos",
         label: "Documentos que tenga (opcional)",
