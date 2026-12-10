@@ -41,7 +41,16 @@ export default function FormularioServicio({ clave }: { clave: string }) {
   const cfg = FORMULARIOS[clave];
   useSEO({ title: `${cfg.titulo} | ArquitectoChile.com`, description: cfg.intro, path: `/formulario/${clave}` });
 
-  const [valores, setValores] = useState<Record<string, string>>({});
+  // Si viene desde TidyCal (redirección tras reservar), llegan ?nombre=…&correo=… y se precargan.
+  const [valores, setValores] = useState<Record<string, string>>(() => {
+    if (typeof window === "undefined") return {};
+    const q = new URLSearchParams(window.location.search);
+    const limpio = (k: string) => { const v = (q.get(k) || "").trim(); return v && !v.includes("{{") ? v.slice(0, 200) : ""; };
+    const ini: Record<string, string> = {};
+    if (limpio("nombre")) ini.nombre = limpio("nombre");
+    if (limpio("correo")) ini.correo = limpio("correo");
+    return ini;
+  });
   const [archivos, setArchivos] = useState<Record<string, File[]>>({});
   const [aviso, setAviso] = useState<Record<string, string>>({});
   const [estado, setEstado] = useState<"editando" | "enviando" | "listo" | "error">("editando");
