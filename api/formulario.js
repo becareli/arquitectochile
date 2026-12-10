@@ -57,15 +57,59 @@ export default async function handler(req, res) {
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS;
   if (!user || !pass) return res.status(500).json({ error: "Correo no configurado" });
+
+  // 1) Aviso para usted: siempre a contacto@ (y copia a CONTACT_TO si es otra casilla).
+  const OFICINA = "contacto@arquitectochile.com";
+  const copia = (process.env.CONTACT_TO || "").trim();
+  // 2) Acuse de recibo para el cliente, con su firma.
+  const primerNombre = esc(nombre.split(/\s+/)[0] || nombre);
+  const acuse = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#1D2530;line-height:1.5">
+    <p>Hola ${primerNombre}:</p>
+    <p>Recibí sus antecedentes de <b>${esc(servicio)}</b>. Los revisaré personalmente y le escribiré por WhatsApp o correo dentro de 1 día hábil.</p>
+    <p>Si quiere agregar algo (planos, CIP, fotos o croquis), basta con responder este correo.</p>
+    <p>Saludos,<br><b>Patricio Becar Elissegaray</b><br>Arquitecto · Revisor Independiente MINVU<br>ArquitectoChile.com · +56 9 7931 6827</p>
+  </div>`;
+
   try {
     const transporter = nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user, pass } });
     await transporter.sendMail({
       from: `"Web ArquitectoChile" <${user}>`,
-      to: process.env.CONTACT_TO || "contacto@arquitectochile.com",
+      to: OFICINA,
+      ...(copia && copia.toLowerCase() !== OFICINA ? { cc: copia } : {}),
       replyTo: `"${nombre.replace(/"/g, "")}" <${correo}>`,
-      subject: `Solicitud web (${servicio}): ${nombre}`,
+      subject: `🔔 Nuevo lead (${servicio}): ${nombre}`,
       html,
     });
+
+    // Lo que sigue no debe impedir que el cliente vea "Solicitud recibida".
+    const tareas = [
+      transporter.sendMail({
+        from: `"Patricio Becar · ArquitectoChile" <${user}>`,
+        to: `"${nombre.replace(/"/g, "")}" <${correo}>`,
+        replyTo: OFICINA,
+        subject: `Recibí su solicitud: ${servicio}`,
+        html: acuse,
+      }),
+    ];
+    // 3) Lead al tablero de la cabina (portal en el VPS).
+    if (process.env.LEADS_INTAKE_KEY) {
+      const motivo = respuestas.find((x) => /motivo|área|etapa/i.test(x.p))?.r;
+      const comuna = respuestas.find((x) => /comuna/i.test(x.p))?.r;
+      tareas.push(
+        fetch(`${process.env.PORTAL_URL || "https://portal.arquitectochile.com"}/api/office/intake/lead`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-intake-key": process.env.LEADS_INTAKE_KEY },
+          body: JSON.stringify({
+            name: nombre, email: correo, phone: telefono, comuna, helpType: motivo || servicio,
+            message: respuestas.map((x) => `${x.p}: ${x.r}`).join("\n"),
+            source: `Web · ${servicio}`, attachments: adjuntos,
+          }),
+          signal: AbortSignal.timeout(5000),
+        }),
+      );
+    }
+    const resultados = await Promise.allSettled(tareas);
+    resultados.forEach((r) => r.status === "rejected" && console.error("tarea secundaria:", r.reason?.message));
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error("sendMail error:", err?.message);

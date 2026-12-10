@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import type { Express, RequestHandler } from "express";
 import { asc, desc, eq, sql } from "drizzle-orm";
 import { z } from "zod";
@@ -226,6 +227,36 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
       money: await loadFollowTheMoney(),
       feed: ledger.map((l) => ({ at: l.createdAt, who: l.actorName, what: `${l.action}${l.projectCode ? ` · ${l.projectCode}` : ""}` })),
     });
+  });
+
+  // Entrada automática de leads desde los formularios de la web (Vercel /api/formulario).
+  // Protegida con una clave compartida: LEADS_INTAKE_KEY (igual en el VPS y en Vercel).
+  const intakeInput = z.object({
+    name: z.string().min(1).max(200),
+    email: z.string().max(200).optional(),
+    phone: z.string().max(60).optional(),
+    comuna: z.string().max(200).optional(),
+    helpType: z.string().max(200).optional(),
+    message: z.string().max(6000).optional(),
+    source: z.string().max(120),
+    attachments: z.array(z.object({ etiqueta: z.string(), nombre: z.string(), url: z.string() })).max(16).optional(),
+  });
+  app.post("/api/office/intake/lead", async (req, res) => {
+    const key = process.env.LEADS_INTAKE_KEY;
+    const given = String(req.headers["x-intake-key"] ?? "");
+    if (!key || given.length !== key.length || !crypto.timingSafeEqual(Buffer.from(given), Buffer.from(key))) {
+      return res.status(401).json({ error: "No autorizado." });
+    }
+    const parsed = intakeInput.safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ error: "Datos inválidos." });
+    const d = parsed.data;
+    const [created] = await db.insert(leads).values({
+      name: d.name, email: d.email ?? "", phone: d.phone ?? "", comuna: d.comuna ?? null, helpType: d.helpType ?? null,
+      message: d.message ?? null, source: d.source, status: "nuevo", attachments: d.attachments ?? null,
+      nextAction: "Contactar dentro de 24 h", stageChangedAt: new Date(),
+    }).returning();
+    onLeadChanged(created.id);
+    res.status(201).json({ ok: true, id: created.id });
   });
 
   // Tablero de leads: alta manual y cambio de etapa
