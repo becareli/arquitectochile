@@ -8,7 +8,7 @@ export default function AsesoriaTerreno() {
   };
 
   const handleContactClick = () => {
-    window.location.href = '/contacto';
+    window.location.href = '/antes-de-construir/agenda';
   };
 
   const benefits = [
@@ -114,7 +114,7 @@ export default function AsesoriaTerreno() {
                 onClick={handleContactClick}
                 className="bg-[#0f172a] text-white hover:bg-[#0f172a]/90 rounded-lg font-semibold px-8 py-4 text-lg"
               >
-                Contáctanos
+                Agendar mi visita
               </Button>
             </div>
           </div>
@@ -225,7 +225,7 @@ export default function AsesoriaTerreno() {
               onClick={handleContactClick}
               className="bg-[#0f172a] text-white hover:bg-[#0f172a]/90 rounded-lg font-semibold px-8 py-4 text-lg"
             >
-              Contáctanos
+              Agendar mi visita
             </Button>
           </div>
           

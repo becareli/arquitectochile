@@ -104,7 +104,7 @@ export default function AsesoriaArquitectonicaTerreno() {
   }, []);
 
   const openTidyCal = () => {
-    setLocation("/formulario/asesoria-domicilio");
+    setLocation("/antes-de-construir/agenda");
   };
 
   return (

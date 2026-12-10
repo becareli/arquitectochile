@@ -75,7 +75,7 @@ export default function Hero() {
                     <p className="text-xs text-gray-500">Consulta inicial</p>
                   </div>
                   <button
-                    onClick={() => scrollToSection('contacto')}
+                    onClick={() => { window.location.href = '/antes-de-construir/agenda'; }}
                     className="bg-[#f97316] text-white px-5 py-2.5 rounded-lg text-xs font-semibold hover:bg-orange-600 transition-colors"
                   >
                     Agendar
