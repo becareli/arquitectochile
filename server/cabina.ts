@@ -257,6 +257,8 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
     const parsed = intakeInput.safeParse(req.body);
     if (!parsed.success) return res.status(400).json({ error: "Datos inválidos." });
     const d = parsed.data;
+    // Asesoría a domicilio: la reserva se confirma por WhatsApp, junto con los datos de pago.
+    const accion = /domicilio/i.test(d.source) ? "WhatsApp: confirmar visita y enviar datos de pago" : "Contactar dentro de 24 h";
     // Una sola ficha por cliente: si ya existe un lead abierto con el mismo correo, se completa ese.
     const correo = (d.email ?? "").trim().toLowerCase();
     if (correo) {
@@ -272,6 +274,7 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
           helpType: prev.helpType || d.helpType || null,
           message: [prev.message, d.message ? `— ${d.source} (${fecha}) —\n${d.message}` : null].filter(Boolean).join("\n\n"),
           attachments: adj.length ? adj : null,
+          nextAction: !prev.nextAction || prev.nextAction === "Contactar dentro de 24 h" ? accion : prev.nextAction,
           lastActivity: new Date(),
         }).where(eq(leads.id, prev.id)).returning();
         onLeadChanged(merged.id);
@@ -281,7 +284,7 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
     const [created] = await db.insert(leads).values({
       name: d.name, email: d.email ?? "", phone: d.phone ?? "", comuna: d.comuna ?? null, helpType: d.helpType ?? null,
       message: d.message ?? null, source: d.source, status: "nuevo", attachments: d.attachments ?? null,
-      nextAction: "Contactar dentro de 24 h", stageChangedAt: new Date(),
+      nextAction: accion, stageChangedAt: new Date(),
     }).returning();
     onLeadChanged(created.id);
     res.status(201).json({ ok: true, id: created.id });
