@@ -91,13 +91,23 @@ export default async function handler(req, res) {
   // 1) Aviso para usted: siempre a contacto@ (y copia a CONTACT_TO si es otra casilla).
   const OFICINA = "contacto@arquitectochile.com";
   const copia = (process.env.CONTACT_TO || "").trim();
-  // 2) Acuse de recibo para el cliente, con su firma.
-  const primerNombre = esc(nombre.split(/\s+/)[0] || nombre);
-  const acuse = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#1D2530;line-height:1.5">
-    <p>Hola ${primerNombre}:</p>
-    <p>Recibí sus antecedentes de <b>${esc(servicio)}</b>. Los revisaré personalmente y le escribiré por WhatsApp o correo dentro de 1 día hábil.</p>
-    <p>Si quiere agregar algo (planos, CIP, fotos o croquis), basta con responder este correo.</p>
-    <p>Saludos,<br><b>Patricio Becar Elissegaray</b><br>Arquitecto · Revisor Independiente MINVU<br>ArquitectoChile.com · +56 9 7931 6827</p>
+  // 2) Acuse de recibo para el cliente, con la redacción y la firma habituales de Patricio.
+  const PARA = {
+    "asesoria-domicilio": "para realizar la Asesoría de Arquitectura a Domicilio",
+    "diseno-arquitectura": "para el Diseño de Arquitectura de su proyecto",
+    regularizacion: "para la Regularización de su inmueble",
+    "revisor-independiente": "para la Revisión Independiente de su proyecto",
+    colaboradores: "de su postulación como colaborador",
+  };
+  const nombreServicio = body.servicio === "asesoria-domicilio" ? "Asesoría de Arquitectura a Domicilio" : servicio;
+  const referencia = [direccion, telefono].filter(Boolean).join(" · ");
+  const pideDocs = body.servicio !== "colaboradores";
+  const acuse = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#1D2530;line-height:1.55">
+    <p>Estimado(a) ${esc(nombre)}:</p>
+    <p>Junto con saludar, le comunico que recibí sus antecedentes ${esc(PARA[body.servicio] || "de " + servicio)}${referencia ? ` (${esc(referencia)})` : ""}. Le comento que los revisaré personalmente y le escribiré por WhatsApp o por correo lo más pronto posible.</p>
+    ${pideDocs ? `<p>Idealmente, antes de la visita, si usted tiene planos, certificados, informes previos, fotografías, croquis o cualquier tipo de dibujo, le agradeceré responder el presente correo y adjuntarlos, por favor.</p>` : ""}
+    <p>Saludos cordiales.</p>
+    <p style="margin-top:18px">--<br><b>Patricio Becar Elissegaray</b><br>Arquitecto U. de Chile desde 1999<br><b>Revisor Independiente de Arquitectura</b><br>+56979316827<br><b><a href="https://www.arquitectochile.com/" style="color:#1D2530">www.ArquitectoChile.com</a></b><br>Vicuña Mackenna N°7735, Dp. 306, Torre B, Santiago, Chile</p>
   </div>`;
 
   try {
@@ -107,7 +117,7 @@ export default async function handler(req, res) {
       to: OFICINA,
       ...(copia && copia.toLowerCase() !== OFICINA ? { cc: copia } : {}),
       replyTo: `"${nombre.replace(/"/g, "")}" <${correo}>`,
-      subject: `🔔 Nuevo lead (${servicio}): ${nombre}`,
+      subject: `🔔 Nuevo lead (${servicio}): ${nombre}${referencia ? ` · ${referencia}` : ""}`,
       html,
     });
 
@@ -117,7 +127,7 @@ export default async function handler(req, res) {
         from: `"Patricio Becar · ArquitectoChile" <${user}>`,
         to: `"${nombre.replace(/"/g, "")}" <${correo}>`,
         replyTo: OFICINA,
-        subject: `Recibí su solicitud: ${servicio}`,
+        subject: `Recibí su solicitud de ${nombreServicio}${referencia ? ` · ${referencia}` : ""}`,
         html: acuse,
       }),
     ];
