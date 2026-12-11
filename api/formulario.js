@@ -12,6 +12,32 @@ const SERVICIOS = {
 };
 
 const limpiar = (v, n = 3000) => String(v ?? "").trim().slice(0, n);
+// Busca en TidyCal la reserva más reciente de este correo para traer teléfono, dirección y fecha
+// de la visita (se preguntan al reservar y no se vuelven a pedir en el formulario).
+async function buscarReserva(correo) {
+  const token = process.env.TIDYCAL_TOKEN;
+  if (!token) return null;
+  try {
+    const desde = new Date(Date.now() - 60 * 86400000).toISOString();
+    const r = await fetch(`https://tidycal.com/api/bookings?order_by=${encodeURIComponent("created_at desc")}&starts_at=${encodeURIComponent(desde)}`, {
+      headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!r.ok) { console.error("TidyCal", r.status); return null; }
+    const { data = [] } = await r.json();
+    const b = data.find((x) => !x.cancelled_at && String(x.contact?.email || "").toLowerCase() === correo.toLowerCase());
+    if (!b) return null;
+    const resp = (re) => (b.questions || []).find((q) => re.test(q.question || ""))?.answer || "";
+    const fecha = b.starts_at
+      ? new Date(b.starts_at).toLocaleString("es-CL", { timeZone: "America/Santiago", weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })
+      : "";
+    return { telefono: String(resp(/tel[eé]fono|whatsapp|celular/i)), direccion: String(resp(/direcci[oó]n|comuna/i)), fecha };
+  } catch (e) {
+    console.error("TidyCal:", e?.message);
+    return null;
+  }
+}
+
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 export default async function handler(req, res) {
@@ -25,7 +51,7 @@ export default async function handler(req, res) {
   const servicio = SERVICIOS[body.servicio];
   const nombre = limpiar(body.nombre, 200);
   const correo = limpiar(body.correo, 200);
-  const telefono = limpiar(body.telefono, 60);
+  let telefono = limpiar(body.telefono, 60);
   if (!servicio || !nombre || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
     return res.status(400).json({ error: "Faltan datos obligatorios" });
   }
@@ -40,12 +66,16 @@ export default async function handler(req, res) {
     .map((a) => ({ etiqueta: limpiar(a.etiqueta, 200), nombre: limpiar(a.nombre, 200), url: a.url }));
   const fallaron = Number(body.adjuntosFallaron) || 0;
 
+  const reserva = await buscarReserva(correo);
+  if (!telefono && reserva?.telefono) telefono = limpiar(reserva.telefono, 60);
+  const direccion = limpiar(reserva?.direccion, 300);
+
   const fila = (k, v) =>
     `<tr><td style="padding:6px 10px;color:#5B6573;vertical-align:top">${esc(k)}</td><td style="padding:6px 10px;color:#1D2530">${esc(v).replace(/\n/g, "<br>")}</td></tr>`;
   const tel = telefono.replace(/[^\d]/g, "");
   const html = `<div style="font-family:Arial,sans-serif;font-size:14px">
     <h2 style="color:#1D2530">Nueva solicitud web: ${esc(servicio)}</h2>
-    <table style="border-collapse:collapse">${[["Nombre", nombre], ["Correo", correo], ["Teléfono / WhatsApp", telefono], ...respuestas.map((x) => [x.p, x.r])]
+    <table style="border-collapse:collapse">${[["Nombre", nombre], ["Correo", correo], ["Teléfono / WhatsApp", telefono || "⚠ No lo encontré: búsquelo en la reserva de TidyCal"], ["Dirección", direccion], ["Visita agendada", reserva?.fecha], ...respuestas.map((x) => [x.p, x.r])]
       .filter(([, v]) => v)
       .map(([k, v]) => fila(k, v))
       .join("")}</table>
@@ -94,18 +124,18 @@ export default async function handler(req, res) {
     // 3) Lead al tablero de la cabina (portal en el VPS).
     if (process.env.LEADS_INTAKE_KEY) {
       const motivo = respuestas.find((x) => /motivo|área|etapa/i.test(x.p))?.r;
-      const comuna = respuestas.find((x) => /comuna/i.test(x.p))?.r;
+      const comuna = respuestas.find((x) => /comuna/i.test(x.p))?.r || direccion || undefined;
       tareas.push(
         fetch(`${process.env.PORTAL_URL || "https://portal.arquitectochile.com"}/api/office/intake/lead`, {
           method: "POST",
           headers: { "Content-Type": "application/json", "x-intake-key": process.env.LEADS_INTAKE_KEY },
           body: JSON.stringify({
             name: nombre, email: correo, phone: telefono, comuna, helpType: motivo || servicio,
-            message: respuestas.map((x) => `${x.p}: ${x.r}`).join("\n"),
+            message: [reserva?.fecha ? `Visita agendada: ${reserva.fecha}` : null, ...respuestas.map((x) => `${x.p}: ${x.r}`)].filter(Boolean).join("\n"),
             source: `Web · ${servicio}`, attachments: adjuntos,
           }),
           signal: AbortSignal.timeout(5000),
-        }),
+        }).then((r) => { if (!r.ok) throw new Error(`cabina respondió ${r.status}`); }),
       );
     }
     const resultados = await Promise.allSettled(tareas);
