@@ -47,8 +47,9 @@ export function csrfTokenMiddleware(req: Request, res: Response, next: NextFunct
     return next();
   }
 
-  // Skip CSRF for standalone lead capture (contacto.html)
-  if (req.path === '/api/lead') {
+  // Skip CSRF for standalone lead capture (contacto.html) y para la entrada de leads
+  // desde Vercel (/api/formulario), que trae su propia clave x-intake-key
+  if (req.path === '/api/lead' || req.path === '/api/office/intake/lead') {
     return next();
   }
 
