@@ -125,7 +125,7 @@ export default async function handler(req, res) {
     // Lo que sigue no debe impedir que el cliente vea "Solicitud recibida".
     const tareas = [
       transporter.sendMail({
-        from: `"Patricio Becar · ArquitectoChile" <${user}>`,
+        from: `"Patricio Becar Elissegaray" <${user}>`,
         to: `"${nombre.replace(/"/g, "")}" <${correo}>`,
         replyTo: OFICINA,
         subject: `Recibí su solicitud de ${nombreServicio}${referencia ? ` · ${referencia}` : ""}`,
