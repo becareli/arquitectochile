@@ -108,7 +108,7 @@ export default async function handler(req, res) {
     ${reserva?.fecha ? `<p>Su visita quedó agendada para el <b>${esc(reserva.fecha)}</b>. Por separado le llegó la invitación de calendario: acéptela para que quede en su agenda.</p>` : ""}
     ${pideDocs ? `<p>Idealmente, antes de la visita, si usted tiene planos, certificados, informes previos, fotografías, croquis o cualquier tipo de dibujo, le agradeceré responder el presente correo y adjuntarlos, por favor.</p>` : ""}
     <p>Saludos cordiales.</p>
-    <p style="margin-top:18px">--<br><b>Patricio Becar Elissegaray</b><br>Arquitecto U. de Chile desde 1999<br><b>Revisor Independiente de Arquitectura</b><br>+56979316827<br><b><a href="https://www.arquitectochile.com/" style="color:#1D2530">www.ArquitectoChile.com</a></b><br>Vicuña Mackenna N°7735, La Florida, Santiago, Chile</p>
+    <p style="margin-top:18px">--<br><b>Patricio Becar Elissegaray</b><br>Arquitecto U. de Chile · desde 1999<br><b>Revisor Independiente de Arquitectura</b> · MINVU N° 237-13<br>+56 9 7931 6827 · <a href="https://www.arquitectochile.com/" style="color:#1D2530">ArquitectoChile.com</a><br>Vicuña Mackenna Poniente N° 7735, Santiago, Chile<br>🎁 Descarga gratis mi e-book → <a href="https://arquitectochile.cl/ebook" style="color:#1D2530">arquitectochile.cl/ebook</a></p>
   </div>`;
 
   try {
