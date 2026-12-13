@@ -232,10 +232,10 @@ def generar(d: dict) -> bytes:
     # ── Firma (tipo tinta) y QR de verificación ────────────────────────────────
     pie = 34
     yf = pie + 14
-    texto(M, yf + 84, "Atentamente,", "Inter", 9.2, TEXTO)
+    texto(M, yf + 112, "Atentamente,", "Inter", 9.2, TEXTO)
     rubrica = os.path.join(RECURSOS, "rubrica.png")
     if os.path.exists(rubrica):
-        c.drawImage(ImageReader(rubrica), M, yf + 36, 150, 50, mask="auto", preserveAspectRatio=True, anchor="sw")
+        c.drawImage(ImageReader(rubrica), M - 12, yf + 22, 140, 88, mask="auto", preserveAspectRatio=True, anchor="sw")
     else:
         c.saveState()
         c.translate(M + 4, yf + 44)
