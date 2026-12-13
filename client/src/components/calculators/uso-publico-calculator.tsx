@@ -81,7 +81,7 @@ const DESTINOS: Record<string, Destino> = Object.fromEntries(
 );
 
 const UMBRAL = 100; // OGUC art. 1.1.2: más de 100 personas
-const PAGE_URL = "https://arquitectochile.com/revisor-independiente-de-arquitectura#calculadora";
+const PAGE_URL = "https://arquitectochile.com/calculadora-carga-de-ocupacion";
 
 type Sector = { key: number; destino: string; superficie: string };
 

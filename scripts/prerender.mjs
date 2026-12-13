@@ -27,6 +27,7 @@ const prerenderRoutes = [
   "/revisor-independiente-de-arquitectura",
   "/obras-menores-empresas",
   "/calculadora-costos",
+  "/calculadora-carga-de-ocupacion",
   "/colaboradores",
   "/casos-de-exito",
   "/antes-de-construir",

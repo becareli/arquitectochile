@@ -20,11 +20,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Footer from "@/components/footer";
 import Navigation from "@/components/navigation";
 import Chatbot from "@/components/chatbot";
-import UsoPublicoCalculator from "@/components/calculators/uso-publico-calculator";
+import FotoCircular from "@/components/foto-circular";
 import { useSEO } from "@/hooks/useSEO";
-import "@fontsource/caveat/700.css";
-import fotoRecorte from "@assets/patricio-recorte.webp";
-import muestraInforme from "@assets/muestra-informe-carga.webp";
 
 const faqItems = [
   {
@@ -175,20 +172,6 @@ const includedItems = [
   ["Informe favorable para la recepción definitiva", "La misma mirada desde el permiso hasta el final"],
 ];
 
-const calcBenefits = [
-  "Resultado inmediato, con la tabla oficial del art. 4.2.4 de la OGUC",
-  "Separa la vivienda del equipamiento, como exige el art. 1.1.2",
-  "Informe PDF con su nombre, la tabla de cálculo y los artículos",
-  "Listo para reenviar a su mandante: plazos de la DOM y 30 % menos de derechos",
-];
-
-const calcSteps = [
-  "elija el destino de su proyecto",
-  "ingrese la superficie existente o de ampliación",
-  "agregue los demás destinos",
-  "calcule la carga de ocupación total",
-];
-
 const trustItems = [
   { label: "Arquitecto U. de Chile", icon: GraduationCap },
   { label: "Revisor Independiente MINVU, Rol 237", icon: ShieldCheck },
@@ -218,7 +201,6 @@ function ContactButton({ children = "Quiero que revisen mi expediente" }: { chil
 
 export default function RevisorIndependienteDeArquitectura() {
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
-  const [, setLocation] = useLocation();
 
   useSEO({
     title: "Revisor Independiente de Arquitectura en Santiago | Becar",
@@ -245,17 +227,12 @@ export default function RevisorIndependienteDeArquitectura() {
               Reviso su expediente como lo haría un revisor de la Dirección de Obras, porque lo fui en tres municipios. Cada observación le dice qué corregir, por qué y qué norma lo exige, para que su proyecto llegue a la DOM sin nada que observar.
             </p>
             <div className="mb-10 flex flex-col justify-center gap-3 sm:flex-row">
+              <ContactButton />
               <a
-                href="#calculadora"
-                className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#f97316] px-6 text-base font-bold text-white transition hover:bg-orange-600"
-              >
-                Calcule gratis si su proyecto es de uso público
-              </a>
-              <a
-                href="/formulario/revisor-independiente"
+                href="#revision-trazable"
                 className="inline-flex min-h-12 items-center justify-center rounded-md border border-white/50 px-6 font-semibold text-white transition hover:bg-white/10"
               >
-                Quiero que revisen mi expediente
+                Ver cómo reviso
               </a>
             </div>
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-slate-200">
@@ -269,72 +246,17 @@ export default function RevisorIndependienteDeArquitectura() {
           </div>
         </section>
 
-        <section
-          id="calculadora"
-          className="scroll-mt-24 bg-[#1D2530] py-16 text-white sm:py-24"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)",
-            backgroundSize: "32px 32px",
-          }}
-        >
-          <style>{`.mano{font-family:'Caveat',cursive;}`}</style>
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <p className="mb-4 inline-flex rounded-full bg-[#f97316] px-4 py-1.5 text-sm font-bold text-[#1D2530]">Calculadora gratuita + informe PDF</p>
-            <h2 className="mb-5 max-w-4xl text-3xl font-bold leading-tight text-white sm:text-5xl">
-              ¿Su proyecto es edificio de uso público? Calcúlelo en un minuto
-            </h2>
-            <p className="mb-10 max-w-3xl text-lg leading-relaxed text-slate-200 sm:text-xl">
-              Si la carga de ocupación de equipamiento supera las 100 personas, el informe favorable de revisor independiente de arquitectura es obligatorio. Compruébelo y llévese el resultado en un informe con su nombre.
+        <section className="border-b border-orange-200 bg-orange-50 py-6">
+          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
+            <p className="text-lg font-semibold text-[#0f172a]">
+              ¿No sabe si su proyecto es edificio de uso público? Calcule la carga de ocupación gratis y reciba un informe PDF.
             </p>
-
-            <div className="mb-14 grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-              <ul className="grid gap-3">
-                {calcBenefits.map((b) => (
-                  <li key={b} className="flex items-start gap-3 rounded-lg bg-white/10 p-4 text-lg font-semibold text-white">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white">
-                      <Check className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    {b}
-                  </li>
-                ))}
-              </ul>
-              <figure className="mx-auto w-full max-w-sm">
-                <img
-                  src={muestraInforme}
-                  alt="Ejemplo del informe PDF de carga de ocupación que recibe al usar la calculadora"
-                  loading="lazy"
-                  className="w-full -rotate-2 rounded-md border-4 border-white shadow-2xl"
-                />
-                <figcaption className="mano mt-4 text-center text-2xl text-[#FF6B5E]">
-                  Así es el informe que recibe ↑
-                </figcaption>
-              </figure>
-            </div>
-
-            <div className="mano mb-2 grid grid-cols-2 gap-x-4 gap-y-6 text-[#FF6B5E] lg:grid-cols-4">
-              {calcSteps.map((paso, i) => (
-                <div key={paso} className="flex flex-col items-center text-center">
-                  <p className="text-2xl leading-tight sm:text-[1.7rem]">
-                    <span className="font-bold">Paso {i + 1}:</span> {paso}
-                  </p>
-                  <svg viewBox="0 0 80 90" className="mt-1 h-16 w-14 sm:h-20" aria-hidden="true">
-                    <path
-                      d={i % 2 === 0 ? "M40 4 C 70 20, 12 46, 40 80" : "M40 4 C 10 22, 66 48, 40 80"}
-                      fill="none"
-                      stroke="#FF5A4F"
-                      strokeWidth="3.5"
-                      strokeLinecap="round"
-                    />
-                    <path d="M27 68 L40 82 L50 65" fill="none" stroke="#FF5A4F" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </div>
-              ))}
-            </div>
-
-            <div className="text-slate-800">
-              <UsoPublicoCalculator onContact={() => setLocation("/formulario/revisor-independiente")} />
-            </div>
+            <a
+              href="/calculadora-carga-de-ocupacion"
+              className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-md bg-[#0f172a] px-6 font-bold text-white transition hover:bg-slate-800"
+            >
+              Ir a la calculadora →
+            </a>
           </div>
         </section>
 
@@ -526,19 +448,7 @@ export default function RevisorIndependienteDeArquitectura() {
 
         <section className="py-16 sm:py-20">
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
-            <div className="mx-auto mt-16 w-full max-w-[280px]">
-              <div className="relative aspect-square">
-                <div className="absolute inset-x-0 bottom-0 aspect-square rounded-full bg-[#f97316]" aria-hidden="true" />
-                <div className="absolute inset-x-0 bottom-0 h-[150%] overflow-hidden rounded-b-full">
-                  <img
-                    src={fotoRecorte}
-                    alt="Patricio Becar Elissegaray, revisor independiente de arquitectura"
-                    className="absolute bottom-0 left-1/2 w-[132%] max-w-none -translate-x-1/2"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-            </div>
+            <FotoCircular />
             <div>
               <SectionTitle>Quién va a firmar junto a usted</SectionTitle>
               <p className="mb-5 text-xl font-bold text-[#0f172a]">Patricio Becar Elissegaray, arquitecto.</p>

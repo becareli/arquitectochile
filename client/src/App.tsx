@@ -31,6 +31,7 @@ import RegularizacionViviendasLaFlorida from "@/pages/regularizacion-viviendas-l
 import SistemaEIFS from "@/pages/sistema-eifs";
 import PermisoEdificacionRecepcionFinal from "@/pages/permiso-edificacion-recepcion-final";
 import CalculadoraCostos from "@/pages/calculadora-costos";
+import CalculadoraCargaDeOcupacion from "@/pages/calculadora-carga-de-ocupacion";
 import Revista from "@/pages/revista";
 import AvisoLegal from "@/pages/aviso-legal";
 import PoliticaPrivacidad from "@/pages/politica-privacidad";
@@ -134,6 +135,7 @@ function Router() {
       <Route path="/sistema-eifs" component={SistemaEIFS} />
       <Route path="/permiso-edificacion-recepcion-final" component={PermisoEdificacionRecepcionFinal} />
       <Route path="/calculadora-costos" component={CalculadoraCostos} />
+      <Route path="/calculadora-carga-de-ocupacion" component={CalculadoraCargaDeOcupacion} />
       <Route path="/revista" component={Revista} />
       <Route path="/aviso-legal" component={AvisoLegal} />
       <Route path="/politica-privacidad" component={PoliticaPrivacidad} />
