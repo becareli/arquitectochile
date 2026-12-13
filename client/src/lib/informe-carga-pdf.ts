@@ -105,8 +105,8 @@ export async function crearInformePdf(d: DatosInforme, logoSrc: string | ArrayBu
     borderColor: d.usoPublico ? ORANGE : LINE, borderWidth: 1.5,
   });
   page.drawText("RESULTADO", { x: M + 16, y: y - 22, size: 9, font: bold, color: MUTED });
-  const limite = d.equipamiento >= 90 && d.equipamiento <= 110;
-  page.drawText(limite ? "Depende: el proyecto está en el límite" : d.usoPublico ? "Es edificio de uso público" : "No es edificio de uso público", {
+  const limite = d.equipamiento >= 90 && d.equipamiento <= 100; // bajo el umbral, pero cerca
+  page.drawText(limite ? "No es de uso público, pero está en el límite" : d.usoPublico ? "Es edificio de uso público" : "No es edificio de uso público", {
     x: M + 16, y: y - 44, size: 18, font: bold, color: NAVY,
   });
   const linea =
@@ -145,7 +145,7 @@ export async function crearInformePdf(d: DatosInforme, logoSrc: string | ArrayBu
   y -= 20;
   const puntos = [
     limite
-      ? "Si la carga de equipamiento supera las 100 personas, el informe favorable de revisor independiente de arquitectura es obligatorio (LGUC art. 116 bis); en el límite, conviene confirmarlo con los planos."
+      ? "Hoy el informe favorable es voluntario, pero si la carga de equipamiento llega a superar las 100 personas pasa a ser obligatorio (LGUC art. 116 bis): conviene confirmarlo con los planos."
       : d.usoPublico
       ? "El informe favorable de revisor independiente de arquitectura es obligatorio para el permiso (LGUC art. 116 bis)."
       : "El informe favorable de revisor independiente de arquitectura es voluntario, pero trae beneficios concretos.",

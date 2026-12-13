@@ -114,11 +114,11 @@ export default function UsoPublicoCalculator({ onContact }: { onContact: () => v
   const total = filas.reduce((a, f) => a + f.personas, 0);
   const equipamiento = filas.filter((f) => !f.d.vivienda).reduce((a, f) => a + f.personas, 0);
   const usoPublico = equipamiento > UMBRAL;
-  const casoLimite = equipamiento >= 90 && equipamiento <= 110;
+  const casoLimite = equipamiento >= 90 && equipamiento <= UMBRAL; // bajo el umbral, pero cerca
   const destinoDudoso = filas.some((f) => ["hoteles", "hogar_ninos", "hogar_ancianos"].includes(f.destino));
   const avisos = [
     casoLimite &&
-      "Caso límite: la carga está muy cerca de las 100 personas. Una diferencia en la superficie útil o en el destino de un recinto puede cambiar el resultado; conviene revisarlo con los planos.",
+      "Caso límite: la carga está muy cerca de las 100 personas. Si la superficie útil o el destino de algún recinto cambia, el proyecto puede pasar a ser de uso público y el informe sería obligatorio; conviene revisarlo con los planos.",
     destinoDudoso &&
       "Hoteles y hogares se cuentan aquí como equipamiento. Según el proyecto, la DOM podría interpretarlo distinto: conviene confirmarlo.",
   ].filter(Boolean) as string[];
@@ -301,7 +301,7 @@ export default function UsoPublicoCalculator({ onContact }: { onContact: () => v
             <p className="text-sm font-bold uppercase tracking-wide text-slate-600">Resultado</p>
             <p className="mt-1 text-2xl font-bold leading-tight text-[#0f172a] sm:text-3xl">
               {casoLimite
-                ? "Depende: su proyecto está en el límite"
+                ? "No es edificio de uso público, pero está en el límite"
                 : usoPublico
                   ? "Su proyecto es edificio de uso público"
                   : "Su proyecto no es edificio de uso público"}
