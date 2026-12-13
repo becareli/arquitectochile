@@ -58,6 +58,9 @@ def _fecha(v) -> date:
     return date.today()
 
 
+RETENCION = {2025: 14.5, 2026: 15.25, 2027: 16.0, 2028: 17.0}  # Ley 21.133; confirmar cada enero
+
+
 def pago_inicial(total: float) -> int:
     """Misma regla que el correo: $500.000 o la mitad (redondeada a miles) si el total es mayor."""
     total = int(round(total))
@@ -71,7 +74,7 @@ def generar(d: dict) -> bytes:
     W, H = A4
     M = 46  # margen
     emitido = _fecha(d.get("fecha") or date.today())
-    vence = emitido + timedelta(days=int(d.get("validez_dias") or 15))
+    vence = emitido + timedelta(days=int(d.get("validez_dias") or 7))
     total = float(d["total"])
     inicial = int(d.get("inicial") or pago_inicial(total))
     saldo = int(round(total)) - inicial
@@ -151,7 +154,7 @@ def generar(d: dict) -> bytes:
 
     # ── Caja de honorarios ─────────────────────────────────────────────────────
     y -= 10
-    alto = 90
+    alto = 100
     desglose = [] if d.get("ajustado") else list(d.get("desglose") or [])
     if desglose:
         alto += 14 * len(desglose) + 8
@@ -162,7 +165,12 @@ def generar(d: dict) -> bytes:
     c.roundRect(M, yb, 6, alto, 3, stroke=0, fill=1)
     texto(M + 22, y - 24, "HONORARIOS", "Inter-SB", 8.5, GRIS)
     texto(M + 22, y - 56, clp(total), "Inter-B", 30, NAVY)
-    texto(M + 22, y - 74, "+ boleta de honorarios  ·  valor en pesos chilenos", "Inter", 9, GRIS)
+    tasa = RETENCION.get(emitido.year, max(RETENCION.values()))
+    bruto = round(total / (1 - tasa / 100))
+    texto(M + 22, y - 72, "Valor neto en pesos chilenos. No incluye impuestos.", "Inter-SB", 8.8, TEXTO)
+    texto(M + 22, y - 85, f"Se emite boleta de honorarios: la retención ({str(tasa).replace('.', ',')} % en {emitido.year}) se agrega al valor.",
+          "Inter", 8, GRIS)
+    texto(M + ancho - 18, y - 85, f"Boleta bruta aprox.: {clp(bruto)}", "Inter", 8, GRIS, derecha=True)
     xp = M + ancho - 200
     texto(xp, y - 24, "FORMA DE PAGO", "Inter-SB", 8.5, GRIS)
     if saldo > 0:
@@ -174,7 +182,7 @@ def generar(d: dict) -> bytes:
         texto(xp, y - 44, "Al aceptar", "Inter", 9.2, TEXTO)
         texto(M + ancho - 18, y - 44, clp(inicial), "Inter-B", 10, NAVY, derecha=True)
     if desglose:
-        yd = y - 94
+        yd = y - 104
         c.setStrokeColor(HexColor("#FED7AA"))
         c.setLineWidth(0.6)
         c.line(M + 22, yd + 10, M + ancho - 18, yd + 10)

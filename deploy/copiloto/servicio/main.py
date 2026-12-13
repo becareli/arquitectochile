@@ -125,7 +125,7 @@ class DatosPdfPresupuesto(BaseModel):
     folio: str = Field(max_length=40)
     codigo: str = Field(max_length=40, description="Código de verificación que va en el QR.")
     fecha: str | None = Field(None, description="Fecha de emisión (AAAA-MM-DD). Por defecto, hoy.")
-    validez_dias: int = Field(15, ge=1, le=90)
+    validez_dias: int = Field(7, ge=1, le=90)
     nombre: str = Field("", max_length=120)
     proyecto: str = Field("", max_length=160)
     direccion: str = Field("", max_length=160)
