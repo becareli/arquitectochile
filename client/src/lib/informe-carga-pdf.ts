@@ -10,6 +10,7 @@ export type DatosInforme = {
   equipamiento: number;
   total: number;
   usoPublico: boolean;
+  avisos?: string[];
   fecha?: Date;
 };
 
@@ -57,7 +58,7 @@ export async function crearInformePdf(d: DatosInforme, logoSrc: string | ArrayBu
   const pdf = await PDFDocument.create();
   pdf.setTitle("Informe de carga de ocupación");
   pdf.setAuthor("Patricio Becar Elissegaray, ArquitectoChile.com");
-  const page = pdf.addPage([595.28, 841.89]);
+  let page = pdf.addPage([595.28, 841.89]);
   const reg = await pdf.embedFont(StandardFonts.Helvetica);
   const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
   const W = page.getWidth();
@@ -92,19 +93,20 @@ export async function crearInformePdf(d: DatosInforme, logoSrc: string | ArrayBu
   for (const [k, v] of datos) {
     page.drawText(k, { x: M, y, size: 10, font: bold, color: MUTED });
     page.drawText(v.replace(/²/g, "2").slice(0, 80), { x: M + 100, y, size: 10.5, font: reg, color: INK });
-    y -= 16;
+    y -= 15;
   }
 
   // Resultado
   y -= 14;
-  const boxH = 92;
+  const boxH = 84;
   page.drawRectangle({
     x: M, y: y - boxH, width: CW, height: boxH,
     color: d.usoPublico ? rgb(1, 0.96, 0.92) : SURFACE,
     borderColor: d.usoPublico ? ORANGE : LINE, borderWidth: 1.5,
   });
   page.drawText("RESULTADO", { x: M + 16, y: y - 22, size: 9, font: bold, color: MUTED });
-  page.drawText(d.usoPublico ? "Es edificio de uso público" : "No es edificio de uso público", {
+  const limite = d.equipamiento >= 90 && d.equipamiento <= 110;
+  page.drawText(limite ? "Depende: el proyecto está en el límite" : d.usoPublico ? "Es edificio de uso público" : "No es edificio de uso público", {
     x: M + 16, y: y - 44, size: 18, font: bold, color: NAVY,
   });
   const linea =
@@ -142,7 +144,9 @@ export async function crearInformePdf(d: DatosInforme, logoSrc: string | ArrayBu
   page.drawText("Qué significa para el proyecto", { x: M, y, size: 13, font: bold, color: NAVY });
   y -= 20;
   const puntos = [
-    d.usoPublico
+    limite
+      ? "Si la carga de equipamiento supera las 100 personas, el informe favorable de revisor independiente de arquitectura es obligatorio (LGUC art. 116 bis); en el límite, conviene confirmarlo con los planos."
+      : d.usoPublico
       ? "El informe favorable de revisor independiente de arquitectura es obligatorio para el permiso (LGUC art. 116 bis)."
       : "El informe favorable de revisor independiente de arquitectura es voluntario, pero trae beneficios concretos.",
     "La DOM debe pronunciarse en 15 días hábiles en vez de 25 cuando se acompaña el informe favorable (LGUC art. 118, Ley 21.826).",
@@ -151,14 +155,51 @@ export async function crearInformePdf(d: DatosInforme, logoSrc: string | ArrayBu
   ];
   for (const p of puntos) {
     page.drawCircle({ x: M + 4, y: y + 3.5, size: 2.5, color: ORANGE });
-    for (const l of wrap(p, reg, 10.5, CW - 18)) {
-      page.drawText(l, { x: M + 14, y, size: 10.5, font: reg, color: INK });
-      y -= 14;
+    for (const l of wrap(p, reg, 10, CW - 18)) {
+      page.drawText(l, { x: M + 14, y, size: 10, font: reg, color: INK });
+      y -= 13;
     }
-    y -= 4;
+    y -= 3;
   }
 
+  const nuevaPagina = (alto: number) => {
+    if (y - alto < 86) {
+      page = pdf.addPage([595.28, 841.89]);
+      y = 790;
+    }
+  };
+
+  // Casos límite
+  for (const a of d.avisos ?? []) {
+    const ls = wrap(a, bold, 10, CW - 24);
+    nuevaPagina(ls.length * 13 + 20);
+    page.drawRectangle({ x: M, y: y - ls.length * 13 - 6, width: CW, height: ls.length * 13 + 16, color: rgb(1, 0.97, 0.86), borderColor: rgb(0.85, 0.65, 0.2), borderWidth: 1 });
+    ls.forEach((l, i) => page.drawText(l, { x: M + 12, y: y - i * 13, size: 10, font: bold, color: rgb(0.45, 0.3, 0.02) }));
+    y -= ls.length * 13 + 22;
+  }
+
+  // Documentos a preparar
+  const docs = [
+    "Certificado de Informaciones Previas (CIP) vigente.",
+    "Solicitud de permiso en el formulario único nacional del MINVU que corresponda.",
+    "Planos de arquitectura con cuadro de superficies por recinto y destino.",
+    "Cálculo de carga de ocupación por recinto (como el de este informe, con superficie útil).",
+    "Especificaciones técnicas y proyectos de especialidades que exija el permiso.",
+    "Informe favorable del revisor independiente de arquitectura en el formato tipo del MINVU (DDU 514).",
+  ];
+  nuevaPagina(24 + docs.length * 13.5);
+  y -= 4;
+  page.drawText("Documentos para preparar el ingreso", { x: M, y, size: 13, font: bold, color: NAVY });
+  y -= 20;
+  docs.forEach((doc, i) => {
+    page.drawText(`${i + 1}.`, { x: M, y, size: 10, font: bold, color: ORANGE });
+    page.drawText(doc, { x: M + 16, y, size: 10, font: reg, color: INK });
+    y -= 13.5;
+  });
+  y -= 8;
+
   // Aviso
+  nuevaPagina(16);
   y -= 6;
   for (const l of wrap(
     "Cálculo referencial con la tabla del art. 4.2.4 de la OGUC. La carga definitiva depende del proyecto, de la superficie útil de cada recinto y del criterio de la DOM. Hoteles y hogares se cuentan como equipamiento.",
@@ -169,13 +210,13 @@ export async function crearInformePdf(d: DatosInforme, logoSrc: string | ArrayBu
   }
 
   // Pie con la firma
-  page.drawRectangle({ x: 0, y: 0, width: W, height: 92, color: SURFACE });
-  page.drawRectangle({ x: 0, y: 92, width: W, height: 2, color: ORANGE });
-  page.drawText("Patricio Becar Elissegaray", { x: M, y: 64, size: 12, font: bold, color: NAVY });
-  page.drawText("Arquitecto U. de Chile · Revisor independiente de arquitectura, MINVU Rol 237-13", { x: M, y: 48, size: 9.5, font: reg, color: INK });
+  page.drawRectangle({ x: 0, y: 0, width: W, height: 80, color: SURFACE });
+  page.drawRectangle({ x: 0, y: 80, width: W, height: 2, color: ORANGE });
+  page.drawText("Patricio Becar Elissegaray", { x: M, y: 58, size: 12, font: bold, color: NAVY });
+  page.drawText("Arquitecto U. de Chile · Revisor independiente de arquitectura, MINVU Rol 237-13", { x: M, y: 44, size: 9.5, font: reg, color: INK });
   const contacto = "+56 9 7931 6827 · contacto@arquitectochile.com · arquitectochile.com";
-  page.drawText(contacto, { x: M, y: 33, size: 9.5, font: reg, color: INK });
-  link(page, M, 28, reg.widthOfTextAtSize(contacto, 9.5), 14, "https://arquitectochile.com/revisor-independiente-de-arquitectura");
+  page.drawText(contacto, { x: M, y: 30, size: 9.5, font: reg, color: INK });
+  link(page, M, 26, reg.widthOfTextAtSize(contacto, 9.5), 14, "https://arquitectochile.com/revisor-independiente-de-arquitectura");
   page.drawText("¿Quiere el informe favorable? Responda el correo con el CIP y los planos y le envío un presupuesto.", {
     x: M, y: 14, size: 8.5, font: bold, color: rgb(0xc2 / 255, 0x41 / 255, 0x0c / 255),
   });

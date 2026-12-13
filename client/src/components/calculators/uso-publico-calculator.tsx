@@ -94,6 +94,7 @@ export default function UsoPublicoCalculator({ onContact }: { onContact: () => v
   const [error, setError] = useState("");
   const [copiado, setCopiado] = useState(false);
   const [lead, setLead] = useState({ nombre: "", correo: "", proyecto: "", comuna: "", empresa_web: "" });
+  const [consiente, setConsiente] = useState(false);
   const [envio, setEnvio] = useState<"" | "enviando" | "listo" | "error">("");
   const [errorLead, setErrorLead] = useState("");
 
@@ -113,6 +114,14 @@ export default function UsoPublicoCalculator({ onContact }: { onContact: () => v
   const total = filas.reduce((a, f) => a + f.personas, 0);
   const equipamiento = filas.filter((f) => !f.d.vivienda).reduce((a, f) => a + f.personas, 0);
   const usoPublico = equipamiento > UMBRAL;
+  const casoLimite = equipamiento >= 90 && equipamiento <= 110;
+  const destinoDudoso = filas.some((f) => ["hoteles", "hogar_ninos", "hogar_ancianos"].includes(f.destino));
+  const avisos = [
+    casoLimite &&
+      "Caso límite: la carga está muy cerca de las 100 personas. Una diferencia en la superficie útil o en el destino de un recinto puede cambiar el resultado; conviene revisarlo con los planos.",
+    destinoDudoso &&
+      "Hoteles y hogares se cuentan aquí como equipamiento. Según el proyecto, la DOM podría interpretarlo distinto: conviene confirmarlo.",
+  ].filter(Boolean) as string[];
 
   const actualizar = (key: number, campo: "destino" | "superficie", valor: string) => {
     setSectores((prev) => prev.map((s) => (s.key === key ? { ...s, [campo]: valor } : s)));
@@ -158,6 +167,10 @@ export default function UsoPublicoCalculator({ onContact }: { onContact: () => v
       setErrorLead("Escriba su nombre y un correo válido para recibir el informe.");
       return;
     }
+    if (!consiente) {
+      setErrorLead("Marque la casilla de autorización para poder enviarle el informe.");
+      return;
+    }
     setErrorLead("");
     setEnvio("enviando");
     try {
@@ -170,6 +183,7 @@ export default function UsoPublicoCalculator({ onContact }: { onContact: () => v
           equipamiento,
           total,
           usoPublico,
+          avisos,
         },
         logoPdf,
       );
@@ -192,6 +206,8 @@ export default function UsoPublicoCalculator({ onContact }: { onContact: () => v
             { p: "Proyecto", r: lead.proyecto.trim() },
             { p: "Comuna", r: lead.comuna.trim() },
             { p: "Resultado", r: `${usoPublico ? "ES" : "NO es"} edificio de uso público · equipamiento ${fmt(equipamiento)} personas · total ${fmt(total)} personas` },
+            { p: "Caso límite o destino dudoso", r: avisos.length ? "Sí: revisar" : "" },
+            { p: "Autorización de datos", r: `Aceptada el ${new Date().toLocaleString("es-CL")}` },
             { p: "Sectores", r: filas.map((f) => `${f.d.label}: ${fmt(f.sup)} m² → ${fmt(f.personas)} personas`).join("\n") },
           ],
           pdf: aBase64(bytes),
@@ -284,7 +300,11 @@ export default function UsoPublicoCalculator({ onContact }: { onContact: () => v
           >
             <p className="text-sm font-bold uppercase tracking-wide text-slate-600">Resultado</p>
             <p className="mt-1 text-2xl font-bold leading-tight text-[#0f172a] sm:text-3xl">
-              {usoPublico ? "Su proyecto es edificio de uso público" : "Su proyecto no es edificio de uso público"}
+              {casoLimite
+                ? "Depende: su proyecto está en el límite"
+                : usoPublico
+                  ? "Su proyecto es edificio de uso público"
+                  : "Su proyecto no es edificio de uso público"}
             </p>
             <p className="mt-3 text-lg leading-relaxed text-slate-700">
               Carga de ocupación de equipamiento: <strong>{fmt(equipamiento)} personas</strong>
@@ -312,6 +332,12 @@ export default function UsoPublicoCalculator({ onContact }: { onContact: () => v
               </p>
             )}
           </div>
+
+          {avisos.map((a) => (
+            <p key={a} className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-base font-semibold leading-relaxed text-amber-900">
+              {a}
+            </p>
+          ))}
 
           <div className="overflow-x-auto">
             <table className="w-full min-w-[480px] text-left text-base">
@@ -383,6 +409,20 @@ export default function UsoPublicoCalculator({ onContact }: { onContact: () => v
                     className="hidden"
                   />
                 </div>
+                <label className="mt-4 flex items-start gap-3 text-sm leading-relaxed text-slate-700">
+                  <input
+                    type="checkbox"
+                    checked={consiente}
+                    onChange={(e) => { setConsiente(e.target.checked); setErrorLead(""); }}
+                    className="mt-1 h-5 w-5 shrink-0 accent-[#f97316]"
+                  />
+                  <span>
+                    Autorizo a ArquitectoChile.com a usar mis datos para enviarme este informe y algunos correos relacionados. Puedo darme de baja cuando quiera.{" "}
+                    <a href="/politica-privacidad" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#c2410c] underline">
+                      Política de privacidad
+                    </a>
+                  </span>
+                </label>
                 <button
                   type="button"
                   onClick={enviarInforme}
