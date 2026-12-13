@@ -172,6 +172,13 @@ const includedItems = [
   ["Informe favorable para la recepción definitiva", "La misma mirada desde el permiso hasta el final"],
 ];
 
+const calcBenefits = [
+  "Resultado inmediato, con la tabla oficial del art. 4.2.4 de la OGUC",
+  "Separa la vivienda del equipamiento, como exige el art. 1.1.2",
+  "Cita el artículo que respalda cada conclusión",
+  "Gratis y sin dejar sus datos",
+];
+
 const trustItems = [
   { label: "Arquitecto U. de Chile", icon: GraduationCap },
   { label: "Revisor Independiente MINVU, Rol 237", icon: ShieldCheck },
@@ -228,18 +235,17 @@ export default function RevisorIndependienteDeArquitectura() {
               Reviso su expediente como lo haría un revisor de la Dirección de Obras, porque lo fui en tres municipios. Cada observación le dice qué corregir, por qué y qué norma lo exige, para que su proyecto llegue a la DOM sin nada que observar.
             </p>
             <div className="mb-10 flex flex-col justify-center gap-3 sm:flex-row">
-              <ContactButton />
               <a
                 href="#calculadora"
-                className="inline-flex min-h-12 items-center justify-center rounded-md border border-white/50 px-6 font-semibold text-white transition hover:bg-white/10"
+                className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#f97316] px-6 text-base font-bold text-white transition hover:bg-orange-600"
               >
-                ¿Es de uso público? Calcúlelo
+                Calcule gratis si su proyecto es de uso público
               </a>
               <a
-                href="#revision-trazable"
+                href="/formulario/revisor-independiente"
                 className="inline-flex min-h-12 items-center justify-center rounded-md border border-white/50 px-6 font-semibold text-white transition hover:bg-white/10"
               >
-                Ver cómo reviso
+                Quiero que revisen mi expediente
               </a>
             </div>
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-slate-200">
@@ -255,10 +261,21 @@ export default function RevisorIndependienteDeArquitectura() {
 
         <section id="calculadora" className="scroll-mt-24 bg-slate-50 py-16 sm:py-20">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <SectionTitle>¿Su proyecto es edificio de uso público?</SectionTitle>
-            <p className="mb-8 text-lg leading-relaxed text-slate-700">
-              Si la carga de ocupación de equipamiento supera las 100 personas, el informe favorable de revisor independiente de arquitectura es obligatorio. Ingrese la superficie de cada destino y calcúlelo con la tabla del art. 4.2.4 de la OGUC. Es gratis y no le pedimos datos.
+            <p className="mb-3 inline-flex rounded-full bg-emerald-100 px-4 py-1.5 text-sm font-bold text-emerald-800">Calculadora gratuita</p>
+            <SectionTitle>¿Su proyecto es edificio de uso público? Calcúlelo en un minuto</SectionTitle>
+            <p className="mb-6 text-lg leading-relaxed text-slate-700">
+              Si la carga de ocupación de equipamiento supera las 100 personas, el informe favorable de revisor independiente de arquitectura es obligatorio. Antes de cotizar, compruébelo usted mismo:
             </p>
+            <ul className="mb-8 grid gap-3 sm:grid-cols-2">
+              {calcBenefits.map((b) => (
+                <li key={b} className="flex items-start gap-3 rounded-lg bg-white p-4 text-base font-semibold text-[#0f172a] shadow-sm">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
+                    <Check className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  {b}
+                </li>
+              ))}
+            </ul>
             <UsoPublicoCalculator onContact={() => setLocation("/formulario/revisor-independiente")} />
           </div>
         </section>
@@ -284,29 +301,6 @@ export default function RevisorIndependienteDeArquitectura() {
         </section>
 
         <section className="bg-slate-50 py-16 sm:py-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <SectionTitle>Por qué reviso como revisa la DOM</SectionTitle>
-            <p className="mb-6 text-lg leading-relaxed text-slate-700">
-              Antes de ser Revisor Independiente, trabajé del otro lado del mesón, en tres Direcciones de Obras de Santiago:
-            </p>
-            <ul className="mb-8 space-y-4 text-lg leading-relaxed text-slate-700">
-              <li><strong>Municipalidad de La Florida (2002–2006):</strong> fiscalización de edificaciones y Recepciones Finales de conjuntos habitacionales, loteos y condominios.</li>
-              <li><strong>Municipalidad de Santiago (2006–2008):</strong> Dirección de Obras, revisión de expedientes en una de las comunas con más tramitación del país.</li>
-              <li><strong>Municipalidad de Peñalolén (2011–2013):</strong> revisor de proyectos en Permisos de Edificación, recepciones de urbanización y Recepciones Finales. Solo en el período que certifica la propia DOM (Certificado N° 589), participé en 24 expedientes que suman 65.503 m².</li>
-            </ul>
-            <p className="mb-5 text-lg leading-relaxed text-slate-700">
-              Ahí aprendí algo que no se enseña en la universidad: <strong>los expedientes casi nunca se observan por falta de talento del arquitecto. Se observan por detalles.</strong> Un formulario con la dirección escrita distinta al CIP. Una superficie que no suma igual en el cuadro y en la lámina. Un documento que «se adjunta después».
-            </p>
-            <p className="mb-5 text-lg leading-relaxed text-slate-700">
-              Desde el otro lado del mesón, esos detalles se ven al tiro. Desde el escritorio del proyectista, casi nunca.
-            </p>
-            <p className="text-lg leading-relaxed text-slate-700">
-              Por eso, cuando en 2013 me inscribí en el Registro Nacional de Revisores Independientes del MINVU, me puse una regla: <strong>entregarles a mis colegas el informe que me habría gustado recibir cuando era revisor municipal.</strong>
-            </p>
-          </div>
-        </section>
-
-        <section className="py-16 sm:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <SectionTitle>El Revisor Independiente, explicado en 2 minutos</SectionTitle>
             <div className="mx-auto max-w-[800px]">
@@ -375,6 +369,31 @@ export default function RevisorIndependienteDeArquitectura() {
 
         <section className="bg-slate-50 py-16 sm:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <SectionTitle>Todo lo que incluye su revisión</SectionTitle>
+            <ul className="grid gap-4 md:grid-cols-2">
+              {includedItems.map(([item, benefit]) => (
+                <li key={item} className="flex gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
+                    <Check className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="block text-lg font-bold leading-snug text-[#0f172a]">{item}</span>
+                    <span className="mt-1 block text-base leading-relaxed text-emerald-800">{benefit}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 text-lg">
+              <strong>Honorarios:</strong> Según superficie, destino y estado del expediente. Le envío una cotización dentro de 48 horas hábiles.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+              El informe favorable reduce en 30% los derechos municipales del permiso. En muchos proyectos, ese ahorro cubre buena parte de la revisión.
+            </p>
+          </div>
+        </section>
+
+        <section className="py-16 sm:py-20">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <SectionTitle>Lo que detecta una revisión a fondo</SectionTitle>
             <p className="mb-6 text-lg leading-relaxed text-slate-700">
               Un caso reciente: la revisión de un permiso de ampliación mayor a 100 m² en la Región Metropolitana. En la primera revisión detecté, entre otras cosas:
@@ -387,6 +406,63 @@ export default function RevisorIndependienteDeArquitectura() {
             <p className="text-lg leading-relaxed text-slate-700">
               Cualquiera de esos puntos, detectado por la DOM después del ingreso, significa observaciones y reingreso. Detectados antes, son solo correcciones.
             </p>
+          </div>
+        </section>
+
+        <section className="bg-slate-50 py-16 sm:py-20">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <Card className="border-l-4 border-l-[#f97316] shadow-md">
+              <CardHeader>
+                <CardTitle className="text-2xl text-[#0f172a]">Mi compromiso con su expediente</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4 text-lg leading-relaxed text-slate-700">
+                <p>
+                  Reviso sus reingresos hasta emitir el Informe Favorable, sin cobro adicional, mientras el expediente se mantenga vigente. Si el expediente vence por falta de respuesta, una nueva revisión se cotiza aparte.
+                </p>
+                <p>La ley ya me hace responder junto a usted. Este compromiso es la forma práctica de asumirlo.</p>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        <section className="py-16 sm:py-20">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+            <SectionTitle>¿Es para usted?</SectionTitle>
+            <div className="grid gap-6 md:grid-cols-2">
+              <Card className="border-t-4 border-t-emerald-600">
+                <CardHeader><CardTitle className="text-2xl text-[#0f172a]">Sí, si…</CardTitle></CardHeader>
+                <CardContent>
+                  <ul className="space-y-4">
+                    <li>Es arquitecto y necesita informe favorable para un Permiso de Edificación, ampliación o recepción definitiva.</li>
+                    <li>Su proyecto es un edificio de uso público, donde el Revisor Independiente es obligatorio.</li>
+                    <li>Quiere un revisor que lea, no uno que solo firme.</li>
+                    <li>Su proyecto tiene hasta 2.500 m² de superficie total construida (límite de la Tercera Categoría, Ley 20.071).</li>
+                  </ul>
+                </CardContent>
+              </Card>
+              <Card className="border-t-4 border-t-[#f97316]">
+                <CardHeader><CardTitle className="text-2xl text-[#0f172a]">No, si…</CardTitle></CardHeader>
+                <CardContent>
+                  <ul className="space-y-4">
+                    <li>Solo busca a alguien que firme rápido sin revisar. La ley hoy me hace responsable junto a usted, y no firmo lo que no he revisado.</li>
+                    <li>Su proyecto supera los 2.500 m². En ese caso, con gusto le recomiendo a un colega de categoría superior.</li>
+                  </ul>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-slate-50 py-16 sm:py-20">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <SectionTitle>Cómo trabajamos, en 4 pasos</SectionTitle>
+            <ol className="mb-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              <li className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#0f172a] font-bold text-white">1</span><strong>Me envía el expediente</strong><p className="mt-2 text-slate-600">(CIP, planos, formularios y documentos) por correo o enlace.</p></li>
+              <li className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#0f172a] font-bold text-white">2</span><strong>Le cotizo</strong><p className="mt-2 text-slate-600">Según superficie, destino y estado del expediente.</p></li>
+              <li className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#0f172a] font-bold text-white">3</span><strong>Recibe el informe de observaciones</strong><p className="mt-2 text-slate-600">Con prioridades y normas.</p></li>
+              <li className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#0f172a] font-bold text-white">4</span><strong>Corrige, responde y cerramos</strong><p className="mt-2 text-slate-600">Con el Informe Favorable en el formato oficial.</p></li>
+            </ol>
+            <ContactButton>Enviar mi expediente para cotizar</ContactButton>
           </div>
         </section>
 
@@ -424,100 +500,28 @@ export default function RevisorIndependienteDeArquitectura() {
 
         <section className="bg-slate-50 py-16 sm:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <SectionTitle>Lo que incluye la revisión</SectionTitle>
-            <div className="hidden overflow-hidden rounded-xl border border-slate-200 bg-white md:block">
-              <table className="w-full border-collapse text-left">
-                <thead className="bg-[#0f172a] text-white">
-                  <tr>
-                    <th className="px-6 py-4 font-semibold">Incluye</th>
-                    <th className="px-6 py-4 font-semibold">Para qué le sirve</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {includedItems.map(([item, benefit]) => (
-                    <tr key={item} className="border-t border-slate-200">
-                      <td className="px-6 py-4">{item}</td>
-                      <td className="px-6 py-4 text-slate-600">{benefit}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <div className="grid gap-4 md:hidden">
-              {includedItems.map(([item, benefit]) => (
-                <Card key={item}>
-                  <CardHeader><CardTitle className="text-base text-[#0f172a]">{item}</CardTitle></CardHeader>
-                  <CardContent className="text-slate-600">{benefit}</CardContent>
-                </Card>
-              ))}
-            </div>
-            <p className="mt-8 text-lg">
-              <strong>Honorarios:</strong> Según superficie, destino y estado del expediente. Le envío una cotización dentro de 48 horas hábiles.
+            <SectionTitle>Por qué reviso como revisa la DOM</SectionTitle>
+            <p className="mb-6 text-lg leading-relaxed text-slate-700">
+              Antes de ser Revisor Independiente, trabajé del otro lado del mesón, en tres Direcciones de Obras de Santiago:
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              El informe favorable reduce en 30% los derechos municipales del permiso. En muchos proyectos, ese ahorro cubre buena parte de la revisión.
+            <ul className="mb-8 space-y-4 text-lg leading-relaxed text-slate-700">
+              <li><strong>Municipalidad de La Florida (2002–2006):</strong> fiscalización de edificaciones y Recepciones Finales de conjuntos habitacionales, loteos y condominios.</li>
+              <li><strong>Municipalidad de Santiago (2006–2008):</strong> Dirección de Obras, revisión de expedientes en una de las comunas con más tramitación del país.</li>
+              <li><strong>Municipalidad de Peñalolén (2011–2013):</strong> revisor de proyectos en Permisos de Edificación, recepciones de urbanización y Recepciones Finales. Solo en el período que certifica la propia DOM (Certificado N° 589), participé en 24 expedientes que suman 65.503 m².</li>
+            </ul>
+            <p className="mb-5 text-lg leading-relaxed text-slate-700">
+              Ahí aprendí algo que no se enseña en la universidad: <strong>los expedientes casi nunca se observan por falta de talento del arquitecto. Se observan por detalles.</strong> Un formulario con la dirección escrita distinta al CIP. Una superficie que no suma igual en el cuadro y en la lámina. Un documento que «se adjunta después».
+            </p>
+            <p className="mb-5 text-lg leading-relaxed text-slate-700">
+              Desde el otro lado del mesón, esos detalles se ven al tiro. Desde el escritorio del proyectista, casi nunca.
+            </p>
+            <p className="text-lg leading-relaxed text-slate-700">
+              Por eso, cuando en 2013 me inscribí en el Registro Nacional de Revisores Independientes del MINVU, me puse una regla: <strong>entregarles a mis colegas el informe que me habría gustado recibir cuando era revisor municipal.</strong>
             </p>
           </div>
         </section>
 
         <section className="py-16 sm:py-20">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <Card className="border-l-4 border-l-[#f97316] shadow-md">
-              <CardHeader>
-                <CardTitle className="text-2xl text-[#0f172a]">Mi compromiso con su expediente</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4 text-lg leading-relaxed text-slate-700">
-                <p>
-                  Reviso sus reingresos hasta emitir el Informe Favorable, sin cobro adicional, mientras el expediente se mantenga vigente. Si el expediente vence por falta de respuesta, una nueva revisión se cotiza aparte.
-                </p>
-                <p>La ley ya me hace responder junto a usted. Este compromiso es la forma práctica de asumirlo.</p>
-              </CardContent>
-            </Card>
-          </div>
-        </section>
-
-        <section className="bg-slate-50 py-16 sm:py-20">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <SectionTitle>¿Es para usted?</SectionTitle>
-            <div className="grid gap-6 md:grid-cols-2">
-              <Card className="border-t-4 border-t-emerald-600">
-                <CardHeader><CardTitle className="text-2xl text-[#0f172a]">Sí, si…</CardTitle></CardHeader>
-                <CardContent>
-                  <ul className="space-y-4">
-                    <li>Es arquitecto y necesita informe favorable para un Permiso de Edificación, ampliación o recepción definitiva.</li>
-                    <li>Su proyecto es un edificio de uso público, donde el Revisor Independiente es obligatorio.</li>
-                    <li>Quiere un revisor que lea, no uno que solo firme.</li>
-                    <li>Su proyecto tiene hasta 2.500 m² de superficie total construida (límite de la Tercera Categoría, Ley 20.071).</li>
-                  </ul>
-                </CardContent>
-              </Card>
-              <Card className="border-t-4 border-t-[#f97316]">
-                <CardHeader><CardTitle className="text-2xl text-[#0f172a]">No, si…</CardTitle></CardHeader>
-                <CardContent>
-                  <ul className="space-y-4">
-                    <li>Solo busca a alguien que firme rápido sin revisar. La ley hoy me hace responsable junto a usted, y no firmo lo que no he revisado.</li>
-                    <li>Su proyecto supera los 2.500 m². En ese caso, con gusto le recomiendo a un colega de categoría superior.</li>
-                  </ul>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </section>
-
-        <section className="py-16 sm:py-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <SectionTitle>Cómo trabajamos, en 4 pasos</SectionTitle>
-            <ol className="mb-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              <li className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#0f172a] font-bold text-white">1</span><strong>Me envía el expediente</strong><p className="mt-2 text-slate-600">(CIP, planos, formularios y documentos) por correo o enlace.</p></li>
-              <li className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#0f172a] font-bold text-white">2</span><strong>Le cotizo</strong><p className="mt-2 text-slate-600">Según superficie, destino y estado del expediente.</p></li>
-              <li className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#0f172a] font-bold text-white">3</span><strong>Recibe el informe de observaciones</strong><p className="mt-2 text-slate-600">Con prioridades y normas.</p></li>
-              <li className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#0f172a] font-bold text-white">4</span><strong>Corrige, responde y cerramos</strong><p className="mt-2 text-slate-600">Con el Informe Favorable en el formato oficial.</p></li>
-            </ol>
-            <ContactButton>Enviar mi expediente para cotizar</ContactButton>
-          </div>
-        </section>
-
-        <section className="bg-slate-50 py-16 sm:py-20">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <SectionTitle>Preguntas frecuentes sobre el Revisor Independiente de arquitectura</SectionTitle>
             <Accordion type="single" collapsible className="w-full">
