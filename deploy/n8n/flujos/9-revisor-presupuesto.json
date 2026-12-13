@@ -1,409 +1,410 @@
 {
- "name": "Revisor 4 · Presupuesto por aprobar",
- "nodes": [
-  {
-   "parameters": {
-    "httpMethod": "POST",
-    "path": "revisor-presupuesto",
-    "responseMode": "onReceived",
-    "options": {}
-   },
-   "id": "36a93a8c-bb68-431f-ae07-8c125d37046b",
-   "name": "Solicitud (webhook)",
-   "type": "n8n-nodes-base.webhook",
-   "typeVersion": 2,
-   "position": [
-    0,
-    0
-   ],
-   "webhookId": "18d54d1c-9735-4a02-8d39-072ae297c3b6"
-  },
-  {
-   "parameters": {
-    "jsCode": "// Convierte la solicitud del formulario en los datos que pide la tarifa del copiloto\nconst b = $json.body || $json;\nconst R = Array.isArray(b.respuestas) ? b.respuestas : [];\nconst r = (re) => String((R.find((x) => re.test(x.p)) || {}).r || '').trim();\nconst num = (v) => parseFloat(String(v).replace(/\\./g, '').replace(',', '.')) || 0;\nconst sup = num(r(/superficie existente/i)) + num(r(/superficie de proyecto/i));\nconst d = r(/^destino/i).toLowerCase();\nconst destino = d.startsWith('comer') ? 'comercio' : d.startsWith('ofic') ? 'oficinas' : d.startsWith('educ') ? 'educacion'\n  : d.startsWith('salud') ? 'salud' : d.startsWith('hogar') ? 'hogares' : 'otro';\nconst tramite = /recepci/i.test(r(/trámite/i)) ? 'recepcion' : 'permiso';\nconst reviso = /^s/i.test(r(/lo revisó/i));\nconst enredado = /^s/i.test(r(/ampliaciones o permisos/i));\nconst token = [...Array(24)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');\nreturn [{ json: {\n  id: 'RI-' + Date.now().toString(36).toUpperCase(), token,\n  nombre: String(b.nombre || '').slice(0, 120), correo: String(b.correo || '').slice(0, 160), telefono: String(b.telefono || '').slice(0, 40),\n  proyecto: r(/nombre del proyecto/i), direccion: r(/direcci/i), comuna: r(/comuna/i), destinoTexto: r(/^destino/i),\n  rol: r(/rol principal/i), mandante: r(/nombre del mandante/i), sup, destino, tramite, reviso, enredado,\n  adjuntos: Array.isArray(b.adjuntos) ? b.adjuntos.slice(0, 16) : [],\n  req: { superficie_m2: sup > 0 ? sup : 1, destino, enredado, tramite, reviso_permiso: reviso },\n} }];"
-   },
-   "id": "3fa6155e-e4fd-4272-8a45-60c8879ec95f",
-   "name": "Preparar datos",
-   "type": "n8n-nodes-base.code",
-   "typeVersion": 2,
-   "position": [
-    220,
-    0
-   ]
-  },
-  {
-   "parameters": {
-    "method": "POST",
-    "url": "https://revisor.arquitectochile.com/presupuestos-revisor",
-    "authentication": "genericCredentialType",
-    "genericAuthType": "httpHeaderAuth",
-    "sendBody": true,
-    "specifyBody": "json",
-    "jsonBody": "={{ JSON.stringify($json.req) }}",
-    "options": {
-     "timeout": 20000
+  "name": "Revisor 4 · Presupuesto por aprobar",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "revisor-presupuesto",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "36a93a8c-bb68-431f-ae07-8c125d37046b",
+      "name": "Solicitud (webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "18d54d1c-9735-4a02-8d39-072ae297c3b6"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Convierte la solicitud del formulario en los datos que pide la tarifa del copiloto\nconst b = $json.body || $json;\nconst R = Array.isArray(b.respuestas) ? b.respuestas : [];\nconst r = (re) => String((R.find((x) => re.test(x.p)) || {}).r || '').trim();\nconst num = (v) => parseFloat(String(v).replace(/\\./g, '').replace(',', '.')) || 0;\nconst sup = num(r(/superficie existente/i)) + num(r(/superficie de proyecto/i));\nconst d = r(/^destino/i).toLowerCase();\nconst destino = d.startsWith('comer') ? 'comercio' : d.startsWith('ofic') ? 'oficinas' : d.startsWith('educ') ? 'educacion'\n  : d.startsWith('salud') ? 'salud' : d.startsWith('hogar') ? 'hogares' : 'otro';\nconst tramite = /recepci/i.test(r(/trámite/i)) ? 'recepcion' : 'permiso';\nconst reviso = /^s/i.test(r(/lo revisó/i));\nconst enredado = /^s/i.test(r(/ampliaciones o permisos/i));\nconst token = [...Array(24)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');\nreturn [{ json: {\n  id: 'RI-' + Date.now().toString(36).toUpperCase(), token,\n  nombre: String(b.nombre || '').slice(0, 120), correo: String(b.correo || '').slice(0, 160), telefono: String(b.telefono || '').slice(0, 40),\n  proyecto: r(/nombre del proyecto/i), direccion: r(/direcci/i), comuna: r(/comuna/i), destinoTexto: r(/^destino/i),\n  rol: r(/rol principal/i), mandante: r(/nombre del mandante/i), sup, destino, tramite, reviso, enredado,\n  adjuntos: Array.isArray(b.adjuntos) ? b.adjuntos.slice(0, 16) : [],\n  req: { superficie_m2: sup > 0 ? sup : 1, destino, enredado, tramite, reviso_permiso: reviso },\n} }];"
+      },
+      "id": "3fa6155e-e4fd-4272-8a45-60c8879ec95f",
+      "name": "Preparar datos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://revisor.arquitectochile.com/presupuestos-revisor",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.req) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "6b3f64f2-837f-43f0-ae93-b611c6534853",
+      "name": "Copiloto: calcular tarifa",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const _F = `<p>Saludos cordiales,</p><table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin-top:18px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#334155;line-height:1.55\"><tr><td style=\"padding-right:14px;vertical-align:middle\"><img src=\"https://arquitectochile.com/images/firma-patricio.png\" width=\"92\" height=\"105\" alt=\"Patricio Becar\" style=\"display:block;border:0\"></td><td style=\"border-left:3px solid #4CAF50;padding-left:14px;vertical-align:middle\"><b style=\"font-size:15px;color:#0F172A\">Patricio Becar Elissegaray</b><br>Arquitecto U. de Chile · desde 1999<br><b style=\"color:#1d6fa5\">Revisor Independiente de Arquitectura</b> · MINVU N° 237-13<br><a href=\"tel:+56979316827\" style=\"color:#334155;text-decoration:none\">+56 9 7931 6827</a> · <a href=\"https://www.arquitectochile.com/\" style=\"color:#1d6fa5;font-weight:bold;text-decoration:none\">ArquitectoChile.com</a><br><a href=\"https://maps.google.com/?q=Vicu%C3%B1a+Mackenna+Poniente+7735,+La+Florida,+Santiago,+Chile\" style=\"color:#64748b;text-decoration:none\">Vicuña Mackenna Poniente N° 7735, Santiago, Chile</a></td></tr></table>`;\n// Arma la fila de la planilla y el aviso a Patricio con los botones aprobar, ajustar y rechazar\nconst p = $json;\nconst d = $('Preparar datos').first().json;\nconst $$ = (n) => '$' + Number(n).toLocaleString('es-CL');\nconst base = 'https://n8n.arquitectochile.com/webhook/';\nconst q = `id=${encodeURIComponent(d.id)}&t=${d.token}`;\nconst boton = (txt, url, color) => `<a href=\"${url}\" style=\"display:inline-block;margin:4px 8px 4px 0;padding:12px 18px;background:${color};color:#fff;font-weight:bold;text-decoration:none;border-radius:6px\">${txt}</a>`;\nconst filas = [['Solicitante', `${d.nombre} (${d.rol || 'rol no indicado'})`], ['Correo', d.correo], ['Teléfono', d.telefono], ['Mandante', d.mandante],\n  ['Proyecto', d.proyecto], ['Dirección', `${d.direccion}, ${d.comuna}`], ['Destino', d.destinoTexto], ['Trámite', d.tramite === 'recepcion' ? 'Recepción final' + (d.reviso ? ' (permiso revisado por usted)' : '') : 'Permiso de edificación'],\n  ['Superficie total', d.sup ? `${d.sup.toLocaleString('es-CL')} m²` : '⚠ no indicada'], ['Expediente enredado', d.enredado ? 'Sí (+20 %)' : 'No']];\nconst html = `<p><b>Nueva solicitud de revisión independiente de arquitectura.</b> El copiloto calculó este borrador con su tarifa; nada se envía sin su clic.</p>\n${p.revision_manual ? `<p style=\"color:#C2410C\"><b>⚠ ${p.motivo_revision_manual}</b> Revise el monto antes de aprobar.</p>` : ''}\n<table style=\"border-collapse:collapse\">${filas.map(([k, v]) => `<tr><td style=\"padding:4px 12px 4px 0;color:#64748b\">${k}</td><td style=\"padding:4px 0\"><b>${v || '-'}</b></td></tr>`).join('')}</table>\n<h3 style=\"margin:18px 0 6px\">Borrador: ${$$(p.total)} + boleta</h3>\n<ul>${p.desglose.map((x) => `<li>${x.concepto}: ${$$(x.monto)}</li>`).join('')}</ul>\n<p>Pago: ${$$(p.pago_inicial)} al aceptar y ${$$(p.saldo_contra_informe)} contra el informe favorable.</p>\n${d.adjuntos.length ? `<p><b>Documentos del cliente:</b><br>${d.adjuntos.map((a) => `<a href=\"${a.url}\">${a.etiqueta}: ${a.nombre}</a>`).join('<br>')}</p>` : '<p>El cliente no adjuntó documentos.</p>'}\n<p style=\"margin-top:18px\">${boton('✔ Aprobar y enviar ' + $$(p.total), base + 'revisor-aprobar?' + q, '#16a34a')}${boton('✎ Ajustar precio', base + 'revisor-ajustar?' + q, '#F97015')}${boton('✕ Rechazar', base + 'revisor-rechazar?' + q, '#64748b')}</p>`;\nreturn [{ json: {\n  fila: { id: d.id, token: d.token, fecha: new Date().toISOString(), nombre: d.nombre, correo: d.correo, telefono: d.telefono, proyecto: d.proyecto,\n    direccion: d.direccion, comuna: d.comuna, destino: d.destinoTexto, superficie: String(d.sup), tramite: d.tramite, total: String(p.total),\n    inicial: String(p.pago_inicial), saldo: String(p.saldo_contra_informe), desglose: JSON.stringify(p.desglose), estado: 'pendiente', total_final: '', nota: '' },\n  asunto: `🧾 Presupuesto revisor por aprobar: ${d.proyecto || d.nombre}${d.direccion ? ' · ' + d.direccion : ''}`,\n  html,\n} }];"
+      },
+      "id": "de8ca896-bb5c-4830-b983-fddff6c83c7f",
+      "name": "Armar aviso",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "sheet",
+        "operation": "create",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "https://docs.google.com/spreadsheets/d/1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk/edit"
+        },
+        "title": "Presupuestos revisor",
+        "options": {}
+      },
+      "id": "4150f9d3-15a4-4b25-be9e-e108b03f4500",
+      "name": "Crear pestaña (si falta)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        880,
+        0
+      ],
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: $('Armar aviso').first().json.fila }];"
+      },
+      "id": "df367cac-2baa-4b7c-b7cc-265d57c02fc1",
+      "name": "Recuperar fila",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "https://docs.google.com/spreadsheets/d/1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Presupuestos revisor"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nombre",
+              "displayName": "nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "correo",
+              "displayName": "correo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "telefono",
+              "displayName": "telefono",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "proyecto",
+              "displayName": "proyecto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "direccion",
+              "displayName": "direccion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "comuna",
+              "displayName": "comuna",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "destino",
+              "displayName": "destino",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "superficie",
+              "displayName": "superficie",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tramite",
+              "displayName": "tramite",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "total",
+              "displayName": "total",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "inicial",
+              "displayName": "inicial",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "saldo",
+              "displayName": "saldo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "desglose",
+              "displayName": "desglose",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "estado",
+              "displayName": "estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "total_final",
+              "displayName": "total_final",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nota",
+              "displayName": "nota",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5b7ea159-74a4-40dd-9f10-2d94dde6ce36",
+      "name": "Registrar en planilla",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1320,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "contacto@arquitectochile.com",
+        "subject": "={{ $('Armar aviso').first().json.asunto }}",
+        "message": "={{ $('Armar aviso').first().json.html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "6ef81e9b-c8b0-469b-ae8d-ac689f58506b",
+      "name": "Aviso a Patricio",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1540,
+        0
+      ]
     }
-   },
-   "id": "6b3f64f2-837f-43f0-ae93-b611c6534853",
-   "name": "Copiloto: calcular tarifa",
-   "type": "n8n-nodes-base.httpRequest",
-   "typeVersion": 4.2,
-   "position": [
-    440,
-    0
-   ]
-  },
-  {
-   "parameters": {
-    "jsCode": "const _F = `<p>Saludos cordiales,</p><table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin-top:18px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#334155;line-height:1.55\"><tr><td style=\"padding-right:14px;vertical-align:middle\"><img src=\"https://arquitectochile.com/images/firma-patricio.png\" width=\"92\" height=\"105\" alt=\"Patricio Becar\" style=\"display:block;border:0\"></td><td style=\"border-left:3px solid #4CAF50;padding-left:14px;vertical-align:middle\"><b style=\"font-size:15px;color:#0F172A\">Patricio Becar Elissegaray</b><br>Arquitecto U. de Chile · desde 1999<br><b style=\"color:#1d6fa5\">Revisor Independiente de Arquitectura</b> · MINVU N° 237-13<br><a href=\"tel:+56979316827\" style=\"color:#334155;text-decoration:none\">+56 9 7931 6827</a> · <a href=\"https://www.arquitectochile.com/\" style=\"color:#1d6fa5;font-weight:bold;text-decoration:none\">ArquitectoChile.com</a><br><a href=\"https://maps.google.com/?q=Vicu%C3%B1a+Mackenna+Poniente+7735,+La+Florida,+Santiago,+Chile\" style=\"color:#64748b;text-decoration:none\">Vicuña Mackenna Poniente N° 7735, Santiago, Chile</a></td></tr></table>`;\n// Arma la fila de la planilla y el aviso a Patricio con los botones aprobar, ajustar y rechazar\nconst p = $json;\nconst d = $('Preparar datos').first().json;\nconst $$ = (n) => '$' + Number(n).toLocaleString('es-CL');\nconst base = 'https://n8n.arquitectochile.com/webhook/';\nconst q = `id=${encodeURIComponent(d.id)}&t=${d.token}`;\nconst boton = (txt, url, color) => `<a href=\"${url}\" style=\"display:inline-block;margin:4px 8px 4px 0;padding:12px 18px;background:${color};color:#fff;font-weight:bold;text-decoration:none;border-radius:6px\">${txt}</a>`;\nconst filas = [['Solicitante', `${d.nombre} (${d.rol || 'rol no indicado'})`], ['Correo', d.correo], ['Teléfono', d.telefono], ['Mandante', d.mandante],\n  ['Proyecto', d.proyecto], ['Dirección', `${d.direccion}, ${d.comuna}`], ['Destino', d.destinoTexto], ['Trámite', d.tramite === 'recepcion' ? 'Recepción final' + (d.reviso ? ' (permiso revisado por usted)' : '') : 'Permiso de edificación'],\n  ['Superficie total', d.sup ? `${d.sup.toLocaleString('es-CL')} m²` : '⚠ no indicada'], ['Expediente enredado', d.enredado ? 'Sí (+20 %)' : 'No']];\nconst html = `<p><b>Nueva solicitud de revisión independiente de arquitectura.</b> El copiloto calculó este borrador con su tarifa; nada se envía sin su clic.</p>\n${p.revision_manual ? `<p style=\"color:#C2410C\"><b>⚠ ${p.motivo_revision_manual}</b> Revise el monto antes de aprobar.</p>` : ''}\n<table style=\"border-collapse:collapse\">${filas.map(([k, v]) => `<tr><td style=\"padding:4px 12px 4px 0;color:#64748b\">${k}</td><td style=\"padding:4px 0\"><b>${v || '-'}</b></td></tr>`).join('')}</table>\n<h3 style=\"margin:18px 0 6px\">Borrador: ${$$(p.total)} + boleta</h3>\n<ul>${p.desglose.map((x) => `<li>${x.concepto}: ${$$(x.monto)}</li>`).join('')}</ul>\n<p>Pago: ${$$(p.pago_inicial)} al aceptar y ${$$(p.saldo_contra_informe)} contra el informe favorable.</p>\n${d.adjuntos.length ? `<p><b>Documentos del cliente:</b><br>${d.adjuntos.map((a) => `<a href=\"${a.url}\">${a.etiqueta}: ${a.nombre}</a>`).join('<br>')}</p>` : '<p>El cliente no adjuntó documentos.</p>'}\n<p style=\"margin-top:18px\">${boton('✔ Aprobar y enviar ' + $$(p.total), base + 'revisor-aprobar?' + q, '#16a34a')}${boton('✎ Ajustar precio', base + 'revisor-ajustar?' + q, '#F97015')}${boton('✕ Rechazar', base + 'revisor-rechazar?' + q, '#64748b')}</p>`;\nreturn [{ json: {\n  fila: { id: d.id, token: d.token, fecha: new Date().toISOString(), nombre: d.nombre, correo: d.correo, telefono: d.telefono, proyecto: d.proyecto,\n    direccion: d.direccion, comuna: d.comuna, destino: d.destinoTexto, superficie: String(d.sup), tramite: d.tramite, total: String(p.total),\n    inicial: String(p.pago_inicial), saldo: String(p.saldo_contra_informe), desglose: JSON.stringify(p.desglose), estado: 'pendiente', total_final: '', nota: '' },\n  asunto: `🧾 Presupuesto revisor por aprobar: ${d.proyecto || d.nombre}${d.direccion ? ' · ' + d.direccion : ''}`,\n  html,\n} }];"
-   },
-   "id": "de8ca896-bb5c-4830-b983-fddff6c83c7f",
-   "name": "Armar aviso",
-   "type": "n8n-nodes-base.code",
-   "typeVersion": 2,
-   "position": [
-    660,
-    0
-   ]
-  },
-  {
-   "parameters": {
-    "resource": "sheet",
-    "operation": "create",
-    "documentId": {
-     "__rl": true,
-     "mode": "url",
-     "value": "https://docs.google.com/spreadsheets/d/1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk/edit"
+  ],
+  "connections": {
+    "Solicitud (webhook)": {
+      "main": [
+        [
+          {
+            "node": "Preparar datos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
-    "title": "Presupuestos revisor",
-    "options": {}
-   },
-   "id": "4150f9d3-15a4-4b25-be9e-e108b03f4500",
-   "name": "Crear pestaña (si falta)",
-   "type": "n8n-nodes-base.googleSheets",
-   "typeVersion": 4.5,
-   "position": [
-    880,
-    0
-   ],
-   "onError": "continueRegularOutput"
-  },
-  {
-   "parameters": {
-    "jsCode": "return [{ json: $('Armar aviso').first().json.fila }];"
-   },
-   "id": "df367cac-2baa-4b7c-b7cc-265d57c02fc1",
-   "name": "Recuperar fila",
-   "type": "n8n-nodes-base.code",
-   "typeVersion": 2,
-   "position": [
-    1100,
-    0
-   ]
-  },
-  {
-   "parameters": {
-    "operation": "append",
-    "documentId": {
-     "__rl": true,
-     "mode": "url",
-     "value": "https://docs.google.com/spreadsheets/d/1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk/edit"
+    "Preparar datos": {
+      "main": [
+        [
+          {
+            "node": "Copiloto: calcular tarifa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
-    "sheetName": {
-     "__rl": true,
-     "mode": "name",
-     "value": "Presupuestos revisor"
+    "Copiloto: calcular tarifa": {
+      "main": [
+        [
+          {
+            "node": "Armar aviso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
-    "columns": {
-     "mappingMode": "autoMapInputData",
-     "value": {},
-     "schema": [
-      {
-       "id": "id",
-       "displayName": "id",
-       "required": false,
-       "defaultMatch": false,
-       "display": true,
-       "type": "string",
-       "canBeUsedToMatch": true
-      },
-      {
-       "id": "token",
-       "displayName": "token",
-       "required": false,
-       "defaultMatch": false,
-       "display": true,
-       "type": "string",
-       "canBeUsedToMatch": true
-      },
-      {
-       "id": "fecha",
-       "displayName": "fecha",
-       "required": false,
-       "defaultMatch": false,
-       "display": true,
-       "type": "string",
-       "canBeUsedToMatch": true
-      },
-      {
-       "id": "nombre",
-       "displayName": "nombre",
-       "required": false,
-       "defaultMatch": false,
-       "display": true,
-       "type": "string",
-       "canBeUsedToMatch": true
-      },
-      {
-       "id": "correo",
-       "displayName": "correo",
-       "required": false,
-       "defaultMatch": false,
-       "display": true,
-       "type": "string",
-       "canBeUsedToMatch": true
-      },
-      {
-       "id": "telefono",
-       "displayName": "telefono",
-       "required": false,
-       "defaultMatch": false,
-       "display": true,
-       "type": "string",
-       "canBeUsedToMatch": true
-      },
-      {
-       "id": "proyecto",
-       "displayName": "proyecto",
-       "required": false,
-       "defaultMatch": false,
-       "display": true,
-       "type": "string",
-       "canBeUsedToMatch": true
-      },
-      {
-       "id": "direccion",
-       "displayName": "direccion",
-       "required": false,
-       "defaultMatch": false,
-       "display": true,
-       "type": "string",
-       "canBeUsedToMatch": true
-      },
-      {
-       "id": "comuna",
-       "displayName": "comuna",
-       "required": false,
-       "defaultMatch": false,
-       "display": true,
-       "type": "string",
-       "canBeUsedToMatch": true
-      },
-      {
-       "id": "destino",
-       "displayName": "destino",
-       "required": false,
-       "defaultMatch": false,
-       "display": true,
-       "type": "string",
-       "canBeUsedToMatch": true
-      },
-      {
-       "id": "superficie",
-       "displayName": "superficie",
-       "required": false,
-       "defaultMatch": false,
-       "display": true,
-       "type": "string",
-       "canBeUsedToMatch": true
-      },
-      {
-       "id": "tramite",
-       "displayName": "tramite",
-       "required": false,
-       "defaultMatch": false,
-       "display": true,
-       "type": "string",
-       "canBeUsedToMatch": true
-      },
-      {
-       "id": "total",
-       "displayName": "total",
-       "required": false,
-       "defaultMatch": false,
-       "display": true,
-       "type": "string",
-       "canBeUsedToMatch": true
-      },
-      {
-       "id": "inicial",
-       "displayName": "inicial",
-       "required": false,
-       "defaultMatch": false,
-       "display": true,
-       "type": "string",
-       "canBeUsedToMatch": true
-      },
-      {
-       "id": "saldo",
-       "displayName": "saldo",
-       "required": false,
-       "defaultMatch": false,
-       "display": true,
-       "type": "string",
-       "canBeUsedToMatch": true
-      },
-      {
-       "id": "desglose",
-       "displayName": "desglose",
-       "required": false,
-       "defaultMatch": false,
-       "display": true,
-       "type": "string",
-       "canBeUsedToMatch": true
-      },
-      {
-       "id": "estado",
-       "displayName": "estado",
-       "required": false,
-       "defaultMatch": false,
-       "display": true,
-       "type": "string",
-       "canBeUsedToMatch": true
-      },
-      {
-       "id": "total_final",
-       "displayName": "total_final",
-       "required": false,
-       "defaultMatch": false,
-       "display": true,
-       "type": "string",
-       "canBeUsedToMatch": true
-      },
-      {
-       "id": "nota",
-       "displayName": "nota",
-       "required": false,
-       "defaultMatch": false,
-       "display": true,
-       "type": "string",
-       "canBeUsedToMatch": true
-      }
-     ]
+    "Armar aviso": {
+      "main": [
+        [
+          {
+            "node": "Crear pestaña (si falta)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
-    "options": {}
-   },
-   "id": "5b7ea159-74a4-40dd-9f10-2d94dde6ce36",
-   "name": "Registrar en planilla",
-   "type": "n8n-nodes-base.googleSheets",
-   "typeVersion": 4.5,
-   "position": [
-    1320,
-    0
-   ]
-  },
-  {
-   "parameters": {
-    "sendTo": "contacto@arquitectochile.com",
-    "subject": "={{ $('Armar aviso').first().json.asunto }}",
-    "message": "={{ $('Armar aviso').first().json.html }}",
-    "options": {
-     "appendAttribution": false
+    "Crear pestaña (si falta)": {
+      "main": [
+        [
+          {
+            "node": "Recuperar fila",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recuperar fila": {
+      "main": [
+        [
+          {
+            "node": "Registrar en planilla",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar en planilla": {
+      "main": [
+        [
+          {
+            "node": "Aviso a Patricio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
-   },
-   "id": "6ef81e9b-c8b0-469b-ae8d-ac689f58506b",
-   "name": "Aviso a Patricio",
-   "type": "n8n-nodes-base.gmail",
-   "typeVersion": 2.1,
-   "position": [
-    1540,
-    0
-   ]
-  }
- ],
- "connections": {
-  "Solicitud (webhook)": {
-   "main": [
-    [
-     {
-      "node": "Preparar datos",
-      "type": "main",
-      "index": 0
-     }
-    ]
-   ]
   },
-  "Preparar datos": {
-   "main": [
-    [
-     {
-      "node": "Copiloto: calcular tarifa",
-      "type": "main",
-      "index": 0
-     }
-    ]
-   ]
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Santiago"
   },
-  "Copiloto: calcular tarifa": {
-   "main": [
-    [
-     {
-      "node": "Armar aviso",
-      "type": "main",
-      "index": 0
-     }
-    ]
-   ]
-  },
-  "Armar aviso": {
-   "main": [
-    [
-     {
-      "node": "Crear pestaña (si falta)",
-      "type": "main",
-      "index": 0
-     }
-    ]
-   ]
-  },
-  "Crear pestaña (si falta)": {
-   "main": [
-    [
-     {
-      "node": "Recuperar fila",
-      "type": "main",
-      "index": 0
-     }
-    ]
-   ]
-  },
-  "Recuperar fila": {
-   "main": [
-    [
-     {
-      "node": "Registrar en planilla",
-      "type": "main",
-      "index": 0
-     }
-    ]
-   ]
-  },
-  "Registrar en planilla": {
-   "main": [
-    [
-     {
-      "node": "Aviso a Patricio",
-      "type": "main",
-      "index": 0
-     }
-    ]
-   ]
-  }
- },
- "active": false,
- "settings": {
-  "executionOrder": "v1",
-  "timezone": "America/Santiago"
- },
- "pinData": {}
+  "pinData": {}
 }
