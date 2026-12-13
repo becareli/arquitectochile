@@ -63,7 +63,7 @@ export default function HomePage() {
     { id: "subdivision-terrenos-urbanos", title: "Subdivisión de Terrenos Urbanos", price: "Consultar", route: "/subdivision", icon: MapPin },
     { id: "regularizacion-inmuebles", title: "Regularización de Inmuebles (Ley del Mono)", price: "Consultar", route: "/regularizacion-inmuebles", icon: BadgeCheck },
     { id: "permiso-recepcion", title: "Permiso de Edificación + Recepción Final", price: "Consultar", route: "/permiso-edificacion-recepcion-final", icon: FileText },
-    { id: "revisor-independiente", title: "Revisor Independiente de Arquitectura", price: "Desde $497.000", route: "/revisor-independiente-de-arquitectura", icon: Shield },
+    { id: "revisor-independiente", title: "Revisor Independiente de Arquitectura", price: "Presupuesto en 48 h", route: "/revisor-independiente-de-arquitectura", icon: Shield },
   ];
 
   const consultoriaCorporativaServices = [

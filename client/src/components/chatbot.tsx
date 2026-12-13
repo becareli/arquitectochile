@@ -102,7 +102,7 @@ export default function Chatbot() {
     
     // Precios generales
     if (message.includes('precio') || message.includes('costo') || message.includes('cuanto')) {
-      return 'Precios de nuestros servicios principales: Tasación de Viviendas (consultar), Inspección Técnica $180.000, Fusión de Terrenos $890.000, Diseño de Espacios $2.490.000, Revisor Independiente $497.000, Subdivisión de Terrenos (consultar), Regularización según proyecto. ¿Qué servicio específico te interesa?';
+      return 'Precios de nuestros servicios principales: Tasación de Viviendas (consultar), Inspección Técnica $180.000, Fusión de Terrenos $890.000, Diseño de Espacios $2.490.000, Revisor Independiente de Arquitectura (presupuesto en 48 horas hábiles), Subdivisión de Terrenos (consultar), Regularización según proyecto. ¿Qué servicio específico te interesa?';
     }
     
     // Tiempos

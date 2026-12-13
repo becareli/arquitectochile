@@ -1,0 +1,532 @@
+{
+  "name": "Revisor 6 · Seguimiento del presupuesto",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "40 9 * * 1-6"
+            }
+          ]
+        }
+      },
+      "id": "a559faaa-8d83-428d-ba6f-4319c47eb626",
+      "name": "Todos los días 09:40",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "https://docs.google.com/spreadsheets/d/1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Presupuestos revisor"
+        },
+        "options": {}
+      },
+      "id": "251dfa15-b431-4448-9af8-c9f27eca4fad",
+      "name": "Leer planilla",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        220,
+        0
+      ],
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "jsCode": "const FIRMA = `<p>Saludos cordiales,</p><table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin-top:18px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#334155;line-height:1.55\"><tr><td style=\"padding-right:14px;vertical-align:middle\"><img src=\"https://arquitectochile.com/images/firma-patricio.png\" width=\"92\" height=\"105\" alt=\"Patricio Becar\" style=\"display:block;border:0\"></td><td style=\"border-left:3px solid #4CAF50;padding-left:14px;vertical-align:middle\"><b style=\"font-size:15px;color:#0F172A\">Patricio Becar Elissegaray</b><br>Arquitecto U. de Chile · desde 1999<br><b style=\"color:#1d6fa5\">Revisor Independiente de Arquitectura</b> · MINVU N° 237-13<br><a href=\"tel:+56979316827\" style=\"color:#334155;text-decoration:none\">+56 9 7931 6827</a> · <a href=\"https://www.arquitectochile.com/\" style=\"color:#1d6fa5;font-weight:bold;text-decoration:none\">ArquitectoChile.com</a><br><a href=\"https://maps.google.com/?q=Vicu%C3%B1a+Mackenna+Poniente+7735,+La+Florida,+Santiago,+Chile\" style=\"color:#64748b;text-decoration:none\">Vicuña Mackenna Poniente N° 7735, Santiago, Chile</a></td></tr></table>`;\n// Qué toca hoy a cada presupuesto enviado (cuenta días corridos desde el envío)\nconst DIA = 86400000, VALIDEZ = 7;\nconst $$ = (n) => '$' + Number(n).toLocaleString('es-CL');\nconst ddmm = (x) => x.toLocaleDateString('es-CL', { timeZone: 'America/Santiago', day: '2-digit', month: '2-digit', year: 'numeric' });\nconst cap = (s) => String(s || '').toLowerCase().replace(/(^|\\s)(\\p{L})/gu, (m, a, b) => a + b.toUpperCase());\nconst PASOS = {\n  2: { tipo: 'cliente', cabina: 'Llamar mañana (día 3) si no responde', html: (f, n, v) => `<p>Estimado(a) ${n}:</p><p>Junto con saludarle, ¿pudo revisar el presupuesto que le envié para <b>${f.proyecto || 'su proyecto'}</b>?</p><p>Si tiene cualquier duda sobre el alcance, los plazos o la forma de pago, respóndame este correo o llámeme al +56 9 7931 6827 y lo resolvemos en cinco minutos.</p>` },\n  3: { tipo: 'alarma', cabina: 'LLAMAR HOY: presupuesto enviado hace 3 días' },\n  5: { tipo: 'cliente', cabina: 'Presupuesto vence en 2 días', html: (f, n, v) => `<p>Estimado(a) ${n}:</p><p>Le recuerdo que el presupuesto para <b>${f.proyecto || 'su proyecto'}</b> está vigente hasta el <b>${v}</b>.</p><p>Si lo acepta antes de esa fecha, reservo su revisión en mi agenda y comienzo apenas reciba el expediente: 7 días hábiles para la primera revisión, con todas las observaciones en una sola entrega.</p><p>Para aceptar, basta con responder este correo.</p>` },\n  7: { tipo: 'cliente', cabina: 'Presupuesto vence hoy', html: (f, n, v) => `<p>Estimado(a) ${n}:</p><p>Hoy vence el presupuesto de revisión independiente de arquitectura para <b>${f.proyecto || 'su proyecto'}</b>.</p><p>Si quiere mantener el valor, respóndame este correo hoy. Desde mañana debo actualizarlo según mi agenda disponible.</p>` },\n  10: { tipo: 'cliente', cierre: true, cabina: 'Sin respuesta: secuencia cerrada', html: (f, n, v) => `<p>Estimado(a) ${n}:</p><p>Como no he tenido respuesta, entiendo que por ahora no es el momento y cierro su solicitud.</p><p>Si más adelante necesita la revisión de <b>${f.proyecto || 'su proyecto'}</b>, responda este correo y le preparo un presupuesto actualizado. Le deseo mucho éxito con el proyecto.</p>` },\n};\nconst DIAS = Object.keys(PASOS).map(Number).sort((a, b) => a - b);\nconst out = [];\nfor (const it of $input.all()) {\n  const f = it.json;\n  if (f.estado !== 'enviado' || !f.thread_id || !f.enviado_el) continue;\n  const env = new Date(f.enviado_el); if (isNaN(env)) continue;\n  const dias = Math.floor((Date.now() - env.getTime()) / DIA);\n  const hecho = Number(f.paso || 0);\n  const toca = DIAS.filter((x) => x <= dias && x > hecho).pop();\n  if (!toca) continue;\n  const p = PASOS[toca];\n  const n = cap(f.nombre);\n  const vence = ddmm(new Date(env.getTime() + VALIDEZ * DIA));\n  const total = Number(f.total_final || f.total);\n  const tel = String(f.telefono || '').replace(/[^\\d+]/g, '');\n  const wa = tel.replace(/^\\+/, '');\n  out.push({ json: { id: f.id, correo: f.correo, nombre: n, proyecto: f.proyecto, thread_id: f.thread_id, dia: toca, tipo: p.tipo, cierre: !!p.cierre,\n    html: p.html ? p.html(f, n, vence) + FIRMA : '',\n    alarma_asunto: `📞 Llamar hoy: ${n} · presupuesto ${$$(total)} (${f.proyecto || 'revisor'})`,\n    alarma_html: `<p><b>Llame hoy a ${n}.</b> Le envió el presupuesto de revisión independiente hace 3 días y no ha respondido.</p><ul><li>Proyecto: ${f.proyecto || '-'}${f.comuna ? ', ' + f.comuna : ''}</li><li>Honorarios: ${$$(total)} + boleta</li><li>Vence: ${vence}</li><li>Correo: ${f.correo}</li><li>Teléfono: ${tel ? `<a href=\"tel:${tel}\">${tel}</a> · <a href=\"https://wa.me/${wa}\">WhatsApp</a>` : 'no indicado'}</li></ul><p>Ideas para la llamada: pregunte si pudo ver el PDF, qué duda tiene y para cuándo necesita ingresar a la DOM.</p>`,\n    cabina: { email: f.correo, status: p.cierre ? 'perdido' : 'cotizado', nextAction: p.cabina, note: `Seguimiento día ${toca}` } } });\n}\nreturn out;"
+      },
+      "id": "e74c80d6-7264-468e-8960-23a5d86ef581",
+      "name": "Qué toca hoy",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "thread",
+        "operation": "get",
+        "threadId": "={{ $json.thread_id }}",
+        "options": {}
+      },
+      "id": "fe1b9328-b9c8-4072-96be-c5ca82551c98",
+      "name": "Leer hilo en Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Si el cliente respondió en el hilo, se detiene la secuencia\nconst yo = '@arquitectochile.com'; // contacto@ y patricio@ son nuestras\nconst out = [];\nfor (const it of $input.all()) {\n  const msgs = it.json.messages || [];\n  const del_cliente = msgs.some(m => !(String(m.from?.value?.[0]?.address || m.From || '')).includes(yo));\n  const r = $('Qué toca hoy').all()[it.pairedItem?.item ?? 0].json;\n  out.push({ json: { ...r, respondio: del_cliente, ultimo_id: msgs.length ? msgs[msgs.length - 1].id : null } });\n}\nreturn out;"
+      },
+      "id": "69fb65e5-b102-4bf9-ad07-5b108830602b",
+      "name": "¿Respondió?",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.respondio }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "289352d5-27d4-4b22-b24d-e5c3ee16c937",
+      "name": "Filtrar",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.tipo }}",
+              "rightValue": "cliente",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "99ab5058-59ba-473a-82c1-1517df2aba34",
+      "name": "¿Correo al cliente?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "reply",
+        "messageId": "={{ $json.ultimo_id }}",
+        "message": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "a041150f-d953-486d-acdf-8d8e4e051369",
+      "name": "Responder en el hilo",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1540,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "contacto@arquitectochile.com",
+        "subject": "={{ $json.alarma_asunto }}",
+        "message": "={{ $json.alarma_html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "a4225d0a-c16a-4ef5-8be7-6f26a3037eb6",
+      "name": "Alarma a Patricio",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1540,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = $('Filtrar').item.json;\nreturn [{ json: { id: r.id, paso: String(r.dia), estado: r.cierre ? 'sin respuesta' : 'enviado' } }];"
+      },
+      "id": "7d7a8319-b353-43f8-93d0-1a40c401eb4b",
+      "name": "Datos del paso",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "https://docs.google.com/spreadsheets/d/1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Presupuestos revisor"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": [
+            "id"
+          ],
+          "value": {},
+          "schema": []
+        },
+        "options": {
+          "handlingExtraData": "insertInNewColumn"
+        }
+      },
+      "id": "d8aaf6e9-fd07-4c33-b5f1-611e992be3f5",
+      "name": "Actualizar paso",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1980,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://portal.arquitectochile.com/api/office/intake/stage",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Filtrar').item.json.cabina) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "8d4f0e7c-329f-4c15-b4a4-95cad07732c0",
+      "name": "Cabina: seguimiento",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2200,
+        -100
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Cabina (x-intake-key)"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map((i) => ({ json: { id: i.json.id, estado: 'respondio' } }));"
+      },
+      "id": "8213f9da-6cd8-4481-ba72-1300db202397",
+      "name": "Datos respondió",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "https://docs.google.com/spreadsheets/d/1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Presupuestos revisor"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": [
+            "id"
+          ],
+          "value": {},
+          "schema": []
+        },
+        "options": {
+          "handlingExtraData": "insertInNewColumn"
+        }
+      },
+      "id": "1c570726-86b4-425b-8d60-5157613b1bc6",
+      "name": "Marcar respondió",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1540,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "contacto@arquitectochile.com",
+        "subject": "={{ '🔔 Respondió el cliente del presupuesto: ' + $('Filtrar').item.json.nombre }}",
+        "message": "={{ '<p><b>' + $('Filtrar').item.json.nombre + '</b> (' + $('Filtrar').item.json.correo + ') respondió en el hilo del presupuesto de <b>' + ($('Filtrar').item.json.proyecto || 'revisor') + '</b>. Los seguimientos automáticos se detuvieron: respóndale usted.</p>' }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "ef269577-f004-41b3-85a9-38c5627b87f9",
+      "name": "Avisar a Patricio",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1760,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://portal.arquitectochile.com/api/office/intake/stage",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ email: $('Filtrar').item.json.correo, status: 'negociacion', nextAction: 'Respondió el presupuesto: contestarle hoy', note: 'El cliente respondió el correo del presupuesto' }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "5159b1b1-6787-442d-897d-0bf377d7657b",
+      "name": "Cabina: respondió",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1980,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Cabina (x-intake-key)"
+        }
+      },
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Todos los días 09:40": {
+      "main": [
+        [
+          {
+            "node": "Leer planilla",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer planilla": {
+      "main": [
+        [
+          {
+            "node": "Qué toca hoy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qué toca hoy": {
+      "main": [
+        [
+          {
+            "node": "Leer hilo en Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer hilo en Gmail": {
+      "main": [
+        [
+          {
+            "node": "¿Respondió?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Respondió?": {
+      "main": [
+        [
+          {
+            "node": "Filtrar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filtrar": {
+      "main": [
+        [
+          {
+            "node": "¿Correo al cliente?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Datos respondió",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Correo al cliente?": {
+      "main": [
+        [
+          {
+            "node": "Responder en el hilo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alarma a Patricio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Responder en el hilo": {
+      "main": [
+        [
+          {
+            "node": "Datos del paso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alarma a Patricio": {
+      "main": [
+        [
+          {
+            "node": "Datos del paso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Datos del paso": {
+      "main": [
+        [
+          {
+            "node": "Actualizar paso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Actualizar paso": {
+      "main": [
+        [
+          {
+            "node": "Cabina: seguimiento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Datos respondió": {
+      "main": [
+        [
+          {
+            "node": "Marcar respondió",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marcar respondió": {
+      "main": [
+        [
+          {
+            "node": "Avisar a Patricio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Avisar a Patricio": {
+      "main": [
+        [
+          {
+            "node": "Cabina: respondió",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Santiago"
+  },
+  "active": false,
+  "pinData": {}
+}

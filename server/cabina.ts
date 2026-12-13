@@ -290,6 +290,55 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
     res.status(201).json({ ok: true, id: created.id });
   });
 
+  // n8n avisa a la cabina cuando un lead avanza (presupuesto enviado, respondió, sin respuesta).
+  // Misma clave compartida que la entrada de leads. Busca el lead abierto por correo; si no existe, lo crea.
+  const stageInput = z.object({
+    email: z.string().min(3).max(200),
+    status: z.enum(LEAD_STAGES),
+    name: z.string().max(200).optional(),
+    phone: z.string().max(60).optional(),
+    source: z.string().max(120).optional(),
+    helpType: z.string().max(200).optional(),
+    estimatedValue: z.number().nonnegative().optional(),
+    nextAction: z.string().max(300).optional(),
+    note: z.string().max(2000).optional(),
+  });
+  app.post("/api/office/intake/stage", async (req, res) => {
+    const key = process.env.LEADS_INTAKE_KEY;
+    const given = String(req.headers["x-intake-key"] ?? "");
+    if (!key || given.length !== key.length || !crypto.timingSafeEqual(Buffer.from(given), Buffer.from(key))) {
+      return res.status(401).json({ error: "No autorizado." });
+    }
+    const parsed = stageInput.safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ error: "Datos inválidos." });
+    const d = parsed.data;
+    const correo = d.email.trim().toLowerCase();
+    const nota = d.note ? `— ${new Date().toLocaleDateString("es-CL")} —\n${d.note}` : null;
+    const [prev] = await db.select().from(leads)
+      .where(sql`lower(${leads.email}) = ${correo} and ${leads.status} not in ('ganado','perdido')`)
+      .orderBy(desc(leads.createdAt)).limit(1);
+    if (prev) {
+      const [upd] = await db.update(leads).set({
+        status: d.status,
+        ...(prev.status !== d.status ? { stageChangedAt: new Date() } : {}),
+        ...(d.estimatedValue !== undefined ? { estimatedValue: String(d.estimatedValue) } : {}),
+        ...(d.nextAction !== undefined ? { nextAction: d.nextAction } : {}),
+        ...(nota ? { message: [prev.message, nota].filter(Boolean).join("\n\n") } : {}),
+        phone: prev.phone || d.phone || "",
+        lastActivity: new Date(),
+      }).where(eq(leads.id, prev.id)).returning();
+      onLeadChanged(upd.id);
+      return res.json({ ok: true, id: upd.id });
+    }
+    const [created] = await db.insert(leads).values({
+      name: d.name || correo, email: correo, phone: d.phone ?? "", helpType: d.helpType ?? null, source: d.source || "n8n",
+      status: d.status, message: nota, nextAction: d.nextAction ?? null,
+      estimatedValue: d.estimatedValue !== undefined ? String(d.estimatedValue) : null, stageChangedAt: new Date(),
+    }).returning();
+    onLeadChanged(created.id);
+    res.status(201).json({ ok: true, id: created.id });
+  });
+
   // Tablero de leads: alta manual y cambio de etapa
   app.post("/api/office/admin/leads", isAdmin, async (req, res) => {
     const parsed = leadInput.safeParse(req.body);
