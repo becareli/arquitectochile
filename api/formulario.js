@@ -9,6 +9,7 @@ const SERVICIOS = {
   regularizacion: "Regularización de inmuebles",
   "revisor-independiente": "Revisor independiente",
   colaboradores: "Postulación de colaborador",
+  "calculadora-uso-publico": "Informe de carga de ocupación (calculadora)",
 };
 
 const limpiar = (v, n = 3000) => String(v ?? "").trim().slice(0, n);
@@ -99,12 +100,20 @@ export default async function handler(req, res) {
     "revisor-independiente": "para la Revisión Independiente de su proyecto",
     colaboradores: "de su postulación como colaborador",
   };
+  // Informe PDF de la calculadora de uso público: se genera en el navegador y llega en base64.
+  const esCalculadora = body.servicio === "calculadora-uso-publico";
+  const pdfBase64 = esCalculadora && typeof body.pdf === "string" && body.pdf.length < 2_000_000 ? body.pdf : "";
+  const adjuntoPdf = pdfBase64
+    ? [{ filename: "Informe carga de ocupacion - ArquitectoChile.pdf", content: Buffer.from(pdfBase64, "base64"), contentType: "application/pdf" }]
+    : [];
   const nombreServicio = body.servicio === "asesoria-domicilio" ? "Asesoría de Arquitectura a Domicilio" : servicio;
   const referencia = [direccion, telefono].filter(Boolean).join(" · ");
-  const pideDocs = body.servicio !== "colaboradores";
+  const pideDocs = body.servicio !== "colaboradores" && !esCalculadora;
   const acuse = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#1D2530;line-height:1.55">
     <p>Estimado(a) ${esc(nombre)}:</p>
-    <p>Junto con saludar, le comunico que recibí sus antecedentes ${esc(PARA[body.servicio] || "de " + servicio)}${referencia ? ` (${esc(referencia)})` : ""}. Le comento que los revisaré personalmente y le escribiré por WhatsApp o por correo lo más pronto posible.</p>
+    ${esCalculadora
+      ? `<p>Junto con saludar, le adjunto el informe de carga de ocupación de su proyecto, calculado con la tabla del art. 4.2.4 de la OGUC. Puede reenviarlo a su mandante: explica el resultado y qué gana el proyecto con el informe favorable de un revisor independiente de arquitectura.</p><p>Si quiere que revise su expediente, responda este correo con el CIP y los planos, y le envío un presupuesto.</p>`
+      : `<p>Junto con saludar, le comunico que recibí sus antecedentes ${esc(PARA[body.servicio] || "de " + servicio)}${referencia ? ` (${esc(referencia)})` : ""}. Le comento que los revisaré personalmente y le escribiré por WhatsApp o por correo lo más pronto posible.</p>`}
     ${reserva?.fecha ? `<p>Su visita quedó agendada para el <b>${esc(reserva.fecha)}</b>. Por separado le llegó la invitación de calendario: acéptela para que quede en su agenda.</p>` : ""}
     ${pideDocs ? `<p>Idealmente, antes de la visita, si usted tiene planos, certificados, informes previos, fotografías, croquis o cualquier tipo de dibujo, le agradeceré responder el presente correo y adjuntarlos, por favor.</p>` : ""}
     <p>Saludos cordiales.</p>
@@ -120,6 +129,7 @@ export default async function handler(req, res) {
       replyTo: `"${nombre.replace(/"/g, "")}" <${correo}>`,
       subject: `🔔 Nuevo lead (${servicio}): ${nombre}${referencia ? ` · ${referencia}` : ""}`,
       html,
+      attachments: adjuntoPdf,
     });
 
     // Lo que sigue no debe impedir que el cliente vea "Solicitud recibida".
@@ -128,8 +138,11 @@ export default async function handler(req, res) {
         from: `"Patricio Becar Elissegaray" <${user}>`,
         to: `"${nombre.replace(/"/g, "")}" <${correo}>`,
         replyTo: OFICINA,
-        subject: `Recibí su solicitud de ${nombreServicio}${referencia ? ` · ${referencia}` : ""}`,
+        subject: esCalculadora
+          ? `Su informe de carga de ocupación${respuestas.find((x) => /proyecto/i.test(x.p))?.r ? ` · ${respuestas.find((x) => /proyecto/i.test(x.p)).r}` : ""}`
+          : `Recibí su solicitud de ${nombreServicio}${referencia ? ` · ${referencia}` : ""}`,
         html: acuse,
+        attachments: adjuntoPdf,
       }),
     ];
     // 3) Lead al tablero de la cabina (portal en el VPS).

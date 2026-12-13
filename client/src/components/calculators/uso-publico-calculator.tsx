@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
-import { Check, Copy, Linkedin, MessageCircle, Plus, Trash2, Users } from "lucide-react";
+import { Check, Copy, FileDown, Linkedin, MessageCircle, Plus, Trash2, Users } from "lucide-react";
+import { aBase64, crearInformePdf } from "@/lib/informe-carga-pdf";
+import logoPdf from "@assets/logo-arquitectochile-pdf.png";
 
 // Tabla de carga de ocupación, OGUC art. 4.2.4 (m² por persona).
 // Misma tabla que usa el copiloto (src/carga_ocupacion.py).
@@ -91,6 +93,9 @@ export default function UsoPublicoCalculator({ onContact }: { onContact: () => v
   const [mostrar, setMostrar] = useState(false);
   const [error, setError] = useState("");
   const [copiado, setCopiado] = useState(false);
+  const [lead, setLead] = useState({ nombre: "", correo: "", proyecto: "", comuna: "", empresa_web: "" });
+  const [envio, setEnvio] = useState<"" | "enviando" | "listo" | "error">("");
+  const [errorLead, setErrorLead] = useState("");
 
   const filas = useMemo(
     () =>
@@ -145,6 +150,56 @@ export default function UsoPublicoCalculator({ onContact }: { onContact: () => v
       setTimeout(() => setCopiado(false), 2000);
     } catch {
       setCopiado(false);
+    }
+  };
+
+  const enviarInforme = async () => {
+    if (!lead.nombre.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.correo.trim())) {
+      setErrorLead("Escriba su nombre y un correo válido para recibir el informe.");
+      return;
+    }
+    setErrorLead("");
+    setEnvio("enviando");
+    try {
+      const bytes = await crearInformePdf(
+        {
+          proyecto: lead.proyecto.trim(),
+          comuna: lead.comuna.trim(),
+          arquitecto: lead.nombre.trim(),
+          filas: filas.map((f) => ({ destino: f.d.label, m2: f.sup, m2PorPersona: f.d.m2, personas: f.personas, vivienda: !!f.d.vivienda })),
+          equipamiento,
+          total,
+          usoPublico,
+        },
+        logoPdf,
+      );
+      const blob = new Blob([bytes], { type: "application/pdf" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Informe carga de ocupacion - ArquitectoChile.pdf";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      const res = await fetch("/api/formulario", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          servicio: "calculadora-uso-publico",
+          nombre: lead.nombre.trim(),
+          correo: lead.correo.trim(),
+          empresa_web: lead.empresa_web,
+          respuestas: [
+            { p: "Proyecto", r: lead.proyecto.trim() },
+            { p: "Comuna", r: lead.comuna.trim() },
+            { p: "Resultado", r: `${usoPublico ? "ES" : "NO es"} edificio de uso público · equipamiento ${fmt(equipamiento)} personas · total ${fmt(total)} personas` },
+            { p: "Sectores", r: filas.map((f) => `${f.d.label}: ${fmt(f.sup)} m² → ${fmt(f.personas)} personas`).join("\n") },
+          ],
+          pdf: aBase64(bytes),
+        }),
+      });
+      setEnvio(res.ok ? "listo" : "error");
+    } catch {
+      setEnvio("error");
     }
   };
 
@@ -289,11 +344,69 @@ export default function UsoPublicoCalculator({ onContact }: { onContact: () => v
             superficie útil de cada recinto y del criterio de la DOM. Hoteles y hogares se cuentan como equipamiento.
           </p>
 
+          <div className="rounded-xl border-2 border-[#1D2530] bg-white p-5 sm:p-6">
+            <p className="text-xl font-bold text-[#0f172a]">Reciba este resultado como informe PDF</p>
+            <p className="mt-1 text-base leading-relaxed text-slate-600">
+              Con su nombre, la tabla de cálculo, los artículos y lo que gana el proyecto con el informe favorable. Listo para reenviarlo a su mandante.
+            </p>
+            {envio === "listo" ? (
+              <p className="mt-4 rounded-lg bg-emerald-50 p-4 font-semibold text-emerald-800">
+                Listo: el informe se descargó y le llegó una copia a {lead.correo}. Revise también la carpeta de spam.
+              </p>
+            ) : (
+              <>
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {([
+                    ["nombre", "Su nombre", "Ej.: Arq. María Pérez", "text"],
+                    ["correo", "Su correo", "nombre@correo.cl", "email"],
+                    ["proyecto", "Proyecto o dirección (opcional)", "Ej.: Centro médico, Av. Ejemplo 1234", "text"],
+                    ["comuna", "Comuna (opcional)", "Ej.: Talcahuano", "text"],
+                  ] as const).map(([campo, etiqueta, ph, tipo]) => (
+                    <label key={campo} className="block">
+                      <span className="mb-1 block text-sm font-semibold text-slate-700">{etiqueta}</span>
+                      <input
+                        type={tipo}
+                        value={lead[campo]}
+                        placeholder={ph}
+                        onChange={(e) => { setLead((l) => ({ ...l, [campo]: e.target.value })); setErrorLead(""); }}
+                        className="h-12 w-full rounded-md border border-slate-300 px-3 text-base text-slate-800 focus:border-[#f97316] focus:outline-none focus:ring-2 focus:ring-[#f97316]/30"
+                      />
+                    </label>
+                  ))}
+                  <input
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    value={lead.empresa_web}
+                    onChange={(e) => setLead((l) => ({ ...l, empresa_web: e.target.value }))}
+                    className="hidden"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={enviarInforme}
+                  disabled={envio === "enviando"}
+                  className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-[#f97316] px-6 text-base font-bold text-white transition hover:bg-orange-600 disabled:opacity-60 sm:w-auto"
+                >
+                  <FileDown className="h-5 w-5" aria-hidden="true" />
+                  {envio === "enviando" ? "Preparando su informe…" : "Descargar mi informe PDF gratis"}
+                </button>
+                {errorLead && <p className="mt-2 text-sm font-semibold text-red-700">{errorLead}</p>}
+                {envio === "error" && (
+                  <p className="mt-2 text-sm font-semibold text-red-700">
+                    El informe se descargó, pero no pudimos enviarle la copia por correo. Escríbanos a contacto@arquitectochile.com.
+                  </p>
+                )}
+              </>
+            )}
+          </div>
+
           <div className="flex flex-col gap-3 sm:flex-row">
             <button
               type="button"
               onClick={onContact}
-              className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#f97316] px-6 text-base font-bold text-white transition hover:bg-orange-600"
+              className="inline-flex min-h-12 items-center justify-center rounded-md border-2 border-[#0f172a] px-6 text-base font-bold text-[#0f172a] transition hover:bg-slate-50"
             >
               {usoPublico ? "Quiero cotizar mi informe favorable" : "Quiero que revisen mi expediente"}
             </button>
