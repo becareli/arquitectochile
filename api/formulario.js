@@ -145,6 +145,22 @@ export default async function handler(req, res) {
         attachments: adjuntoPdf,
       }),
     ];
+    // Lead de la calculadora: n8n lo anota y le hace el seguimiento (busca el hilo de este correo en Gmail).
+    if (esCalculadora) {
+      tareas.push(
+        fetch("https://n8n.arquitectochile.com/webhook/revisor-lead", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nombre, correo,
+            proyecto: respuestas.find((x) => /proyecto/i.test(x.p))?.r || "",
+            comuna: respuestas.find((x) => /comuna/i.test(x.p))?.r || "",
+            resultado: respuestas.find((x) => /resultado/i.test(x.p))?.r || "",
+          }),
+          signal: AbortSignal.timeout(5000),
+        }).then((r) => { if (!r.ok) throw new Error(`n8n respondió ${r.status}`); }),
+      );
+    }
     // 3) Lead al tablero de la cabina (portal en el VPS).
     if (process.env.LEADS_INTAKE_KEY) {
       const motivo = respuestas.find((x) => /motivo|área|etapa/i.test(x.p))?.r;

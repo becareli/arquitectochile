@@ -1,0 +1,516 @@
+{
+ "name": "Revisor 2 · Seguimiento diario",
+ "nodes": [
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "cronExpression",
+       "expression": "50 9 * * 1-6"
+      }
+     ]
+    }
+   },
+   "id": "6acf3b71-b95e-4510-bb08-a0e498077d27",
+   "name": "Todos los días 09:50",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Revisor"
+    },
+    "options": {}
+   },
+   "id": "73bbd9e7-de39-4608-8e09-20f7fcd49da6",
+   "name": "Leer planilla",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    220,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const FIRMA = `<p>Saludos cordiales,</p><table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin-top:18px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#334155;line-height:1.55\"><tr><td style=\"padding-right:14px;vertical-align:middle\"><img src=\"https://arquitectochile.com/images/firma-patricio.png\" width=\"92\" height=\"105\" alt=\"Patricio Becar\" style=\"display:block;border:0\"></td><td style=\"border-left:3px solid #4CAF50;padding-left:14px;vertical-align:middle\"><b style=\"font-size:15px;color:#0F172A\">Patricio Becar Elissegaray</b><br>Arquitecto U. de Chile · desde 1999<br><b style=\"color:#1d6fa5\">Revisor Independiente de Arquitectura</b> · MINVU N° 237-13<br><a href=\"tel:+56979316827\" style=\"color:#334155;text-decoration:none\">+56 9 7931 6827</a> · <a href=\"https://www.arquitectochile.com/\" style=\"color:#1d6fa5;font-weight:bold;text-decoration:none\">ArquitectoChile.com</a><br><a href=\"https://maps.google.com/?q=Vicu%C3%B1a+Mackenna+Poniente+7735,+La+Florida,+Santiago,+Chile\" style=\"color:#64748b;text-decoration:none\">Vicuña Mackenna Poniente N° 7735, Santiago, Chile</a></td></tr></table>`;\nconst BAJA = `<p style=\"font-size:12px;color:#64748b\">Si no quiere recibir más correos, responda \"baja\".</p>`;\n// Qué correo de seguimiento toca hoy a cada arquitecto (responde en el hilo del informe PDF)\nconst PASOS = {\n 2: n => `<p>Estimado(a) ${n}:</p><p>Junto con saludar. Cuando revisaba expedientes en la DOM, los edificios de uso público se observaban casi siempre por tres detalles:</p><ol><li>La carga de ocupación calculada con la superficie total y no con la útil, o con un destino que no corresponde.</li><li>La accesibilidad universal (OGUC 4.1.7) graficada a medias: rutas accesibles, baños y estacionamientos.</li><li>Un cuadro de superficies que no calza entre el formulario, las láminas y el CIP.</li></ol><p>Si su proyecto está en esa situación, conviene revisarlo antes del ingreso: le ahorra un reingreso.</p>`,\n 5: n => `<p>Estimado(a) ${n}:</p><p>Le comparto un caso reciente. En un permiso de ampliación en la Región Metropolitana, la primera revisión detectó un canal en zona de riesgo según el CIP que no estaba graficado, dos roles de avalúo mezclados entre planos y documentos, y una superficie declarada que no coincidía con la suma de los recintos.</p><p>Detectado por la DOM, eso es observación y reingreso. Detectado antes, son solo correcciones.</p>`,\n 9: n => `<p>Estimado(a) ${n}:</p><p>Si quiere, respóndame este correo con el CIP y los planos y le envío un presupuesto en 48 horas hábiles.</p><p>La revisión incluye el checklist completo, las observaciones de una sola vez (sin goteo) y el informe favorable en el formato oficial del MINVU. Con el informe, los derechos municipales bajan 30 % y la DOM tiene 15 días hábiles en vez de 25 para pronunciarse.</p>`,\n 14: n => `<p>Estimado(a) ${n}:</p><p>Este es mi último correo sobre su informe. Si más adelante tiene otro proyecto de equipamiento, la calculadora sigue disponible en <a href=\"https://arquitectochile.com/calculadora-carga-de-ocupacion\">arquitectochile.com/calculadora-carga-de-ocupacion</a> y puede escribirme cuando quiera.</p>`,\n};\nconst out = [];\nfor (const it of $input.all()) {\n  const r = it.json;\n  if (r.estado !== 'enviado' || !r.thread_id) continue;\n  const dias = Math.floor((Date.now() - new Date(r.fecha_envio)) / 864e5);\n  const paso = Number(r.paso || 0);\n  const toca = Object.keys(PASOS).map(Number).filter(d => d > paso && d <= dias).pop();\n  const nombre = String(r.nombre || '').split(' ')[0] || 'colega';\n  if (toca) out.push({ json: { ...r, dia: toca, html: PASOS[toca](nombre) + FIRMA + BAJA } });\n}\nreturn out;"
+   },
+   "id": "4d31399c-2dcb-4c47-8033-ac707cafc868",
+   "name": "Qué toca hoy",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "thread",
+    "operation": "get",
+    "threadId": "={{ $json.thread_id }}",
+    "options": {}
+   },
+   "id": "eab3c255-7bb6-4fdf-810d-0df4c3fc12eb",
+   "name": "Leer hilo en Gmail",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    880,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "// Si el cliente respondió en el hilo, se detiene la secuencia\nconst yo = '@arquitectochile.com'; // contacto@ y patricio@ son nuestras\nconst out = [];\nfor (const it of $input.all()) {\n  const msgs = it.json.messages || [];\n  const del_cliente = msgs.some(m => !(String(m.from?.value?.[0]?.address || m.From || '')).includes(yo));\n  const r = $('Qué toca hoy').all()[it.pairedItem?.item ?? 0].json;\n  out.push({ json: { ...r, respondio: del_cliente, ultimo_id: msgs.length ? msgs[msgs.length - 1].id : null } });\n}\nreturn out;"
+   },
+   "id": "e6bdc1af-ac95-4965-9daa-8968f013adf0",
+   "name": "¿Respondió?",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1100,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "typeValidation": "loose"
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "leftValue": "={{ $json.respondio }}",
+       "rightValue": false,
+       "operator": {
+        "type": "boolean",
+        "operation": "equals"
+       }
+      }
+     ]
+    },
+    "options": {}
+   },
+   "id": "336749ee-baad-41de-af9e-617033bb59e7",
+   "name": "Filtrar",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    1320,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "message",
+    "operation": "reply",
+    "messageId": "={{ $json.ultimo_id }}",
+    "message": "={{ $json.html }}",
+    "options": {
+     "appendAttribution": false
+    }
+   },
+   "id": "e259ecfb-faf3-4513-95ad-a48640a3ad50",
+   "name": "Responder en el hilo",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    1540,
+    120
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Revisor"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "matchingColumns": [
+      "id"
+     ],
+     "value": {
+      "id": "={{ $('Filtrar').item.json.id }}",
+      "paso": "={{ $('Filtrar').item.json.dia }}"
+     },
+     "schema": [
+      {
+       "id": "id",
+       "displayName": "id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "fecha_envio",
+       "displayName": "fecha_envio",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "nombre",
+       "displayName": "nombre",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "correo",
+       "displayName": "correo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "proyecto",
+       "displayName": "proyecto",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "comuna",
+       "displayName": "comuna",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "resultado",
+       "displayName": "resultado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "thread_id",
+       "displayName": "thread_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "paso",
+       "displayName": "paso",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "estado",
+       "displayName": "estado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {
+     "cellFormat": "RAW"
+    }
+   },
+   "id": "b835f6c0-da8a-4ce5-ab1a-733133759ea2",
+   "name": "Actualizar paso",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1760,
+    120
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Revisor"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "matchingColumns": [
+      "id"
+     ],
+     "value": {
+      "id": "={{ $json.id }}",
+      "estado": "respondio"
+     },
+     "schema": [
+      {
+       "id": "id",
+       "displayName": "id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "fecha_envio",
+       "displayName": "fecha_envio",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "nombre",
+       "displayName": "nombre",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "correo",
+       "displayName": "correo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "proyecto",
+       "displayName": "proyecto",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "comuna",
+       "displayName": "comuna",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "resultado",
+       "displayName": "resultado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "thread_id",
+       "displayName": "thread_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "paso",
+       "displayName": "paso",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "estado",
+       "displayName": "estado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {
+     "cellFormat": "RAW"
+    }
+   },
+   "id": "01969656-fbc3-451c-9e2b-84b0a336e8a2",
+   "name": "Marcar respondió",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1540,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "sendTo": "contacto@arquitectochile.com",
+    "subject": "={{ '🔔 Respondió un lead de la calculadora: ' + $('Filtrar').item.json.nombre }}",
+    "message": "={{ '<p>' + $('Filtrar').item.json.nombre + ' (' + $('Filtrar').item.json.correo + ') respondió en el hilo del informe de carga de ocupación. La secuencia se detuvo: atiéndalo usted.</p><p>Proyecto: ' + ($('Filtrar').item.json.proyecto || '-') + '<br>Resultado: ' + ($('Filtrar').item.json.resultado || '-') + '</p>' }}",
+    "options": {
+     "appendAttribution": false
+    }
+   },
+   "id": "72232554-59f5-4b62-be5e-b78b2073cda0",
+   "name": "Avisar a Patricio",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    1500,
+    300
+   ]
+  }
+ ],
+ "connections": {
+  "Todos los días 09:50": {
+   "main": [
+    [
+     {
+      "node": "Leer planilla",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer planilla": {
+   "main": [
+    [
+     {
+      "node": "Qué toca hoy",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Qué toca hoy": {
+   "main": [
+    [
+     {
+      "node": "Leer hilo en Gmail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer hilo en Gmail": {
+   "main": [
+    [
+     {
+      "node": "¿Respondió?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Respondió?": {
+   "main": [
+    [
+     {
+      "node": "Filtrar",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Filtrar": {
+   "main": [
+    [
+     {
+      "node": "Responder en el hilo",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Marcar respondió",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Responder en el hilo": {
+   "main": [
+    [
+     {
+      "node": "Actualizar paso",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Marcar respondió": {
+   "main": [
+    [
+     {
+      "node": "Avisar a Patricio",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "America/Santiago"
+ },
+ "pinData": {}
+}

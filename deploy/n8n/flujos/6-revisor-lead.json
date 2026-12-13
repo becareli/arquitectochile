@@ -1,0 +1,240 @@
+{
+ "name": "Revisor 1 · Lead de la calculadora",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "revisor-lead",
+    "responseMode": "onReceived",
+    "options": {}
+   },
+   "id": "472900fe-bfad-4b13-9425-30492b249c7d",
+   "name": "Lead calculadora (webhook)",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "webhookId": "a10e916f-0406-45c4-a8d8-67062de8daa0"
+  },
+  {
+   "parameters": {
+    "amount": 2,
+    "unit": "minutes"
+   },
+   "id": "773d5c38-2fd9-4a94-be72-7c97ac9af7f7",
+   "name": "Esperar el correo del informe",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    220,
+    0
+   ],
+   "webhookId": "58d24fda-cb0d-467f-b77a-f4183a1c6335"
+  },
+  {
+   "parameters": {
+    "operation": "getAll",
+    "limit": 1,
+    "filters": {
+     "q": "={{ 'in:sent to:' + ($('Lead calculadora (webhook)').first().json.body.correo || '') + ' subject:\"Su informe de carga de ocupación\" newer_than:1d' }}"
+    }
+   },
+   "id": "30484061-7c00-4e8c-9f21-d087a1177df1",
+   "name": "Buscar el correo enviado",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    440,
+    0
+   ],
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "jsCode": "// Solo registra leads cuyo informe salió de verdad desde nuestro correo (filtra envíos falsos)\nconst b = $('Lead calculadora (webhook)').first().json.body || {};\nconst m = $input.first().json;\nif (!m || !m.threadId) return [];\nreturn [{ json: {\n  id: String(Date.now()),\n  fecha_envio: new Date().toISOString(),\n  nombre: String(b.nombre || '').slice(0, 120),\n  correo: String(b.correo || '').slice(0, 160),\n  proyecto: String(b.proyecto || '').slice(0, 200),\n  comuna: String(b.comuna || '').slice(0, 80),\n  resultado: String(b.resultado || '').slice(0, 300),\n  thread_id: m.threadId,\n  paso: 0,\n  estado: 'enviado',\n} }];"
+   },
+   "id": "6f27a402-cb00-4a55-80b0-5a3945cf820a",
+   "name": "Preparar fila",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    660,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Revisor"
+    },
+    "columns": {
+     "mappingMode": "autoMapInputData",
+     "value": {},
+     "schema": [
+      {
+       "id": "id",
+       "displayName": "id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "fecha_envio",
+       "displayName": "fecha_envio",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "nombre",
+       "displayName": "nombre",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "correo",
+       "displayName": "correo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "proyecto",
+       "displayName": "proyecto",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "comuna",
+       "displayName": "comuna",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "resultado",
+       "displayName": "resultado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "thread_id",
+       "displayName": "thread_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "paso",
+       "displayName": "paso",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "estado",
+       "displayName": "estado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {}
+   },
+   "id": "0f2284b8-2f51-4e2f-8771-287ed7edca45",
+   "name": "Registrar en planilla",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    880,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Lead calculadora (webhook)": {
+   "main": [
+    [
+     {
+      "node": "Esperar el correo del informe",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Esperar el correo del informe": {
+   "main": [
+    [
+     {
+      "node": "Buscar el correo enviado",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Buscar el correo enviado": {
+   "main": [
+    [
+     {
+      "node": "Preparar fila",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Preparar fila": {
+   "main": [
+    [
+     {
+      "node": "Registrar en planilla",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "America/Santiago"
+ },
+ "pinData": {}
+}
