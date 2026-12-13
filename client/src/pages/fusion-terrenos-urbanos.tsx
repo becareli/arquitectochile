@@ -4,7 +4,6 @@ import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { CheckCircle, TrendingUp, Building2, MapPin, Clock, Shield, ArrowRight, Play, DollarSign, Calculator, FileText, Star } from "lucide-react";
 import Footer from "@/components/footer";
-import Chatbot from "@/components/chatbot";
 import Navigation from "@/components/navigation";
 import { useEffect } from "react";
 import fusionTerrenosImg from "@assets/fusion-terrenos2.png";
@@ -25,8 +24,8 @@ export default function FusionTerrenosUrbanos() {
   }, []);
 
   const handleContactClick = () => {
-    const message = "Hola Patricio, me interesa el servicio de Fusión de Terrenos Urbanos. ¿Podrías darme más información sobre cómo aumentar el valor de mi propiedad?";
-    const whatsappUrl = `https://wa.me/56979316827?text=${encodeURIComponent(message)}`;
+    const message = "Hola, me interesa el servicio de Fusión de Terrenos Urbanos. ¿Podrías darme más información sobre cómo aumentar el valor de mi propiedad?";
+    const whatsappUrl = `https://wa.me/56950286387?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   };
 
@@ -704,7 +703,6 @@ export default function FusionTerrenosUrbanos() {
         </div>
       </section>
 
-      <Chatbot />
       <Footer />
     </div>
   );

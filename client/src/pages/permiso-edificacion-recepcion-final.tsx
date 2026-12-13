@@ -50,8 +50,8 @@ export default function PermisoEdificacionRecepcionFinal() {
   }, []);
 
   const openWhatsApp = () => {
-    const message = encodeURIComponent("Hola Patricio, necesito ayuda con Permiso de Edificación y/o Recepción Final. Quisiera recibir más información.");
-    window.open(`https://wa.me/56979316827?text=${message}`, '_blank');
+    const message = encodeURIComponent("Hola, necesito ayuda con Permiso de Edificación y/o Recepción Final. Quisiera recibir más información.");
+    window.open(`https://wa.me/56950286387?text=${message}`, '_blank');
   };
 
   const scrollToContact = () => {

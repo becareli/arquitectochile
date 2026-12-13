@@ -7,7 +7,6 @@ import {
   ArrowRight, Clock, DollarSign, Users, Award, Eye,
   AlertTriangle, Target, Lightbulb, Compass, Camera
 } from "lucide-react";
-import Chatbot from "@/components/chatbot";
 import Navigation from "@/components/navigation";
 
 export default function DisenemosNuevosEspacios() {
@@ -538,7 +537,6 @@ export default function DisenemosNuevosEspacios() {
 
         </div>
       </section>
-      <Chatbot />
     </div>
   );
 }

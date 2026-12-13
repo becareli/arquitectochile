@@ -49,8 +49,8 @@ export default function SistemaEIFS() {
   }, []);
 
   const openWhatsApp = () => {
-    const message = encodeURIComponent("Hola Patricio, me interesa el Sistema EIFS de aislación térmica. Quisiera recibir más información y una cotización.");
-    window.open(`https://wa.me/56979316827?text=${message}`, '_blank');
+    const message = encodeURIComponent("Hola, me interesa el Sistema EIFS de aislación térmica. Quisiera recibir más información y una cotización.");
+    window.open(`https://wa.me/56950286387?text=${message}`, '_blank');
   };
 
   const scrollToContact = () => {

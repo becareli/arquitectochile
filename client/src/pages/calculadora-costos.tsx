@@ -16,7 +16,6 @@ import { useToast } from '@/hooks/use-toast';
 import type { InsertCalculatorLead } from '@shared/schema';
 import Navigation from "@/components/navigation";
 import Footer from "@/components/footer";
-import Chatbot from "@/components/chatbot";
 import { useSEO } from "@/hooks/useSEO";
 
 // Schema para captura de leads
@@ -552,7 +551,6 @@ export default function CalculadoraCostos() {
         </div>
       </div>
       <Footer />
-      <Chatbot />
     </div>
   );
 }

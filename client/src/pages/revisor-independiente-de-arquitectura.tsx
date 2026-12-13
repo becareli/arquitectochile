@@ -19,7 +19,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Footer from "@/components/footer";
 import Navigation from "@/components/navigation";
-import Chatbot from "@/components/chatbot";
 import FotoCircular from "@/components/foto-circular";
 import { useSEO } from "@/hooks/useSEO";
 
@@ -530,7 +529,6 @@ export default function RevisorIndependienteDeArquitectura() {
       </main>
 
       <Footer />
-      <Chatbot />
     </div>
   );
 }

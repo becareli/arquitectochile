@@ -1,9 +1,8 @@
-import { Phone } from "lucide-react";
 import { useLocation } from "wouter";
-import { CONTACT, whatsappLink } from "@/lib/site-config";
+import { whatsappLink } from "@/lib/site-config";
 
-// Botones fijos de contacto: WhatsApp (siempre) y Llamar (solo en celular).
-// Quedan abajo a la derecha, visibles en cualquier página pública.
+// Un solo botón flotante de WhatsApp (número de la empresa, atendido por el asistente del CRM).
+// Abajo a la derecha, en cualquier página pública, con mensaje inicial según la página.
 
 const HIDDEN_PREFIXES = ["/admin", "/crm", "/portal-cliente", "/formulario", "/antes-de-construir"];
 
@@ -15,28 +14,45 @@ function WhatsAppIcon() {
   );
 }
 
+const MENSAJES: [string, string][] = [
+  ["/revisor-independiente", "Hola, vengo de la página del revisor independiente de arquitectura y quiero consultar por la revisión de mi expediente."],
+  ["/regularizacion", "Hola, vengo de la página de regularización de viviendas y quiero consultar por mi caso."],
+  ["/fusion-terrenos", "Hola, vengo de la página de fusión de terrenos urbanos y quiero más información."],
+  ["/subdivision", "Hola, vengo de la página de subdivisión de terrenos urbanos y quiero más información."],
+  ["/asesoria-arquitectonica-terreno", "Hola, vengo de la página de asesoría arquitectónica de terreno y quiero más información."],
+  ["/servicios-a-domicilio", "Hola, vengo de la página de asesoría a domicilio y quiero reservar una visita."],
+  ["/disenemos-tus-nuevos-espacios", "Hola, vengo de la página de diseño de espacios y quiero consultar por mi proyecto."],
+  ["/inspeccion-tecnica-viviendas", "Hola, vengo de la página de inspección técnica de viviendas y quiero más información."],
+  ["/tasacion-viviendas-urbanas", "Hola, vengo de la página de tasación de viviendas urbanas y quiero más información."],
+  ["/reacondicionamiento-termico", "Hola, vengo de la página de reacondicionamiento térmico y quiero más información."],
+  ["/sistema-eifs", "Hola, vengo de la página del sistema EIFS y quiero más información."],
+  ["/permiso-edificacion", "Hola, vengo de la página de permiso de edificación y recepción final y quiero más información."],
+  ["/calculadora", "Hola, usé una calculadora en arquitectochile.com y quiero consultar por mi caso."],
+  ["/obras-menores", "Hola, vengo de la página de obras menores y quiero más información."],
+  ["/colaboradores", "Hola, vengo de la página de colaboradores de arquitectochile.com y quiero más información."],
+  ["/blog", "Hola, leí un artículo del blog de arquitectochile.com y quiero hacer una consulta."],
+  ["/revista", "Hola, leí un artículo de arquitectochile.com y quiero hacer una consulta."],
+  ["/casos-de-exito", "Hola, vi los casos de éxito de arquitectochile.com y quiero consultar por mi proyecto."],
+];
+
+function mensajePara(location: string) {
+  const hit = MENSAJES.find(([prefix]) => location.startsWith(prefix));
+  return hit ? hit[1] : undefined;
+}
+
 export default function FloatingContact() {
   const [location] = useLocation();
   if (HIDDEN_PREFIXES.some((p) => location.startsWith(p))) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3 print:hidden">
-      <a
-        href={`tel:${CONTACT.phoneE164}`}
-        aria-label={`Llamar al ${CONTACT.phoneDisplay}`}
-        className="sm:hidden flex items-center justify-center w-12 h-12 rounded-full bg-[#0f172a] text-white shadow-lg"
-      >
-        <Phone className="w-5 h-5" strokeWidth={2} />
-      </a>
-      <a
-        href={whatsappLink()}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Escribir por WhatsApp"
-        className="flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg hover:scale-105 transition-transform"
-      >
-        <WhatsAppIcon />
-      </a>
-    </div>
+    <a
+      href={whatsappLink(mensajePara(location))}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Escribir por WhatsApp"
+      className="fixed bottom-4 right-4 z-40 flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg hover:scale-105 transition-transform print:hidden"
+    >
+      <WhatsAppIcon />
+    </a>
   );
 }

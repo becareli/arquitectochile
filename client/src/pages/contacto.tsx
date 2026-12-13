@@ -138,7 +138,7 @@ export default function Contacto() {
               </p>
             )}
             <a
-              href={whatsappLink("Hola Patricio, acabo de enviar el formulario de contacto en arquitectochile.com.")}
+              href={whatsappLink("Hola, acabo de enviar el formulario de contacto en arquitectochile.com.")}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] px-5 py-3 font-bold text-white"
