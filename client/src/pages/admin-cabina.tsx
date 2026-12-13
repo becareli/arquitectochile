@@ -11,7 +11,7 @@ import TableroObra, { waLink as waText } from "@/pages/admin-obra";
  * Solo muestra datos reales; lo que aún no tiene fuente dice "Por conectar".
  */
 
-type Lead = { id: number; name: string; stage: string; service: string | null; comuna: string | null; source: string; value: number | null; nextAction: string | null; days: number; phone: string | null; email: string | null; notes: string | null; createdAt: string; missing?: string[] };
+type Lead = { id: number; name: string; address?: string | null; stage: string; service: string | null; comuna: string | null; source: string; value: number | null; nextAction: string | null; days: number; phone: string | null; email: string | null; notes: string | null; createdAt: string; missing?: string[] };
 type Cabina = {
   generatedAt: string;
   health: { total: number | null; finanzas: number | null; ventas: number | null; operaciones: number | null; marketing: number | null };
@@ -374,7 +374,8 @@ export default function AdminCabina({ go }: { go: (tab: string) => void }) {
                         onDragEnd={() => { setDragId(null); setOverStage(null); }}
                         style={{ background: "#fff", border: `1px solid ${K.line}`, borderRadius: 10, padding: 10, display: "flex", flexDirection: "column", gap: 6, cursor: "grab", opacity: dragId === l.id ? 0.4 : 1, boxShadow: "0 1px 2px rgba(29,37,48,.06)" }}>
                         <button type="button" onClick={() => openCard(l)} style={{ all: "unset", cursor: "pointer", display: "flex", flexDirection: "column", gap: 6 }} aria-label={`Abrir ${l.name}`}>
-                          <span style={{ fontSize: 13, fontWeight: 700, color: K.navy }}>{l.name}</span>
+                          <span style={{ fontSize: 13, fontWeight: 700, color: K.navy }}>{l.address || l.name}</span>
+                          {l.address && <span style={{ fontSize: 12, fontWeight: 600, color: K.ink }}>{l.name}</span>}
                           <span style={{ fontSize: 12, color: K.muted }}>{[l.service, l.comuna, l.value ? plata(l.value) : null].filter(Boolean).join(" · ") || "Sin detalle"}</span>
                           <span style={{ display: "flex", gap: 6, flexWrap: "wrap" }}><Chip bg="#E8F2FA" fg="#155E9A">{l.source}</Chip><Chip bg={l.days >= 5 ? "#FEF2F2" : l.days >= 3 ? "#FFF1E6" : K.soft} fg={l.days >= 5 ? "#991B1B" : l.days >= 3 ? "#9A3412" : K.navy}>{l.days === 0 ? "hoy" : `${l.days} d`}</Chip>{l.notes ? <Chip>notas</Chip> : null}</span>
                           {l.missing && (() => { const done = 4 - l.missing.length; const c = done === 4 ? "#15803D" : done >= 2 ? "#B45309" : "#B91C1C"; return (

@@ -140,8 +140,10 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
 
     // ---------- Leads ----------
     const live = leadRows.filter((l) => stageOf(l.status) !== "perdido" || now - new Date(l.createdAt).getTime() < 30 * DAY);
+    // Dirección de la propiedad: la calle guardada o la línea "Dirección…: …" del mensaje del formulario
+    const direccionDe = (l: typeof live[number]) => (l.calle || /^Direcci[oó]n[^:\n]*:\s*(.+)$/mi.exec(l.message ?? "")?.[1] || "").trim() || null;
     const leadCards = live.map((l) => ({
-      id: l.id, name: l.name, stage: stageOf(l.status), service: l.helpType ?? l.projectType ?? null, comuna: l.comuna, source: l.source,
+      id: l.id, name: l.name, address: direccionDe(l), stage: stageOf(l.status), service: l.helpType ?? l.projectType ?? null, comuna: l.comuna, source: l.source,
       value: l.estimatedValue ? Number(l.estimatedValue) : null, nextAction: l.nextAction,
       days: Math.floor((now - new Date(l.stageChangedAt ?? l.createdAt).getTime()) / DAY), phone: l.phone,
       email: l.email, notes: l.message, createdAt: l.createdAt,
@@ -204,8 +206,8 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
     active.filter((p) => p.permitStatus === "observado").forEach((p) => briefing.push({ tone: "red", axis: "Operaciones", title: `Responder observaciones: ${p.code ?? p.name}`, detail: p.comuna ? `DOM ${p.comuna}` : "Sin comuna registrada", action: "Ver proyecto", href: "clientes" }));
     payments.filter((r) => r.p.status !== "paid" && r.p.triggeredAt && new Date(r.p.dueDate).getTime() >= now).forEach((r) => briefing.unshift({ tone: "orange", axis: "Finanzas", title: `Cobrar ahora: ${r.p.description}`, detail: `${r.code ?? r.name} · $${Math.round(Number(r.p.amount)).toLocaleString("es-CL")} · el proyecto llegó a la etapa de cobro`, action: "Ver cobro", href: "#dinero" }));
     overdueTasks.forEach((r) => briefing.push({ tone: "red", axis: "Colaboradores", title: `Entrega atrasada: ${r.t.title}`, detail: `${r.who ?? "Colaborador"} · vencía el ${new Date(r.t.dueDate!).toLocaleDateString("es-CL")}`, action: "Ver tarea", href: "oficina" }));
-    leadCards.filter((l) => ["cotizado", "negociacion"].includes(l.stage) && l.days >= 3).forEach((l) => briefing.push({ tone: "orange", axis: "Ventas", title: `Seguimiento: ${l.name}`, detail: `${l.stage === "cotizado" ? "Cotización enviada" : "En negociación"} hace ${l.days} días${l.nextAction ? ` · ${l.nextAction}` : ""}`, action: "Ver lead", href: "#leads" }));
-    leadCards.filter((l) => l.stage === "nuevo" && l.days >= 1).forEach((l) => briefing.push({ tone: "orange", axis: "Ventas", title: `Lead sin contactar: ${l.name}`, detail: `Llegó hace ${l.days} días${l.service ? ` · ${l.service}` : ""}`, action: "Ver lead", href: "#leads" }));
+    leadCards.filter((l) => ["cotizado", "negociacion"].includes(l.stage) && l.days >= 3).forEach((l) => briefing.push({ tone: "orange", axis: "Ventas", title: `Seguimiento: ${l.address || l.name}`, detail: `${l.stage === "cotizado" ? "Cotización enviada" : "En negociación"} hace ${l.days} días${l.nextAction ? ` · ${l.nextAction}` : ""}`, action: "Ver lead", href: "#leads" }));
+    leadCards.filter((l) => l.stage === "nuevo" && l.days >= 1).forEach((l) => briefing.push({ tone: "orange", axis: "Ventas", title: `Lead sin contactar: ${l.address || l.name}`, detail: `Llegó hace ${l.days} días${l.service ? ` · ${l.service}` : ""}`, action: "Ver lead", href: "#leads" }));
     rfqs.forEach((q) => briefing.push({ tone: "blue", axis: "Colaboradores", title: `Cotización abierta: ${q.title}`, detail: "Revise las ofertas de los colaboradores", action: "Comparar", href: "oficina" }));
 
     // ---------- Salud (solo con lo medible) ----------
@@ -246,6 +248,7 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
     helpType: z.string().max(200).optional(),
     message: z.string().max(6000).optional(),
     source: z.string().max(120),
+    address: z.string().max(300).optional(),
     attachments: z.array(z.object({ etiqueta: z.string(), nombre: z.string(), url: z.string() })).max(16).optional(),
   });
   app.post("/api/office/intake/lead", async (req, res) => {
@@ -270,6 +273,7 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
         const fecha = new Date().toLocaleDateString("es-CL");
         const [merged] = await db.update(leads).set({
           phone: prev.phone || d.phone || "",
+          calle: prev.calle || d.address || null,
           comuna: prev.comuna || d.comuna || null,
           helpType: prev.helpType || d.helpType || null,
           message: [prev.message, d.message ? `— ${d.source} (${fecha}) —\n${d.message}` : null].filter(Boolean).join("\n\n"),
@@ -282,7 +286,7 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
       }
     }
     const [created] = await db.insert(leads).values({
-      name: d.name, email: d.email ?? "", phone: d.phone ?? "", comuna: d.comuna ?? null, helpType: d.helpType ?? null,
+      name: d.name, email: d.email ?? "", phone: d.phone ?? "", comuna: d.comuna ?? null, helpType: d.helpType ?? null, calle: d.address ?? null,
       message: d.message ?? null, source: d.source, status: "nuevo", attachments: d.attachments ?? null,
       nextAction: accion, stageChangedAt: new Date(),
     }).returning();
@@ -299,6 +303,7 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
     phone: z.string().max(60).optional(),
     source: z.string().max(120).optional(),
     helpType: z.string().max(200).optional(),
+    address: z.string().max(300).optional(),
     estimatedValue: z.number().nonnegative().optional(),
     nextAction: z.string().max(300).optional(),
     note: z.string().max(2000).optional(),
@@ -325,13 +330,14 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
         ...(d.nextAction !== undefined ? { nextAction: d.nextAction } : {}),
         ...(nota ? { message: [prev.message, nota].filter(Boolean).join("\n\n") } : {}),
         phone: prev.phone || d.phone || "",
+        calle: prev.calle || d.address || null,
         lastActivity: new Date(),
       }).where(eq(leads.id, prev.id)).returning();
       onLeadChanged(upd.id);
       return res.json({ ok: true, id: upd.id });
     }
     const [created] = await db.insert(leads).values({
-      name: d.name || correo, email: correo, phone: d.phone ?? "", helpType: d.helpType ?? null, source: d.source || "n8n",
+      name: d.name || correo, email: correo, phone: d.phone ?? "", helpType: d.helpType ?? null, source: d.source || "n8n", calle: d.address ?? null,
       status: d.status, message: nota, nextAction: d.nextAction ?? null,
       estimatedValue: d.estimatedValue !== undefined ? String(d.estimatedValue) : null, stageChangedAt: new Date(),
     }).returning();

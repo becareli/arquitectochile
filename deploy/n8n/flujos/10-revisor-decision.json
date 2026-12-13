@@ -1019,7 +1019,7 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ email: $('Validar (Aprobar)').first().json.correo, status: 'cotizado', estimatedValue: Number($('Validar (Aprobar)').first().json.total_final), name: $('Validar (Aprobar)').first().json.pdf.nombre, helpType: 'Revisor independiente de arquitectura', source: 'Web · revisor-independiente', nextAction: 'Seguimiento automático: correo día 2, llamar día 3, vence día 7', note: 'Presupuesto ' + $('Validar (Aprobar)').first().json.id + ' enviado por $' + Number($('Validar (Aprobar)').first().json.total_final).toLocaleString('es-CL') + ' + boleta' + ($('Validar (Aprobar)').first().json.nota ? ' · ' + $('Validar (Aprobar)').first().json.nota : '') }) }}",
+        "jsonBody": "={{ JSON.stringify({ email: $('Validar (Aprobar)').first().json.correo, status: 'cotizado', address: [$('Validar (Aprobar)').first().json.pdf.direccion, $('Validar (Aprobar)').first().json.pdf.comuna].filter(Boolean).join(', '), estimatedValue: Number($('Validar (Aprobar)').first().json.total_final), name: $('Validar (Aprobar)').first().json.pdf.nombre, helpType: 'Revisor independiente de arquitectura', source: 'Web · revisor-independiente', nextAction: 'Seguimiento automático: correo día 2, llamar día 3, vence día 7', note: 'Presupuesto ' + $('Validar (Aprobar)').first().json.id + ' enviado por $' + Number($('Validar (Aprobar)').first().json.total_final).toLocaleString('es-CL') + ' + boleta' + ($('Validar (Aprobar)').first().json.nota ? ' · ' + $('Validar (Aprobar)').first().json.nota : '') }) }}",
         "options": {
           "timeout": 10000
         }
@@ -1048,7 +1048,7 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ email: $('Validar (Ajustar (envío))').first().json.correo, status: 'cotizado', estimatedValue: Number($('Validar (Ajustar (envío))').first().json.total_final), name: $('Validar (Ajustar (envío))').first().json.pdf.nombre, helpType: 'Revisor independiente de arquitectura', source: 'Web · revisor-independiente', nextAction: 'Seguimiento automático: correo día 2, llamar día 3, vence día 7', note: 'Presupuesto ' + $('Validar (Ajustar (envío))').first().json.id + ' enviado por $' + Number($('Validar (Ajustar (envío))').first().json.total_final).toLocaleString('es-CL') + ' + boleta' + ($('Validar (Ajustar (envío))').first().json.nota ? ' · ' + $('Validar (Ajustar (envío))').first().json.nota : '') }) }}",
+        "jsonBody": "={{ JSON.stringify({ email: $('Validar (Ajustar (envío))').first().json.correo, status: 'cotizado', address: [$('Validar (Ajustar (envío))').first().json.pdf.direccion, $('Validar (Ajustar (envío))').first().json.pdf.comuna].filter(Boolean).join(', '), estimatedValue: Number($('Validar (Ajustar (envío))').first().json.total_final), name: $('Validar (Ajustar (envío))').first().json.pdf.nombre, helpType: 'Revisor independiente de arquitectura', source: 'Web · revisor-independiente', nextAction: 'Seguimiento automático: correo día 2, llamar día 3, vence día 7', note: 'Presupuesto ' + $('Validar (Ajustar (envío))').first().json.id + ' enviado por $' + Number($('Validar (Ajustar (envío))').first().json.total_final).toLocaleString('es-CL') + ' + boleta' + ($('Validar (Ajustar (envío))').first().json.nota ? ' · ' + $('Validar (Ajustar (envío))').first().json.nota : '') }) }}",
         "options": {
           "timeout": 10000
         }

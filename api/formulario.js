@@ -193,6 +193,7 @@ export default async function handler(req, res) {
             name: nombre, email: correo, phone: telefono, comuna, helpType: motivo || servicio,
             message: [reserva?.fecha ? `Visita agendada: ${reserva.fecha}` : null, ...respuestas.map((x) => `${x.p}: ${x.r}`)].filter(Boolean).join("\n"),
             source: `Web · ${servicio}`, attachments: adjuntos,
+            address: (direccion || respuestas.find((x) => /direcci/i.test(x.p))?.r || "").slice(0, 300) || undefined,
           }),
           signal: AbortSignal.timeout(5000),
         }).then((r) => { if (!r.ok) throw new Error(`cabina respondió ${r.status}`); }),
