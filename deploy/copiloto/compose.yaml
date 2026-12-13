@@ -1,0 +1,22 @@
+# Copiloto RAG del revisor independiente de arquitectura, en el VPS (detrás de Caddy).
+# Los secretos (GEMINI_API_KEY, COPILOTO_API_KEY) viven solo en /opt/copiloto/.env, nunca en git.
+name: copiloto-revisor
+
+services:
+  api:
+    build: .
+    image: copiloto-revisor/api:1.0
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      ENTORNO: produccion
+      SERVICIO_SIMULADO: "0"
+    volumes:
+      - vectorstore:/app/vectorstore
+      - logs:/app/logs
+    ports:
+      - "127.0.0.1:8100:8000"
+
+volumes:
+  vectorstore:
+  logs:

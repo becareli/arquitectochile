@@ -1,0 +1,120 @@
+{
+ "name": "Revisor 3 · Vigilar el copiloto",
+ "nodes": [
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "minutes",
+       "minutesInterval": 5
+      }
+     ]
+    }
+   },
+   "id": "de1f46a3-8b12-4210-9ed8-cb7b7959ca81",
+   "name": "Cada 5 minutos",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "url": "https://revisor.arquitectochile.com/salud",
+    "options": {
+     "timeout": 15000,
+     "response": {
+      "response": {
+       "neverError": true,
+       "fullResponse": true
+      }
+     }
+    }
+   },
+   "id": "1e2c2bbd-5490-4531-b33f-81218cd7f4cf",
+   "name": "Consultar /salud",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    220,
+    0
+   ],
+   "onError": "continueRegularOutput"
+  },
+  {
+   "parameters": {
+    "jsCode": "// Avisa una sola vez cuando el copiloto se cae y una vez cuando vuelve (no cada 5 minutos)\nconst r = $input.first().json;\nconst vivo = Number(r.statusCode) === 200;\nconst memoria = $getWorkflowStaticData('global');\nconst antes = memoria.vivo === undefined ? true : memoria.vivo;\nmemoria.vivo = vivo;\nif (vivo === antes) return [];\nconst hora = new Date().toLocaleString('es-CL', { timeZone: 'America/Santiago' });\nreturn [{ json: {\n  asunto: vivo ? '✅ El copiloto del revisor volvió a funcionar' : '⚠️ El copiloto del revisor no responde',\n  html: vivo\n    ? `<p>El copiloto (revisor.arquitectochile.com) volvió a responder el ${hora}.</p>`\n    : `<p>El copiloto (revisor.arquitectochile.com) no respondió el ${hora} (código ${r.statusCode || 'sin respuesta'}).</p><p>Normalmente Docker lo reinicia solo. Si en 15 minutos no llega el aviso de que volvió, escríbale a Claude.</p>`,\n} }];"
+   },
+   "id": "b1a9d64f-d88a-4688-b491-53c78626db7a",
+   "name": "¿Cambió el estado?",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "sendTo": "contacto@arquitectochile.com",
+    "subject": "={{ $json.asunto }}",
+    "message": "={{ $json.html }}",
+    "options": {
+     "appendAttribution": false
+    }
+   },
+   "id": "07bafddd-e5a2-4d28-8aab-5ee366bff305",
+   "name": "Avisar a Patricio",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    660,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Cada 5 minutos": {
+   "main": [
+    [
+     {
+      "node": "Consultar /salud",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Consultar /salud": {
+   "main": [
+    [
+     {
+      "node": "¿Cambió el estado?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Cambió el estado?": {
+   "main": [
+    [
+     {
+      "node": "Avisar a Patricio",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "America/Santiago"
+ },
+ "pinData": {}
+}

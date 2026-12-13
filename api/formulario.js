@@ -154,6 +154,17 @@ export default async function handler(req, res) {
         attachments: adjuntoPdf,
       }),
     ];
+    // Solicitud de revisor: n8n pide el borrador de presupuesto al copiloto y se lo envía a Patricio para aprobar o ajustar.
+    if (esRevisor) {
+      tareas.push(
+        fetch("https://n8n.arquitectochile.com/webhook/revisor-presupuesto", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ nombre, correo, telefono, respuestas, adjuntos }),
+          signal: AbortSignal.timeout(5000),
+        }).then((r) => { if (!r.ok) throw new Error(`n8n respondió ${r.status}`); }),
+      );
+    }
     // Lead de la calculadora: n8n lo anota y le hace el seguimiento (busca el hilo de este correo en Gmail).
     if (esCalculadora) {
       tareas.push(

@@ -5,6 +5,13 @@ import json, sys, glob
 repo = {json.load(open(f))["name"]: json.load(open(f)) for f in glob.glob(sys.argv[1] + "/*.json")}
 TIPOS = {"n8n-nodes-base.gmail": "gmailOAuth2", "n8n-nodes-base.googleDrive": "googleDriveOAuth2Api",
          "n8n-nodes-base.googleSheets": "googleSheetsOAuth2Api", "n8n-nodes-base.httpRequest": "httpCustomAuth"}
+def tipo_de(n):
+    """Credencial que necesita el nodo. En HTTP Request manda la que el nodo declara
+    (Turnstile = httpCustomAuth, copiloto = httpHeaderAuth); sin autenticación, ninguna."""
+    if n["type"] == "n8n-nodes-base.httpRequest":
+        return n.get("parameters", {}).get("genericAuthType")
+    return TIPOS.get(n["type"])
+
 todas = {}
 # Credenciales guardadas en n8n (incluye las recién creadas que aún no usa ningún nodo)
 import os, sqlite3
@@ -23,7 +30,7 @@ for f in sys.argv[2:]:
     if not r:
         continue
     for n in r["nodes"]:
-        tipo = TIPOS.get(n["type"])
+        tipo = tipo_de(n)
         if tipo and tipo in todas:
             n["credentials"] = {tipo: todas[tipo]}
     w["nodes"], w["connections"] = r["nodes"], r["connections"]
@@ -37,7 +44,7 @@ for nombre, r in repo.items():
     if nombre in instalados:
         continue
     for n in r["nodes"]:
-        tipo = TIPOS.get(n["type"])
+        tipo = tipo_de(n)
         if tipo and tipo in todas:
             n["credentials"] = {tipo: todas[tipo]}
     json.dump(r, open(os.path.join(salida, "nuevo-" + str(abs(hash(nombre))) + ".json"), "w"), ensure_ascii=False)

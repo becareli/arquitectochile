@@ -1,0 +1,1511 @@
+{
+ "name": "Revisor 5 · Aprobar, ajustar o rechazar",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "GET",
+    "path": "revisor-aprobar",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "id": "30f209f5-0f9a-4ee5-9a24-987d739d5bd5",
+   "name": "Aprobar (webhook)",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "webhookId": "ebf43fe5-401b-4337-a81f-30a6375ad2aa"
+  },
+  {
+   "parameters": {
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Presupuestos revisor"
+    },
+    "options": {}
+   },
+   "id": "65bcc67b-abdc-46dd-8648-b8b7020400c4",
+   "name": "Leer planilla (Aprobar)",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    220,
+    0
+   ],
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "jsCode": "const FIRMA = `<p>Saludos cordiales,</p><table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin-top:18px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#334155;line-height:1.55\"><tr><td style=\"padding-right:14px;vertical-align:middle\"><img src=\"https://arquitectochile.com/images/firma-patricio.png\" width=\"92\" height=\"105\" alt=\"Patricio Becar\" style=\"display:block;border:0\"></td><td style=\"border-left:3px solid #4CAF50;padding-left:14px;vertical-align:middle\"><b style=\"font-size:15px;color:#0F172A\">Patricio Becar Elissegaray</b><br>Arquitecto U. de Chile · desde 1999<br><b style=\"color:#1d6fa5\">Revisor Independiente de Arquitectura</b> · MINVU N° 237-13<br><a href=\"tel:+56979316827\" style=\"color:#334155;text-decoration:none\">+56 9 7931 6827</a> · <a href=\"https://www.arquitectochile.com/\" style=\"color:#1d6fa5;font-weight:bold;text-decoration:none\">ArquitectoChile.com</a><br><a href=\"https://maps.google.com/?q=Vicu%C3%B1a+Mackenna+Poniente+7735,+La+Florida,+Santiago,+Chile\" style=\"color:#64748b;text-decoration:none\">Vicuña Mackenna Poniente N° 7735, Santiago, Chile</a></td></tr></table>`;\nconst pagina = (titulo, texto) => `<!doctype html><html lang=\"es\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>${titulo}</title><body style=\"font-family:Arial,sans-serif;max-width:560px;margin:40px auto;padding:0 16px;color:#1D2530\"><img src=\"https://arquitectochile.com/images/logo-arquitectochile.png\" alt=\"ArquitectoChile.com\" style=\"height:56px\"><h2>${titulo}</h2>${texto}</body></html>`;\nconst $$ = (n) => '$' + Number(n).toLocaleString('es-CL');\nconst params = (() => { const w = $('Aprobar (webhook)').first().json; return { ...(w.query || {}), ...(w.body || {}) }; })();\nconst fila = $input.all().map((i) => i.json).find((f) => String(f.id) === String(params.id || ''));\nconst valido = fila && String(fila.token) === String(params.t || '');\nfunction correoCliente(f, total, nota, ajustado) {\n  const inicial = total > 500000 ? Math.max(500000, Math.ceil(total / 2000) * 1000) : total;\n  const desg = ajustado ? '' : `<ul>${JSON.parse(f.desglose || '[]').map((x) => `<li>${x.concepto}: ${$$(x.monto)}</li>`).join('')}</ul>`;\n  const nombre = String(f.nombre || '').toLowerCase().replace(/(^|\\s)(\\p{L})/gu, (m, a, b) => a + b.toUpperCase());\n  const html = `<p>Estimado(a) ${nombre}:</p><p>Junto con saludar, le envío el presupuesto para la revisión independiente de arquitectura del proyecto ${f.proyecto || ''}${f.direccion ? ', ' + f.direccion : ''}${f.comuna ? ', ' + f.comuna : ''}.</p>\n<p style=\"font-size:18px\"><b>Honorarios: ${$$(total)} + boleta de honorarios</b></p>${desg}\n<p><b>Forma de pago:</b> ${$$(inicial)} al aceptar y ${$$(total - inicial)} contra la entrega del informe favorable.</p>\n<p><b>Incluye:</b> checklist de revisión, observaciones de una sola vez (sin goteo), informe favorable en el formato oficial del MINVU y una reunión si es necesaria.</p>\n<p><b>No incluye:</b> courier ni gestión municipal.</p>\n<p><b>Plazos:</b> 7 días hábiles para la primera revisión y 3 días hábiles para emitir el informe una vez subsanadas las observaciones.</p>\n${nota ? `<p>${String(nota).replace(/[<>]/g, '')}</p>` : ''}\n<p>Para aceptar, basta con responder este correo. El presupuesto tiene una validez de 30 días.</p>` + FIRMA;\n  return { html, inicial, asunto: `Presupuesto revisión independiente de arquitectura${f.proyecto ? ' · ' + f.proyecto : ''}` };\n}\n\nif (!valido) return [{ json: { ok: false, pagina: pagina('Enlace no válido', '<p>Este enlace no corresponde a un presupuesto.</p>') } }];\nif (fila.estado !== 'pendiente') return [{ json: { ok: false, pagina: pagina('Ya estaba resuelto', `<p>Este presupuesto ya está <b>${fila.estado}</b>.</p>`) } }];\nconst total = Number(fila.total); const c = correoCliente(fila, total, '', false);\nreturn [{ json: { ok: true, id: fila.id, correo: fila.correo, asunto: c.asunto, html: c.html, estado: 'enviado', total_final: String(total), nota: '',\n  pagina: pagina('Presupuesto enviado', `<p>Se envió a <b>${fila.correo}</b> por ${$$(total)} + boleta.</p>`) } }];"
+   },
+   "id": "6040b630-da8d-4dc2-aa7f-931154ab26a5",
+   "name": "Validar (Aprobar)",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "typeValidation": "loose"
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "leftValue": "={{ $json.ok }}",
+       "rightValue": true,
+       "operator": {
+        "type": "boolean",
+        "operation": "equals"
+       }
+      }
+     ]
+    },
+    "options": {}
+   },
+   "id": "978835a0-b118-4046-b614-e1e2cf34f783",
+   "name": "¿Válido? (Aprobar)",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    660,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "sendTo": "={{ $json.correo }}",
+    "subject": "={{ $json.asunto }}",
+    "message": "={{ $json.html }}",
+    "options": {
+     "appendAttribution": false
+    }
+   },
+   "id": "ed55b281-2c92-477f-ab4a-6cc4a28377bd",
+   "name": "Enviar al cliente (Aprobar)",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    880,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "return [{ json: $('Validar (Aprobar)').first().json }];"
+   },
+   "id": "b56b714a-15a5-4d95-94ef-a7754981acd2",
+   "name": "Datos (Aprobar)",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1100,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Presupuestos revisor"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "matchingColumns": [
+      "id"
+     ],
+     "value": {
+      "id": "={{ $json.id }}",
+      "estado": "={{ $json.estado }}",
+      "total_final": "={{ $json.total_final }}",
+      "nota": "={{ $json.nota }}"
+     },
+     "schema": [
+      {
+       "id": "id",
+       "displayName": "id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "token",
+       "displayName": "token",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "fecha",
+       "displayName": "fecha",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "nombre",
+       "displayName": "nombre",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "correo",
+       "displayName": "correo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "telefono",
+       "displayName": "telefono",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "proyecto",
+       "displayName": "proyecto",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "direccion",
+       "displayName": "direccion",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "comuna",
+       "displayName": "comuna",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "destino",
+       "displayName": "destino",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "superficie",
+       "displayName": "superficie",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "tramite",
+       "displayName": "tramite",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "total",
+       "displayName": "total",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "inicial",
+       "displayName": "inicial",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "saldo",
+       "displayName": "saldo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "desglose",
+       "displayName": "desglose",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "estado",
+       "displayName": "estado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "total_final",
+       "displayName": "total_final",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "nota",
+       "displayName": "nota",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {}
+   },
+   "id": "9ba502a4-9936-45a5-af51-fca43143fa72",
+   "name": "Actualizar planilla (Aprobar)",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1320,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "return [{ json: $('Validar (Aprobar)').first().json }];"
+   },
+   "id": "68b2d58a-8559-49e2-afe9-6c8fee500ceb",
+   "name": "Página (Aprobar)",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1540,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "respondWith": "text",
+    "responseBody": "={{ $json.pagina }}",
+    "options": {
+     "responseHeaders": {
+      "entries": [
+       {
+        "name": "Content-Type",
+        "value": "text/html; charset=utf-8"
+       }
+      ]
+     }
+    }
+   },
+   "id": "81508ac9-4118-44cc-aa95-480c972ed560",
+   "name": "Responder (Aprobar)",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    1760,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "respondWith": "text",
+    "responseBody": "={{ $json.pagina }}",
+    "options": {
+     "responseHeaders": {
+      "entries": [
+       {
+        "name": "Content-Type",
+        "value": "text/html; charset=utf-8"
+       }
+      ]
+     }
+    }
+   },
+   "id": "d7cde77c-5780-4742-aa41-f17a23f01815",
+   "name": "Responder error (Aprobar)",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    880,
+    120
+   ]
+  },
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "revisor-ajustar-enviar",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "id": "f800d7ca-4da8-499f-bc0b-3adb25ec419a",
+   "name": "Ajustar (envío) (webhook)",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    260
+   ],
+   "webhookId": "2b0a44db-aaee-486d-8360-12345f1c70bd"
+  },
+  {
+   "parameters": {
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Presupuestos revisor"
+    },
+    "options": {}
+   },
+   "id": "5f7ace65-99a5-4835-8e28-a1e68e0c0aa3",
+   "name": "Leer planilla (Ajustar (envío))",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    220,
+    260
+   ],
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "jsCode": "const FIRMA = `<p>Saludos cordiales,</p><table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin-top:18px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#334155;line-height:1.55\"><tr><td style=\"padding-right:14px;vertical-align:middle\"><img src=\"https://arquitectochile.com/images/firma-patricio.png\" width=\"92\" height=\"105\" alt=\"Patricio Becar\" style=\"display:block;border:0\"></td><td style=\"border-left:3px solid #4CAF50;padding-left:14px;vertical-align:middle\"><b style=\"font-size:15px;color:#0F172A\">Patricio Becar Elissegaray</b><br>Arquitecto U. de Chile · desde 1999<br><b style=\"color:#1d6fa5\">Revisor Independiente de Arquitectura</b> · MINVU N° 237-13<br><a href=\"tel:+56979316827\" style=\"color:#334155;text-decoration:none\">+56 9 7931 6827</a> · <a href=\"https://www.arquitectochile.com/\" style=\"color:#1d6fa5;font-weight:bold;text-decoration:none\">ArquitectoChile.com</a><br><a href=\"https://maps.google.com/?q=Vicu%C3%B1a+Mackenna+Poniente+7735,+La+Florida,+Santiago,+Chile\" style=\"color:#64748b;text-decoration:none\">Vicuña Mackenna Poniente N° 7735, Santiago, Chile</a></td></tr></table>`;\nconst pagina = (titulo, texto) => `<!doctype html><html lang=\"es\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>${titulo}</title><body style=\"font-family:Arial,sans-serif;max-width:560px;margin:40px auto;padding:0 16px;color:#1D2530\"><img src=\"https://arquitectochile.com/images/logo-arquitectochile.png\" alt=\"ArquitectoChile.com\" style=\"height:56px\"><h2>${titulo}</h2>${texto}</body></html>`;\nconst $$ = (n) => '$' + Number(n).toLocaleString('es-CL');\nconst params = (() => { const w = $('Ajustar (envío) (webhook)').first().json; return { ...(w.query || {}), ...(w.body || {}) }; })();\nconst fila = $input.all().map((i) => i.json).find((f) => String(f.id) === String(params.id || ''));\nconst valido = fila && String(fila.token) === String(params.t || '');\nfunction correoCliente(f, total, nota, ajustado) {\n  const inicial = total > 500000 ? Math.max(500000, Math.ceil(total / 2000) * 1000) : total;\n  const desg = ajustado ? '' : `<ul>${JSON.parse(f.desglose || '[]').map((x) => `<li>${x.concepto}: ${$$(x.monto)}</li>`).join('')}</ul>`;\n  const nombre = String(f.nombre || '').toLowerCase().replace(/(^|\\s)(\\p{L})/gu, (m, a, b) => a + b.toUpperCase());\n  const html = `<p>Estimado(a) ${nombre}:</p><p>Junto con saludar, le envío el presupuesto para la revisión independiente de arquitectura del proyecto ${f.proyecto || ''}${f.direccion ? ', ' + f.direccion : ''}${f.comuna ? ', ' + f.comuna : ''}.</p>\n<p style=\"font-size:18px\"><b>Honorarios: ${$$(total)} + boleta de honorarios</b></p>${desg}\n<p><b>Forma de pago:</b> ${$$(inicial)} al aceptar y ${$$(total - inicial)} contra la entrega del informe favorable.</p>\n<p><b>Incluye:</b> checklist de revisión, observaciones de una sola vez (sin goteo), informe favorable en el formato oficial del MINVU y una reunión si es necesaria.</p>\n<p><b>No incluye:</b> courier ni gestión municipal.</p>\n<p><b>Plazos:</b> 7 días hábiles para la primera revisión y 3 días hábiles para emitir el informe una vez subsanadas las observaciones.</p>\n${nota ? `<p>${String(nota).replace(/[<>]/g, '')}</p>` : ''}\n<p>Para aceptar, basta con responder este correo. El presupuesto tiene una validez de 30 días.</p>` + FIRMA;\n  return { html, inicial, asunto: `Presupuesto revisión independiente de arquitectura${f.proyecto ? ' · ' + f.proyecto : ''}` };\n}\n\nconst monto = Math.round(Number(String(params.monto || '').replace(/[^\\d]/g, '')));\nif (!valido) return [{ json: { ok: false, pagina: pagina('Enlace no válido', '<p>Este enlace no corresponde a un presupuesto.</p>') } }];\nif (fila.estado !== 'pendiente') return [{ json: { ok: false, pagina: pagina('Ya estaba resuelto', `<p>Este presupuesto ya está <b>${fila.estado}</b>.</p>`) } }];\nif (!(monto >= 100000)) return [{ json: { ok: false, pagina: pagina('Monto no válido', '<p>Vuelva atrás e ingrese un monto en pesos.</p>') } }];\nconst c = correoCliente(fila, monto, params.nota || '', monto !== Number(fila.total));\nreturn [{ json: { ok: true, id: fila.id, correo: fila.correo, asunto: c.asunto, html: c.html, estado: 'enviado', total_final: String(monto), nota: String(params.nota || '').slice(0, 500),\n  pagina: pagina('Presupuesto enviado', `<p>Se envió a <b>${fila.correo}</b> por ${$$(monto)} + boleta.</p>`) } }];"
+   },
+   "id": "513ff539-b99b-49fa-89cb-4fde9335f984",
+   "name": "Validar (Ajustar (envío))",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    260
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "typeValidation": "loose"
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "leftValue": "={{ $json.ok }}",
+       "rightValue": true,
+       "operator": {
+        "type": "boolean",
+        "operation": "equals"
+       }
+      }
+     ]
+    },
+    "options": {}
+   },
+   "id": "fae15ee7-356b-4af7-993c-6038202d51c6",
+   "name": "¿Válido? (Ajustar (envío))",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    660,
+    260
+   ]
+  },
+  {
+   "parameters": {
+    "sendTo": "={{ $json.correo }}",
+    "subject": "={{ $json.asunto }}",
+    "message": "={{ $json.html }}",
+    "options": {
+     "appendAttribution": false
+    }
+   },
+   "id": "d85fcc15-6914-4bd6-ba3e-d3333bf9afe8",
+   "name": "Enviar al cliente (Ajustar (envío))",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    880,
+    260
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "return [{ json: $('Validar (Ajustar (envío))').first().json }];"
+   },
+   "id": "ed2f74fd-f544-44d4-876a-10a298620e33",
+   "name": "Datos (Ajustar (envío))",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1100,
+    260
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Presupuestos revisor"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "matchingColumns": [
+      "id"
+     ],
+     "value": {
+      "id": "={{ $json.id }}",
+      "estado": "={{ $json.estado }}",
+      "total_final": "={{ $json.total_final }}",
+      "nota": "={{ $json.nota }}"
+     },
+     "schema": [
+      {
+       "id": "id",
+       "displayName": "id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "token",
+       "displayName": "token",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "fecha",
+       "displayName": "fecha",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "nombre",
+       "displayName": "nombre",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "correo",
+       "displayName": "correo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "telefono",
+       "displayName": "telefono",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "proyecto",
+       "displayName": "proyecto",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "direccion",
+       "displayName": "direccion",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "comuna",
+       "displayName": "comuna",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "destino",
+       "displayName": "destino",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "superficie",
+       "displayName": "superficie",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "tramite",
+       "displayName": "tramite",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "total",
+       "displayName": "total",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "inicial",
+       "displayName": "inicial",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "saldo",
+       "displayName": "saldo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "desglose",
+       "displayName": "desglose",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "estado",
+       "displayName": "estado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "total_final",
+       "displayName": "total_final",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "nota",
+       "displayName": "nota",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {}
+   },
+   "id": "fc77500f-11ed-4c8b-8826-1171bf33b305",
+   "name": "Actualizar planilla (Ajustar (envío))",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1320,
+    260
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "return [{ json: $('Validar (Ajustar (envío))').first().json }];"
+   },
+   "id": "d2121a19-9f74-4ae2-a453-e541673970e5",
+   "name": "Página (Ajustar (envío))",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1540,
+    260
+   ]
+  },
+  {
+   "parameters": {
+    "respondWith": "text",
+    "responseBody": "={{ $json.pagina }}",
+    "options": {
+     "responseHeaders": {
+      "entries": [
+       {
+        "name": "Content-Type",
+        "value": "text/html; charset=utf-8"
+       }
+      ]
+     }
+    }
+   },
+   "id": "d4ef65a2-210e-457e-88d6-31bcb5a8a85f",
+   "name": "Responder (Ajustar (envío))",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    1760,
+    260
+   ]
+  },
+  {
+   "parameters": {
+    "respondWith": "text",
+    "responseBody": "={{ $json.pagina }}",
+    "options": {
+     "responseHeaders": {
+      "entries": [
+       {
+        "name": "Content-Type",
+        "value": "text/html; charset=utf-8"
+       }
+      ]
+     }
+    }
+   },
+   "id": "0f666e08-be32-4220-aace-6b5df7e540de",
+   "name": "Responder error (Ajustar (envío))",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    880,
+    380
+   ]
+  },
+  {
+   "parameters": {
+    "httpMethod": "GET",
+    "path": "revisor-rechazar",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "id": "cf8987c0-ca2a-410f-9cd6-0932598a6cdd",
+   "name": "Rechazar (webhook)",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    520
+   ],
+   "webhookId": "c998a388-957a-417c-bb3f-1a7571b72213"
+  },
+  {
+   "parameters": {
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Presupuestos revisor"
+    },
+    "options": {}
+   },
+   "id": "a1031d8b-70df-4c02-85f5-fff75b09f14f",
+   "name": "Leer planilla (Rechazar)",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    220,
+    520
+   ],
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "jsCode": "const FIRMA = `<p>Saludos cordiales,</p><table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin-top:18px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#334155;line-height:1.55\"><tr><td style=\"padding-right:14px;vertical-align:middle\"><img src=\"https://arquitectochile.com/images/firma-patricio.png\" width=\"92\" height=\"105\" alt=\"Patricio Becar\" style=\"display:block;border:0\"></td><td style=\"border-left:3px solid #4CAF50;padding-left:14px;vertical-align:middle\"><b style=\"font-size:15px;color:#0F172A\">Patricio Becar Elissegaray</b><br>Arquitecto U. de Chile · desde 1999<br><b style=\"color:#1d6fa5\">Revisor Independiente de Arquitectura</b> · MINVU N° 237-13<br><a href=\"tel:+56979316827\" style=\"color:#334155;text-decoration:none\">+56 9 7931 6827</a> · <a href=\"https://www.arquitectochile.com/\" style=\"color:#1d6fa5;font-weight:bold;text-decoration:none\">ArquitectoChile.com</a><br><a href=\"https://maps.google.com/?q=Vicu%C3%B1a+Mackenna+Poniente+7735,+La+Florida,+Santiago,+Chile\" style=\"color:#64748b;text-decoration:none\">Vicuña Mackenna Poniente N° 7735, Santiago, Chile</a></td></tr></table>`;\nconst pagina = (titulo, texto) => `<!doctype html><html lang=\"es\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>${titulo}</title><body style=\"font-family:Arial,sans-serif;max-width:560px;margin:40px auto;padding:0 16px;color:#1D2530\"><img src=\"https://arquitectochile.com/images/logo-arquitectochile.png\" alt=\"ArquitectoChile.com\" style=\"height:56px\"><h2>${titulo}</h2>${texto}</body></html>`;\nconst $$ = (n) => '$' + Number(n).toLocaleString('es-CL');\nconst params = (() => { const w = $('Rechazar (webhook)').first().json; return { ...(w.query || {}), ...(w.body || {}) }; })();\nconst fila = $input.all().map((i) => i.json).find((f) => String(f.id) === String(params.id || ''));\nconst valido = fila && String(fila.token) === String(params.t || '');\nfunction correoCliente(f, total, nota, ajustado) {\n  const inicial = total > 500000 ? Math.max(500000, Math.ceil(total / 2000) * 1000) : total;\n  const desg = ajustado ? '' : `<ul>${JSON.parse(f.desglose || '[]').map((x) => `<li>${x.concepto}: ${$$(x.monto)}</li>`).join('')}</ul>`;\n  const nombre = String(f.nombre || '').toLowerCase().replace(/(^|\\s)(\\p{L})/gu, (m, a, b) => a + b.toUpperCase());\n  const html = `<p>Estimado(a) ${nombre}:</p><p>Junto con saludar, le envío el presupuesto para la revisión independiente de arquitectura del proyecto ${f.proyecto || ''}${f.direccion ? ', ' + f.direccion : ''}${f.comuna ? ', ' + f.comuna : ''}.</p>\n<p style=\"font-size:18px\"><b>Honorarios: ${$$(total)} + boleta de honorarios</b></p>${desg}\n<p><b>Forma de pago:</b> ${$$(inicial)} al aceptar y ${$$(total - inicial)} contra la entrega del informe favorable.</p>\n<p><b>Incluye:</b> checklist de revisión, observaciones de una sola vez (sin goteo), informe favorable en el formato oficial del MINVU y una reunión si es necesaria.</p>\n<p><b>No incluye:</b> courier ni gestión municipal.</p>\n<p><b>Plazos:</b> 7 días hábiles para la primera revisión y 3 días hábiles para emitir el informe una vez subsanadas las observaciones.</p>\n${nota ? `<p>${String(nota).replace(/[<>]/g, '')}</p>` : ''}\n<p>Para aceptar, basta con responder este correo. El presupuesto tiene una validez de 30 días.</p>` + FIRMA;\n  return { html, inicial, asunto: `Presupuesto revisión independiente de arquitectura${f.proyecto ? ' · ' + f.proyecto : ''}` };\n}\n\nif (!valido) return [{ json: { ok: false, pagina: pagina('Enlace no válido', '<p>Este enlace no corresponde a un presupuesto.</p>') } }];\nif (fila.estado !== 'pendiente') return [{ json: { ok: false, pagina: pagina('Ya estaba resuelto', `<p>Este presupuesto ya está <b>${fila.estado}</b>.</p>`) } }];\nreturn [{ json: { ok: true, id: fila.id, estado: 'rechazado', total_final: '', nota: '', pagina: pagina('Presupuesto rechazado', '<p>No se envió nada al cliente.</p>') } }];"
+   },
+   "id": "94458098-a927-47db-b455-40818f1b37a8",
+   "name": "Validar (Rechazar)",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    520
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "typeValidation": "loose"
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "leftValue": "={{ $json.ok }}",
+       "rightValue": true,
+       "operator": {
+        "type": "boolean",
+        "operation": "equals"
+       }
+      }
+     ]
+    },
+    "options": {}
+   },
+   "id": "6cb150ab-c557-4e72-9c88-80c161ea4d9d",
+   "name": "¿Válido? (Rechazar)",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    660,
+    520
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Presupuestos revisor"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "matchingColumns": [
+      "id"
+     ],
+     "value": {
+      "id": "={{ $json.id }}",
+      "estado": "={{ $json.estado }}",
+      "total_final": "={{ $json.total_final }}",
+      "nota": "={{ $json.nota }}"
+     },
+     "schema": [
+      {
+       "id": "id",
+       "displayName": "id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "token",
+       "displayName": "token",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "fecha",
+       "displayName": "fecha",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "nombre",
+       "displayName": "nombre",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "correo",
+       "displayName": "correo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "telefono",
+       "displayName": "telefono",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "proyecto",
+       "displayName": "proyecto",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "direccion",
+       "displayName": "direccion",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "comuna",
+       "displayName": "comuna",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "destino",
+       "displayName": "destino",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "superficie",
+       "displayName": "superficie",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "tramite",
+       "displayName": "tramite",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "total",
+       "displayName": "total",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "inicial",
+       "displayName": "inicial",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "saldo",
+       "displayName": "saldo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "desglose",
+       "displayName": "desglose",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "estado",
+       "displayName": "estado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "total_final",
+       "displayName": "total_final",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "nota",
+       "displayName": "nota",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {}
+   },
+   "id": "cf8c46da-d0bc-4c37-8060-7653194d202d",
+   "name": "Actualizar planilla (Rechazar)",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    880,
+    520
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "return [{ json: $('Validar (Rechazar)').first().json }];"
+   },
+   "id": "80856ce6-4638-4bad-b240-890fd0af7425",
+   "name": "Página (Rechazar)",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1540,
+    520
+   ]
+  },
+  {
+   "parameters": {
+    "respondWith": "text",
+    "responseBody": "={{ $json.pagina }}",
+    "options": {
+     "responseHeaders": {
+      "entries": [
+       {
+        "name": "Content-Type",
+        "value": "text/html; charset=utf-8"
+       }
+      ]
+     }
+    }
+   },
+   "id": "6f7b3343-1672-4e37-8ba4-ee070e4a8500",
+   "name": "Responder (Rechazar)",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    1760,
+    520
+   ]
+  },
+  {
+   "parameters": {
+    "respondWith": "text",
+    "responseBody": "={{ $json.pagina }}",
+    "options": {
+     "responseHeaders": {
+      "entries": [
+       {
+        "name": "Content-Type",
+        "value": "text/html; charset=utf-8"
+       }
+      ]
+     }
+    }
+   },
+   "id": "068578b6-5d36-4827-bd6d-eb6692175fb4",
+   "name": "Responder error (Rechazar)",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    880,
+    640
+   ]
+  },
+  {
+   "parameters": {
+    "httpMethod": "GET",
+    "path": "revisor-ajustar",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "id": "d392de89-a70b-414c-aed3-c063b920c576",
+   "name": "Ajustar (webhook)",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    780
+   ],
+   "webhookId": "3cbe4214-fef7-4d92-9982-459dc5beb718"
+  },
+  {
+   "parameters": {
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Presupuestos revisor"
+    },
+    "options": {}
+   },
+   "id": "9f836ce6-a935-4c8e-9686-0ce734fd2f0c",
+   "name": "Leer planilla (Ajustar)",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    220,
+    780
+   ],
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "jsCode": "const FIRMA = `<p>Saludos cordiales,</p><table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin-top:18px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#334155;line-height:1.55\"><tr><td style=\"padding-right:14px;vertical-align:middle\"><img src=\"https://arquitectochile.com/images/firma-patricio.png\" width=\"92\" height=\"105\" alt=\"Patricio Becar\" style=\"display:block;border:0\"></td><td style=\"border-left:3px solid #4CAF50;padding-left:14px;vertical-align:middle\"><b style=\"font-size:15px;color:#0F172A\">Patricio Becar Elissegaray</b><br>Arquitecto U. de Chile · desde 1999<br><b style=\"color:#1d6fa5\">Revisor Independiente de Arquitectura</b> · MINVU N° 237-13<br><a href=\"tel:+56979316827\" style=\"color:#334155;text-decoration:none\">+56 9 7931 6827</a> · <a href=\"https://www.arquitectochile.com/\" style=\"color:#1d6fa5;font-weight:bold;text-decoration:none\">ArquitectoChile.com</a><br><a href=\"https://maps.google.com/?q=Vicu%C3%B1a+Mackenna+Poniente+7735,+La+Florida,+Santiago,+Chile\" style=\"color:#64748b;text-decoration:none\">Vicuña Mackenna Poniente N° 7735, Santiago, Chile</a></td></tr></table>`;\nconst pagina = (titulo, texto) => `<!doctype html><html lang=\"es\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>${titulo}</title><body style=\"font-family:Arial,sans-serif;max-width:560px;margin:40px auto;padding:0 16px;color:#1D2530\"><img src=\"https://arquitectochile.com/images/logo-arquitectochile.png\" alt=\"ArquitectoChile.com\" style=\"height:56px\"><h2>${titulo}</h2>${texto}</body></html>`;\nconst $$ = (n) => '$' + Number(n).toLocaleString('es-CL');\nconst params = (() => { const w = $('Ajustar (webhook)').first().json; return { ...(w.query || {}), ...(w.body || {}) }; })();\nconst fila = $input.all().map((i) => i.json).find((f) => String(f.id) === String(params.id || ''));\nconst valido = fila && String(fila.token) === String(params.t || '');\nfunction correoCliente(f, total, nota, ajustado) {\n  const inicial = total > 500000 ? Math.max(500000, Math.ceil(total / 2000) * 1000) : total;\n  const desg = ajustado ? '' : `<ul>${JSON.parse(f.desglose || '[]').map((x) => `<li>${x.concepto}: ${$$(x.monto)}</li>`).join('')}</ul>`;\n  const nombre = String(f.nombre || '').toLowerCase().replace(/(^|\\s)(\\p{L})/gu, (m, a, b) => a + b.toUpperCase());\n  const html = `<p>Estimado(a) ${nombre}:</p><p>Junto con saludar, le envío el presupuesto para la revisión independiente de arquitectura del proyecto ${f.proyecto || ''}${f.direccion ? ', ' + f.direccion : ''}${f.comuna ? ', ' + f.comuna : ''}.</p>\n<p style=\"font-size:18px\"><b>Honorarios: ${$$(total)} + boleta de honorarios</b></p>${desg}\n<p><b>Forma de pago:</b> ${$$(inicial)} al aceptar y ${$$(total - inicial)} contra la entrega del informe favorable.</p>\n<p><b>Incluye:</b> checklist de revisión, observaciones de una sola vez (sin goteo), informe favorable en el formato oficial del MINVU y una reunión si es necesaria.</p>\n<p><b>No incluye:</b> courier ni gestión municipal.</p>\n<p><b>Plazos:</b> 7 días hábiles para la primera revisión y 3 días hábiles para emitir el informe una vez subsanadas las observaciones.</p>\n${nota ? `<p>${String(nota).replace(/[<>]/g, '')}</p>` : ''}\n<p>Para aceptar, basta con responder este correo. El presupuesto tiene una validez de 30 días.</p>` + FIRMA;\n  return { html, inicial, asunto: `Presupuesto revisión independiente de arquitectura${f.proyecto ? ' · ' + f.proyecto : ''}` };\n}\n\nif (!valido) return [{ json: { pagina: pagina('Enlace no válido', '<p>Este enlace no corresponde a un presupuesto.</p>') } }];\nif (fila.estado !== 'pendiente') return [{ json: { pagina: pagina('Ya estaba resuelto', `<p>Este presupuesto ya está <b>${fila.estado}</b>.</p>`) } }];\nconst form = `<p>${fila.proyecto || ''} · ${fila.direccion || ''}<br>Borrador del copiloto: <b>${$$(fila.total)}</b> + boleta.</p>\n<form method=\"post\" action=\"https://n8n.arquitectochile.com/webhook/revisor-ajustar-enviar\">\n<input type=\"hidden\" name=\"id\" value=\"${fila.id}\"><input type=\"hidden\" name=\"t\" value=\"${fila.token}\">\n<label>Honorarios finales (pesos, sin puntos)<br><input name=\"monto\" type=\"number\" min=\"100000\" step=\"1000\" required value=\"${fila.total}\" style=\"font-size:20px;padding:8px;width:100%;margin:6px 0 14px\"></label>\n<label>Nota para el cliente (opcional)<br><textarea name=\"nota\" rows=\"4\" style=\"width:100%;font-size:16px;padding:8px;margin:6px 0 14px\"></textarea></label>\n<button style=\"font-size:18px;padding:12px 20px;background:#F97015;color:#fff;border:0;border-radius:6px;font-weight:bold\">Enviar presupuesto con este monto</button></form>`;\nreturn [{ json: { pagina: pagina('Ajustar precio', form) } }];"
+   },
+   "id": "1504dcb9-d076-4274-9d21-48b404df0cb4",
+   "name": "Formulario de ajuste",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    780
+   ]
+  },
+  {
+   "parameters": {
+    "respondWith": "text",
+    "responseBody": "={{ $json.pagina }}",
+    "options": {
+     "responseHeaders": {
+      "entries": [
+       {
+        "name": "Content-Type",
+        "value": "text/html; charset=utf-8"
+       }
+      ]
+     }
+    }
+   },
+   "id": "9649447d-bd32-4ec7-929b-1ba3ac1b0c3b",
+   "name": "Responder (formulario)",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    660,
+    780
+   ]
+  }
+ ],
+ "connections": {
+  "Aprobar (webhook)": {
+   "main": [
+    [
+     {
+      "node": "Leer planilla (Aprobar)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer planilla (Aprobar)": {
+   "main": [
+    [
+     {
+      "node": "Validar (Aprobar)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Validar (Aprobar)": {
+   "main": [
+    [
+     {
+      "node": "¿Válido? (Aprobar)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Válido? (Aprobar)": {
+   "main": [
+    [
+     {
+      "node": "Enviar al cliente (Aprobar)",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Responder error (Aprobar)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Enviar al cliente (Aprobar)": {
+   "main": [
+    [
+     {
+      "node": "Datos (Aprobar)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Datos (Aprobar)": {
+   "main": [
+    [
+     {
+      "node": "Actualizar planilla (Aprobar)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Actualizar planilla (Aprobar)": {
+   "main": [
+    [
+     {
+      "node": "Página (Aprobar)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Página (Aprobar)": {
+   "main": [
+    [
+     {
+      "node": "Responder (Aprobar)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ajustar (envío) (webhook)": {
+   "main": [
+    [
+     {
+      "node": "Leer planilla (Ajustar (envío))",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer planilla (Ajustar (envío))": {
+   "main": [
+    [
+     {
+      "node": "Validar (Ajustar (envío))",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Validar (Ajustar (envío))": {
+   "main": [
+    [
+     {
+      "node": "¿Válido? (Ajustar (envío))",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Válido? (Ajustar (envío))": {
+   "main": [
+    [
+     {
+      "node": "Enviar al cliente (Ajustar (envío))",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Responder error (Ajustar (envío))",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Enviar al cliente (Ajustar (envío))": {
+   "main": [
+    [
+     {
+      "node": "Datos (Ajustar (envío))",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Datos (Ajustar (envío))": {
+   "main": [
+    [
+     {
+      "node": "Actualizar planilla (Ajustar (envío))",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Actualizar planilla (Ajustar (envío))": {
+   "main": [
+    [
+     {
+      "node": "Página (Ajustar (envío))",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Página (Ajustar (envío))": {
+   "main": [
+    [
+     {
+      "node": "Responder (Ajustar (envío))",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Rechazar (webhook)": {
+   "main": [
+    [
+     {
+      "node": "Leer planilla (Rechazar)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer planilla (Rechazar)": {
+   "main": [
+    [
+     {
+      "node": "Validar (Rechazar)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Validar (Rechazar)": {
+   "main": [
+    [
+     {
+      "node": "¿Válido? (Rechazar)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Válido? (Rechazar)": {
+   "main": [
+    [
+     {
+      "node": "Actualizar planilla (Rechazar)",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Responder error (Rechazar)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Actualizar planilla (Rechazar)": {
+   "main": [
+    [
+     {
+      "node": "Página (Rechazar)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Página (Rechazar)": {
+   "main": [
+    [
+     {
+      "node": "Responder (Rechazar)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ajustar (webhook)": {
+   "main": [
+    [
+     {
+      "node": "Leer planilla (Ajustar)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer planilla (Ajustar)": {
+   "main": [
+    [
+     {
+      "node": "Formulario de ajuste",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Formulario de ajuste": {
+   "main": [
+    [
+     {
+      "node": "Responder (formulario)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "America/Santiago"
+ },
+ "pinData": {}
+}
