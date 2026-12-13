@@ -20,6 +20,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Footer from "@/components/footer";
 import Navigation from "@/components/navigation";
 import Chatbot from "@/components/chatbot";
+import UsoPublicoCalculator from "@/components/calculators/uso-publico-calculator";
 import { useSEO } from "@/hooks/useSEO";
 import arquitectoPhoto from "@assets/1651766771115_1753490676082.jpeg";
 
@@ -200,6 +201,7 @@ function ContactButton({ children = "Quiero que revisen mi expediente" }: { chil
 
 export default function RevisorIndependienteDeArquitectura() {
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+  const [, setLocation] = useLocation();
 
   useSEO({
     title: "Revisor Independiente de Arquitectura en Santiago | Becar",
@@ -228,6 +230,12 @@ export default function RevisorIndependienteDeArquitectura() {
             <div className="mb-10 flex flex-col justify-center gap-3 sm:flex-row">
               <ContactButton />
               <a
+                href="#calculadora"
+                className="inline-flex min-h-12 items-center justify-center rounded-md border border-white/50 px-6 font-semibold text-white transition hover:bg-white/10"
+              >
+                ¿Es de uso público? Calcúlelo
+              </a>
+              <a
                 href="#revision-trazable"
                 className="inline-flex min-h-12 items-center justify-center rounded-md border border-white/50 px-6 font-semibold text-white transition hover:bg-white/10"
               >
@@ -242,6 +250,16 @@ export default function RevisorIndependienteDeArquitectura() {
                 </span>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section id="calculadora" className="scroll-mt-24 bg-slate-50 py-16 sm:py-20">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <SectionTitle>¿Su proyecto es edificio de uso público?</SectionTitle>
+            <p className="mb-8 text-lg leading-relaxed text-slate-700">
+              Si la carga de ocupación de equipamiento supera las 100 personas, el informe favorable de revisor independiente de arquitectura es obligatorio. Ingrese la superficie de cada destino y calcúlelo con la tabla del art. 4.2.4 de la OGUC. Es gratis y no le pedimos datos.
+            </p>
+            <UsoPublicoCalculator onContact={() => setLocation("/formulario/revisor-independiente")} />
           </div>
         </section>
 
