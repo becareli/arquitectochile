@@ -66,6 +66,41 @@
   },
   {
    "parameters": {
+    "resource": "sheet",
+    "operation": "create",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk/edit"
+    },
+    "title": "Revisor",
+    "options": {}
+   },
+   "id": "db99ed06-9e9f-4ee4-aba7-ee584e4fc664",
+   "name": "Crear pestaña Revisor (si falta)",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    770,
+    -160
+   ],
+   "onError": "continueRegularOutput"
+  },
+  {
+   "parameters": {
+    "jsCode": "// La pestaña ya existe o se acaba de crear: sigue con la fila preparada\nreturn $('Preparar fila').all();"
+   },
+   "id": "38c4bf6d-177a-4b6f-8295-4426e4a9394f",
+   "name": "Recuperar fila",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    880,
+    -160
+   ]
+  },
+  {
+   "parameters": {
     "operation": "append",
     "documentId": {
      "__rl": true,
@@ -180,7 +215,7 @@
    "type": "n8n-nodes-base.googleSheets",
    "typeVersion": 4.5,
    "position": [
-    880,
+    1100,
     0
    ]
   }
@@ -220,6 +255,28 @@
    ]
   },
   "Preparar fila": {
+   "main": [
+    [
+     {
+      "node": "Crear pestaña Revisor (si falta)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Crear pestaña Revisor (si falta)": {
+   "main": [
+    [
+     {
+      "node": "Recuperar fila",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Recuperar fila": {
    "main": [
     [
      {
