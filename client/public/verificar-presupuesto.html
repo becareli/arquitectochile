@@ -8,13 +8,18 @@ img{height:56px}h1{font-size:22px;color:#0F172A}.ok{color:#16A34A}.no{color:#DC2
 <p style="font-size:13px;color:#64748B">Consultas: contacto@arquitectochile.com</p></div>
 <script>
 const p = new URLSearchParams(location.search);
-// URL del webhook de verificación de n8n (flujo 2)
-fetch(`https://n8n.arquitectochile.com/webhook/subdivision-verificar?folio=${encodeURIComponent(p.get('folio'))}&h=${encodeURIComponent(p.get('h'))}`)
+// Folios RI- son del revisor independiente (flujo 10); el resto, de subdivisión (flujo 2)
+const esRevisor = String(p.get('folio') || '').startsWith('RI-');
+const hook = esRevisor ? 'revisor-verificar' : 'subdivision-verificar';
+fetch(`https://n8n.arquitectochile.com/webhook/${hook}?folio=${encodeURIComponent(p.get('folio'))}&h=${encodeURIComponent(p.get('h'))}`)
   .then(r => r.json()).then(j => {
     const t = document.getElementById('t');
     if (!j.valido) { t.textContent = 'Presupuesto no encontrado'; t.className = 'no'; return; }
     t.textContent = '✓ Presupuesto auténtico'; t.className = 'ok';
-    document.getElementById('d').innerHTML = [['Folio', j.folio], ['Emitido', j.fecha], ['Mandante', j.mandante], ['Comuna', j.comuna], ['Total neto', j.uf_total + ' UF']]
-      .map(([a, b]) => `<tr><td>${a}</td><td><b>${b}</b></td></tr>`).join('');
+    const filas = esRevisor
+      ? [['Folio', j.folio], ['Servicio', 'Revisión independiente de arquitectura'], ['Emitido', j.fecha], ['Mandante', j.mandante], ['Proyecto', j.proyecto], ['Comuna', j.comuna], ['Honorarios', j.total]]
+      : [['Folio', j.folio], ['Emitido', j.fecha], ['Mandante', j.mandante], ['Comuna', j.comuna], ['Total neto', j.uf_total + ' UF']];
+    document.getElementById('d').innerHTML = filas.filter(([, b]) => b)
+      .map(([a, b]) => `<tr><td>${a}</td><td><b>${String(b).replace(/[<>&]/g, '')}</b></td></tr>`).join('');
   }).catch(() => { document.getElementById('t').textContent = 'No se pudo verificar ahora'; });
 </script></body></html>

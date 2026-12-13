@@ -9,10 +9,10 @@ import os
 from typing import Literal
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field
 
-from servicio import presupuesto_revisor
+from servicio import pdf_presupuesto_revisor, presupuesto_revisor
 
 from servicio import config, logica, respaldo
 from servicio.errores import registrar
@@ -114,3 +114,36 @@ class SolicitudPresupuesto(BaseModel):
 def presupuestar(solicitud: SolicitudPresupuesto):
     """Calcula el presupuesto con la tarifa de la oficina. Es un borrador: Patricio lo aprueba o ajusta."""
     return presupuesto_revisor.calcular(**solicitud.model_dump())
+
+
+class LineaDesglose(BaseModel):
+    concepto: str = Field(max_length=120)
+    monto: float
+
+
+class DatosPdfPresupuesto(BaseModel):
+    folio: str = Field(max_length=40)
+    codigo: str = Field(max_length=40, description="Código de verificación que va en el QR.")
+    fecha: str | None = Field(None, description="Fecha de emisión (AAAA-MM-DD). Por defecto, hoy.")
+    validez_dias: int = Field(15, ge=1, le=90)
+    nombre: str = Field("", max_length=120)
+    proyecto: str = Field("", max_length=160)
+    direccion: str = Field("", max_length=160)
+    comuna: str = Field("", max_length=80)
+    destino: str = Field("", max_length=80)
+    superficie_m2: float | None = None
+    tramite: str = Field("Permiso de edificación", max_length=80)
+    total: float = Field(gt=0)
+    inicial: int | None = None
+    desglose: list[LineaDesglose] = []
+    nota: str = Field("", max_length=600)
+    ajustado: bool = False
+
+
+@app.post("/presupuestos-revisor/pdf", tags=["presupuestos"], summary="Presupuesto formal en PDF",
+          response_class=Response, responses={200: {"content": {"application/pdf": {}}}, 422: ERRORES[422]})
+def presupuesto_pdf(datos: DatosPdfPresupuesto):
+    """Genera el presupuesto en PDF (una página, con firma y QR de verificación) para adjuntarlo al correo."""
+    pdf = pdf_presupuesto_revisor.generar(datos.model_dump())
+    nombre = f"Presupuesto {datos.folio} ArquitectoChile.pdf"
+    return Response(pdf, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="{nombre}"'})
