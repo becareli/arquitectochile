@@ -78,6 +78,7 @@ export default function Footer() {
             <ul className="space-y-2.5">
               {[
                 { label: "Calculadora de Costos", href: "/calculadora-costos" },
+                { label: "Calculadora Carga de Ocupación", href: "/calculadora-carga-de-ocupacion" },
                 { label: "Ebook Gratuito", href: "/#ebook" },
                 { label: "Revista", href: "/revista" },
                 { label: "Portal del Cliente", href: "/portal-cliente" },
