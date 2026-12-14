@@ -12,7 +12,6 @@ import {
   BarChart3, Clipboard, MessageCircle, Snowflake, Flame, 
   TrendingUpIcon, PiggyBank, HomeIcon
 } from "lucide-react";
-import Chatbot from "@/components/chatbot";
 import Footer from "@/components/footer";
 import Navigation from "@/components/navigation";
 
@@ -102,7 +101,7 @@ export default function ReacondicionamientoTermicoViviendas() {
 
   const openWhatsApp = () => {
     const message = encodeURIComponent("Hola, me interesa el Diagnóstico Térmico de mi vivienda. Quisiera recibir más información sobre el servicio.");
-    window.open(`https://wa.me/56979316827?text=${message}`, '_blank');
+    window.open(`https://wa.me/56950286387?text=${message}`, '_blank');
   };
 
   const scrollToContact = () => {
@@ -866,7 +865,6 @@ export default function ReacondicionamientoTermicoViviendas() {
       </section>
 
       <Footer />
-      <Chatbot />
     </div>
   );
 }

@@ -9,7 +9,6 @@ import {
 } from "lucide-react";
 import Navigation from "@/components/navigation";
 import Footer from "@/components/footer";
-import Chatbot from "@/components/chatbot";
 import architectPhoto from "@assets/1651766771115_1783822611665.jpeg";
 import { Link, useLocation } from "wouter";
 
@@ -519,7 +518,6 @@ export default function AsesoriaArquitectonicaTerreno() {
       </section>
 
       <Footer />
-      <Chatbot />
     </div>
   );
 }

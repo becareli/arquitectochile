@@ -115,7 +115,7 @@ export default function Footer() {
                 contacto@arquitectochile.com
               </a>
               <a
-                href="https://wa.me/56979316827?text=Hola%2C%20quiero%20más%20información%20sobre%20sus%20servicios%20de%20arquitectura"
+                href="https://wa.me/56950286387?text=Hola%2C%20quiero%20más%20información%20sobre%20sus%20servicios%20de%20arquitectura"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"

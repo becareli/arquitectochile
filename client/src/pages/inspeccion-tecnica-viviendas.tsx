@@ -9,7 +9,6 @@ import {
   FileText, Search, Wrench, ThermometerSun, Building, Mail,
   Target, TrendingUp, MapPin, CheckSquare
 } from "lucide-react";
-import Chatbot from "@/components/chatbot";
 import Footer from "@/components/footer";
 import Navigation from "@/components/navigation";
 import inspectorElectricalImg from "@assets/generated_images/Inspector_reviewing_electrical_panel_35e9d965.webp";
@@ -93,7 +92,7 @@ export default function InspeccionTecnicaViviendas() {
 
   const openWhatsApp = () => {
     const message = "Hola Patricio, me interesa el servicio de Inspección Técnica de Viviendas. Necesito seguridad antes de comprar mi propiedad.";
-    window.open(`https://wa.me/56979316827?text=${encodeURIComponent(message)}`, '_blank');
+    window.open(`https://wa.me/56950286387?text=${encodeURIComponent(message)}`, '_blank');
   };
 
   const scrollToContact = () => {
@@ -724,7 +723,6 @@ export default function InspeccionTecnicaViviendas() {
       </section>
 
       <Footer />
-      <Chatbot />
     </div>
   );
 }

@@ -10,7 +10,6 @@ import {
   Target, TrendingUp, TrendingDown, MapPin, CheckSquare, Calculator,
   BarChart3, Clipboard, MessageCircle
 } from "lucide-react";
-import Chatbot from "@/components/chatbot";
 import Footer from "@/components/footer";
 import Navigation from "@/components/navigation";
 
@@ -92,7 +91,7 @@ export default function TasacionViviendasUrbanas() {
 
   const openWhatsApp = () => {
     const message = "Hola Patricio, necesito una tasación profesional de mi vivienda urbana. ¿Podrías ayudarme con una cotización?";
-    window.open(`https://wa.me/56979316827?text=${encodeURIComponent(message)}`, '_blank');
+    window.open(`https://wa.me/56950286387?text=${encodeURIComponent(message)}`, '_blank');
   };
 
   const scrollToContact = () => {
@@ -659,7 +658,6 @@ export default function TasacionViviendasUrbanas() {
       </section>
 
       <Footer />
-      <Chatbot />
     </div>
   );
 }

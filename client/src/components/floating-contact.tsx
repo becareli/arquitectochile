@@ -1,11 +1,38 @@
-import { Phone } from "lucide-react";
 import { useLocation } from "wouter";
-import { CONTACT, whatsappLink } from "@/lib/site-config";
+import { whatsappLink } from "@/lib/site-config";
 
-// Botones fijos de contacto: WhatsApp (siempre) y Llamar (solo en celular).
-// Quedan abajo a la derecha, visibles en cualquier página pública.
+// Botón flotante único de WhatsApp (número de la empresa) con mensaje según la página.
+// Abajo a la derecha, en todas las páginas públicas.
 
 const HIDDEN_PREFIXES = ["/admin", "/crm", "/portal-cliente", "/formulario", "/antes-de-construir"];
+
+const DEFAULT_MESSAGE = "Hola, quiero hacer una consulta sobre mi proyecto";
+
+// Ruta (prefijo) -> mensaje inicial. Gana el prefijo más largo.
+const MESSAGES: [string, string][] = [
+  ["/regularizacion-inmuebles", "Hola, vengo de la página de regularización (Ley 20.898) y quiero consultar por mi propiedad"],
+  ["/regularizacion-viviendas-la-florida", "Hola, vengo de la página de regularización de viviendas en La Florida y quiero consultar por mi propiedad"],
+  ["/permiso-edificacion-recepcion-final", "Hola, vengo de la página de permiso de edificación y recepción final y quiero consultar por mi proyecto"],
+  ["/servicios-a-domicilio", "Hola, vengo de la página de asesoría a domicilio y quiero agendar una visita"],
+  ["/asesoria-arquitectonica-terreno", "Hola, vengo de la página de asesoría arquitectónica de terreno y quiero consultar por mi terreno"],
+  ["/fusion-terrenos-urbanos", "Hola, vengo de la página de fusión de terrenos y quiero consultar por mis terrenos"],
+  ["/subdivision", "Hola, vengo de la página de subdivisión de terrenos y quiero consultar por mi terreno"],
+  ["/revisor-independiente-de-arquitectura", "Hola, vengo de la página de revisor independiente de arquitectura y quiero consultar por un expediente"],
+  ["/disenemos-tus-nuevos-espacios", "Hola, vengo de la página de diseño de espacios y quiero consultar por mi proyecto de diseño"],
+  ["/inspeccion-tecnica-viviendas", "Hola, vengo de la página de inspección técnica de viviendas y quiero consultar por mi vivienda"],
+  ["/tasacion-viviendas-urbanas", "Hola, vengo de la página de tasación de viviendas y quiero consultar por mi propiedad"],
+  ["/reacondicionamiento-termico-viviendas", "Hola, vengo de la página de reacondicionamiento térmico y quiero consultar por mi vivienda"],
+  ["/sistema-eifs", "Hola, vengo de la página del sistema EIFS y quiero consultar por mi proyecto"],
+  ["/obras-menores-empresas", "Hola, vengo de la página de obras menores para empresas y quiero consultar"],
+  ["/calculadora-costos", "Hola, usé la calculadora de costos y quiero consultar por mi proyecto"],
+  ["/colaboradores", "Hola, vengo de la página de colaboradores y quiero hacer una consulta"],
+  ["/antes-de-construir", "Hola, vengo de la página Antes de construir y quiero consultar por mi proyecto"],
+];
+
+function messageFor(path: string) {
+  const hit = MESSAGES.filter(([p]) => path === p || path.startsWith(p + "/")).sort((a, b) => b[0].length - a[0].length)[0];
+  return hit ? hit[1] : DEFAULT_MESSAGE;
+}
 
 function WhatsAppIcon() {
   return (
@@ -20,23 +47,14 @@ export default function FloatingContact() {
   if (HIDDEN_PREFIXES.some((p) => location.startsWith(p))) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3 print:hidden">
-      <a
-        href={`tel:${CONTACT.phoneE164}`}
-        aria-label={`Llamar al ${CONTACT.phoneDisplay}`}
-        className="sm:hidden flex items-center justify-center w-12 h-12 rounded-full bg-[#0f172a] text-white shadow-lg"
-      >
-        <Phone className="w-5 h-5" strokeWidth={2} />
-      </a>
-      <a
-        href={whatsappLink()}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Escribir por WhatsApp"
-        className="flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg hover:scale-105 transition-transform"
-      >
-        <WhatsAppIcon />
-      </a>
-    </div>
+    <a
+      href={whatsappLink(messageFor(location))}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Escribir por WhatsApp"
+      className="fixed bottom-4 right-4 z-40 flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg hover:scale-105 transition-transform print:hidden"
+    >
+      <WhatsAppIcon />
+    </a>
   );
 }
