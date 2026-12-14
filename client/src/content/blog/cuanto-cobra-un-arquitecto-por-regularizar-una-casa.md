@@ -77,7 +77,7 @@ El 1 de diciembre de 2026 la Cámara aprobó los cambios del Senado y el proyect
 - **Tamaño y avalúo:** un primer tramo de viviendas de hasta **120 m²** sin cobro de derechos, y un segundo tramo de hasta **180 m²** que paga el 50% de los derechos habituales, con avalúo fiscal de hasta **2.000 UF**.
 - **Gratuidad:** se elimina la gratuidad del trámite para el 60% más vulnerable del Registro Social de Hogares, adultos mayores, personas con discapacidad y sectores rurales. Las DOM podrán dar asistencia técnica según su presupuesto.
 
-Ojo con esto: si su ampliación es de 2018 o de 2023, hoy no califica. Con la nueva ley, probablemente sí. Eso puede bajar mucho lo que paga en derechos y en honorarios.
+Ojo con esto: si su ampliación es de 2018 o de 2023, hoy no califica. Con la nueva ley, probablemente sí. Eso puede bajar mucho lo que paga en derechos y en honorarios. Si quiere saber en qué grupo queda su casa, lo explico en [Ley del Mono hasta 2029: quién califica y qué cambia](/blog/ley-del-mono-2029-quien-califica).
 
 ## ¿Me conviene esperar la nueva ley o regularizar ahora?
 
