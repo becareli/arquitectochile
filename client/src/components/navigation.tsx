@@ -57,7 +57,8 @@ function MobileDrawer({
   if (!isOpen) return null;
 
   const drawerItems = [
-    { label: "Calculadoras", href: "/calculadora-costos", icon: Calculator },
+    { label: "Calculadora de Costos", href: "/calculadora-costos", icon: Calculator },
+    { label: "Calculadora Carga de Ocupación", href: "/calculadora-carga-de-ocupacion", icon: Calculator },
     { label: "Blog", href: "/blog", icon: PlayCircle },
     { label: "Revista Técnica", href: "/revista", icon: PlayCircle },
     { label: "Casos de Éxito", href: "/casos-de-exito", icon: Star },
@@ -110,9 +111,16 @@ export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isServicesDropdownOpen, setIsServicesDropdownOpen] = useState(false);
   const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false);
+  const [isCalculatorsOpen, setIsCalculatorsOpen] = useState(false);
   const [location, setLocation] = useLocation();
   const dropdownRef = useRef<HTMLDivElement>(null);
   const mobileDropdownRef = useRef<HTMLDivElement>(null);
+  const calculatorsRef = useRef<HTMLDivElement>(null);
+
+  const calculatorsMenuItems = [
+    { label: "Calculadora de Costos", href: "/calculadora-costos" },
+    { label: "Carga de Ocupación (OGUC)", href: "/calculadora-carga-de-ocupacion" },
+  ];
 
   const servicesMenuItems = [
     { label: "Asesoría de Arquitectura a Domicilio", href: "/asesoria-arquitectonica-terreno" },
@@ -134,6 +142,9 @@ export default function Navigation() {
       }
       if (mobileDropdownRef.current && !mobileDropdownRef.current.contains(event.target as Node)) {
         setIsMobileServicesOpen(false);
+      }
+      if (calculatorsRef.current && !calculatorsRef.current.contains(event.target as Node)) {
+        setIsCalculatorsOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -163,6 +174,7 @@ export default function Navigation() {
     }
     setIsServicesDropdownOpen(false);
     setIsMobileServicesOpen(false);
+    setIsCalculatorsOpen(false);
     setIsMenuOpen(false);
   };
 
@@ -237,13 +249,31 @@ export default function Navigation() {
                 )}
               </div>
 
-              {/* Calculadoras - always visible */}
-              <button
-                onClick={() => navigateToService('/calculadora-costos')}
-                className="hidden sm:block text-base lg:text-lg font-bold lg:font-semibold text-[#0f172a] lg:text-gray-600 hover:text-[#f97316] lg:hover:text-[#0f172a] transition-colors whitespace-nowrap py-2 lg:px-0"
-              >
-                Calculadoras
-              </button>
+              {/* Calculadoras - dropdown (visible desde sm) */}
+              <div className="relative hidden sm:block" ref={calculatorsRef}>
+                <button
+                  onClick={() => setIsCalculatorsOpen(!isCalculatorsOpen)}
+                  className="flex items-center gap-1 lg:gap-1.5 text-base lg:text-lg font-bold lg:font-semibold text-[#0f172a] lg:text-gray-600 hover:text-[#f97316] lg:hover:text-[#0f172a] transition-colors whitespace-nowrap py-2 lg:px-0"
+                >
+                  Calculadoras
+                  <ChevronDown size={16} strokeWidth={1.5} className={`transition-transform ${isCalculatorsOpen ? 'rotate-180' : ''}`} />
+                </button>
+                {isCalculatorsOpen && (
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 mt-1.5 lg:mt-3 w-64 bg-white border border-gray-200 rounded-lg shadow-xl z-50">
+                    <div className="py-2">
+                      {calculatorsMenuItems.map((item, index) => (
+                        <button
+                          key={index}
+                          onClick={() => navigateToService(item.href)}
+                          className="w-full text-left px-5 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-[#0f172a] transition-colors"
+                        >
+                          {item.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
 
               {/* Blog - desktop only (mobile drawer covers it) */}
               <button
