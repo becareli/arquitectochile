@@ -188,15 +188,67 @@ function CalculatorLeadForm({ onSubmit }: { onSubmit: (data: LeadFormData) => vo
   );
 }
 
+// Valores referenciales en UF por m², sin IVA. Revisar cada trimestre junto con la UF y la tabla MINVU.
+const UF_REFERENCIA = 41566.06;
+const UF_FECHA = "17 de diciembre de 2026";
+const IVA = 0.19;
+const TABLA_MINVU_C3 = 268231; // $/m², albañilería mediana, 4° trimestre 2026
+const DERECHOS_OBRA_NUEVA = 0.015; // art. 130 LGUC
+
+const NIVELES = {
+  basico: { nombre: "Económico", uf: [19, 24] },
+  medio: { nombre: "Medio", uf: [24, 32] },
+  premium: { nombre: "Alto", uf: [40, 50] },
+} as const;
+
+type Nivel = keyof typeof NIVELES;
+type Rango = [number, number];
+
 interface CalculationResult {
-  totalCost: number;
-  costPerM2: number;
-  breakdown: {
-    materials: number;
-    labor: number;
-    permits: number;
-    contingency: number;
+  area: number;
+  nivel: Nivel;
+  total: Rango;
+  obraConIva: Rango;
+  porM2ConIva: Rango;
+  construccion: Rango;
+  iva: Rango;
+  proyecto: Rango;
+  derechos: number;
+  imprevistos: Rango;
+}
+
+function calcular(area: number, nivel: Nivel): CalculationResult {
+  const rango = (f: (extremo: 0 | 1) => number): Rango => [f(0), f(1)];
+  const construccion = rango((i) => NIVELES[nivel].uf[i] * area * UF_REFERENCIA);
+  const iva = rango((i) => construccion[i] * IVA);
+  const obraConIva = rango((i) => construccion[i] + iva[i]);
+  const proyecto = rango((i) => [1, 2.5][i] * area * UF_REFERENCIA);
+  const derechos = area * TABLA_MINVU_C3 * DERECHOS_OBRA_NUEVA;
+  const imprevistos = rango((i) => obraConIva[i] * [0.1, 0.15][i]);
+  return {
+    area,
+    nivel,
+    construccion,
+    iva,
+    obraConIva,
+    porM2ConIva: rango((i) => obraConIva[i] / area),
+    proyecto,
+    derechos,
+    imprevistos,
+    total: rango((i) => obraConIva[i] + proyecto[i] + derechos + imprevistos[i]),
   };
+}
+
+// "$166,2 millones"; bajo un millón, pesos completos
+function pesos(monto: number) {
+  if (monto < 1_000_000) return `$${Math.round(monto).toLocaleString("es-CL")}`;
+  return `$${(monto / 1_000_000).toLocaleString("es-CL", { minimumFractionDigits: 1, maximumFractionDigits: monto < 10_000_000 ? 2 : 1 })} millones`;
+}
+
+// "$166,2 a $221,6 millones"
+function rangoPesos([desde, hasta]: Rango) {
+  const inicio = desde >= 1_000_000 ? pesos(desde).replace(" millones", "") : pesos(desde);
+  return `${inicio} a ${pesos(hasta)}`;
 }
 
 export default function CalculadoraCostos() {
@@ -207,8 +259,7 @@ export default function CalculadoraCostos() {
   });
 
   const [area, setArea] = useState<number>(0);
-  const [constructionType, setConstructionType] = useState<string>("");
-  const [finishLevel, setFinishLevel] = useState<string>("");
+  const [finishLevel, setFinishLevel] = useState<Nivel | "">("");
   const [result, setResult] = useState<CalculationResult | null>(null);
   const [showLeadForm, setShowLeadForm] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -219,7 +270,7 @@ export default function CalculadoraCostos() {
     mutationFn: async (leadData: InsertCalculatorLead) => {
       // Envía la solicitud al mismo cartero que el formulario de /contacto (api/contacto.js).
       const resumen = result
-        ? `Calculó ${area} m², tipo "${constructionType}", terminación "${finishLevel}": costo estimado ${new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 }).format(result.totalCost)}.`
+        ? `Calculó una casa de ${result.area} m², terminación ${NIVELES[result.nivel].nombre.toLowerCase()}: obra con IVA ${rangoPesos(result.obraConIva)}; cuenta total ${rangoPesos(result.total)}.`
         : '';
       const response = await fetch('/api/contacto', {
         method: 'POST',
@@ -261,45 +312,9 @@ export default function CalculadoraCostos() {
     }
   });
 
-  // Tarifas base por m2 según tipo y nivel
-  const basePrices = {
-    casa: {
-      basico: 800,
-      medio: 1200,
-      premium: 1800,
-    },
-    departamento: {
-      basico: 700,
-      medio: 1000,
-      premium: 1500,
-    },
-    comercial: {
-      basico: 900,
-      medio: 1400,
-      premium: 2000,
-    },
-  };
-
   const calculateCost = () => {
-    if (!area || !constructionType || !finishLevel) return;
-
-    const basePrice = basePrices[constructionType as keyof typeof basePrices][finishLevel as keyof typeof basePrices.casa];
-    const totalBase = basePrice * area;
-
-    const breakdown = {
-      materials: Math.round(totalBase * 0.45),
-      labor: Math.round(totalBase * 0.35),
-      permits: Math.round(totalBase * 0.08),
-      contingency: Math.round(totalBase * 0.12),
-    };
-
-    const totalCost = Object.values(breakdown).reduce((sum, cost) => sum + cost, 0);
-
-    setResult({
-      totalCost,
-      costPerM2: basePrice,
-      breakdown,
-    });
+    if (!(area > 0) || !finishLevel) return;
+    setResult(calcular(area, finishLevel));
 
     // Mostrar formulario de leads después del cálculo
     setTimeout(() => setShowLeadForm(true), 1500);
@@ -321,14 +336,6 @@ export default function CalculadoraCostos() {
     submitLeadMutation.mutate(leadSubmission);
   };
 
-  const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('es-CL', {
-      style: 'currency',
-      currency: 'CLP',
-      minimumFractionDigits: 0,
-    }).format(amount);
-  };
-
   return (
     <div className="min-h-screen bg-white">
       <Navigation />
@@ -345,12 +352,12 @@ export default function CalculadoraCostos() {
             Calculadora de Costos de Construcción
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Obtén una estimación precisa de los costos de tu proyecto de construcción. 
+            Estima cuánto cuesta construir tu casa nueva, con IVA y con los gastos que casi nadie suma. 
             Basado en +20 años de experiencia en el mercado chileno.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 [&>*]:min-w-0">
           {/* Formulario de Cálculo */}
           <Card>
             <CardHeader>
@@ -364,7 +371,7 @@ export default function CalculadoraCostos() {
             </CardHeader>
             <CardContent className="space-y-6">
               <div>
-                <Label htmlFor="area">Área de Construcción (m²)</Label>
+                <Label htmlFor="area">Superficie de la casa (m²)</Label>
                 <Input
                   id="area"
                   type="number"
@@ -376,29 +383,15 @@ export default function CalculadoraCostos() {
               </div>
 
               <div>
-                <Label htmlFor="constructionType">Tipo de Construcción</Label>
-                <Select value={constructionType} onValueChange={setConstructionType}>
-                  <SelectTrigger className="mt-1">
-                    <SelectValue placeholder="Selecciona el tipo" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="casa">Casa Unifamiliar</SelectItem>
-                    <SelectItem value="departamento">Departamento</SelectItem>
-                    <SelectItem value="comercial">Local Comercial</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div>
                 <Label htmlFor="finishLevel">Nivel de Terminaciones</Label>
-                <Select value={finishLevel} onValueChange={setFinishLevel}>
+                <Select value={finishLevel} onValueChange={(v) => setFinishLevel(v as Nivel)}>
                   <SelectTrigger className="mt-1">
                     <SelectValue placeholder="Selecciona el nivel" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="basico">Básico - Estándar económico</SelectItem>
-                    <SelectItem value="medio">Medio - Calidad estándar</SelectItem>
-                    <SelectItem value="premium">Premium - Alta calidad</SelectItem>
+                    <SelectItem value="basico">Económico (19 a 24 UF/m² + IVA)</SelectItem>
+                    <SelectItem value="medio">Medio (24 a 32 UF/m² + IVA)</SelectItem>
+                    <SelectItem value="premium">Alto (40 a 50 UF/m² + IVA)</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -406,7 +399,7 @@ export default function CalculadoraCostos() {
               <Button 
                 onClick={calculateCost} 
                 className="w-full"
-                disabled={!area || !constructionType || !finishLevel}
+                disabled={!(area > 0) || !finishLevel}
               >
                 <Calculator className="mr-2 h-4 w-4" />
                 Calcular Costos
@@ -429,47 +422,40 @@ export default function CalculadoraCostos() {
               {result ? (
                 <div className="space-y-6">
                   <div className="text-center p-6 bg-primary/5 rounded-lg">
-                    <div className="text-3xl font-bold text-primary mb-2">
-                      {formatCurrency(result.totalCost)}
+                    <div className="text-sm text-gray-600 mb-1">Construir {result.area} m², con IVA</div>
+                    <div className="text-2xl font-bold text-primary mb-2">
+                      {rangoPesos(result.obraConIva)}
                     </div>
-                    <div className="text-gray-600">
-                      {formatCurrency(result.costPerM2)} por m²
+                    <div className="text-sm text-gray-600">
+                      {rangoPesos(result.porM2ConIva)} por m²
                     </div>
                   </div>
 
-                  <div className="space-y-3">
-                    <h4 className="font-semibold text-gray-900">Desglose de Costos:</h4>
-                    
-                    <div className="flex justify-between py-2 border-b">
-                      <span className="text-gray-600">Materiales (45%)</span>
-                      <span className="font-medium">{formatCurrency(result.breakdown.materials)}</span>
-                    </div>
-                    
-                    <div className="flex justify-between py-2 border-b">
-                      <span className="text-gray-600">Mano de Obra (35%)</span>
-                      <span className="font-medium">{formatCurrency(result.breakdown.labor)}</span>
-                    </div>
-                    
-                    <div className="flex justify-between py-2 border-b">
-                      <span className="text-gray-600">Permisos (8%)</span>
-                      <span className="font-medium">{formatCurrency(result.breakdown.permits)}</span>
-                    </div>
-                    
-                    <div className="flex justify-between py-2 border-b">
-                      <span className="text-gray-600">Contingencias (12%)</span>
-                      <span className="font-medium">{formatCurrency(result.breakdown.contingency)}</span>
-                    </div>
-                    
-                    <div className="flex justify-between py-3 font-bold text-lg border-t-2">
-                      <span>Total Estimado</span>
-                      <span className="text-primary">{formatCurrency(result.totalCost)}</span>
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2">La cuenta completa:</h4>
+                    {[
+                      ["Construcción, sin IVA", rangoPesos(result.construccion)],
+                      ["IVA (19%)", rangoPesos(result.iva)],
+                      ["Proyecto de arquitectura (1 a 2,5 UF/m²)", rangoPesos(result.proyecto)],
+                      ["Derechos municipales (1,5% sobre tabla MINVU, clase C3)", pesos(result.derechos)],
+                      ["Imprevistos (10% a 15%)", rangoPesos(result.imprevistos)],
+                    ].map(([item, monto]) => (
+                      <div key={item} className="flex justify-between gap-4 py-2 border-b text-sm">
+                        <span className="text-gray-600">{item}</span>
+                        <span className="font-medium text-right">{monto}</span>
+                      </div>
+                    ))}
+                    <div className="flex justify-between gap-4 py-3 font-bold border-t-2">
+                      <span>Total estimado</span>
+                      <span className="text-primary text-right">{rangoPesos(result.total)}</span>
                     </div>
                   </div>
 
                   <div className="bg-orange-50 p-4 rounded-lg border border-orange-200">
                     <p className="text-sm text-[#0f172a]">
-                      <strong>Nota:</strong> Esta es una estimación referencial basada en promedios del mercado. 
-                      Los costos reales pueden variar según ubicación, proveedores y especificaciones del proyecto.
+                      <strong>Nota:</strong> Rangos de referencia para casa nueva en la zona central, con UF de
+                      ${UF_REFERENCIA.toLocaleString("es-CL")} ({UF_FECHA}). No incluye terreno, cálculo estructural y otras
+                      especialidades, conexiones, cierros ni muebles. El valor real depende de tu terreno y de tu proyecto.
                     </p>
                   </div>
 
@@ -482,7 +468,7 @@ export default function CalculadoraCostos() {
                     </p>
                     <Button 
                       onClick={() => setShowLeadForm(true)}
-                      className="w-full bg-primary hover:bg-primary/90"
+                      className="w-full h-auto min-h-11 whitespace-normal bg-primary hover:bg-primary/90"
                       size="lg"
                     >
                       Obtener Presupuesto Detallado Gratis
