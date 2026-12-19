@@ -2,6 +2,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/contacto.html",
+      "destination": "/contacto",
+      "permanent": true
+    },
+    {
       "source": "/certificado-de-informaciones-previas",
       "destination": "/certificado-de-informes-previos",
       "permanent": true
