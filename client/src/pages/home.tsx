@@ -59,7 +59,7 @@ export default function HomePage() {
   }, []);
 
   const gestionNormativaServices = [
-    { id: "fusion-terrenos-urbanos", title: "Fusión de Terrenos Urbanos", price: "Desde $890.000", route: "/fusion-terrenos-urbanos", icon: Merge },
+    { id: "fusion-terrenos-urbanos", title: "Fusión de Terrenos Urbanos", price: "Diagnóstico sin costo", route: "/fusion-de-terrenos", icon: Merge },
     { id: "subdivision-terrenos-urbanos", title: "Subdivisión de Terrenos Urbanos", price: "Consultar", route: "/subdivision", icon: MapPin },
     { id: "regularizacion-inmuebles", title: "Regularización de Inmuebles (Ley del Mono)", price: "Consultar", route: "/regularizacion-inmuebles", icon: BadgeCheck },
     { id: "permiso-recepcion", title: "Permiso de Edificación + Recepción Final", price: "Consultar", route: "/permiso-edificacion-recepcion-final", icon: FileText },

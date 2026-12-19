@@ -8,9 +8,10 @@ img{height:56px}h1{font-size:22px;color:#0F172A}.ok{color:#16A34A}.no{color:#DC2
 <p style="font-size:13px;color:#64748B">Consultas: contacto@arquitectochile.com</p></div>
 <script>
 const p = new URLSearchParams(location.search);
-// Folios RI- son del revisor independiente (flujo 10); el resto, de subdivisión (flujo 2)
+// Folios RI- son del revisor independiente (flujo 10); FUS-, de fusión (flujo 13); el resto, de subdivisión (flujo 2)
 const esRevisor = String(p.get('folio') || '').startsWith('RI-');
-const hook = esRevisor ? 'revisor-verificar' : 'subdivision-verificar';
+const esFusion = String(p.get('folio') || '').startsWith('FUS-');
+const hook = esRevisor ? 'revisor-verificar' : esFusion ? 'fusion-verificar' : 'subdivision-verificar';
 fetch(`https://n8n.arquitectochile.com/webhook/${hook}?folio=${encodeURIComponent(p.get('folio'))}&h=${encodeURIComponent(p.get('h'))}`)
   .then(r => r.json()).then(j => {
     const t = document.getElementById('t');

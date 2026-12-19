@@ -1,0 +1,494 @@
+{
+ "name": "Fusión 4 · Guía y sus correos",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "guia-fusion",
+    "responseMode": "onReceived",
+    "options": {}
+   },
+   "id": "f2bebeca-bf9f-4c31-884a-ec8b9a7a0e7d",
+   "name": "Formulario guía",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    200
+   ],
+   "webhookId": "0cc23d2e-f770-4180-a1e2-bb54b61dfe68"
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $json.body || $json;\nreturn [{ json: { nombre: String(b.nombre || '').trim(), correo: String(b.correo || '').trim().toLowerCase(), comuna: b.comuna || '',\n  fecha: new Date().toISOString().slice(0, 10), paso: 0, estado: 'activo',\n  m2_antes: b.m2_antes || '', m2_despues: b.m2_despues || '' } }];"
+   },
+   "id": "8647ae28-78cf-410c-b81a-cc6d4abdbb0e",
+   "name": "Datos",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "appendOrUpdate",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/11Ieh3BIuiXiGrVSdTaaAX1GyZeHF69wNPpp0gwVNZ7E/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "id",
+     "value": "0"
+    },
+    "columns": {
+     "mappingMode": "autoMapInputData",
+     "matchingColumns": [
+      "correo"
+     ],
+     "value": {},
+     "schema": [
+      {
+       "id": "nombre",
+       "displayName": "nombre",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "correo",
+       "displayName": "correo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "comuna",
+       "displayName": "comuna",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "fecha",
+       "displayName": "fecha",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "paso",
+       "displayName": "paso",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "estado",
+       "displayName": "estado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "m2_antes",
+       "displayName": "m2_antes",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "m2_despues",
+       "displayName": "m2_despues",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {
+     "cellFormat": "RAW"
+    }
+   },
+   "id": "5d8c8b06-a685-4065-8ead-a2f4ad243c37",
+   "name": "Guardar contacto",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    440,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "sendTo": "={{ $('Datos').first().json.correo }}",
+    "subject": "Su guía: ¿le conviene fusionar sus terrenos?",
+    "message": "=<p>{{ $('Datos').first().json.nombre ? 'Hola ' + $('Datos').first().json.nombre.split(' ')[0] + ':' : 'Hola:' }}</p><p>Aquí tiene la guía <b>«¿Le conviene fusionar? 5 casos en que sí y 3 en que no»</b>.</p><p><b>Sí conviene cuando…</b></p><ol><li>Quiere construir algo que no cabe en un solo lote.</li><li>Compró el sitio del lado y quiere un solo rol y un solo proyecto.</li><li>Necesita un acceso por otra calle o pasaje.</li><li>Quiere vender a una inmobiliaria: un paño más grande y con más constructibilidad vale más.</li><li>Su CIP no tiene incentivos normativos: ahí el art. 63 sube un 30% el coeficiente de constructibilidad.</li></ol><p><b>No conviene (o hay que ordenarlo antes) cuando…</b></p><ol><li>Los lotes tienen dueños distintos: deben quedar a un solo nombre.</li><li>Uno es comercial y el otro habitacional: las contribuciones suben al destino más caro.</li><li>Uno está urbanizado y el otro no: el predio completo puede quedar con urbanización pendiente.</li></ol><p>Y una advertencia: si después quiere separarlos, subdividir es más difícil que fusionar.</p><p>¿Quiere que vea su caso? <a href='https://arquitectochile.com/fusion-de-terrenos#diagnostico'>Evalúe su terreno sin costo</a> o respóndame este correo; lo leo yo.</p><p>Saludos cordiales,</p><table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin-top:18px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#334155;line-height:1.55\"><tr><td style=\"padding-right:14px;vertical-align:middle\"><img src=\"https://arquitectochile.com/images/firma-patricio.png\" width=\"92\" height=\"105\" alt=\"Patricio Becar\" style=\"display:block;border:0\"></td><td style=\"border-left:3px solid #4CAF50;padding-left:14px;vertical-align:middle\"><b style=\"font-size:15px;color:#0F172A\">Patricio Becar Elissegaray</b><br>Arquitecto U. de Chile · desde 1999<br><b style=\"color:#1d6fa5\">Revisor Independiente de Arquitectura</b> · MINVU N° 237-13<br><a href=\"tel:+56979316827\" style=\"color:#334155;text-decoration:none\">+56 9 7931 6827</a> · <a href=\"https://www.arquitectochile.com/\" style=\"color:#1d6fa5;font-weight:bold;text-decoration:none\">ArquitectoChile.com</a><br><a href=\"https://maps.google.com/?q=Vicu%C3%B1a+Mackenna+Poniente+7735,+La+Florida,+Santiago,+Chile\" style=\"color:#64748b;text-decoration:none\">Vicuña Mackenna Poniente N° 7735, Santiago, Chile</a></td></tr></table>",
+    "options": {
+     "appendAttribution": false
+    }
+   },
+   "id": "ce9d7975-a7b2-43ac-ac2b-5e20020c79bd",
+   "name": "Enviar guía",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    660,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "cronExpression",
+       "expression": "20 10 * * *"
+      }
+     ]
+    }
+   },
+   "id": "01673c50-30de-403b-9601-867edd4fb669",
+   "name": "Todos los días 10:20",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    460
+   ]
+  },
+  {
+   "parameters": {
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/11Ieh3BIuiXiGrVSdTaaAX1GyZeHF69wNPpp0gwVNZ7E/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "id",
+     "value": "0"
+    },
+    "options": {}
+   },
+   "id": "addbee5d-e496-4d11-a77e-1e849e02b7fc",
+   "name": "Leer contactos",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    220,
+    460
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const FIRMA = `<p>Saludos cordiales,</p><table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin-top:18px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#334155;line-height:1.55\"><tr><td style=\"padding-right:14px;vertical-align:middle\"><img src=\"https://arquitectochile.com/images/firma-patricio.png\" width=\"92\" height=\"105\" alt=\"Patricio Becar\" style=\"display:block;border:0\"></td><td style=\"border-left:3px solid #4CAF50;padding-left:14px;vertical-align:middle\"><b style=\"font-size:15px;color:#0F172A\">Patricio Becar Elissegaray</b><br>Arquitecto U. de Chile · desde 1999<br><b style=\"color:#1d6fa5\">Revisor Independiente de Arquitectura</b> · MINVU N° 237-13<br><a href=\"tel:+56979316827\" style=\"color:#334155;text-decoration:none\">+56 9 7931 6827</a> · <a href=\"https://www.arquitectochile.com/\" style=\"color:#1d6fa5;font-weight:bold;text-decoration:none\">ArquitectoChile.com</a><br><a href=\"https://maps.google.com/?q=Vicu%C3%B1a+Mackenna+Poniente+7735,+La+Florida,+Santiago,+Chile\" style=\"color:#64748b;text-decoration:none\">Vicuña Mackenna Poniente N° 7735, Santiago, Chile</a></td></tr></table>`;\nconst hola = n => n ? `Hola ${n}:` : 'Hola:';\nconst D = {\n 2: ['El documento que decide todo', n => `<p>${hola(n)}</p><p>De todos los papeles de una fusión, uno decide si le conviene: el Certificado de Informaciones Previas (CIP) de cada predio.</p><p>Ahí aparece el coeficiente de constructibilidad, la altura y si su zona tiene incentivos normativos. Lo entrega la Dirección de Obras de su comuna; muchas lo dan en línea.</p><p>¿Ya lo tiene?</p>`],\n 4: ['Un solo dueño', n => `<p>${hola(n)}</p><p>La regla que más casos detiene: para fusionar, todos los lotes deben estar a nombre de un mismo dueño. Una persona, una sociedad o una sucesión.</p><p>Si hoy están a nombres distintos, primero se ordena la propiedad. Es más simple de lo que parece, pero hay que hacerlo antes de ingresar a la DOM.</p>`],\n 7: ['¿Vemos su caso?', n => `<p>${hola(n)}</p><p>Si quiere saber si su terreno califica, cuánto le suma el 30% y cuánto cuesta, cuénteme de sus predios aquí: <a href=\"https://arquitectochile.com/fusion-de-terrenos#diagnostico\">evaluar mi terreno</a>.</p><p>Le respondo con un diagnóstico y presupuesto personalizado, sin costo. Y si no le conviene fusionar, se lo digo con franqueza.</p>`],\n};\nconst out = [];\nfor (const it of $input.all()) {\n  const r = it.json; if (r.estado !== 'activo') continue;\n  const dias = Math.floor((Date.now() - new Date(r.fecha)) / 864e5), paso = Number(r.paso || 0);\n  const toca = Object.keys(D).map(Number).filter(d => d > paso && d <= dias).pop();\n  if (toca) out.push({ json: { ...r, dia: toca, asunto: D[toca][0], html: D[toca][1](String(r.nombre || '').split(' ')[0]) + FIRMA } });\n}\nreturn out;"
+   },
+   "id": "adef92bb-98a3-4357-a0ac-92f38d4a7492",
+   "name": "Qué correo toca",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    460
+   ]
+  },
+  {
+   "parameters": {
+    "sendTo": "={{ $json.correo }}",
+    "subject": "={{ $json.asunto }}",
+    "message": "={{ $json.html }}",
+    "options": {
+     "appendAttribution": false
+    }
+   },
+   "id": "7742d07b-83fc-4b27-babe-6818f5b3fc25",
+   "name": "Enviar correo del día",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    660,
+    460
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/11Ieh3BIuiXiGrVSdTaaAX1GyZeHF69wNPpp0gwVNZ7E/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "id",
+     "value": "0"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "matchingColumns": [
+      "correo"
+     ],
+     "value": {
+      "correo": "={{ $('Qué correo toca').item.json.correo }}",
+      "paso": "={{ $('Qué correo toca').item.json.dia }}",
+      "estado": "={{ $('Qué correo toca').item.json.dia >= 7 ? 'boletin' : 'activo' }}"
+     },
+     "schema": [
+      {
+       "id": "nombre",
+       "displayName": "nombre",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "correo",
+       "displayName": "correo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "comuna",
+       "displayName": "comuna",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "fecha",
+       "displayName": "fecha",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "paso",
+       "displayName": "paso",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "estado",
+       "displayName": "estado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "m2_antes",
+       "displayName": "m2_antes",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "m2_despues",
+       "displayName": "m2_despues",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {
+     "cellFormat": "RAW"
+    }
+   },
+   "id": "e40b199d-6a2e-41d5-b8d6-a32b72a7433e",
+   "name": "Actualizar paso",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    880,
+    460
+   ]
+  },
+  {
+   "id": "c5017d18-85df-4dfc-9427-2e7467e88b0b",
+   "name": "Verificar Turnstile (guía)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    60,
+    400
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpCustomAuth",
+    "sendBody": true,
+    "specifyBody": "keypair",
+    "bodyParameters": {
+     "parameters": [
+      {
+       "name": "response",
+       "value": "={{ $json.body['cf-turnstile-response'] || '' }}"
+      }
+     ]
+    },
+    "options": {
+     "timeout": 10000
+    }
+   }
+  },
+  {
+   "id": "1eebf9bf-af07-429e-92fe-308cc984543b",
+   "name": "¿Es una persona? (guía)",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    280,
+    400
+   ],
+   "parameters": {
+    "jsCode": "const b = $('Formulario guía').first().json.body || {};\nif (!$json.success || String(b.sitio_web || '').trim()) return [];\nreturn [{ json: $('Formulario guía').first().json }];"
+   }
+  }
+ ],
+ "connections": {
+  "Formulario guía": {
+   "main": [
+    [
+     {
+      "node": "Verificar Turnstile (guía)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Datos": {
+   "main": [
+    [
+     {
+      "node": "Guardar contacto",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Guardar contacto": {
+   "main": [
+    [
+     {
+      "node": "Enviar guía",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Todos los días 10:20": {
+   "main": [
+    [
+     {
+      "node": "Leer contactos",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer contactos": {
+   "main": [
+    [
+     {
+      "node": "Qué correo toca",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Qué correo toca": {
+   "main": [
+    [
+     {
+      "node": "Enviar correo del día",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Enviar correo del día": {
+   "main": [
+    [
+     {
+      "node": "Actualizar paso",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Verificar Turnstile (guía)": {
+   "main": [
+    [
+     {
+      "node": "¿Es una persona? (guía)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Es una persona? (guía)": {
+   "main": [
+    [
+     {
+      "node": "Datos",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "America/Santiago"
+ },
+ "pinData": {}
+}

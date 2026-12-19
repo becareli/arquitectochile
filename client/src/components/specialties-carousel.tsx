@@ -28,7 +28,7 @@ const specialties = [
     title: "Fusión de Terrenos",
     description: "Unión predial urbana y optimización normativa ante el municipio",
     icon: GitBranch,
-    route: "/fusion-terrenos-urbanos",
+    route: "/fusion-de-terrenos",
     accent: "#f97316",
   },
   {

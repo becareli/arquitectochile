@@ -15,7 +15,7 @@ const MESSAGES: [string, string][] = [
   ["/permiso-edificacion-recepcion-final", "Hola, vengo de la página de permiso de edificación y recepción final y quiero consultar por mi proyecto"],
   ["/servicios-a-domicilio", "Hola, vengo de la página de asesoría a domicilio y quiero agendar una visita"],
   ["/asesoria-arquitectonica-terreno", "Hola, vengo de la página de asesoría arquitectónica de terreno y quiero consultar por mi terreno"],
-  ["/fusion-terrenos-urbanos", "Hola, vengo de la página de fusión de terrenos y quiero consultar por mis terrenos"],
+  ["/fusion-de-terrenos", "Hola, vengo de la página de fusión de terrenos y quiero consultar por mis terrenos"],
   ["/subdivision", "Hola, vengo de la página de subdivisión de terrenos y quiero consultar por mi terreno"],
   ["/revisor-independiente-de-arquitectura", "Hola, vengo de la página de revisor independiente de arquitectura y quiero consultar por un expediente"],
   ["/disenemos-tus-nuevos-espacios", "Hola, vengo de la página de diseño de espacios y quiero consultar por mi proyecto de diseño"],
