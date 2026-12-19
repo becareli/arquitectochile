@@ -50,9 +50,11 @@ export default async function handler(req, res) {
   ].filter(Boolean).join("\n");
 
   const tareas = [];
+  const canales = [];
 
   // 1) Cabina del VPS (misma puerta que usa api/formulario.js)
   if (process.env.LEADS_INTAKE_KEY) {
+    canales.push("cabina");
     tareas.push(
       fetch(`${process.env.PORTAL_URL || "https://portal.arquitectochile.com"}/api/office/intake/lead`, {
         method: "POST",
@@ -75,6 +77,7 @@ export default async function handler(req, res) {
       .join("");
     const tel = d.telefono.replace(/[^\d]/g, "");
     const transporter = nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } });
+    canales.push("correo");
     tareas.push(
       transporter.sendMail({
         from: `"ArquitectoChile.com" <${process.env.SMTP_USER}>`,
@@ -92,5 +95,6 @@ export default async function handler(req, res) {
   if (!resultados.some((r) => r.status === "fulfilled")) {
     return res.status(502).json({ error: "No se pudo registrar el lead" });
   }
-  return res.status(200).json({ success: true });
+  const estado = Object.fromEntries(canales.map((c, i) => [c, resultados[i].status === "fulfilled" ? "ok" : "falló"]));
+  return res.status(200).json({ success: true, canales: estado });
 }
