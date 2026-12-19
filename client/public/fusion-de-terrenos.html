@@ -251,6 +251,10 @@
     .flow .card:not(:last-child)::before{top:auto;right:auto;bottom:-26px;left:50%;width:9px;height:22px;margin:0 0 0 -4.5px;border-radius:4px 4px 0 0}
     .flow .card:not(:last-child)::after{top:auto;right:auto;bottom:-44px;left:50%;margin:0 0 0 -15px;border-left:15px solid transparent;border-right:15px solid transparent;border-top:20px solid #DC2626;border-bottom:0}
   }
+  .fx{color:#0f172a;font-weight:800}
+  .hero .fx{color:#fff}
+  a.lk{color:inherit;text-decoration:underline;text-decoration-color:#F97316;text-underline-offset:3px;font-weight:600}
+  a.lk:hover{color:#F97316}
 </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
@@ -314,9 +318,9 @@
 <!-- PORTADA -->
 <div class="hero"><div class="wrap">
   <div>
-    <span class="kicker">Fusión de terrenos · Región Metropolitana</span>
+    <span class="kicker">Fusión de Terrenos · Región Metropolitana</span>
     <h1>Fusione sus terrenos y construya <em>hasta un 30% más</em></h1>
-    <p class="sub">Si tiene dos o más lotes colindantes, la ley premia unirlos. Le decimos si su terreno califica, cuánto podría ganar y cuánto cuesta, sin compromiso.</p>
+    <p class="sub">Si tiene dos o más lotes colindantes, la ley premia unirlos en una <strong class="fx">Fusión</strong>. Le decimos si su terreno califica, cuánto podría ganar y cuánto cuesta, sin compromiso.</p>
     <a class="btn" href="#diagnostico">Evaluar mi terreno gratis</a>
     <p class="note">Diagnóstico y presupuesto personalizado en PDF · Sin costo</p>
   </div>
@@ -356,7 +360,7 @@
   <div class="grid3 flow">
     <div class="card"><div class="hd"><div class="num">1</div><b>Cuéntenos su caso</b></div><p>Responda 6 preguntas cortas en 2 minutos. Si tiene el CIP, adjúntelo.</p></div>
     <div class="card"><div class="hd"><div class="num">2</div><b>Reciba su diagnóstico</b></div><p>Le enviamos un PDF con lo que podría ganar y lo que cuesta.</p></div>
-    <div class="card"><div class="hd"><div class="num">3</div><b>Tramitamos la fusión</b></div><p>Hasta la resolución de la Dirección de Obras y el rol único en el SII.</p></div>
+    <div class="card"><div class="hd"><div class="num">3</div><b>Tramitamos la Fusión</b></div><p>Hasta la resolución de la Dirección de Obras y el rol único en el SII.</p></div>
   </div>
 </div></section>
 
@@ -404,7 +408,7 @@
       <li>Uno es comercial y el otro habitacional: suben las contribuciones</li>
       <li>Uno está urbanizado y el otro no</li>
       <li>Su zona tiene incentivos normativos del Plan Regulador</li>
-      <li>Puede querer separarlos después: subdividir es más difícil que fusionar</li>
+      <li>Puede querer separarlos después: <a class="lk" href="/subdivision">subdividir</a> es más difícil que fusionar</li>
     </ul></div>
   </div>
 </div></section>
@@ -438,7 +442,7 @@
 
 <!-- CLASE COMPLETA (video antiguo) -->
 <section class="bg"><div class="wrap">
-  <h2 class="center">La clase completa sobre fusión de terrenos</h2>
+  <h2 class="center">La clase completa sobre Fusión de Terrenos</h2>
   <p class="lead center">Qué es, cuándo conviene y cómo funciona el beneficio del artículo 63 de la Ley General de Urbanismo y Construcciones.</p>
   <div class="video">
     <iframe src="https://www.youtube-nocookie.com/embed/TLbEa1Tcrw8?rel=0&modestbranding=1" title="Fusión de terrenos: la clase completa" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -490,7 +494,7 @@
         <label class="opt"><input type="radio" name="construcciones" value="sin_permiso"> Sí, sin permiso</label>
         <label class="opt"><input type="radio" name="construcciones" value="no_sabe"> No lo sé</label>
       </div>
-      <div class="warn" id="warnPermiso">Las construcciones sin permiso no impiden evaluar su caso. En el diagnóstico le indicamos si conviene regularizarlas antes o en paralelo.</div>
+      <div class="warn" id="warnPermiso">Las construcciones sin permiso no impiden evaluar su caso. En el diagnóstico le indicamos si conviene <a class="lk" href="/regularizacion-inmuebles" target="_blank" rel="noopener">regularizarlas</a> antes o en paralelo.</div>
     </div>
 
     <div class="step" data-step="4">
@@ -548,7 +552,7 @@
   <div class="author">
     <img src="/images/patricio-circulo.png" alt="Patricio Becar Elissegaray, arquitecto">
     <div><h2 style="margin-bottom:6px">Patricio Becar Elissegaray</h2>
-    <p style="margin:0">Arquitecto de la Universidad de Chile desde 1999. Trabajó en Direcciones de Obras Municipales y hoy es revisor independiente de arquitectura (Registro MINVU). Conoce la fusión de terrenos desde los dos lados del mesón.</p></div>
+    <p style="margin:0">Arquitecto de la Universidad de Chile desde 1999. Trabajó en Direcciones de Obras Municipales y hoy es revisor independiente de arquitectura (Registro MINVU). Conoce la <strong class="fx">Fusión de Terrenos</strong> desde los dos lados del mesón.</p></div>
   </div>
   <div class="guarantee" style="margin-top:32px">
     <div class="shield" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -566,10 +570,10 @@
   <h2 class="center">Preguntas frecuentes</h2>
   <details><summary>¿Puedo fusionar terrenos de distintos dueños?</summary><p>No. Todos los lotes deben quedar a nombre de un mismo dueño: una persona, una sociedad o una sucesión. Si hoy son de dueños distintos, primero se ordena la propiedad.</p></details>
   <details><summary>¿El 30% más es automático?</summary><p>El artículo 63 de la LGUC sube en un 30% el coeficiente de constructibilidad del predio fusionado. La altura, la densidad y otras normas siguen aplicando, y el beneficio no rige en zonas con incentivos normativos del Plan Regulador. Lo revisamos con su CIP.</p></details>
-  <details><summary>¿Cuánto demora?</summary><p>Depende de la Dirección de Obras. Como referencia, nuestra fusión de tres lotes en Santiago tardó 3,5 meses desde el ingreso, con una ronda de observaciones.</p></details>
+  <details><summary>¿Cuánto demora?</summary><p>Depende de la Dirección de Obras. Como referencia, nuestra <strong class="fx">Fusión</strong> de tres lotes en Santiago tardó 3,5 meses desde el ingreso, con una ronda de observaciones.</p></details>
   <details><summary>¿Cuánto se paga a la municipalidad?</summary><p>Una cuota de ahorro CORVI, un monto bajo. Los honorarios van en su presupuesto personalizado.</p></details>
   <details><summary>¿Se pueden fusionar predios afectos a utilidad pública?</summary><p>Sí, es posible. Lo evaluamos en el diagnóstico.</p></details>
-  <details><summary>¿Y si después quiero separarlos?</summary><p>Subdividir es más difícil que fusionar. Por eso lo conversamos antes de empezar.</p></details>
+  <details><summary>¿Y si después quiero separarlos?</summary><p><a class="lk" href="/subdivision">Subdividir</a> es más difícil que fusionar. Por eso lo conversamos antes de empezar.</p></details>
 </div></section>
 
 <!-- CIERRE -->
