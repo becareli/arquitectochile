@@ -19,7 +19,7 @@ SHEET_SUB, GID_SUB = "1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk", "1057799722
 GUIA_SUB, GID_GUIA_SUB = "114nDVTNqgsXvPAKHkfXvymdWITB63_mdZ0ECa7zVQvw", "1061187070"
 SHEET_FUS = "1DyWvA1-eZqCCjhiNnNs_IQ6YGrg7FHfDyZC06NOIfh8"   # Fusión · Presupuestos
 GUIA_FUS = "11Ieh3BIuiXiGrVSdTaaAX1GyZeHF69wNPpp0gwVNZ7E"    # Fusión · Guía
-GID_FUS = GID_GUIA_FUS = "0"
+GID_FUS, GID_GUIA_FUS = "1872411854", "1325459191"
 CARPETA_SUB, CARPETA_FUS = "1oXl6pkJDBFvYNomUC0VKt4As1uhlswQe", "1KPxWpijvjrMNho1ckZIGrfL8sKs_zwYV"
 
 COLS = {SHEET_FUS: ["folio", "fecha", "nombre", "correo", "telefono", "comuna", "n_predios", "segmento", "uf_total", "derechos",
