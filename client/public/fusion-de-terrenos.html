@@ -214,15 +214,17 @@
   .faq{max-width:820px;margin:0 auto}
   footer{border-top:1px solid var(--line);padding:26px 0;font-size:14px;color:var(--muted);text-align:center}
 
-  /* Cómo funciona: flechas de proceso entre tarjetas */
-  .flow{position:relative;grid-template-columns:repeat(3,1fr);gap:56px}
-  .flow .card{position:relative}
-  .flow .card:not(:last-child)::after{content:"";position:absolute;top:20px;right:-54px;width:52px;height:36px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' fill='none' stroke='%23F97316' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 26 C18 6 38 6 52 20' stroke-dasharray='4 5'/%3E%3Cpath d='M44 21 L53 21 L51 12'/%3E%3C/svg%3E") no-repeat center/contain;z-index:2;pointer-events:none}
-  .flow .card .num{box-shadow:0 0 0 6px #fff,0 0 0 7px #e2e8f0}
+  /* Cómo funciona: 3 cajas conectadas por flechas de proceso */
+  .flow{position:relative;grid-template-columns:repeat(3,1fr);gap:60px;align-items:stretch}
+  .flow .card{position:relative;border:1.5px solid #cbd5e1}
+  .flow .card:not(:last-child)::after{content:"";position:absolute;top:50%;right:-52px;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:#F97316 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6'/%3E%3C/svg%3E") no-repeat center/24px;box-shadow:0 6px 14px rgba(249,115,22,.35);z-index:2}
+  .flow .card:not(:last-child)::before{content:"";position:absolute;top:50%;right:-60px;width:60px;height:4px;margin-top:-2px;background:#F97316;z-index:1}
+  .flow .card:last-child{border-color:#F97316}
   .flow .card:last-child .num{background:var(--orange)}
   @media (max-width:760px){
-    .flow{grid-template-columns:1fr;gap:46px}
-    .flow .card:not(:last-child)::after{top:auto;bottom:-42px;right:auto;left:50%;transform:translateX(-50%);width:34px;height:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 50' fill='none' stroke='%23F97316' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4 C30 14 30 30 20 44' stroke-dasharray='4 5'/%3E%3Cpath d='M14 38 L20 45 L27 39'/%3E%3C/svg%3E")}
+    .flow{grid-template-columns:1fr;gap:60px}
+    .flow .card:not(:last-child)::after{top:auto;bottom:-52px;right:auto;left:50%;transform:translateX(-50%);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v13M6 13l6 6 6-6'/%3E%3C/svg%3E")}
+    .flow .card:not(:last-child)::before{top:auto;bottom:-60px;right:auto;left:50%;width:4px;height:60px;margin:0 0 0 -2px}
   }
 </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
