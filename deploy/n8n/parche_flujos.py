@@ -20,8 +20,8 @@ COLS = {
 GID = {
     "1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk": "1057799722",  # Presupuestos
     "114nDVTNqgsXvPAKHkfXvymdWITB63_mdZ0ECa7zVQvw": "1061187070",  # Guía
-    "1DyWvA1-eZqCCjhiNnNs_IQ6YGrg7FHfDyZC06NOIfh8": "0",  # Fusión · Presupuestos
-    "11Ieh3BIuiXiGrVSdTaaAX1GyZeHF69wNPpp0gwVNZ7E": "0",  # Fusión · Guía
+    "1DyWvA1-eZqCCjhiNnNs_IQ6YGrg7FHfDyZC06NOIfh8": "1872411854",  # Fusión · Presupuestos
+    "11Ieh3BIuiXiGrVSdTaaAX1GyZeHF69wNPpp0gwVNZ7E": "1325459191",  # Fusión · Guía
 }
 
 for f in sys.argv[1:]:
