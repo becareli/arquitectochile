@@ -390,6 +390,7 @@
       <button class="btn ghost" type="button" id="back" style="visibility:hidden">← Atrás</button>
       <button class="btn" type="button" id="next">Siguiente →</button>
     </div>
+    <p class="warn" id="formMsg" role="alert"></p>
   </form>
 
   <div class="ok" id="ok">
@@ -495,6 +496,7 @@
     $('#back').style.visibility = n > 1 ? 'visible' : 'hidden';
     $('#next').textContent = n === total ? 'Enviar y recibir mi diagnóstico' : 'Siguiente →';
   };
+  const say = t => { const m = $('#formMsg'); m.textContent = t; m.style.display = t ? 'block' : 'none'; };
   const valid = n => {
     const st = steps[n - 1];
     for (const el of $$('input[required],select[required]', st)) {
@@ -536,15 +538,16 @@
   const COMUNAS = ["Alhué","Buin","Calera de Tango","Cerrillos","Cerro Navia","Colina","Conchalí","Curacaví","El Bosque","El Monte","Estación Central","Huechuraba","Independencia","Isla de Maipo","La Cisterna","La Florida","La Granja","La Pintana","La Reina","Lampa","Las Condes","Lo Barnechea","Lo Espejo","Lo Prado","Macul","Maipú","María Pinto","Melipilla","Ñuñoa","Padre Hurtado","Paine","Pedro Aguirre Cerda","Peñaflor","Peñalolén","Pirque","Providencia","Pudahuel","Puente Alto","Quilicura","Quinta Normal","Recoleta","Renca","San Bernardo","San Joaquín","San José de Maipo","San Miguel","San Pedro","San Ramón","Santiago","Talagante","Tiltil","Vitacura"];
   COMUNAS.forEach(c => { const o = document.createElement('option'); o.value = o.textContent = c; $('#comuna').appendChild(o); });
 
-  $('#back').addEventListener('click', () => show(Math.max(1, cur - 1)));
+  $('#back').addEventListener('click', () => { say(''); show(Math.max(1, cur - 1)); });
   $('#next').addEventListener('click', async () => {
     if (!valid(cur)) return;
     if (cur < total) { show(cur + 1); f.scrollIntoView({block: 'start'}); return; }
     // Envío
     for (const i of $$('input[type=file]', f)) for (const fl of i.files)
-      if (fl.size > 15 * 1024 * 1024) { alert('El archivo «' + fl.name + '» pesa más de 15 MB. Envíe una versión más liviana.'); return; }
+      if (fl.size > 15 * 1024 * 1024) { say('El archivo «' + fl.name + '» pesa más de 15 MB. Envíe una versión más liviana (una foto o un PDF comprimido).'); return; }
     const tk = $('[name="cf-turnstile-response"]', f);
-    if (!tk || !tk.value) { alert('Un momento: estamos verificando que no es un robot. Inténtelo de nuevo en unos segundos.'); return; }
+    if (!tk || !tk.value) { say('Un momento: estamos verificando que no es un robot. Si el recuadro de verificación muestra un error, recargue la página o escríbanos por WhatsApp al +56 9 5028 6387.'); return; }
+    say('');
     // Dirección principal para el asunto de los correos: "calle número, comuna"
     $('#direccion').value = ($('#dir1').value || '').trim() + ', ' + $('#comuna').value;
     const b = $('#next');
@@ -561,7 +564,7 @@
     } catch (err) {
       b.disabled = false; b.textContent = 'Enviar y recibir mi diagnóstico';
       if (window.turnstile) turnstile.reset();
-      alert('No se pudo enviar. Inténtelo de nuevo o escríbanos a contacto@arquitectochile.com');
+      say('No se pudo enviar. Inténtelo de nuevo en un momento, o escríbanos a contacto@arquitectochile.com o por WhatsApp al +56 9 5028 6387.');
     }
   });
   show(1);
