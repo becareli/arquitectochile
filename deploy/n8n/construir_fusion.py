@@ -205,6 +205,7 @@ return [{ json: { d, row, nota: b.nota || '', b64: Buffer.from(JSON.stringify(d)
 
 GUIA_HTML = ("=<p>{{ $('Datos').first().json.nombre ? 'Hola ' + $('Datos').first().json.nombre.split(' ')[0] + ':' : 'Hola:' }}</p>"
              "<p>Aquí tiene la guía <b>«¿Le conviene fusionar? 5 casos en que sí y 3 en que no»</b>.</p>"
+             "<p style='margin:18px 0'><a href='https://arquitectochile.com/guias/guia-fusion-de-terrenos.pdf' style='background:#F97316;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:8px;display:inline-block'>Descargar la guía en PDF (6 páginas)</a></p><p>Este es el resumen:</p>"
              "<p><b>Sí conviene cuando…</b></p><ol>"
              "<li>Quiere construir algo que no cabe en un solo lote.</li>"
              "<li>Compró el sitio del lado y quiere un solo rol y un solo proyecto.</li>"
