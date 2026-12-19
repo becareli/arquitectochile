@@ -255,8 +255,9 @@ def transformar(n_flujo, w, nombre):
                 v = colp.get("value", {})
                 if "n_lotes" in v:
                     v.pop("n_lotes")
-                    v["n_predios"] = "={{ $('Leer resultado').first().json.n_predios }}"
-                    v["segmento"] = "={{ $('Leer resultado').first().json.segmento }}"
+                    res = "Resultado" if n_flujo == "5" else "Leer resultado"  # nombre del nodo en cada flujo
+                    v["n_predios"] = "={{ $('" + res + "').first().json.n_predios }}"
+                    v["segmento"] = "={{ $('" + res + "').first().json.segmento }}"
                     v["derechos"] = "0"
         if n["type"].endswith("code"):
             clave = (n_flujo, n["name"])

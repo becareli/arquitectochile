@@ -291,8 +291,8 @@
       "huella": "={{ $('Resultado').first().json.huella }}",
       "pdf_id": "={{ $json.id }}",
       "estado": "por_aprobar",
-      "n_predios": "={{ $('Leer resultado').first().json.n_predios }}",
-      "segmento": "={{ $('Leer resultado').first().json.segmento }}"
+      "n_predios": "={{ $('Resultado').first().json.n_predios }}",
+      "segmento": "={{ $('Resultado').first().json.segmento }}"
      },
      "schema": [
       {
