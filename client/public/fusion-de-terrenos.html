@@ -213,6 +213,17 @@
   details p{margin:10px 0 0;color:var(--ink)}
   .faq{max-width:820px;margin:0 auto}
   footer{border-top:1px solid var(--line);padding:26px 0;font-size:14px;color:var(--muted);text-align:center}
+
+  /* Cómo funciona: flechas de proceso entre tarjetas */
+  .flow{position:relative;grid-template-columns:repeat(3,1fr);gap:56px}
+  .flow .card{position:relative}
+  .flow .card:not(:last-child)::after{content:"";position:absolute;top:20px;right:-54px;width:52px;height:36px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' fill='none' stroke='%23F97316' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 26 C18 6 38 6 52 20' stroke-dasharray='4 5'/%3E%3Cpath d='M44 21 L53 21 L51 12'/%3E%3C/svg%3E") no-repeat center/contain;z-index:2;pointer-events:none}
+  .flow .card .num{box-shadow:0 0 0 6px #fff,0 0 0 7px #e2e8f0}
+  .flow .card:last-child .num{background:var(--orange)}
+  @media (max-width:760px){
+    .flow{grid-template-columns:1fr;gap:46px}
+    .flow .card:not(:last-child)::after{top:auto;bottom:-42px;right:auto;left:50%;transform:translateX(-50%);width:34px;height:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 50' fill='none' stroke='%23F97316' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4 C30 14 30 30 20 44' stroke-dasharray='4 5'/%3E%3Cpath d='M14 38 L20 45 L27 39'/%3E%3C/svg%3E")}
+  }
 </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
@@ -314,7 +325,7 @@
 <!-- CÓMO FUNCIONA -->
 <section class="bg"><div class="wrap">
   <h2 class="center">Cómo funciona</h2>
-  <div class="grid3">
+  <div class="grid3 flow">
     <div class="card"><div class="num">1</div><b>Nos cuenta de su terreno</b><br>Dos minutos. Si tiene el Certificado de Informaciones Previas (CIP), puede adjuntarlo.</div>
     <div class="card"><div class="num">2</div><b>Revisamos su caso</b><br>Le enviamos un diagnóstico con presupuesto en PDF: si califica, cuánto gana y cuánto cuesta.</div>
     <div class="card"><div class="num">3</div><b>Tramitamos la fusión</b><br>Ante la Dirección de Obras hasta la resolución, y el nuevo rol único en el SII.</div>
