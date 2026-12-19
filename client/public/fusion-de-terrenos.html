@@ -214,17 +214,17 @@
   .faq{max-width:820px;margin:0 auto}
   footer{border-top:1px solid var(--line);padding:26px 0;font-size:14px;color:var(--muted);text-align:center}
 
-  /* Cómo funciona: 3 cajas conectadas por flechas de proceso */
+  /* Cómo funciona: 3 cajas conectadas por flechas rectas */
   .flow{position:relative;grid-template-columns:repeat(3,1fr);gap:60px;align-items:stretch}
   .flow .card{position:relative;border:1.5px solid #cbd5e1}
-  .flow .card:not(:last-child)::after{content:"";position:absolute;top:50%;right:-52px;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:#F97316 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6'/%3E%3C/svg%3E") no-repeat center/24px;box-shadow:0 6px 14px rgba(249,115,22,.35);z-index:2}
-  .flow .card:not(:last-child)::before{content:"";position:absolute;top:50%;right:-60px;width:60px;height:4px;margin-top:-2px;background:#F97316;z-index:1}
+  .flow .card:not(:last-child)::before{content:"";position:absolute;top:50%;right:-46px;width:34px;height:6px;margin-top:-3px;background:#F97316;border-radius:3px 0 0 3px}
+  .flow .card:not(:last-child)::after{content:"";position:absolute;top:50%;right:-58px;margin-top:-12px;border-left:16px solid #F97316;border-top:12px solid transparent;border-bottom:12px solid transparent}
   .flow .card:last-child{border-color:#F97316}
   .flow .card:last-child .num{background:var(--orange)}
   @media (max-width:760px){
-    .flow{grid-template-columns:1fr;gap:60px}
-    .flow .card:not(:last-child)::after{top:auto;bottom:-52px;right:auto;left:50%;transform:translateX(-50%);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v13M6 13l6 6 6-6'/%3E%3C/svg%3E")}
-    .flow .card:not(:last-child)::before{top:auto;bottom:-60px;right:auto;left:50%;width:4px;height:60px;margin:0 0 0 -2px}
+    .flow{grid-template-columns:1fr;gap:56px}
+    .flow .card:not(:last-child)::before{top:auto;right:auto;bottom:-42px;left:50%;width:6px;height:32px;margin:0 0 0 -3px;border-radius:3px 3px 0 0}
+    .flow .card:not(:last-child)::after{top:auto;right:auto;bottom:-54px;left:50%;margin:0 0 0 -12px;border-left:12px solid transparent;border-right:12px solid transparent;border-top:16px solid #F97316;border-bottom:0}
   }
 </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
