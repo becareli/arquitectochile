@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { avisarLeadTelegram } from "./aviso-telegram";
 import type { Express, RequestHandler } from "express";
 import { asc, desc, eq, sql } from "drizzle-orm";
 import { z } from "zod";
@@ -282,6 +283,7 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
           lastActivity: new Date(),
         }).where(eq(leads.id, prev.id)).returning();
         onLeadChanged(merged.id);
+        avisarLeadTelegram({ name: d.name, email: d.email, phone: merged.phone, comuna: merged.comuna, helpType: d.helpType, source: d.source, address: merged.calle, message: d.message }, true);
         return res.status(200).json({ ok: true, id: merged.id, merged: true });
       }
     }
@@ -291,6 +293,7 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
       nextAction: accion, stageChangedAt: new Date(),
     }).returning();
     onLeadChanged(created.id);
+    avisarLeadTelegram({ name: d.name, email: d.email, phone: d.phone, comuna: d.comuna, helpType: d.helpType, source: d.source, address: d.address, message: d.message });
     res.status(201).json({ ok: true, id: created.id });
   });
 
@@ -342,6 +345,7 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
       estimatedValue: d.estimatedValue !== undefined ? String(d.estimatedValue) : null, stageChangedAt: new Date(),
     }).returning();
     onLeadChanged(created.id);
+    avisarLeadTelegram({ name: d.name, email: d.email, phone: d.phone, comuna: d.comuna, helpType: d.helpType, source: d.source, address: d.address, message: d.message });
     res.status(201).json({ ok: true, id: created.id });
   });
 
