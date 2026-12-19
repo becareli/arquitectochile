@@ -101,6 +101,21 @@
   a.lk:hover{color:#F97316}
   h1,h2,h3{color:var(--navy);line-height:1.2;letter-spacing:-.01em}
   .chero{background:#1E4E86;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:32px 32px;color:#fff;padding:56px 0 48px}
+  /* croquis animado de la portada: trazo blanco a mano */
+  .hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center}
+  .hsk .sketch{width:100%;height:auto;display:block;overflow:visible}
+  .sketch .k{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.92;animation:trazo 1.1s cubic-bezier(.45,.05,.3,1) forwards;animation-delay:calc(var(--i) * .22s + .3s)}
+  .sketch .s{opacity:.45}
+  .sketch .o{stroke:#FDBA74;opacity:1}
+  .sketch .d{stroke-dasharray:.02 .015;stroke-dashoffset:0;opacity:0;animation:aparece .6s ease-out forwards;animation-delay:calc(var(--i) * .22s + .3s)}
+  .sketch .h{stroke:#FDBA74}
+  .sketch .r{opacity:.7}
+  .sketch .c{opacity:.75}
+  .sketch .lab{font-family:Inter,Arial,sans-serif;font-size:22px;font-style:italic;font-weight:500;fill:#E2E8F0;opacity:0;animation:aparece .7s ease-out forwards;animation-delay:calc(var(--j) * .35s + 4.6s)}
+  @keyframes trazo{to{stroke-dashoffset:0}}
+  @keyframes aparece{to{opacity:.9}}
+  @media (prefers-reduced-motion:reduce){.sketch .k,.sketch .lab{animation:none;stroke-dashoffset:0;opacity:.9}}
+  @media (max-width:900px){.hgrid{grid-template-columns:1fr}.hsk{max-width:520px;margin:6px auto 0}}
   .chero h1{color:#fff;font-size:clamp(30px,4.6vw,48px);margin:8px 0 16px;max-width:860px}
   .chero .kick{display:inline-block;margin:0;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
   .chero .lead{font-size:18px;max-width:760px;color:#e2e8f0;margin:0 0 20px}
@@ -160,6 +175,23 @@
   .lres .msg{margin:14px 0 0;font-size:15px;color:#f1f5f9}
   .lres .warn{margin:12px 0 0;background:rgba(220,38,38,.18);border:1px solid rgba(252,165,165,.5);border-radius:8px;padding:10px 12px;font-size:14px}
   .lres a{color:#fff}
+  .lres .viva{position:relative;margin:-6px -6px 6px}
+  .lres .viva svg{width:100%;height:auto;display:block}
+  .viva .t{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;opacity:.9}
+  .viva .t.s{opacity:.45;stroke-width:1.3}.viva .t.o{stroke:#FDBA74}.viva .t.d{stroke-dasharray:5 5}
+  .viva .f{fill:rgba(253,186,116,.16);stroke:none}.viva .fw{fill:rgba(255,255,255,.06);stroke:none}
+  .viva .cara1{fill:rgba(15,23,42,.38)}.viva .cara2{fill:rgba(15,23,42,.22)}.viva .cara3{fill:rgba(255,255,255,.10)}
+  .viva .rojo{fill:rgba(248,113,113,.22);stroke:#FCA5A5;stroke-width:1.4;stroke-dasharray:4 4}
+  .viva text{font-family:Inter,Arial,sans-serif;font-style:italic;font-weight:500;font-size:13px;fill:#E2E8F0}
+  .viva text.n{font-style:normal;font-weight:700;fill:#FDBA74;font-size:14px}
+  @media (max-width:600px){.viva text{font-size:19px}.viva text.n{font-size:20px}}
+  .lres.dib .viva .t{stroke-dasharray:1;stroke-dashoffset:1;animation:trazo .9s ease-out forwards;animation-delay:calc(var(--i) * .12s)}
+  .lres.dib .viva .t.d{stroke-dasharray:none}
+  .lres .ej{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#FDBA74;font-weight:700;margin:0 0 4px}
+  .lres .row.gh b{color:rgba(255,255,255,.35)}
+  .lres .prueba{margin-top:14px;font:inherit;font-weight:700;font-size:15px;background:#F97316;color:#fff;border:0;border-radius:10px;padding:12px 16px;cursor:pointer;width:100%}
+  .lres .prueba:hover{background:#ea6a0c}
+  @media (prefers-reduced-motion:reduce){.lres.dib .viva .t{animation:none;stroke-dashoffset:0}}
   /* PDF */
   .pdfbox{display:flex;gap:28px;align-items:center;background:#F8FAFC;border:1.5px solid #e2e8f0;border-radius:16px;padding:24px}
   .pdfbox img{width:180px;height:auto;border-radius:6px;transform:rotate(-3deg);box-shadow:0 14px 24px rgba(15,23,42,.18)}
@@ -332,12 +364,40 @@
 
 <marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#DC2626"/></marker></defs></svg>
 <!-- PORTADA -->
-<header class="chero"><div class="cw">
+<header class="chero"><div class="cw hgrid"><div class="htx">
   <p class="kick">Guía educativa · Normativa urbana</p>
   <h1>Certificado de Informes Previos (CIP): cómo leerlo paso a paso</h1>
   <p class="lead">Es el documento más importante de su terreno y casi nadie sabe leerlo. Aquí le muestro un CIP de ejemplo y le señalo, con flechas, dónde está cada dato clave: cuánto puede construir, cuánto suelo puede ocupar, el antejardín y si su propiedad está afectada a utilidad pública.</p>
-  <p class="by"><img src="/images/patricio-circulo.png" alt="" width="44" height="50"> Por <b>Patricio Becar Elissegaray</b>, arquitecto U. de Chile y revisor independiente de arquitectura · Actualizado en diciembre de 2026</p>
-</div></header>
+  <p class="by"><img src="/images/patricio-circulo.png" alt="" width="44" height="50"><span>Por <b>Patricio Becar Elissegaray</b>, arquitecto U. de Chile y revisor independiente de arquitectura · Actualizado en diciembre de 2026</span></p>
+</div><div class="hsk" aria-hidden="false"><svg class="sketch" viewBox="-269 34 758 564" role="img" aria-label="Croquis a mano de un terreno con línea oficial, antejardín, rasante y volumen construible">
+<path d="M-121.5 363.5 Q-96.9 377.2 -84.6 384.1 Q-72.3 391.0 -60.4 398.5 Q-48.5 406.0 -36.0 412.5 Q-23.5 419.0 -11.5 426.5 Q0.4 434.0 12.7 440.9 Q25.0 447.7 37.4 454.5 Q49.7 461.2 61.7 468.7 Q73.6 476.2 86.1 482.8 Q98.5 489.4 110.5 496.8 Q122.5 504.2 134.9 510.9 Q147.3 517.6 159.2 525.0 L171.2 532.5" class="k s" pathLength="1" stroke-width="2.0" style="--i:0"/>
+<path d="M-211.6 415.5 Q-186.7 428.8 -174.7 436.2 Q-162.7 443.5 -150.7 450.9 Q-138.8 458.4 -126.2 464.7 Q-113.6 471.1 -101.5 478.3 Q-89.3 485.4 -77.3 492.8 Q-65.4 500.2 -53.3 507.6 Q-41.3 514.9 -28.9 521.6 Q-16.5 528.3 -4.2 535.2 Q8.1 542.1 19.9 549.6 Q31.8 557.2 44.5 563.4 Q57.2 569.6 69.2 577.0 L81.1 584.5" class="k s" pathLength="1" stroke-width="2.0" style="--i:1"/>
+<path d="M250.0 175.0 Q274.6 190.1 287.4 196.8 Q300.3 203.5 312.9 210.6 Q325.4 217.7 338.0 224.9 Q350.5 232.0 362.9 239.5 Q375.3 246.9 387.5 254.6 Q399.8 262.3 412.6 268.9 Q425.5 275.5 437.8 283.1 Q450.1 290.7 462.5 297.9 Q474.9 305.0 463.0 312.1 Q451.2 319.2 439.0 326.0 Q426.9 332.8 415.1 340.2 Q403.3 347.6 391.2 354.6 Q379.1 361.6 367.0 368.4 Q354.9 375.2 342.5 381.7 Q330.2 388.2 318.3 395.4 Q306.4 402.6 294.4 409.7 Q282.4 416.8 270.2 423.5 Q257.9 430.2 246.0 437.3 Q234.0 444.4 222.0 451.5 Q210.0 458.6 197.7 465.1 Q185.3 471.6 173.3 478.6 Q161.3 485.7 149.4 493.1 Q137.4 500.6 124.9 493.0 Q112.5 485.4 99.9 478.2 Q87.4 471.1 75.1 463.5 Q62.8 456.0 50.2 448.9 Q37.6 441.8 24.8 435.0 Q12.1 428.2 -0.0 420.3 Q-12.2 412.4 -25.1 406.0 Q-38.1 399.6 -50.5 392.1 Q-62.8 384.6 -75.0 377.3 Q-87.2 370.0 -75.6 362.7 Q-64.0 355.4 -51.8 348.8 Q-39.5 342.1 -27.7 334.7 Q-15.9 327.3 -3.5 321.0 Q8.9 314.6 21.1 307.7 Q33.2 300.9 45.1 293.7 Q57.1 286.6 69.3 279.9 Q81.5 273.2 93.3 265.7 Q105.0 258.2 117.3 251.6 Q129.6 245.0 141.6 238.0 Q153.6 230.9 165.7 223.9 Q177.7 216.9 189.7 209.9 Q201.7 202.8 214.0 196.2 Q226.2 189.6 238.1 182.3 L250.0 175.0" class="k l" pathLength="1" stroke-width="3.2" style="--i:2"/>
+<path d="M-104.6 360.2 Q-81.4 374.3 -69.4 380.9 Q-57.5 387.4 -45.8 394.3 Q-34.1 401.2 -22.2 407.7 Q-10.2 414.2 1.4 421.3 Q12.9 428.4 24.7 435.2 Q36.5 441.9 48.2 448.9 Q59.9 455.9 71.7 462.6 Q83.5 469.3 95.4 475.8 Q107.4 482.3 119.1 489.2 Q130.8 496.0 142.6 502.9 L154.3 509.8" class="k o" pathLength="1" stroke-width="3.8" style="--i:3"/>
+<path d="M-31.4 337.5 Q-6.5 352.1 6.2 359.0 Q18.8 366.0 31.2 373.4 Q43.6 380.8 56.2 387.9 Q68.8 395.0 81.3 402.2 Q93.8 409.4 106.4 416.6 Q118.9 423.8 131.2 431.3 Q143.5 438.8 156.2 445.8 Q168.9 452.7 181.3 460.1 L193.7 467.5" class="k d" pathLength="1" stroke-width="2.4" style="--i:4"/>
+<path d="M171.2 272.5 Q198.5 287.6 211.9 295.6 Q225.4 303.5 238.6 311.7 Q251.8 320.0 265.8 327.1 Q279.7 334.1 293.1 342.3 Q306.4 350.5 294.1 357.5 Q281.8 364.5 269.5 371.2 Q257.1 377.9 244.9 385.0 Q232.8 392.1 220.5 399.1 Q208.3 406.1 196.4 413.7 Q184.6 421.3 172.3 428.3 Q159.9 435.2 146.3 427.4 Q132.8 419.7 119.5 411.4 Q106.3 403.1 92.9 395.2 Q79.4 387.3 65.4 380.3 Q51.5 373.3 37.8 365.2 Q24.1 357.1 36.5 349.7 Q48.9 342.4 61.1 335.4 Q73.3 328.3 85.7 321.5 Q98.0 314.7 110.3 307.8 Q122.5 300.8 134.5 293.5 Q146.5 286.1 158.9 279.3 L171.2 272.5" class="k h" pathLength="1" stroke-width="2.6" style="--i:5"/>
+<path d="M171.2 272.5 Q170.4 246.5 170.7 233.5 Q171.1 220.5 171.1 207.5 L171.2 194.5" class="k l" pathLength="1" stroke-width="2.6" style="--i:6"/>
+<path d="M306.3 350.5 Q306.1 324.5 306.2 311.5 Q306.4 298.5 306.3 285.5 L306.3 272.5" class="k l" pathLength="1" stroke-width="2.6" style="--i:7"/>
+<path d="M159.9 435.0 Q160.7 409.0 160.5 396.0 Q160.2 383.0 160.1 370.0 L159.9 357.0" class="k l" pathLength="1" stroke-width="2.6" style="--i:8"/>
+<path d="M24.8 357.0 Q24.9 331.0 24.9 318.0 Q25.0 305.0 24.9 292.0 L24.8 279.0" class="k l" pathLength="1" stroke-width="2.6" style="--i:9"/>
+<path d="M171.2 194.5 Q198.0 210.4 211.9 217.6 Q225.7 224.9 238.8 233.5 Q251.8 242.1 265.4 249.7 Q279.0 257.4 292.2 265.0 Q305.5 272.6 293.5 279.3 Q281.6 286.0 269.6 293.4 Q257.6 300.9 245.4 307.9 Q233.2 314.9 221.2 322.3 Q209.2 329.6 196.7 336.1 Q184.2 342.7 172.0 350.3 Q159.9 358.0 146.2 350.1 Q132.4 342.2 119.0 334.3 Q105.6 326.4 92.0 318.6 Q78.5 310.8 65.1 302.9 Q51.7 294.9 37.8 287.0 Q23.9 279.1 36.3 271.5 Q48.7 264.0 61.0 257.1 Q73.2 250.2 85.4 243.1 Q97.6 236.0 109.9 229.2 Q122.3 222.4 134.3 215.0 Q146.3 207.7 158.7 201.1 L171.2 194.5" class="k l" pathLength="1" stroke-width="2.6" style="--i:10"/>
+<path d="M171.2 194.5 Q134.6 195.3 116.2 196.4 Q97.9 197.5 89.1 208.0 Q80.3 218.6 71.1 228.7 Q61.8 238.7 52.6 248.8 Q43.4 258.9 34.1 269.0 L24.8 279.0" class="k l" pathLength="1" stroke-width="2.6" style="--i:11"/>
+<path d="M98.0 197.8 Q125.2 213.1 138.8 220.7 Q152.5 228.2 165.6 236.7 Q178.7 245.2 192.1 253.2 Q205.6 261.1 219.3 268.4 L233.1 275.8" class="k l" pathLength="1" stroke-width="2.6" style="--i:12"/>
+<path d="M306.3 272.5 Q269.7 274.2 251.4 275.0 Q233.1 275.8 224.3 286.2 Q215.5 296.7 206.3 306.8 Q197.2 317.0 187.8 326.9 Q178.5 336.9 169.2 347.0 L159.9 357.0" class="k l" pathLength="1" stroke-width="2.6" style="--i:13"/>
+<path d="M182.5 214.0 Q182.3 188.0 182.5 175.0 Q182.7 162.0 182.4 149.0 Q182.2 136.0 182.1 123.0 Q182.1 110.0 182.4 97.0 Q182.8 84.0 182.6 71.0 L182.5 58.0" class="k r" pathLength="1" stroke-width="1.8" style="--i:14"/>
+<path d="M182.5 214.0 Q192.4 188.5 197.2 175.7 Q201.9 162.9 207.1 150.2 Q212.2 137.6 216.9 124.7 Q221.6 111.9 226.8 99.3 L232.0 86.6" class="k r" pathLength="1" stroke-width="2.2" style="--i:15"/>
+<path d="M221.9 483.8 Q193.7 500.0 179.6 508.1 L165.6 516.2" class="k c" pathLength="1" stroke-width="2.0" style="--i:16"/>
+<path d="M211.7 477.9 L232.0 489.6" class="k c" pathLength="1" stroke-width="1.8" style="--i:17"/>
+<path d="M155.4 510.4 L175.7 522.1" class="k c" pathLength="1" stroke-width="1.8" style="--i:18"/>
+<path d="M-18.9 337.6 L-21.4 342.4 L-27.6 346.6 L-34.3 348.9 L-41.8 346.9 L-48.4 343.5 L-48.9 337.6 L-47.2 331.5 L-41.8 325.9 L-34.8 324.6 L-28.3 325.5 L-22.3 330.4 L-19.4 337.8" class="k t" pathLength="1" stroke-width="2.2" style="--i:19"/>
+<path d="M-34.8 368.0 L-34.8 344.0" class="k t" pathLength="1" stroke-width="2.2" style="--i:19"/>
+<text x="-255" y="366" text-anchor="start" class="lab" style="--j:0">línea oficial</text>
+<text x="215" y="512" text-anchor="start" class="lab" style="--j:1">antejardín 5 m</text>
+<text x="240" y="81" text-anchor="start" class="lab" style="--j:2">rasante</text>
+<text x="247" y="272" text-anchor="start" class="lab" style="--j:3">constructibilidad 1,2</text>
+<text x="110" y="422" text-anchor="start" class="lab" style="--j:4">ocupación 0,6</text>
+<text x="116" y="552" text-anchor="start" class="lab" style="--j:5">calle</text>
+</svg></div></div></header>
 
 <main class="cw">
 
@@ -445,8 +505,9 @@
       <label>Antejardín <small>(metros)</small><input id="lA" inputmode="decimal" placeholder="Ej.: 5"></label>
       <label class="chk"><input type="checkbox" id="lU"> Mi CIP dice <b>SÍ</b> en afectación a utilidad pública</label>
     </form>
-    <div class="lres" id="lres" aria-live="polite">
-      <p class="empty">Complete la superficie y los dos coeficientes para ver su resultado.</p>
+    <div class="lres" id="lres">
+      <div class="viva" id="lviva" aria-hidden="true"></div>
+      <div id="lout" aria-live="polite"></div>
     </div>
   </div>
   <p class="small">Es una lectura orientativa. La densidad, las rasantes, los distanciamientos y otras normas también limitan lo que se construye; un arquitecto debe revisarlas con su proyecto.</p>
@@ -591,10 +652,70 @@
   var $=function(i){return document.getElementById(i)};
   var num=function(v){v=String(v||'').trim().replace(/\s/g,'');if(!v)return NaN;if(v.indexOf(',')>-1)v=v.replace(/\./g,'').replace(',','.');return parseFloat(v)};
   var f=function(x,d){return x.toLocaleString('es-CL',{maximumFractionDigits:d||0})};
+  /* croquis en vivo: isométrico a mano alzada */
+  var C30=Math.cos(Math.PI/6),S30=.5;
+  function iso(x,y,z){return[(x-y)*C30,(x+y)*S30-z]}
+  var seed=7;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280-.5}
+  function croquis(S,O,C,H,A,U){
+    seed=7;var W=Math.sqrt(S/1.4),D=W*1.4,p1=S*O,piso=2.6;
+    var n=C/O;if(H>0)n=Math.min(n,Math.max(1,Math.floor(H/piso)));n=Math.min(n,8);
+    var fr=Math.max(A,0)+(U?Math.min(D*.12,4):0),lat=Math.min(W*.12,3);
+    var w=Math.max(W-2*lat,W*.5),d=p1/w,dmax=D-fr-1.5;if(d>dmax){d=dmax;w=Math.min(p1/d,W-.4)}
+    var x0=(W-w)/2,y0=D-fr-d; /* y = profundidad; la calle queda en y=D (adelante) */
+    var P=[],T=[],k=0,pts=[];
+    function pt(x,y,z){var q=iso(x,y,z||0);pts.push(q);return q}
+    function ln(a,b,c){var p=pt(a[0],a[1],a[2]),q=pt(b[0],b[1],b[2]),mx=(p[0]+q[0])/2+rnd()*.35,my=(p[1]+q[1])/2+rnd()*.35;
+      P.push('<path pathLength="1" class="t '+(c||'')+'" style="--i:'+(k++)+'" d="M'+p[0].toFixed(1)+' '+p[1].toFixed(1)+'Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+q[0].toFixed(1)+' '+q[1].toFixed(1)+'"/>')}
+    function poly(a,c){P.push('<path class="'+c+'" d="M'+a.map(function(v){var q=pt(v[0],v[1],v[2]);return q[0].toFixed(1)+' '+q[1].toFixed(1)}).join('L')+'Z"/>')}
+    function tx(v,t,c,ax){var q=pt(v[0],v[1],v[2]);T.push('<text class="'+(c||'')+'" x="'+q[0].toFixed(1)+'" y="'+q[1].toFixed(1)+'" text-anchor="'+(ax||'start')+'">'+t+'</text>')}
+    /* calle */
+    ln([-2,D+1.2],[W+2,D+1.2],'s');ln([-2,D+5],[W+2,D+5],'s');
+    /* afectación */
+    if(U){poly([[0,D-Math.min(D*.12,4)],[W,D-Math.min(D*.12,4)],[W,D],[0,D]],'rojo')}
+    /* terreno y línea oficial */
+    poly([[0,0],[W,0],[W,D],[0,D]],'fw');
+    ln([0,0],[W,0]);ln([W,0],[W,D]);ln([0,D],[0,0]);ln([0,D],[W,D],'o');
+    /* antejardín */
+    if(A>0){var ya=D-A-(U?Math.min(D*.12,4):0);ln([0,ya],[W,ya],'d s')}
+    /* planta (ocupación) */
+    poly([[x0,y0],[x0+w,y0],[x0+w,y0+d],[x0,y0+d]],'f');
+    ln([x0,y0],[x0+w,y0],'o');ln([x0+w,y0],[x0+w,y0+d],'o');ln([x0+w,y0+d],[x0,y0+d],'o');ln([x0,y0+d],[x0,y0],'o');
+    /* volumen: pisos completos y fracción */
+    var full=Math.floor(n),frac=n-full,zt=(full+(frac>.05?frac:0))*piso;
+    poly([[x0,y0+d,0],[x0+w,y0+d,0],[x0+w,y0+d,zt],[x0,y0+d,zt]],'cara1');poly([[x0+w,y0+d,0],[x0+w,y0,0],[x0+w,y0,zt],[x0+w,y0+d,zt]],'cara2');poly([[x0,y0,zt],[x0+w,y0,zt],[x0+w,y0+d,zt],[x0,y0+d,zt]],'cara3');
+    [[x0,y0+d],[x0+w,y0+d],[x0+w,y0],[x0,y0]].forEach(function(c,i){if(i<3)ln([c[0],c[1],0],[c[0],c[1],zt])});
+    for(var j=1;j<=full;j++){var z=j*piso,cl=j==full&&frac<=.05?'':'s';
+      ln([x0,y0+d,z],[x0+w,y0+d,z],cl);ln([x0+w,y0+d,z],[x0+w,y0,z],cl);if(j==full&&frac<=.05){ln([x0+w,y0,z],[x0,y0,z]);ln([x0,y0,z],[x0,y0+d,z])}}
+    if(frac>.05){ln([x0,y0+d,zt],[x0+w,y0+d,zt],'d');ln([x0+w,y0+d,zt],[x0+w,y0,zt],'d');ln([x0+w,y0,zt],[x0,y0,zt],'d');ln([x0,y0,zt],[x0,y0+d,zt],'d')}
+    /* notas */
+    tx([W*.45,D+6.2],'calle','s','middle');
+    tx([-1.2,D+1.3],'línea oficial','','end');
+    if(A>0)tx([W+1,D-A/2-(U?Math.min(D*.12,4):0)],'antejardín '+f(A,1)+' m');
+    if(U)tx([W*.5,D-Math.min(D*.12,4)/2+.4],'franja afecta','','middle');
+    tx([x0,y0,zt+1.6],f(n,1)+' pisos · '+f(S*C)+' m² en total','n','middle');
+    tx([x0-1.5,y0+d,piso*.4],'1er piso '+f(p1)+' m²','','end');
+    tx([W+1,D*.18],'terreno '+f(S)+' m²','');
+    var xs=pts.map(function(p){return p[0]}),ys=pts.map(function(p){return p[1]});
+    var mnx=Math.min.apply(0,xs),mxx=Math.max.apply(0,xs),mny=Math.min.apply(0,ys),mxy=Math.max.apply(0,ys);
+    var sc=Math.min(360/(mxx-mnx),230/(mxy-mny)),tw=(mxx-mnx)*sc,th=(mxy-mny)*sc;
+    var g='<g transform="translate('+((440-tw)/2-mnx*sc).toFixed(1)+' '+((270-th)/2-mny*sc).toFixed(1)+') scale('+sc.toFixed(3)+')">';
+    /* textos y trazos sin escalar el grosor */
+    var out=g+P.join('').replace(/class="t/g,'vector-effect="non-scaling-stroke" class="t').replace(/class="(rojo)"/,'vector-effect="non-scaling-stroke" class="$1"')+'</g>';
+    var txt=T.map(function(t){return t.replace(/x="([-\d.]+)" y="([-\d.]+)"/,function(m,a,b){return 'x="'+(+a*sc+(440-tw)/2-mnx*sc).toFixed(1)+'" y="'+(+b*sc+(270-th)/2-mny*sc).toFixed(1)+'"'})}).join('');
+    return '<svg viewBox="-60 0 560 270">'+out+txt+'</svg>';
+  }
+  var visto=false;
   function calc(){
-    var S=num($('lS').value),O=num($('lO').value),C=num($('lC').value),H=num($('lH').value),A=num($('lA').value),U=$('lU').checked,r=$('lres');
-    if(!(S>0&&O>0&&C>0)){r.innerHTML='<p class="empty">Complete la superficie y los dos coeficientes para ver su resultado.</p>';return}
+    var S=num($('lS').value),O=num($('lO').value),C=num($('lC').value),H=num($('lH').value),A=num($('lA').value),U=$('lU').checked,o=$('lout'),v=$('lviva');
+    if(!(S>0&&O>0&&C>0)){
+      v.innerHTML=croquis(300,.6,1.2,10.5,5,false);
+      o.innerHTML='<p class="ej">Así se verá · ejemplo de 300 m²</p><p class="empty">Escriba los números de su CIP y el dibujo se ajusta a su terreno.</p>'+
+        '<div class="row gh"><span>Máximo en el primer piso</span><b>— m²</b></div><div class="row gh"><span>Máximo construido en total</span><b>— m²</b></div><div class="row gh"><span>Superficie libre del terreno</span><b>— m²</b></div>'+
+        '<button type="button" class="prueba" id="lprueba">Probar con el CIP de ejemplo</button>';
+      $('lprueba').onclick=function(){$('lS').value='300';$('lO').value='0,6';$('lC').value='1,2';$('lH').value='10,5';$('lA').value='5';calc()};
+      return}
     if(O>1){O=O/100}
+    v.innerHTML=croquis(S,O,C,H,A,U);
     var p1=S*O,tot=S*C,pisos=tot/p1,h='';
     h+='<div class="row"><span>Máximo en el primer piso</span><b>'+f(p1)+' m²</b></div>';
     h+='<div class="row"><span>Máximo construido en total</span><b class="or">'+f(tot)+' m²</b></div>';
@@ -606,8 +727,10 @@
     if(A>0){msg+=' Recuerde dejar libres los primeros '+f(A,1)+' m desde la reja (antejardín).';}
     h+='<p class="msg">'+msg+'</p>';
     if(U){h+='<p class="warn">Su terreno está afecto a utilidad pública: la franja afectada tiene restricciones para construir y puede cambiar estos números. Pida en la DOM el plano con la medida exacta.</p>'}
-    r.innerHTML=h;
+    o.innerHTML=h;
   }
+  calc();
+  if('IntersectionObserver' in window){var lr=$('lres');var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!visto){visto=true;lr.classList.add('dib');io2.disconnect();setTimeout(function(){lr.classList.remove('dib')},4500)}},{threshold:.4});io2.observe(lr)}
   ['lS','lO','lC','lH','lA','lU'].forEach(function(i){var e=$(i);if(e){e.addEventListener('input',calc);e.addEventListener('change',calc)}});
 })();
 </script>
