@@ -9,11 +9,14 @@ Uso:
 2. generar_pdf(...) -> presupuesto en PDF con la marca, folio y código QR.
 
 Segmentos (los elige el cliente en el formulario):
-  propietario  · ampliar o construir su casa      -> base 30 UF, +6 UF por predio adicional
-  constructor  · condominio o casas para vender   -> base 50 UF, +10 UF por predio adicional
-  inmobiliaria · edificio o venta a inmobiliaria  -> mínimo 80 UF; Patricio fija el valor
+  propietario  · ampliar o construir su casa      -> base 17 UF (≈ $700.000), +4 UF por predio adicional
+  constructor  · condominio o casas para vender   -> base 25 UF, +4 UF por predio adicional
+  inmobiliaria · edificio o venta a inmobiliaria  -> mínimo 40 UF; Patricio fija el valor
                  (0,3%–0,5% del valor comercial del paño) en «Modificar»
   no_sabe      · se cotiza como propietario y se ofrece el Informe de cabida express
+
+Topografía (opcional, la fija Patricio en «Modificar»): costo del topógrafo + 25 % de coordinación,
+en pesos y fuera del total en UF de honorarios.
 
 Toda alerta deja el caso en revisión personal: nada llega al cliente sin aprobación.
 """
@@ -38,15 +41,16 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 
 # ---------------------------------------------------------------- reglas
 SEGMENTOS = {
-    "propietario":  {"base": 30, "extra": 6,  "titulo": "Propietario",
+    "propietario":  {"base": 17, "extra": 4,  "titulo": "Propietario",
                      "cabida": "Informe de cabida express: $197.000"},
-    "constructor":  {"base": 50, "extra": 10, "titulo": "Constructor",
+    "constructor":  {"base": 25, "extra": 4, "titulo": "Constructor",
                      "cabida": "Estudio de cabida profesional: desde 15 UF"},
-    "inmobiliaria": {"base": 80, "extra": 0,  "titulo": "Inmobiliaria",
+    "inmobiliaria": {"base": 40, "extra": 0,  "titulo": "Inmobiliaria",
                      "cabida": "Estudio de cabida con volumetría y unidades: desde 40 UF"},
 }
 REGLAS = {
-    "uf_construcciones": 8,     # construcciones con permiso y recepción que graficar
+    "uf_construcciones": 8,
+    "margen_topografia": 0.25,  # coordinación del topógrafo     # construcciones con permiso y recepción que graficar
     "validez_dias": 30,
     "pago": REGLAS_SUB["pago"],  # 40/40/20, igual que subdivisión
     "retencion": REGLAS_SUB["retencion"],
@@ -73,7 +77,7 @@ def calcular(d, uf):
 
     # Alertas: detienen el envío automático
     if seg == "inmobiliaria" and not d.get("uf_total_manual"):
-        alertas.append("Inmobiliaria: honorario mínimo de 80 UF. Fije el valor (0,3%–0,5% del valor comercial del paño) en «Modificar».")
+        alertas.append("Inmobiliaria: honorario mínimo de 40 UF. Fije el valor (0,3%–0,5% del valor comercial del paño) en «Modificar».")
     if seg_in == "no_sabe":
         alertas.append("El cliente aún no sabe qué construir: ofrézcale el Informe de cabida express.")
     if d.get("dueno") == "distintos":
@@ -89,13 +93,16 @@ def calcular(d, uf):
     if not d.get("tiene_cip"):
         alertas.append("No adjuntó CIP: revise zona, afectación e incentivos normativos antes de aprobar.")
 
+    topo_costo = float(d.get("topografia_clp") or 0)
+    topo = round(topo_costo * (1 + REGLAS["margen_topografia"])) if topo_costo > 0 else 0
+
     hoy = date.fromisoformat(d["fecha"]) if d.get("fecha") else date.today()
     ret = REGLAS["retencion"].get(hoy.year, max(REGLAS["retencion"].values()))
     neto = total * uf
     return {
         "uf": uf, "segmento": seg, "segmento_cliente": seg_in, "seg_titulo": S["titulo"], "cabida": S["cabida"],
         "uf_base": base, "uf_predios": extra, "n_predios_extra": max(0, n - 2), "uf_extra_unit": S["extra"],
-        "uf_construcciones": constr, "uf_total": total, "clp_neto": neto,
+        "uf_construcciones": constr, "uf_total": total, "topografia_clp": topo, "clp_neto": neto,
         "retencion": ret, "clp_bruto": neto / (1 - ret / 100), "derechos": 0,
         "alertas": alertas, "automatico": not alertas, "fecha": hoy,
         "validez": hoy + timedelta(days=REGLAS["validez_dias"]),
@@ -209,6 +216,12 @@ def generar_pdf(d, c, salida):
     E.append(tabla([["Forma de pago", "%", "UF"]] + [[t, f"{round(p * 100)}%", ufmt(round(u, 2))] for t, p, u in c["pagos"]],
                    [W - 50 * mm, 18 * mm, 32 * mm]))
 
+    if c["topografia_clp"]:
+        E.append(Spacer(1, 4))
+        E.append(tabla([["Adicional: levantamiento topográfico", "Monto"],
+                        ["Topógrafo de confianza, coordinado por ArquitectoChile.com (se paga al encargarlo)", clp(c["topografia_clp"])]],
+                       [W - 40 * mm, 40 * mm]))
+
     E.append(KeepTogether([Paragraph("4. Costos de terceros (los paga el propietario)", H2), tabla([["Concepto", "Monto"],
         ["Derechos municipales de fusión: 1 cuota de ahorro CORVI", "Monto bajo, lo fija la DOM"],
         ["Certificados (CIP, dominio vigente, avalúo)", "Arancel de cada oficina"],
@@ -224,7 +237,7 @@ def generar_pdf(d, c, salida):
                        "en 3,5 meses desde el ingreso, con una ronda de observaciones.", P))
 
     E.append(Paragraph("7. No incluido", H2))
-    E.append(Paragraph("Derechos y certificados (arriba), aranceles del Conservador, levantamiento topográfico, regularización de "
+    E.append(Paragraph("Derechos y certificados (arriba), aranceles del Conservador, " + ("" if c["topografia_clp"] else "levantamiento topográfico (si la DOM lo pide, se lo cotizamos), ") + "regularización de "
                        "construcciones sin permiso, permisos de edificación y cualquier ítem no indicado expresamente.", P))
 
     E.append(Paragraph("8. Condiciones", H2))
@@ -252,7 +265,7 @@ def generar_pdf(d, c, salida):
     os.remove(qr_png)
     return {"folio": folio, "huella": huella, "url_verificacion": url, "automatico": c["automatico"],
             "alertas": c["alertas"], "uf_total": c["uf_total"], "clp_neto": round(c["clp_neto"]), "derechos": 0,
-            "segmento": c["segmento"], "segmento_cliente": c["segmento_cliente"]}
+            "segmento": c["segmento"], "segmento_cliente": c["segmento_cliente"], "topografia_clp": c["topografia_clp"]}
 
 
 if __name__ == "__main__":
