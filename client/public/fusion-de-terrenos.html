@@ -212,7 +212,27 @@
   details[open] summary:after{content:"–"}
   details p{margin:10px 0 0;color:var(--ink)}
   .faq{max-width:820px;margin:0 auto}
-  footer{border-top:1px solid var(--line);padding:26px 0;font-size:14px;color:var(--muted);text-align:center}
+  /* pie de página del sitio (igual al resto de arquitectochile.com) */
+  .sitefoot{background:#0f172a;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:20px 20px;color:#fff;padding:64px 0 28px}
+  .sitefoot .fw{max-width:1152px;margin:0 auto;padding:0 24px}
+  .sitefoot .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+  .sitefoot h4{font-size:12px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#9ca3af;margin:0 0 20px}
+  .sitefoot h4.mt{margin-top:32px}
+  .sitefoot ul{list-style:none;margin:0;padding:0}
+  .sitefoot li{margin-bottom:10px}
+  .sitefoot a{color:#9ca3af;text-decoration:none;font-size:14px}
+  .sitefoot a:hover{color:#fff}
+  .sitefoot .logo{height:100px;width:auto;margin-bottom:20px}
+  .sitefoot .who{font-size:14px;font-weight:600;margin:0 0 4px}
+  .sitefoot .cred{font-size:12px;color:#9ca3af;line-height:1.6;margin:0 0 16px}
+  .sitefoot .soc a{font-size:12px;color:#6b7280}.sitefoot .soc span{color:#374151;margin:0 6px}
+  .sitefoot .ct a,.sitefoot .ct div{display:block;margin-bottom:12px;font-size:14px;color:#9ca3af;line-height:1.6}
+  .sitefoot .ct .btnf{display:inline-block;margin-top:8px;background:#F97316;color:#fff;font-weight:700;padding:10px 16px;border-radius:8px}
+  .sitefoot .bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:48px;padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .sitefoot .bottom img{height:40px;width:auto}
+  .sitefoot .bottom p{font-size:12px;color:#6b7280;margin:0}
+  @media (max-width:1023px){.sitefoot .cols{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:639px){.sitefoot .cols{grid-template-columns:1fr}.sitefoot .bottom{flex-direction:column;text-align:center}}
 
   /* Tres pasos: cajas ordenadas y flecha verde que cruza entre ellas */
   .flow{position:relative;grid-template-columns:repeat(3,1fr);gap:40px;align-items:stretch}
@@ -559,7 +579,58 @@
   <p class="note" style="margin-top:12px">Solo terrenos urbanos de la Región Metropolitana.</p>
 </div></section>
 
-<footer><div class="wrap">ArquitectoChile.com · contacto@arquitectochile.com · Vicuña Mackenna 7735, La Florida, Santiago · <a href="/subdivision">Subdivisión de terrenos</a></div></footer>
+<footer class="sitefoot"><div class="fw">
+  <div class="cols">
+    <div>
+      <a href="/"><img class="logo" src="/images/logo-footer.webp" alt="ArquitectoChile.com"></a>
+      <p class="who">Arq. Patricio Becar Elissegaray</p>
+      <p class="cred">Universidad de Chile · Revisor independiente de arquitectura MINVU · MBA · Desde 1999</p>
+      <div class="soc"><a href="https://www.instagram.com/patricio.becar.elissegaray/" target="_blank" rel="noopener">Instagram</a><span>·</span><a href="https://www.linkedin.com/in/patriciobecar/" target="_blank" rel="noopener">LinkedIn</a><span>·</span><a href="https://www.facebook.com/arquitectoconstructor" target="_blank" rel="noopener">Facebook</a></div>
+    </div>
+    <div>
+      <h4>Servicios</h4>
+      <ul>
+          <li><a href="/asesoria-arquitectonica-terreno">Asesoría a Domicilio</a></li>
+          <li><a href="/disenemos-tus-nuevos-espacios">Diseño de Arquitectura</a></li>
+          <li><a href="/regularizacion-inmuebles">Regularización de Inmuebles</a></li>
+          <li><a href="/fusion-de-terrenos">Fusión de Terrenos</a></li>
+          <li><a href="/subdivision">Subdivisión de Terrenos</a></li>
+          <li><a href="/inspeccion-tecnica-viviendas">Inspección de Viviendas</a></li>
+          <li><a href="/revisor-independiente-de-arquitectura">Revisor Independiente de Arquitectura</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Recursos</h4>
+      <ul>
+          <li><a href="/calculadora-costos">Calculadora de Costos</a></li>
+          <li><a href="/calculadora-carga-de-ocupacion">Calculadora Carga de Ocupación</a></li>
+          <li><a href="/#ebook">Ebook Gratuito</a></li>
+          <li><a href="/revista">Revista</a></li>
+          <li><a href="/portal-cliente">Portal del Cliente</a></li>
+          <li><a href="/colaboradores">Colaboradores</a></li>
+      </ul>
+      <h4 class="mt">Legal</h4>
+      <ul>
+          <li><a href="/aviso-legal">Aviso Legal</a></li>
+          <li><a href="/politica-privacidad">Política de Privacidad</a></li>
+          <li><a href="/politica-cookies">Cookies</a></li>
+      </ul>
+    </div>
+    <div class="ct">
+      <h4>Contacto</h4>
+      <a href="mailto:contacto@arquitectochile.com">contacto@arquitectochile.com</a>
+      <a href="https://wa.me/56950286387?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20fusi%C3%B3n%20de%20terrenos" target="_blank" rel="noopener">WhatsApp +56 9 5028 6387</a>
+      <a href="tel:+56979316827">Llamar +56 9 7931 6827</a>
+      <div>Av. Vicuña Mackenna Pte. 7735<br>La Florida, Santiago<br>Región Metropolitana</div>
+      <a href="https://maps.app.goo.gl/2xs5GE5gcr3R5ouf9" target="_blank" rel="noopener">Ver en Google Maps →</a>
+      <a class="btnf" href="/contacto">Solicitar Asesoría →</a>
+    </div>
+  </div>
+  <div class="bottom">
+    <img src="/images/logo-footer.webp" alt="ArquitectoChile.com">
+    <p>&copy; 2026 ArquitectoChile.com · Todos los derechos reservados</p>
+  </div>
+</div></footer>
 
 <script>
 (() => {
