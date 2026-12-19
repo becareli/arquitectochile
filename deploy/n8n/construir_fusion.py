@@ -184,6 +184,7 @@ ${campo('Número de predios', 'n_predios', d.n_predios, 'min="2" step="1"')}
 ${sel('Construcciones', 'construcciones', d.construcciones, [['ninguna', 'No hay'], ['con_permiso', 'Con permiso y recepción (+8 UF)'], ['sin_permiso', 'Sin permiso'], ['no_sabe', 'No sabe']])}
 ${campo('Honorarios (UF)', 'uf_total', row.uf_total, 'step="0.5" min="0"')}
 <p style="color:#64748b;font-size:13px;margin:4px 0 0">Cámbielo para fijar sus honorarios a mano (por ejemplo, 0,3%–0,5% del valor del paño para una inmobiliaria). Si lo deja igual, se recalcula con la tarifa del segmento.</p>
+${campo('Topografía: costo del topógrafo en pesos (se suma un 25 % de coordinación; 0 = sin topografía)', 'topografia_clp', d.topografia_clp || 0, 'step="1000" min="0"')}
 <label style="display:block;margin:14px 0 4px;font-weight:bold">Nota para usted (el cliente no la ve)</label>
 <textarea name="nota" rows="3" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:6px"></textarea>
 <button style="margin-top:18px;width:100%;background:#F97316;color:#fff;border:0;padding:13px;border-radius:6px;font-size:16px;font-weight:bold;cursor:pointer">Recalcular y enviarme el nuevo borrador</button>
@@ -197,6 +198,7 @@ Object.assign(d, {
   n_predios: num(b.n_predios) || d.n_predios,
   segmento: b.segmento || d.segmento,
   construcciones: b.construcciones || d.construcciones,
+  topografia_clp: num(b.topografia_clp) != null ? num(b.topografia_clp) : (d.topografia_clp || 0),
   // Honorarios: si cambió el valor del formulario, queda fijo; si no, se mantiene lo anterior
   uf_total_manual: (num(b.uf_total) != null && num(b.uf_total) !== Number(row.uf_total)) ? num(b.uf_total) : (d.uf_total_manual || null),
 });
