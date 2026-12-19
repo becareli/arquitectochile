@@ -42,10 +42,119 @@
   .note{font-size:14px;color:var(--muted)}
   .cta{background:var(--bg);border-radius:16px;padding:26px;margin:36px 0 50px;text-align:center}
   footer{border-top:1px solid var(--line);padding:22px 0;font-size:14px;color:var(--muted);text-align:center}
+  /* barra de navegación del sitio (igual a la del resto de arquitectochile.com) */
+  .sitehead{position:sticky;top:0;z-index:60;background:#fff}
+  .topbar{background:#0f172a;height:36px;display:flex;justify-content:flex-end;align-items:center;gap:20px;padding:0 40px}
+  .topbar a{color:#9ca3af;font-size:11px;font-weight:500;letter-spacing:.03em;text-decoration:none}
+  .topbar a:hover{color:#fff}
+  .nav{border-bottom:1px solid #e5e7eb;height:96px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 40px}
+  .nav .brand{display:flex;align-items:center;gap:14px;text-decoration:none;flex-shrink:0}
+  .nav .brand img{height:62px;width:auto}
+  .nav .brand span{font-size:18px;font-weight:600;color:#0f172a;white-space:nowrap}
+  .nav .brand span i{font-style:normal;color:#9ca3af}
+  .nav .links{display:flex;align-items:center;gap:40px}
+  .nav .dd{position:relative}
+  .nav .dd>button,.nav .links>a{background:none;border:0;font:inherit;font-size:18px;font-weight:600;color:#4b5563;cursor:pointer;text-decoration:none;white-space:nowrap;padding:8px 0}
+  .nav .dd>button:hover,.nav .links>a:hover{color:#0f172a}
+  .nav .dd>button:after{content:"";display:inline-block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 0 4px 8px}
+  .nav .menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:12px;width:320px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 20px 40px rgba(15,23,42,.15);padding:8px 0}
+  .nav .dd.open .menu{display:block}
+  .nav .menu a{display:block;padding:12px 20px;font-size:14px;color:#4b5563;text-decoration:none}
+  .nav .menu a:hover{background:#f9fafb;color:#0f172a}
+  .nav .menu a.act{color:#f97316;font-weight:700}
+  .nav .right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .nav .cta{background:#f97316;color:#fff;border-radius:8px;font-weight:800;text-decoration:none;padding:16px 20px;min-width:220px;text-align:center;box-shadow:0 10px 20px rgba(249,115,22,.2);white-space:nowrap}
+  .nav .cta .s{display:none}
+  .nav .burger{display:none;background:none;border:0;padding:6px;cursor:pointer}
+  .nav .burger i{display:block;width:24px;height:2px;background:#0f172a;margin:5px 0;border-radius:2px}
+  .drawer{display:none;border-bottom:1px solid #e5e7eb;background:#fff;padding:8px 16px 16px;max-height:75vh;overflow-y:auto}
+  .drawer.open{display:block}
+  .drawer b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9ca3af;margin:14px 0 4px}
+  .drawer a{display:block;padding:10px 4px;color:#0f172a;text-decoration:none;font-size:15px;border-bottom:1px solid #f3f4f6}
+  .drawer a.act{color:#f97316;font-weight:700}
+  .back{border-bottom:1px solid #f3f4f6;padding:8px 40px}
+  .back a{color:#6b7280;font-size:14px;font-weight:500;text-decoration:none}
+  .back a:hover{color:#f97316}
+  @media (max-width:1023px){
+    .topbar{padding:0 12px;gap:16px}
+    .nav{height:72px;padding:0 16px}
+    .nav .brand img{height:50px}
+    .nav .brand span,.nav .links .hide-m{display:none}
+    .nav .links{gap:16px}
+    .nav .dd>button,.nav .links>a{font-size:16px;font-weight:700;color:#0f172a}
+    .nav .menu{left:0;transform:none;width:280px;max-height:60vh;overflow-y:auto}
+    .nav .cta{min-width:0;padding:12px 16px;font-size:14px}
+    .nav .burger{display:block}
+    .back{padding:8px 12px}
+  }
+  @media (max-width:639px){
+    .topbar{display:none}
+    .nav{height:60px;padding:0 8px;gap:6px}
+    .nav .brand img{height:42px}
+    .nav .links .dd.ddcalc{display:none}
+    .nav .cta{padding:10px 12px}
+    .nav .cta .l{display:none}.nav .cta .s{display:inline}
+  }
+  .nav .cta{margin:0}
+
 </style>
 </head>
 <body>
-<header><div class="wrap"><a href="/"><img src="/images/logo-arquitectochile.png" alt="ArquitectoChile.com"></a><a href="/subdivision" style="font-weight:600;color:var(--navy);text-decoration:none">Diagnóstico de subdivisión →</a></div></header>
+<div class="sitehead">
+  <div class="topbar">
+    <a href="/portal-cliente">Portal de Clientes</a><a href="/colaboradores">Red de Colaboradores</a><a href="/casos-de-exito">Casos de Éxito</a><a href="/revista">Revista Técnica</a><a href="/contacto">Contacto</a>
+  </div>
+  <nav class="nav">
+    <a class="brand" href="/"><img src="/images/logo-recortado.webp" alt="ArquitectoChile.com"><span>ArquitectoChile<i>.com</i></span></a>
+    <div class="links">
+      <div class="dd"><button type="button" aria-expanded="false">Servicios</button><div class="menu">
+      <a href="/asesoria-arquitectonica-terreno">Asesoría de Arquitectura a Domicilio</a>
+      <a href="/disenemos-tus-nuevos-espacios">Diseño de Arquitectura</a>
+      <a href="/obras-menores-empresas">Obras Menores para Empresas</a>
+      <a href="/regularizacion-inmuebles">Regularización de Inmuebles</a>
+      <a href="/permiso-edificacion-recepcion-final">Permiso de Edificación y Recepción Final</a>
+      <a href="/revisor-independiente-de-arquitectura">Revisor Independiente de Arquitectura</a>
+      <a href="/subdivision">Subdivisión de Terrenos Urbanos</a>
+      <a href="/fusion-de-terrenos">Fusión de Terrenos Urbanos</a>
+      <a href="/inspeccion-tecnica-viviendas">Inspección Técnica de Viviendas</a>
+      <a href="/tasacion-viviendas-urbanas">Tasación de Viviendas Urbanas</a>
+      </div></div>
+      <div class="dd ddcalc"><button type="button" aria-expanded="false">Calculadoras</button><div class="menu" style="width:260px">
+      <a href="/calculadora-costos">Calculadora de Costos</a>
+      <a href="/calculadora-carga-de-ocupacion">Carga de Ocupación (OGUC)</a>
+      </div></div>
+      <a class="hide-m" href="/blog">Blog</a>
+    </div>
+    <div class="right">
+      <a class="cta" href="/asesoria-arquitectonica-terreno"><span class="l">Arquitecto a Domicilio</span><span class="s">Asesoría</span></a>
+      <button class="burger" type="button" aria-label="Abrir menú"><i></i><i></i><i></i></button>
+    </div>
+  </nav>
+  <div class="drawer">
+    <b>Servicios</b>
+      <a href="/asesoria-arquitectonica-terreno">Asesoría de Arquitectura a Domicilio</a>
+      <a href="/disenemos-tus-nuevos-espacios">Diseño de Arquitectura</a>
+      <a href="/obras-menores-empresas">Obras Menores para Empresas</a>
+      <a href="/regularizacion-inmuebles">Regularización de Inmuebles</a>
+      <a href="/permiso-edificacion-recepcion-final">Permiso de Edificación y Recepción Final</a>
+      <a href="/revisor-independiente-de-arquitectura">Revisor Independiente de Arquitectura</a>
+      <a href="/subdivision">Subdivisión de Terrenos Urbanos</a>
+      <a href="/fusion-de-terrenos">Fusión de Terrenos Urbanos</a>
+      <a href="/inspeccion-tecnica-viviendas">Inspección Técnica de Viviendas</a>
+      <a href="/tasacion-viviendas-urbanas">Tasación de Viviendas Urbanas</a>
+    <b>Herramientas</b>
+      <a href="/calculadora-costos">Calculadora de Costos</a>
+      <a href="/calculadora-carga-de-ocupacion">Carga de Ocupación (OGUC)</a>
+    <b>ArquitectoChile.com</b>
+      <a href="/blog">Blog</a>
+      <a href="/revista">Revista Técnica</a>
+      <a href="/casos-de-exito">Casos de Éxito</a>
+      <a href="/colaboradores">Red de Colaboradores</a>
+      <a href="/portal-cliente">Portal de Clientes</a>
+      <a href="/contacto">Contacto</a>
+  </div>
+</div>
+<div class="back"><a href="/" onclick="if(history.length>1&&document.referrer.indexOf(location.host)>-1){history.back();return false}">← Volver</a></div>
 
 <section class="hero"><div class="wrap">
   <span class="kicker">Guía práctica · Región Metropolitana</span>
@@ -110,6 +219,15 @@
   sel.addEventListener('change', () => mostrar(sel.value));
   const p = new URLSearchParams(location.search).get('comuna');
   if (p && COMUNAS.includes(p)) { sel.value = p; mostrar(p); }
+</script>
+<script>
+(function(){
+  var dds=document.querySelectorAll('.nav .dd');
+  dds.forEach(function(d){d.querySelector('button').addEventListener('click',function(e){e.stopPropagation();var o=d.classList.contains('open');dds.forEach(function(x){x.classList.remove('open')});if(!o)d.classList.add('open')})});
+  document.addEventListener('click',function(){dds.forEach(function(x){x.classList.remove('open')})});
+  var dr=document.querySelector('.drawer');document.querySelector('.burger').addEventListener('click',function(){dr.classList.toggle('open')});
+  dr.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){dr.classList.remove('open')})});
+})();
 </script>
 </body>
 </html>
