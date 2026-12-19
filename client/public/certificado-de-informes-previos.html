@@ -175,6 +175,23 @@
   .lres .msg{margin:14px 0 0;font-size:15px;color:#f1f5f9}
   .lres .warn{margin:12px 0 0;background:rgba(220,38,38,.18);border:1px solid rgba(252,165,165,.5);border-radius:8px;padding:10px 12px;font-size:14px}
   .lres a{color:#fff}
+  .lres .viva{position:relative;margin:-6px -6px 6px}
+  .lres .viva svg{width:100%;height:auto;display:block}
+  .viva .t{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;opacity:.9}
+  .viva .t.s{opacity:.45;stroke-width:1.3}.viva .t.o{stroke:#FDBA74}.viva .t.d{stroke-dasharray:5 5}
+  .viva .f{fill:rgba(253,186,116,.16);stroke:none}.viva .fw{fill:rgba(255,255,255,.06);stroke:none}
+  .viva .cara1{fill:rgba(15,23,42,.38)}.viva .cara2{fill:rgba(15,23,42,.22)}.viva .cara3{fill:rgba(255,255,255,.10)}
+  .viva .rojo{fill:rgba(248,113,113,.22);stroke:#FCA5A5;stroke-width:1.4;stroke-dasharray:4 4}
+  .viva text{font-family:Inter,Arial,sans-serif;font-style:italic;font-weight:500;font-size:13px;fill:#E2E8F0}
+  .viva text.n{font-style:normal;font-weight:700;fill:#FDBA74;font-size:14px}
+  @media (max-width:600px){.viva text{font-size:19px}.viva text.n{font-size:20px}}
+  .lres.dib .viva .t{stroke-dasharray:1;stroke-dashoffset:1;animation:trazo .9s ease-out forwards;animation-delay:calc(var(--i) * .12s)}
+  .lres.dib .viva .t.d{stroke-dasharray:none}
+  .lres .ej{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#FDBA74;font-weight:700;margin:0 0 4px}
+  .lres .row.gh b{color:rgba(255,255,255,.35)}
+  .lres .prueba{margin-top:14px;font:inherit;font-weight:700;font-size:15px;background:#F97316;color:#fff;border:0;border-radius:10px;padding:12px 16px;cursor:pointer;width:100%}
+  .lres .prueba:hover{background:#ea6a0c}
+  @media (prefers-reduced-motion:reduce){.lres.dib .viva .t{animation:none;stroke-dashoffset:0}}
   /* PDF */
   .pdfbox{display:flex;gap:28px;align-items:center;background:#F8FAFC;border:1.5px solid #e2e8f0;border-radius:16px;padding:24px}
   .pdfbox img{width:180px;height:auto;border-radius:6px;transform:rotate(-3deg);box-shadow:0 14px 24px rgba(15,23,42,.18)}
@@ -488,8 +505,9 @@
       <label>Antejardín <small>(metros)</small><input id="lA" inputmode="decimal" placeholder="Ej.: 5"></label>
       <label class="chk"><input type="checkbox" id="lU"> Mi CIP dice <b>SÍ</b> en afectación a utilidad pública</label>
     </form>
-    <div class="lres" id="lres" aria-live="polite">
-      <p class="empty">Complete la superficie y los dos coeficientes para ver su resultado.</p>
+    <div class="lres" id="lres">
+      <div class="viva" id="lviva" aria-hidden="true"></div>
+      <div id="lout" aria-live="polite"></div>
     </div>
   </div>
   <p class="small">Es una lectura orientativa. La densidad, las rasantes, los distanciamientos y otras normas también limitan lo que se construye; un arquitecto debe revisarlas con su proyecto.</p>
@@ -634,10 +652,70 @@
   var $=function(i){return document.getElementById(i)};
   var num=function(v){v=String(v||'').trim().replace(/\s/g,'');if(!v)return NaN;if(v.indexOf(',')>-1)v=v.replace(/\./g,'').replace(',','.');return parseFloat(v)};
   var f=function(x,d){return x.toLocaleString('es-CL',{maximumFractionDigits:d||0})};
+  /* croquis en vivo: isométrico a mano alzada */
+  var C30=Math.cos(Math.PI/6),S30=.5;
+  function iso(x,y,z){return[(x-y)*C30,(x+y)*S30-z]}
+  var seed=7;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280-.5}
+  function croquis(S,O,C,H,A,U){
+    seed=7;var W=Math.sqrt(S/1.4),D=W*1.4,p1=S*O,piso=2.6;
+    var n=C/O;if(H>0)n=Math.min(n,Math.max(1,Math.floor(H/piso)));n=Math.min(n,8);
+    var fr=Math.max(A,0)+(U?Math.min(D*.12,4):0),lat=Math.min(W*.12,3);
+    var w=Math.max(W-2*lat,W*.5),d=p1/w,dmax=D-fr-1.5;if(d>dmax){d=dmax;w=Math.min(p1/d,W-.4)}
+    var x0=(W-w)/2,y0=D-fr-d; /* y = profundidad; la calle queda en y=D (adelante) */
+    var P=[],T=[],k=0,pts=[];
+    function pt(x,y,z){var q=iso(x,y,z||0);pts.push(q);return q}
+    function ln(a,b,c){var p=pt(a[0],a[1],a[2]),q=pt(b[0],b[1],b[2]),mx=(p[0]+q[0])/2+rnd()*.35,my=(p[1]+q[1])/2+rnd()*.35;
+      P.push('<path pathLength="1" class="t '+(c||'')+'" style="--i:'+(k++)+'" d="M'+p[0].toFixed(1)+' '+p[1].toFixed(1)+'Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+q[0].toFixed(1)+' '+q[1].toFixed(1)+'"/>')}
+    function poly(a,c){P.push('<path class="'+c+'" d="M'+a.map(function(v){var q=pt(v[0],v[1],v[2]);return q[0].toFixed(1)+' '+q[1].toFixed(1)}).join('L')+'Z"/>')}
+    function tx(v,t,c,ax){var q=pt(v[0],v[1],v[2]);T.push('<text class="'+(c||'')+'" x="'+q[0].toFixed(1)+'" y="'+q[1].toFixed(1)+'" text-anchor="'+(ax||'start')+'">'+t+'</text>')}
+    /* calle */
+    ln([-2,D+1.2],[W+2,D+1.2],'s');ln([-2,D+5],[W+2,D+5],'s');
+    /* afectación */
+    if(U){poly([[0,D-Math.min(D*.12,4)],[W,D-Math.min(D*.12,4)],[W,D],[0,D]],'rojo')}
+    /* terreno y línea oficial */
+    poly([[0,0],[W,0],[W,D],[0,D]],'fw');
+    ln([0,0],[W,0]);ln([W,0],[W,D]);ln([0,D],[0,0]);ln([0,D],[W,D],'o');
+    /* antejardín */
+    if(A>0){var ya=D-A-(U?Math.min(D*.12,4):0);ln([0,ya],[W,ya],'d s')}
+    /* planta (ocupación) */
+    poly([[x0,y0],[x0+w,y0],[x0+w,y0+d],[x0,y0+d]],'f');
+    ln([x0,y0],[x0+w,y0],'o');ln([x0+w,y0],[x0+w,y0+d],'o');ln([x0+w,y0+d],[x0,y0+d],'o');ln([x0,y0+d],[x0,y0],'o');
+    /* volumen: pisos completos y fracción */
+    var full=Math.floor(n),frac=n-full,zt=(full+(frac>.05?frac:0))*piso;
+    poly([[x0,y0+d,0],[x0+w,y0+d,0],[x0+w,y0+d,zt],[x0,y0+d,zt]],'cara1');poly([[x0+w,y0+d,0],[x0+w,y0,0],[x0+w,y0,zt],[x0+w,y0+d,zt]],'cara2');poly([[x0,y0,zt],[x0+w,y0,zt],[x0+w,y0+d,zt],[x0,y0+d,zt]],'cara3');
+    [[x0,y0+d],[x0+w,y0+d],[x0+w,y0],[x0,y0]].forEach(function(c,i){if(i<3)ln([c[0],c[1],0],[c[0],c[1],zt])});
+    for(var j=1;j<=full;j++){var z=j*piso,cl=j==full&&frac<=.05?'':'s';
+      ln([x0,y0+d,z],[x0+w,y0+d,z],cl);ln([x0+w,y0+d,z],[x0+w,y0,z],cl);if(j==full&&frac<=.05){ln([x0+w,y0,z],[x0,y0,z]);ln([x0,y0,z],[x0,y0+d,z])}}
+    if(frac>.05){ln([x0,y0+d,zt],[x0+w,y0+d,zt],'d');ln([x0+w,y0+d,zt],[x0+w,y0,zt],'d');ln([x0+w,y0,zt],[x0,y0,zt],'d');ln([x0,y0,zt],[x0,y0+d,zt],'d')}
+    /* notas */
+    tx([W*.45,D+6.2],'calle','s','middle');
+    tx([-1.2,D+1.3],'línea oficial','','end');
+    if(A>0)tx([W+1,D-A/2-(U?Math.min(D*.12,4):0)],'antejardín '+f(A,1)+' m');
+    if(U)tx([W*.5,D-Math.min(D*.12,4)/2+.4],'franja afecta','','middle');
+    tx([x0,y0,zt+1.6],f(n,1)+' pisos · '+f(S*C)+' m² en total','n','middle');
+    tx([x0-1.5,y0+d,piso*.4],'1er piso '+f(p1)+' m²','','end');
+    tx([W+1,D*.18],'terreno '+f(S)+' m²','');
+    var xs=pts.map(function(p){return p[0]}),ys=pts.map(function(p){return p[1]});
+    var mnx=Math.min.apply(0,xs),mxx=Math.max.apply(0,xs),mny=Math.min.apply(0,ys),mxy=Math.max.apply(0,ys);
+    var sc=Math.min(360/(mxx-mnx),230/(mxy-mny)),tw=(mxx-mnx)*sc,th=(mxy-mny)*sc;
+    var g='<g transform="translate('+((440-tw)/2-mnx*sc).toFixed(1)+' '+((270-th)/2-mny*sc).toFixed(1)+') scale('+sc.toFixed(3)+')">';
+    /* textos y trazos sin escalar el grosor */
+    var out=g+P.join('').replace(/class="t/g,'vector-effect="non-scaling-stroke" class="t').replace(/class="(rojo)"/,'vector-effect="non-scaling-stroke" class="$1"')+'</g>';
+    var txt=T.map(function(t){return t.replace(/x="([-\d.]+)" y="([-\d.]+)"/,function(m,a,b){return 'x="'+(+a*sc+(440-tw)/2-mnx*sc).toFixed(1)+'" y="'+(+b*sc+(270-th)/2-mny*sc).toFixed(1)+'"'})}).join('');
+    return '<svg viewBox="-60 0 560 270">'+out+txt+'</svg>';
+  }
+  var visto=false;
   function calc(){
-    var S=num($('lS').value),O=num($('lO').value),C=num($('lC').value),H=num($('lH').value),A=num($('lA').value),U=$('lU').checked,r=$('lres');
-    if(!(S>0&&O>0&&C>0)){r.innerHTML='<p class="empty">Complete la superficie y los dos coeficientes para ver su resultado.</p>';return}
+    var S=num($('lS').value),O=num($('lO').value),C=num($('lC').value),H=num($('lH').value),A=num($('lA').value),U=$('lU').checked,o=$('lout'),v=$('lviva');
+    if(!(S>0&&O>0&&C>0)){
+      v.innerHTML=croquis(300,.6,1.2,10.5,5,false);
+      o.innerHTML='<p class="ej">Así se verá · ejemplo de 300 m²</p><p class="empty">Escriba los números de su CIP y el dibujo se ajusta a su terreno.</p>'+
+        '<div class="row gh"><span>Máximo en el primer piso</span><b>— m²</b></div><div class="row gh"><span>Máximo construido en total</span><b>— m²</b></div><div class="row gh"><span>Superficie libre del terreno</span><b>— m²</b></div>'+
+        '<button type="button" class="prueba" id="lprueba">Probar con el CIP de ejemplo</button>';
+      $('lprueba').onclick=function(){$('lS').value='300';$('lO').value='0,6';$('lC').value='1,2';$('lH').value='10,5';$('lA').value='5';calc()};
+      return}
     if(O>1){O=O/100}
+    v.innerHTML=croquis(S,O,C,H,A,U);
     var p1=S*O,tot=S*C,pisos=tot/p1,h='';
     h+='<div class="row"><span>Máximo en el primer piso</span><b>'+f(p1)+' m²</b></div>';
     h+='<div class="row"><span>Máximo construido en total</span><b class="or">'+f(tot)+' m²</b></div>';
@@ -649,8 +727,10 @@
     if(A>0){msg+=' Recuerde dejar libres los primeros '+f(A,1)+' m desde la reja (antejardín).';}
     h+='<p class="msg">'+msg+'</p>';
     if(U){h+='<p class="warn">Su terreno está afecto a utilidad pública: la franja afectada tiene restricciones para construir y puede cambiar estos números. Pida en la DOM el plano con la medida exacta.</p>'}
-    r.innerHTML=h;
+    o.innerHTML=h;
   }
+  calc();
+  if('IntersectionObserver' in window){var lr=$('lres');var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!visto){visto=true;lr.classList.add('dib');io2.disconnect();setTimeout(function(){lr.classList.remove('dib')},4500)}},{threshold:.4});io2.observe(lr)}
   ['lS','lO','lC','lH','lA','lU'].forEach(function(i){var e=$(i);if(e){e.addEventListener('input',calc);e.addEventListener('change',calc)}});
 })();
 </script>
