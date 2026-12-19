@@ -2,28 +2,28 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/fusion-terrenos-urbanos",
+      "destination": "/fusion-de-terrenos",
+      "permanent": true
+    },
+    {
       "source": "/subdivision-terrenos-urbanos",
       "destination": "/subdivision",
       "permanent": true
     },
     {
-      "source": "/fusion-de-terrenos",
-      "destination": "/fusion-terrenos-urbanos",
-      "permanent": true
-    },
-    {
       "source": "/fusion",
-      "destination": "/fusion-terrenos-urbanos",
+      "destination": "/fusion-de-terrenos",
       "permanent": true
     },
     {
       "source": "/fusion-predial-2",
-      "destination": "/fusion-terrenos-urbanos",
+      "destination": "/fusion-de-terrenos",
       "permanent": true
     },
     {
       "source": "/fusion-predial",
-      "destination": "/fusion-terrenos-urbanos",
+      "destination": "/fusion-de-terrenos",
       "permanent": true
     },
     {
@@ -163,6 +163,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/fusion-de-terrenos",
+      "destination": "/fusion-de-terrenos.html"
+    },
     {
       "source": "/subdivision",
       "destination": "/diagnostico-subdivision.html"

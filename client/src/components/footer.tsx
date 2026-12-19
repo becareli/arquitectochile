@@ -57,7 +57,7 @@ export default function Footer() {
                 { label: "Asesoría a Domicilio", href: "/asesoria-arquitectonica-terreno" },
                 { label: "Diseño de Arquitectura", href: "/disenemos-tus-nuevos-espacios" },
                 { label: "Regularización de Inmuebles", href: "/regularizacion-inmuebles" },
-                { label: "Fusión de Terrenos", href: "/fusion-terrenos-urbanos" },
+                { label: "Fusión de Terrenos", href: "/fusion-de-terrenos" },
                 { label: "Subdivisión de Terrenos", href: "/subdivision" },
                 { label: "Inspección de Viviendas", href: "/inspeccion-tecnica-viviendas" },
                 { label: "Revisor Independiente", href: "/revisor-independiente-de-arquitectura" },
