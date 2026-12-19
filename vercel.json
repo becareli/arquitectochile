@@ -2,6 +2,21 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/certificado-de-informaciones-previas",
+      "destination": "/certificado-de-informes-previos",
+      "permanent": true
+    },
+    {
+      "source": "/certificado-informes-previos",
+      "destination": "/certificado-de-informes-previos",
+      "permanent": true
+    },
+    {
+      "source": "/cip",
+      "destination": "/certificado-de-informes-previos",
+      "permanent": true
+    },
+    {
       "source": "/fusion-terrenos-urbanos",
       "destination": "/fusion-de-terrenos",
       "permanent": true
@@ -163,6 +178,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/certificado-de-informes-previos",
+      "destination": "/certificado-de-informes-previos.html"
+    },
     {
       "source": "/fusion-de-terrenos",
       "destination": "/fusion-de-terrenos.html"
