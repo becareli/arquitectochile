@@ -172,7 +172,8 @@
   .author{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
   .author img{width:132px;height:auto;flex-shrink:0;display:block}
   .guarantee{display:flex;gap:18px;align-items:flex-start}
-  .shield{flex:0 0 56px;height:56px;border-radius:14px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px}
+  .shield{flex:0 0 84px;width:84px;height:84px;transform:rotate(-8deg)}
+  .shield svg{display:block;width:100%;height:100%}
   /* Formulario por pasos */
   form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;max-width:760px;margin:0 auto;box-shadow:0 12px 34px rgba(15,23,42,.08)}
   @media (max-width:640px){form{padding:20px}}
@@ -510,7 +511,11 @@
     <p style="margin:0">Arquitecto de la Universidad de Chile desde 1999. Trabajó en Direcciones de Obras Municipales y hoy es revisor independiente de arquitectura (Registro MINVU). Conoce la fusión de terrenos desde los dos lados del mesón.</p></div>
   </div>
   <div class="guarantee" style="margin-top:32px">
-    <div class="shield">✓</div>
+    <div class="shield" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="50" cy="50" r="45" stroke="#F97316" stroke-width="4"/>
+      <circle cx="50" cy="50" r="37" stroke="#F97316" stroke-width="1.6" stroke-dasharray="3 4"/>
+      <path d="M31 51 C36 55 40 60 44 65 C51 52 59 42 70 33" stroke="#F97316" stroke-width="6"/>
+    </svg></div>
     <div><h2 style="margin-bottom:8px">Nuestra garantía</h2>
     <p style="margin:0">Si la Dirección de Obras observa el plano que preparamos, lo corregimos sin costo adicional hasta obtener la resolución. Y si su caso no conviene, se lo decimos antes de que gaste un peso.</p></div>
   </div>
