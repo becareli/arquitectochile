@@ -11,11 +11,17 @@ COLS = {
     "1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk": ["folio", "fecha", "nombre", "correo", "telefono", "comuna", "n_lotes",
         "uf_total", "derechos", "huella", "token", "pdf_id", "estado", "paso", "thread_id", "fecha_envio", "direccion", "tmp", "carpeta_id"],
     "114nDVTNqgsXvPAKHkfXvymdWITB63_mdZ0ECa7zVQvw": ["nombre", "correo", "comuna", "fecha", "paso", "estado"],
+    # Fusión (flujos 12 a 16, generados con construir_fusion.py)
+    "1DyWvA1-eZqCCjhiNnNs_IQ6YGrg7FHfDyZC06NOIfh8": ["folio", "fecha", "nombre", "correo", "telefono", "comuna", "n_predios", "segmento",
+        "uf_total", "derechos", "huella", "token", "pdf_id", "estado", "paso", "thread_id", "fecha_envio", "direccion", "tmp", "carpeta_id"],
+    "11Ieh3BIuiXiGrVSdTaaAX1GyZeHF69wNPpp0gwVNZ7E": ["nombre", "correo", "comuna", "fecha", "paso", "estado", "m2_antes", "m2_despues"],
 }
 
 GID = {
     "1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk": "1057799722",  # Presupuestos
     "114nDVTNqgsXvPAKHkfXvymdWITB63_mdZ0ECa7zVQvw": "1061187070",  # Guía
+    "1DyWvA1-eZqCCjhiNnNs_IQ6YGrg7FHfDyZC06NOIfh8": "0",  # Fusión · Presupuestos
+    "11Ieh3BIuiXiGrVSdTaaAX1GyZeHF69wNPpp0gwVNZ7E": "0",  # Fusión · Guía
 }
 
 for f in sys.argv[1:]:

@@ -1,0 +1,752 @@
+{
+ "name": "Fusión 1 · Diagnóstico y borrador",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "fusion",
+    "responseMode": "onReceived",
+    "options": {
+     "binaryPropertyName": "archivo",
+     "rawBody": false
+    }
+   },
+   "id": "9e9e2f4a-ac38-4358-a76a-ecb52dc7d7fb",
+   "name": "Formulario (webhook)",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    300
+   ],
+   "webhookId": "99696c99-7d56-4796-9977-4585d982df54"
+  },
+  {
+   "parameters": {
+    "jsCode": "// Convierte el formulario en los datos del cotizador de fusión\nconst b = $json.body || $json;\nconst folioTmp = 'tmp' + Date.now();\nconst token = [...Array(24)].map(() => Math.random().toString(36)[2]).join('');\nconst direcciones = [1, 2, 3, 4].map(i => String(b['direccion_' + i] || '').trim()).filter(Boolean);\nconst datos = {\n  nombre: b.nombre, correo: b.correo, telefono: b.telefono,\n  direccion: direcciones[0] || String(b.direccion || '').split(',')[0], direcciones, comuna: b.comuna,\n  n_predios: Number(b.n_predios || 2), segmento: b.segmento || 'propietario', dueno: b.dueno || '',\n  construcciones: b.construcciones || 'no_sabe', tiene_cip: !!$json.tiene_cip,\n  calc_m2_antes: Number(b.calc_m2_antes || 0) || null, calc_m2_despues: Number(b.calc_m2_despues || 0) || null,\n  fecha: new Date().toISOString().slice(0, 10),\n};\nreturn [{ json: { datos, token, folioTmp, b64: Buffer.from(JSON.stringify(datos)).toString('base64') }, binary: $binary }];"
+   },
+   "id": "5fdedaf5-2f70-42d3-873d-de768d513a83",
+   "name": "Preparar datos",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "command": "=mkdir -p /opt/n8n/datos/fusion && echo {{ $json.b64 }} | base64 -d > /opt/n8n/datos/fusion/{{ $json.folioTmp }}.json && python3 /opt/cotizador/cotizador_fusion.py /opt/n8n/datos/fusion/{{ $json.folioTmp }}.json /opt/n8n/datos/fusion/{{ $json.folioTmp }}.pdf"
+   },
+   "id": "70374081-e76e-4c78-a27e-f74e5906b7d2",
+   "name": "Cotizador Python",
+   "type": "n8n-nodes-base.executeCommand",
+   "typeVersion": 1,
+   "position": [
+    440,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const r = JSON.parse($json.stdout);\nconst prev = $('Preparar datos').first().json;\nreturn [{ json: { ...prev.datos, ...r, token: prev.token, folioTmp: prev.folioTmp,\n  aprobar: `https://n8n.arquitectochile.com/webhook/fusion-aprobar?folio=${r.folio}&t=${prev.token}`,\n  estado_auto: r.automatico ? 'AUTOMÁTICO' : 'REVISIÓN PERSONAL',\n  alertas_txt: (r.alertas || []).map(a => '• ' + a).join('<br>') || 'Sin alertas' } }];"
+   },
+   "id": "f0cf67fc-7c65-4618-b7ea-c77603fd2f65",
+   "name": "Leer resultado",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    660,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "read",
+    "fileSelector": "=/opt/n8n/datos/fusion/{{ $json.folioTmp }}.pdf",
+    "options": {
+     "dataPropertyName": "presupuesto"
+    }
+   },
+   "id": "390f2dc7-ea16-4b68-ad1d-ecbde1b3fc9d",
+   "name": "Leer PDF",
+   "type": "n8n-nodes-base.readWriteFile",
+   "typeVersion": 1,
+   "position": [
+    880,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "folder",
+    "name": "={{ $('Leer resultado').first().json.folio }} · {{ $('Leer resultado').first().json.direccion }}, {{ $('Leer resultado').first().json.comuna }} · {{ $('Leer resultado').first().json.nombre }}",
+    "driveId": {
+     "__rl": true,
+     "mode": "list",
+     "value": "My Drive"
+    },
+    "folderId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://drive.google.com/drive/folders/1KPxWpijvjrMNho1ckZIGrfL8sKs_zwYV"
+    },
+    "options": {}
+   },
+   "id": "64065b7c-8f99-4fc8-89d7-4c944d3e3c61",
+   "name": "Carpeta en Drive",
+   "type": "n8n-nodes-base.googleDrive",
+   "typeVersion": 3,
+   "position": [
+    1100,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "name": "=Presupuesto {{ $('Leer resultado').first().json.folio }}.pdf",
+    "driveId": {
+     "__rl": true,
+     "mode": "list",
+     "value": "My Drive"
+    },
+    "folderId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "={{ $json.id }}"
+    },
+    "inputDataFieldName": "presupuesto",
+    "options": {}
+   },
+   "id": "2f310962-bcf1-4aad-9342-3330fa5e1c04",
+   "name": "Subir presupuesto",
+   "type": "n8n-nodes-base.googleDrive",
+   "typeVersion": 3,
+   "position": [
+    1320,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "// Un ítem por archivo del formulario (CIP, dominio, plano)\nconst bins = $('Revisar archivos').first().binary || {};\nconst folder = $('Carpeta en Drive').first().json.id;\nreturn Object.entries(bins).map(([k, v]) => ({ json: { campo: k, folder }, binary: { file: v } }));"
+   },
+   "id": "fa35341a-b889-4c9f-b02d-78e2a6dd2ec7",
+   "name": "Separar archivos del cliente",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1320,
+    420
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1DyWvA1-eZqCCjhiNnNs_IQ6YGrg7FHfDyZC06NOIfh8/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "id",
+     "value": "0"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "folio": "={{ $('Leer resultado').first().json.folio }}",
+      "fecha": "={{ $now.toISODate() }}",
+      "nombre": "={{ $('Leer resultado').first().json.nombre }}",
+      "correo": "={{ $('Leer resultado').first().json.correo }}",
+      "telefono": "={{ $('Leer resultado').first().json.telefono }}",
+      "comuna": "={{ $('Leer resultado').first().json.comuna }}",
+      "uf_total": "={{ $('Leer resultado').first().json.uf_total }}",
+      "derechos": "0",
+      "huella": "={{ $('Leer resultado').first().json.huella }}",
+      "token": "={{ $('Leer resultado').first().json.token }}",
+      "pdf_id": "={{ $json.id }}",
+      "estado": "por_aprobar",
+      "paso": 0,
+      "thread_id": "",
+      "fecha_envio": "",
+      "direccion": "={{ $('Preparar datos').first().json.datos.direccion }}",
+      "tmp": "={{ $('Preparar datos').first().json.folioTmp }}",
+      "carpeta_id": "={{ $('Carpeta en Drive').first().json.id }}",
+      "n_predios": "={{ $('Leer resultado').first().json.n_predios }}",
+      "segmento": "={{ $('Leer resultado').first().json.segmento }}"
+     },
+     "schema": [
+      {
+       "id": "folio",
+       "displayName": "folio",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "fecha",
+       "displayName": "fecha",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "nombre",
+       "displayName": "nombre",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "correo",
+       "displayName": "correo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "telefono",
+       "displayName": "telefono",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "comuna",
+       "displayName": "comuna",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "n_predios",
+       "displayName": "n_predios",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "segmento",
+       "displayName": "segmento",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "uf_total",
+       "displayName": "uf_total",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "derechos",
+       "displayName": "derechos",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "huella",
+       "displayName": "huella",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "token",
+       "displayName": "token",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "pdf_id",
+       "displayName": "pdf_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "estado",
+       "displayName": "estado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "paso",
+       "displayName": "paso",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "thread_id",
+       "displayName": "thread_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "fecha_envio",
+       "displayName": "fecha_envio",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "direccion",
+       "displayName": "direccion",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "tmp",
+       "displayName": "tmp",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "carpeta_id",
+       "displayName": "carpeta_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {
+     "cellFormat": "RAW"
+    }
+   },
+   "id": "e1162f45-3c52-414a-a10b-3db25fbfb8b9",
+   "name": "Registrar en planilla",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1540,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "sendTo": "contacto@arquitectochile.com",
+    "subject": "={{ $json.asunto }}",
+    "message": "={{ $json.html }}",
+    "options": {
+     "appendAttribution": false,
+     "attachmentsUi": {
+      "attachmentsBinary": [
+       {
+        "property": "={{ Object.keys($binary || {}).join(',') }}"
+       }
+      ]
+     }
+    }
+   },
+   "id": "ddea3900-42c4-4ba3-874e-70ca95e0bae5",
+   "name": "Aviso a Patricio",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    2640,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "name": "={{ $json.campo }} - {{ $binary.file.fileName }}",
+    "driveId": {
+     "__rl": true,
+     "mode": "list",
+     "value": "My Drive"
+    },
+    "folderId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "={{ $json.folder }}"
+    },
+    "inputDataFieldName": "file",
+    "options": {}
+   },
+   "id": "7704f0ad-1f58-4778-9bba-be934da1a5ff",
+   "name": "Subir documentos del cliente",
+   "type": "n8n-nodes-base.googleDrive",
+   "typeVersion": 3,
+   "position": [
+    1540,
+    420
+   ]
+  },
+  {
+   "id": "63190f85-5964-455f-9b57-ee49f2301ea3",
+   "name": "Adjuntar PDF",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1210,
+    210
+   ],
+   "parameters": {
+    "jsCode": "// Recupera el PDF leído antes de crear la carpeta\nreturn [{ json: $json, binary: $('Leer PDF').first().binary }];"
+   }
+  },
+  {
+   "id": "7ecbcff5-9fd5-4787-b3ee-591fad78ce0b",
+   "name": "Armar aviso",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2420,
+    200
+   ],
+   "parameters": {
+    "jsCode": "function aviso(d) {\n  const base = 'https://n8n.arquitectochile.com/webhook/';\n  const q = `folio=${encodeURIComponent(d.folio)}&t=${d.token}`;\n  const lugar = [d.direccion, d.comuna].filter(Boolean).join(', ');\n  const al = d.alertas || [];\n  const SEG = { propietario: '🏠 PROPIETARIO', constructor: '🏘 CONSTRUCTOR', inmobiliaria: '🏢 INMOBILIARIA' };\n  const seg = SEG[d.segmento] || '🏠 PROPIETARIO';\n  const DUENO = { persona: 'Una persona', sociedad: 'Una sociedad', sucesion: 'Una sucesión', distintos: '⚠ Dueños distintos' };\n  const CONS = { ninguna: 'No hay', con_permiso: 'Con permiso y recepción', sin_permiso: '⚠ Sin permiso', no_sabe: 'No sabe' };\n  const btn = (h, t, bg) => `<a href=\"${h}\" style=\"display:inline-block;background:${bg};color:#ffffff;text-decoration:none;font-weight:bold;padding:11px 18px;border-radius:6px;margin:0 8px 8px 0\">${t}</a>`;\n  const fila = (k, v) => `<tr><td style=\"padding:4px 14px 4px 0;color:#64748b\">${k}</td><td style=\"padding:4px 0\"><b>${v}</b></td></tr>`;\n  const caja = al.length\n    ? `<div style=\"background:#FEF2F2;border-left:4px solid #DC2626;padding:10px 14px;margin:0 0 14px\"><b style=\"color:#B91C1C\">⚠ Revisar con cuidado antes de aprobar</b><br>${al.map(a => '• ' + a).join('<br>')}</div>`\n    : `<div style=\"background:#F0FDF4;border-left:4px solid #16A34A;padding:10px 14px;margin:0 0 14px\"><b style=\"color:#15803D\">Sin alertas automáticas.</b> Igual revise el CIP y el dominio adjuntos.</div>`;\n  const dirs = (d.direcciones || []).filter(Boolean).join('<br>') || d.direccion;\n  const calc = d.calc_m2_antes ? `${d.calc_m2_antes} → ${d.calc_m2_despues} m² (calculadora)` : '—';\n  const html = `<div style=\"font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#1f2937;max-width:640px\">\n<h2 style=\"margin:0 0 2px;color:#0F172A\">${lugar}</h2>\n<div style=\"color:#64748b;margin:0 0 14px\">Folio ${d.folio} · Fusión · ${seg} · ${d.rev ? 'Presupuesto modificado' : 'Solicitud nueva'}</div>\n${caja}\n<table style=\"border-collapse:collapse;margin:0 0 14px\">${fila('Cliente', d.nombre)}${fila('Correo', d.correo)}${fila('WhatsApp', d.telefono || '—')}${fila('Predios', `${d.n_predios}<br>${dirs}`)}${fila('Dueño', DUENO[d.dueno] || '—')}${fila('Construcciones', CONS[d.construcciones] || '—')}${fila('Constructibilidad', calc)}${fila('Honorarios', d.uf_total + ' UF')}</table>\n${d.nota ? `<p><b>Su nota:</b> ${d.nota}</p>` : ''}\n<p>📎 Adjunto el presupuesto tal como lo recibirá el cliente${d.rev ? '' : ' y los documentos que subió'}.${d.carpeta_id ? ` <a href=\"https://drive.google.com/drive/folders/${d.carpeta_id}\">Abrir la carpeta en Drive</a>` : ''}</p>\n<p style=\"color:#64748b\">Antes de aprobar, revise en el CIP de cada predio: zona, incentivos normativos (ahí no aplica el art. 63), afectación a utilidad pública, y que el dominio quede a un solo nombre.</p>\n<div style=\"margin-top:16px\">${btn(base + 'fusion-aprobar?' + q, '✅ Aprobar y enviar', '#16A34A')}${btn(base + 'fusion-modificar?' + q, '✏️ Modificar', '#F97316')}${btn(base + 'fusion-rechazar?' + q, '✖ Rechazar', '#64748B')}</div>\n</div>`;\n  const asunto = `[Por aprobar · Fusión${al.length ? ' · ⚠ REVISAR' : ''}] ${lugar} · ${d.nombre} · ${seg}`;\n  return { html, asunto };\n}\n\nconst r = $('Leer resultado').first().json;\nconst { html, asunto } = aviso({ ...r, carpeta_id: $('Carpeta en Drive').first().json.id });\n// Adjuntos: el presupuesto + los documentos del cliente (tope ~18 MB por el límite de Gmail)\nconst bin = { presupuesto: $('Leer PDF').first().binary.presupuesto };\nconst mb = s => { const m = String(s || '').match(/([\\d.,]+)\\s*(kB|MB|B)/i); if (!m) return 0; const v = parseFloat(m[1].replace(',', '.')); return /mb/i.test(m[2]) ? v : /kb/i.test(m[2]) ? v / 1024 : v / 1048576; };\nlet total = 0;\nfor (const [k, v] of Object.entries($('Revisar archivos').first().binary || {})) { total += mb(v.fileSize); if (total < 18) bin[k] = v; }\nreturn [{ json: { html, asunto }, binary: bin }];"
+   }
+  },
+  {
+   "id": "10ce119c-45b4-4889-b54c-9be56817f56b",
+   "name": "Etiquetas Gmail",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    2860,
+    320
+   ],
+   "parameters": {
+    "resource": "label",
+    "operation": "getAll",
+    "returnAll": true
+   }
+  },
+  {
+   "id": "62188a10-483e-4035-b4c6-32421748aecb",
+   "name": "Buscar etiqueta",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    3080,
+    320
+   ],
+   "parameters": {
+    "jsCode": "const l = $input.all().map(i => i.json).find(l => l.name === 'Presupuestos Fusión');\nif (!l) return [];\nreturn [{ json: { labelId: l.id, messageId: $('Aviso a Patricio').first().json.id } }];"
+   }
+  },
+  {
+   "id": "5e9b46af-15e4-4514-aa97-51f55909ede1",
+   "name": "Poner etiqueta",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    3300,
+    320
+   ],
+   "parameters": {
+    "resource": "message",
+    "operation": "addLabels",
+    "messageId": "={{ $json.messageId }}",
+    "labelIds": "={{ [$json.labelId] }}"
+   }
+  },
+  {
+   "id": "40d8ad1c-6409-4b8c-a4d2-5f7800230289",
+   "name": "Revisar archivos",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    60,
+    500
+   ],
+   "parameters": {
+    "jsCode": "// Revisa cada archivo: tipo real (no solo el nombre) y tamaño. Descarta lo demás. En fusión los documentos son opcionales.\nconst b = $json.body || {};\nif (String(b.sitio_web || '').trim()) return [];           // trampa antibots: una persona no ve ese campo\nconst MAX = 15 * 1024 * 1024;\nconst esValido = (buf) => {\n  const h = buf.subarray(0, 16);\n  const head = buf.subarray(0, 1024).toString('latin1');\n  if (head.includes('%PDF')) return 'pdf';\n  if (h[0] === 0xFF && h[1] === 0xD8 && h[2] === 0xFF) return 'jpg';\n  if (h[0] === 0x89 && h[1] === 0x50 && h[2] === 0x4E && h[3] === 0x47) return 'png';\n  const ftyp = h.subarray(4, 12).toString('latin1');\n  if (/^ftyp(heic|heix|hevc|mif1|msf1)/.test(ftyp)) return 'heic';\n  if (h.subarray(0, 4).toString('latin1') === 'RIFF' && h.subarray(8, 12).toString('latin1') === 'WEBP') return 'webp';\n  return null;\n};\nconst ok = {}, rechazados = [];\nfor (const [k, v] of Object.entries($binary || {})) {\n  const buf = await this.helpers.getBinaryDataBuffer(0, k);\n  if (buf.length > MAX || !esValido(buf)) { rechazados.push(v.fileName || k); continue; }\n  ok[k] = v;\n}\nconst tiene_cip = Object.keys(ok).some(k => /^cip/i.test(k));\nif (!b.correo || !b.nombre) return [];                      // sin datos de contacto no hay diagnóstico\nreturn [{ json: { body: b, rechazados, tiene_cip }, binary: ok }];"
+   }
+  },
+  {
+   "id": "95dd6fbd-4a36-49d5-9e11-3729d0f13830",
+   "name": "Verificar Turnstile",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    280,
+    500
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpCustomAuth",
+    "sendBody": true,
+    "specifyBody": "keypair",
+    "bodyParameters": {
+     "parameters": [
+      {
+       "name": "response",
+       "value": "={{ $json.body['cf-turnstile-response'] || '' }}"
+      }
+     ]
+    },
+    "options": {
+     "timeout": 10000
+    }
+   }
+  },
+  {
+   "id": "902119e6-9eaf-4655-bd80-4def1968182c",
+   "name": "¿Es una persona?",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    500,
+    500
+   ],
+   "parameters": {
+    "jsCode": "// Turnstile confirmó que es una persona; recupera los datos y archivos revisados\nif (!$json.success) return [];\nconst r = $('Revisar archivos').first();\nreturn [{ json: r.json, binary: r.binary }];"
+   }
+  }
+ ],
+ "connections": {
+  "Formulario (webhook)": {
+   "main": [
+    [
+     {
+      "node": "Revisar archivos",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Preparar datos": {
+   "main": [
+    [
+     {
+      "node": "Cotizador Python",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Cotizador Python": {
+   "main": [
+    [
+     {
+      "node": "Leer resultado",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer resultado": {
+   "main": [
+    [
+     {
+      "node": "Leer PDF",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer PDF": {
+   "main": [
+    [
+     {
+      "node": "Carpeta en Drive",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Carpeta en Drive": {
+   "main": [
+    [
+     {
+      "node": "Adjuntar PDF",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Separar archivos del cliente",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Subir presupuesto": {
+   "main": [
+    [
+     {
+      "node": "Registrar en planilla",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Registrar en planilla": {
+   "main": [
+    [
+     {
+      "node": "Armar aviso",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Separar archivos del cliente": {
+   "main": [
+    [
+     {
+      "node": "Subir documentos del cliente",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Adjuntar PDF": {
+   "main": [
+    [
+     {
+      "node": "Subir presupuesto",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Armar aviso": {
+   "main": [
+    [
+     {
+      "node": "Aviso a Patricio",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Aviso a Patricio": {
+   "main": [
+    [
+     {
+      "node": "Etiquetas Gmail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Etiquetas Gmail": {
+   "main": [
+    [
+     {
+      "node": "Buscar etiqueta",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Buscar etiqueta": {
+   "main": [
+    [
+     {
+      "node": "Poner etiqueta",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Revisar archivos": {
+   "main": [
+    [
+     {
+      "node": "Verificar Turnstile",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Verificar Turnstile": {
+   "main": [
+    [
+     {
+      "node": "¿Es una persona?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Es una persona?": {
+   "main": [
+    [
+     {
+      "node": "Preparar datos",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "America/Santiago"
+ },
+ "pinData": {}
+}

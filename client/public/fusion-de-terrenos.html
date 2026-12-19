@@ -240,6 +240,7 @@
         <input id="mailGuia" type="email" placeholder="Su correo para recibir la guía gratis" autocomplete="email">
         <button class="btn ghost" type="button" id="mailBtn">Enviarme la guía</button>
       </div>
+      <div id="tsGuia" style="margin-top:10px"></div>
       <p class="note" id="mailMsg" style="margin:8px 0 0">Guía «¿Le conviene fusionar? 5 casos en que sí y 3 en que no».</p>
       <p style="margin:16px 0 0"><a class="btn" href="#diagnostico">Quiero mi diagnóstico sin costo</a></p>
     </div>
@@ -466,13 +467,20 @@
     $('#calcAntes').value = Math.round(antes);
     $('#calcDespues').value = Math.round(despues);
     $('#result').style.display = 'block';
+    // Verificación antirrobots de la guía: se dibuja al mostrar el resultado
+    if (window.turnstile && !$('#tsGuia').dataset.on) {
+      turnstile.render('#tsGuia', {sitekey: '0x4AAAAAAGi7Z2Byv7pbOpbB', language: 'es', size: 'flexible'});
+      $('#tsGuia').dataset.on = '1';
+    }
   });
   // Guía por correo (flujo n8n de la guía de fusión)
   $('#mailBtn').addEventListener('click', async () => {
     const m = $('#mailGuia').value.trim();
     if (!/^\S+@\S+\.\S+$/.test(m)) { $('#mailGuia').focus(); return; }
     const fd = new FormData();
-    fd.append('correo', m); fd.append('servicio', 'fusion');
+    const tk = $('#tsGuia [name="cf-turnstile-response"]');
+    if (!tk || !tk.value) { $('#mailMsg').textContent = 'Un momento: estamos verificando que no es un robot. Inténtelo en unos segundos.'; return; }
+    fd.append('correo', m); fd.append('servicio', 'fusion'); fd.append('cf-turnstile-response', tk.value);
     fd.append('m2_antes', $('#calcAntes').value); fd.append('m2_despues', $('#calcDespues').value);
     $('#mailBtn').disabled = true;
     try {
@@ -481,6 +489,7 @@
       $('#mailMsg').textContent = 'Listo. Revise su correo en unos minutos.';
     } catch (e) {
       $('#mailBtn').disabled = false;
+      if (window.turnstile) turnstile.reset('#tsGuia');
       $('#mailMsg').textContent = 'No se pudo enviar. Escríbanos a contacto@arquitectochile.com';
     }
   });
@@ -545,7 +554,7 @@
     // Envío
     for (const i of $$('input[type=file]', f)) for (const fl of i.files)
       if (fl.size > 15 * 1024 * 1024) { say('El archivo «' + fl.name + '» pesa más de 15 MB. Envíe una versión más liviana (una foto o un PDF comprimido).'); return; }
-    const tk = $('[name="cf-turnstile-response"]', f);
+    const tk = $('.step [name="cf-turnstile-response"]', f);
     if (!tk || !tk.value) { say('Un momento: estamos verificando que no es un robot. Si el recuadro de verificación muestra un error, recargue la página o escríbanos por WhatsApp al +56 9 5028 6387.'); return; }
     say('');
     // Dirección principal para el asunto de los correos: "calle número, comuna"
