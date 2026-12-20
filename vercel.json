@@ -2,6 +2,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/inspeccion-tecnica-viviendas",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/contacto.html",
       "destination": "/contacto",
       "permanent": true
