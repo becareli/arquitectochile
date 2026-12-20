@@ -28,7 +28,7 @@ export default function Services() {
       subtitle: "Arquitectura residencial personalizada, asesoría en terreno, inspecciones y tasaciones profesionales.",
       icon: Home,
       services: [
-        { id: "arquitectura-desde-cero", title: "Arquitectura desde Cero (Diseño de Autor)", price: "Consultar", route: "/disenemos-tus-nuevos-espacios", icon: Home },
+        { id: "arquitectura-desde-cero", title: "Arquitectura desde Cero (Diseño de Autor)", price: "Consultar", route: "/diseno-arquitectura", icon: Home },
         { id: "construccion", title: "Construcción y Gestión de Obra", price: "Consultar", route: "/contacto", icon: Box },
         { id: "arquitecto-domicilio", title: "Asesoría a Domicilio", price: "Consultar", route: "/asesoria-arquitectonica-terreno", icon: Search },
         { id: "tasacion-viviendas-urbanas", title: "Tasación de Viviendas Urbanas", price: "Consultar", route: "/tasacion-viviendas-urbanas", icon: Calculator },

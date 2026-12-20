@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquitecto para ampliar, remodelar o diseñar su casa en Santiago · ArquitectoChile.com</title>
+<meta name="description" content="Diseño de ampliaciones, remodelaciones y casas nuevas en Santiago, con renders 3D y permiso de edificación. Arquitecto de la U. de Chile, ex Dirección de Obras. Cuéntenos su proyecto.">
+<link rel="canonical" href="https://arquitectochile.com/diseno-arquitectura">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arquitectochile.com/diseno-arquitectura">
+<meta property="og:title" content="Diseñe su ampliación o su casa nueva y véala antes de construir">
+<meta property="og:description" content="Planos, renders 3D y permiso de edificación con un arquitecto que conoce la Dirección de Obras por dentro.">
+<meta property="og:image" content="https://arquitectochile.com/og-image.jpg">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Diseño de arquitectura: ampliaciones, remodelaciones y casas nuevas", "serviceType": "Diseño arquitectónico y permiso de edificación", "areaServed": {"@type": "AdministrativeArea", "name": "Región Metropolitana de Santiago"}, "provider": {"@type": "ProfessionalService", "name": "ArquitectoChile.com", "url": "https://arquitectochile.com"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto cuesta el diseño?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de los metros cuadrados, del tipo de obra y de su complejidad. Primero revisamos su caso y enviamos una propuesta personalizada. Si se parte con una visita y luego se contrata el proyecto, el valor de la visita se descuenta."}}, {"@type": "Question", "name": "¿Necesito permiso para ampliar mi casa?", "acceptedAnswer": {"@type": "Answer", "text": "En general sí: una ampliación necesita permiso de edificación y, al terminar, recepción final. Hay obras menores que no lo requieren; en la factibilidad se indica qué aplica."}}, {"@type": "Question", "name": "¿Cuánto demora?", "acceptedAnswer": {"@type": "Answer", "text": "El diseño toma algunas semanas según el tamaño y los ajustes. Luego la Dirección de Obras revisa el expediente; el plazo real depende de la comuna y de si hay observaciones."}}, {"@type": "Question", "name": "¿Ustedes construyen?", "acceptedAnswer": {"@type": "Answer", "text": "No. Se entrega un proyecto claro para cotizar con el constructor que el propietario elija."}}, {"@type": "Question", "name": "¿Qué necesito para partir?", "acceptedAnswer": {"@type": "Answer", "text": "La dirección, el certificado de informaciones previas (CIP) y, si es una ampliación, el plano de la casa o fotos."}}]}]}
+</script>
+<style>
+  /* Marca: navy #0F172A, naranja #F97316, Inter. Fusión: acento plano azul (blueprint) */
+  :root{--navy:#0F172A;--orange:#F97316;--orange-d:#EA580C;--ink:#1F2937;--muted:#64748B;--line:#E2E8F0;--bg:#F8FAFC;--soft:#FFF7ED;--ok:#16A34A;--bp:#1E4E86;--bp-d:#163B66;--bp-l:#E8F0FA}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;font-size:17px}
+  a{color:var(--orange-d)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  html{scroll-padding-top:140px}
+  /* barra de navegación del sitio (igual a la del resto de arquitectochile.com) */
+  .sitehead{position:sticky;top:0;z-index:60;background:#fff}
+  .topbar{background:#0f172a;height:36px;display:flex;justify-content:flex-end;align-items:center;gap:20px;padding:0 40px}
+  .topbar a{color:#9ca3af;font-size:11px;font-weight:500;letter-spacing:.03em;text-decoration:none}
+  .topbar a:hover{color:#fff}
+  .nav{border-bottom:1px solid #e5e7eb;height:96px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 40px}
+  .nav .brand{display:flex;align-items:center;gap:14px;text-decoration:none;flex-shrink:0}
+  .nav .brand img{height:62px;width:auto}
+  .nav .brand span{font-size:18px;font-weight:600;color:#0f172a;white-space:nowrap}
+  .nav .brand span i{font-style:normal;color:#9ca3af}
+  .nav .links{display:flex;align-items:center;gap:40px}
+  .nav .dd{position:relative}
+  .nav .dd>button,.nav .links>a{background:none;border:0;font:inherit;font-size:18px;font-weight:600;color:#4b5563;cursor:pointer;text-decoration:none;white-space:nowrap;padding:8px 0}
+  .nav .dd>button:hover,.nav .links>a:hover{color:#0f172a}
+  .nav .dd>button:after{content:"";display:inline-block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 0 4px 8px}
+  .nav .menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:12px;width:320px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 20px 40px rgba(15,23,42,.15);padding:8px 0}
+  .nav .dd.open .menu{display:block}
+  .nav .menu a{display:block;padding:12px 20px;font-size:14px;color:#4b5563;text-decoration:none}
+  .nav .menu a:hover{background:#f9fafb;color:#0f172a}
+  .nav .menu a.act{color:#f97316;font-weight:700}
+  .nav .right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .nav .cta{background:#f97316;color:#fff;border-radius:8px;font-weight:800;text-decoration:none;padding:16px 20px;min-width:220px;text-align:center;box-shadow:0 10px 20px rgba(249,115,22,.2);white-space:nowrap}
+  .nav .cta .s{display:none}
+  .nav .burger{display:none;background:none;border:0;padding:6px;cursor:pointer}
+  .nav .burger i{display:block;width:24px;height:2px;background:#0f172a;margin:5px 0;border-radius:2px}
+  .drawer{display:none;border-bottom:1px solid #e5e7eb;background:#fff;padding:8px 16px 16px;max-height:75vh;overflow-y:auto}
+  .drawer.open{display:block}
+  .drawer b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9ca3af;margin:14px 0 4px}
+  .drawer a{display:block;padding:10px 4px;color:#0f172a;text-decoration:none;font-size:15px;border-bottom:1px solid #f3f4f6}
+  .drawer a.act{color:#f97316;font-weight:700}
+  .back{border-bottom:1px solid #f3f4f6;padding:8px 40px}
+  .back a{color:#6b7280;font-size:14px;font-weight:500;text-decoration:none}
+  .back a:hover{color:#f97316}
+  @media (max-width:1023px){
+    .topbar{padding:0 12px;gap:16px}
+    .nav{height:72px;padding:0 16px}
+    .nav .brand img{height:50px}
+    .nav .brand span,.nav .links .hide-m{display:none}
+    .nav .links{gap:16px}
+    .nav .dd>button,.nav .links>a{font-size:16px;font-weight:700;color:#0f172a}
+    .nav .menu{left:0;transform:none;width:280px;max-height:60vh;overflow-y:auto}
+    .nav .cta{min-width:0;padding:12px 16px;font-size:14px}
+    .nav .burger{display:block}
+    .back{padding:8px 12px}
+  }
+  @media (max-width:639px){
+    .topbar{display:none}
+    .nav{height:60px;padding:0 8px;gap:6px}
+    .nav .brand img{height:42px}
+    .nav .links .dd.ddcalc{display:none}
+    .nav .cta{padding:10px 12px}
+    .nav .cta .l{display:none}.nav .cta .s{display:inline}
+  }
+  /* Portada en plano azul */
+  .hero{background:var(--bp);color:#fff;padding:40px 0 44px;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}
+  @media (max-width:820px){.hero .wrap{grid-template-columns:1fr;text-align:center;gap:8px}.hero .plan{max-width:300px;margin:0 auto}}
+  .kicker{display:inline-block;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;letter-spacing:.02em;border:1px solid rgba(255,255,255,.25)}
+  h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:16px 0 12px;font-weight:800;letter-spacing:-.02em}
+  h1 em{font-style:normal;color:var(--orange)}
+  .sub{font-size:clamp(17px,2.2vw,20px);color:#DCE7F5;margin:0 0 24px}
+  .btn{display:inline-block;background:var(--orange);color:#fff;font-weight:800;font-size:19px;padding:17px 30px;border-radius:14px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 10px 24px rgba(249,115,22,.35);font-family:inherit}
+  .btn:hover{background:var(--orange-d)}
+  .btn.ghost{background:#fff;color:var(--navy);box-shadow:none;border:1.5px solid var(--line)}
+  .note{font-size:14px;color:var(--muted)}
+  .hero .note{color:#C7D6EA;margin-top:12px}
+  /* Dibujo: la línea que se borra */
+  .plan svg{width:100%;height:auto;display:block}
+  .plan .divide{animation:borrar 4.5s ease-in-out infinite}
+  .plan .volumen{animation:crecer 4.5s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}
+  .plan .mas{animation:aparecer 4.5s ease-in-out infinite}
+  @keyframes borrar{0%,20%{opacity:1}45%,85%{opacity:0}100%{opacity:1}}
+  @keyframes crecer{0%,40%{transform:scaleY(.77)}60%,85%{transform:scaleY(1)}100%{transform:scaleY(.77)}}
+  @keyframes aparecer{0%,50%{opacity:0}62%,85%{opacity:1}100%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.plan .divide,.plan .volumen,.plan .mas{animation:none}.plan .divide{opacity:.35}}
+  section{padding:52px 0}
+  h2{font-size:clamp(24px,3.4vw,32px);color:var(--navy);margin:0 0 18px;line-height:1.2;letter-spacing:-.01em}
+  .center{text-align:center}
+  .lead{color:var(--muted);max-width:720px;margin:-6px auto 26px}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card b{color:var(--navy)}
+  .num{width:38px;height:38px;border-radius:50%;background:var(--bp);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+  .bg{background:var(--bg)}
+  /* Tres puertas */
+  .doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .door{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:22px;cursor:pointer;font:inherit;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+  .door:hover,.door[aria-pressed=true]{border-color:var(--orange);box-shadow:0 10px 26px rgba(249,115,22,.15)}
+  .door .ico{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:12px;background:#FFF1E6;color:#F97316}
+  .door .ico svg{width:28px;height:28px}
+  .door b{display:block;color:var(--navy);font-size:19px;margin:8px 0 6px}
+  .door span{color:var(--muted);font-size:15px}
+  .door .go{display:block;margin-top:auto;padding-top:12px;color:var(--orange-d);font-weight:700;font-size:15px}
+  /* Calculadora */
+  .calc{background:var(--bp);color:#fff;border-radius:20px;padding:28px;max-width:820px;margin:0 auto}
+  .calc h2{color:#fff}
+  .calc p{color:#DCE7F5}
+  .lots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+  .calc label{color:#fff}
+  .calc input{width:100%;padding:13px 14px;border:0;border-radius:10px;font:inherit;font-size:16px}
+  .calc .row2{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+  .calc .row2>div{flex:1 1 200px}
+  .link{background:none;border:0;color:#FFD3B0;font:inherit;font-weight:700;cursor:pointer;padding:6px 0;text-decoration:underline}
+  .result{display:none;background:#fff;color:var(--ink);border-radius:14px;padding:22px;margin-top:18px}
+  .calc .result p{color:var(--ink)}
+  .calc .result .note{color:var(--muted)}
+  .bars{display:grid;gap:10px;margin:12px 0}
+  .bar{display:grid;grid-template-columns:130px 1fr 90px;gap:10px;align-items:center;font-size:15px}
+  .bar .track{background:var(--bp-l);border-radius:8px;height:22px;overflow:hidden}
+  .bar .fill{height:100%;border-radius:8px;background:var(--bp)}
+  .bar.after .fill{background:var(--orange)}
+  .bar b{text-align:right;color:var(--navy)}
+  @media (max-width:520px){.bar{grid-template-columns:96px 1fr 76px;font-size:14px}}
+  .big{font-size:26px;font-weight:800;color:var(--orange-d)}
+  .mail{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .mail input{flex:1 1 220px;padding:13px 14px;border:1px solid #CBD5E1;border-radius:10px;font:inherit;font-size:16px}
+  .mail button{font-size:16px;padding:13px 20px}
+  /* Sí / No */
+  .yesno{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:700px){.yesno{grid-template-columns:1fr}}
+  .yesno ul{margin:0;padding-left:0;list-style:none}
+  .yesno li{padding:8px 0 8px 32px;position:relative;border-bottom:1px solid var(--line)}
+  .yesno li:last-child{border-bottom:0}
+  .yesno .si li:before{content:"✓";position:absolute;left:4px;color:var(--ok);font-weight:800}
+  .yesno .no li:before{content:"✗";position:absolute;left:4px;color:#DC2626;font-weight:800}
+  .yesno h3{margin:0 0 8px;color:var(--navy)}
+  /* Caso real */
+  .case{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+  @media (max-width:820px){.case{grid-template-columns:1fr}}
+  .case svg{width:100%;height:auto;border-radius:16px;background:var(--bp)}
+  .facts{list-style:none;padding:0;margin:14px 0 0}
+  .facts li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .facts li span{color:var(--muted)}
+  .facts li b{color:var(--navy);text-align:right}
+  .video{position:relative;max-width:880px;margin:0 auto;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--bp-d);box-shadow:0 20px 50px rgba(15,23,42,.18)}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .author{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .author img{width:132px;height:auto;flex-shrink:0;display:block}
+  .guarantee{display:flex;gap:18px;align-items:flex-start}
+  .shield{flex:0 0 84px;width:84px;height:84px;transform:rotate(-8deg)}
+  .shield svg{display:block;width:100%;height:100%}
+  /* Formulario por pasos */
+  form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;max-width:760px;margin:0 auto;box-shadow:0 12px 34px rgba(15,23,42,.08)}
+  @media (max-width:640px){form{padding:20px}}
+  .progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:6px}
+  .progress i{display:block;height:100%;width:16%;background:var(--orange);transition:width .25s}
+  .stepn{font-size:13px;color:var(--muted);margin-bottom:6px}
+  .step{display:none}
+  .step.on{display:block}
+  .step h3{color:var(--navy);font-size:21px;margin:8px 0 14px}
+  .opts{display:grid;gap:10px}
+  .opt{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;font-weight:500}
+  .opt:has(input:checked){border-color:var(--orange);background:var(--soft)}
+  .opt input{width:18px;height:18px;accent-color:var(--orange)}
+  label.f{display:block;font-weight:600;color:var(--navy);font-size:15px;margin:14px 0 6px}
+  .hint{font-weight:400;color:var(--muted);font-size:13px}
+  .fhelp{font-size:13px;color:var(--muted);margin:6px 0 0}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  input[type=text],input[type=email],input[type=tel],select{width:100%;padding:13px 14px;border:1px solid #CBD5E1;border-radius:10px;font:inherit;font-size:16px;background:#fff}
+  input[type=file]{width:100%;padding:12px;border:1.5px dashed #CBD5E1;border-radius:10px;background:var(--bg);font-size:15px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:640px){.row{grid-template-columns:1fr}}
+  .warn{display:none;background:var(--soft);border-left:4px solid var(--orange);border-radius:10px;padding:14px 16px;margin-top:14px;font-size:15px}
+  .nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+  .nav .btn{font-size:17px;padding:14px 24px}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--muted);margin-top:18px}
+  .check input{margin-top:3px}
+  .ok{display:none;text-align:center;padding:30px;max-width:760px;margin:0 auto}
+  .ok h3{color:var(--ok);font-size:26px;margin:0 0 10px}
+  .upsell{background:var(--bp-l);border-radius:14px;padding:18px 20px;margin-top:18px;text-align:left}
+  /* Preguntas frecuentes */
+  details{border-bottom:1px solid var(--line);padding:14px 0}
+  summary{font-weight:700;color:var(--navy);cursor:pointer;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";float:right;color:var(--orange-d);font-weight:800}
+  details[open] summary:after{content:"–"}
+  details p{margin:10px 0 0;color:var(--ink)}
+  .faq{max-width:820px;margin:0 auto}
+  /* pie de página del sitio (igual al resto de arquitectochile.com) */
+  .sitefoot{background:#0f172a;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:20px 20px;color:#fff;padding:64px 0 28px}
+  .sitefoot .fw{max-width:1152px;margin:0 auto;padding:0 24px}
+  .sitefoot .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+  .sitefoot h4{font-size:12px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#9ca3af;margin:0 0 20px}
+  .sitefoot h4.mt{margin-top:32px}
+  .sitefoot ul{list-style:none;margin:0;padding:0}
+  .sitefoot li{margin-bottom:10px}
+  .sitefoot a{color:#9ca3af;text-decoration:none;font-size:14px}
+  .sitefoot a:hover{color:#fff}
+  .sitefoot .logo{height:88px;width:auto;margin-bottom:20px;background:#fff;border-radius:16px;padding:8px 14px;box-sizing:content-box}
+  .sitefoot .who{font-size:14px;font-weight:600;margin:0 0 4px}
+  .sitefoot .cred{font-size:12px;color:#9ca3af;line-height:1.6;margin:0 0 16px}
+  .sitefoot .soc a{font-size:12px;color:#6b7280}.sitefoot .soc span{color:#374151;margin:0 6px}
+  .sitefoot .ct a,.sitefoot .ct div{display:block;margin-bottom:12px;font-size:14px;color:#9ca3af;line-height:1.6}
+  .sitefoot .ct .btnf{display:inline-block;margin-top:8px;background:#F97316;color:#fff;font-weight:700;padding:10px 16px;border-radius:8px}
+  .sitefoot .bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:48px;padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .sitefoot .bottom img{height:34px;width:auto;background:#fff;border-radius:8px;padding:4px 8px;box-sizing:content-box}
+  .sitefoot .bottom p{font-size:12px;color:#6b7280;margin:0}
+  @media (max-width:1023px){.sitefoot .cols{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:639px){.sitefoot .cols{grid-template-columns:1fr}.sitefoot .bottom{flex-direction:column;text-align:center}}
+
+  /* Tres pasos: cajas ordenadas y flecha verde que cruza entre ellas */
+  .flow{position:relative;grid-template-columns:repeat(3,1fr);gap:40px;align-items:stretch}
+  .flow .card{position:relative;border:1.5px solid #cbd5e1;padding:24px 24px 24px}
+  .flow .hd{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .flow .hd .num{margin:0;flex:0 0 38px}
+  .flow .hd b{font-size:18px;line-height:1.25;color:var(--navy)}
+  .flow .card p{margin:0;color:var(--muted);font-size:16px;line-height:1.55}
+  .flow .card:not(:last-child)::before{content:"";position:absolute;top:50%;right:-28px;width:24px;height:9px;margin-top:-4.5px;background:#DC2626;border-radius:4px 0 0 4px;z-index:3}
+  .flow .card:not(:last-child)::after{content:"";position:absolute;top:50%;right:-48px;margin-top:-15px;border-left:22px solid #DC2626;border-top:15px solid transparent;border-bottom:15px solid transparent;z-index:3}
+  .flow .card:last-child{border-color:#F97316}
+  .flow .card:last-child .num{background:var(--orange)}
+  @media (max-width:760px){
+    .flow{grid-template-columns:1fr;gap:46px}
+    .flow .card{padding-bottom:22px}
+    .flow .card:not(:last-child)::before{top:auto;right:auto;bottom:-26px;left:50%;width:9px;height:22px;margin:0 0 0 -4.5px;border-radius:4px 4px 0 0}
+    .flow .card:not(:last-child)::after{top:auto;right:auto;bottom:-44px;left:50%;margin:0 0 0 -15px;border-left:15px solid transparent;border-right:15px solid transparent;border-top:20px solid #DC2626;border-bottom:0}
+  }
+  .fx{color:#0f172a;font-weight:800}
+  .hero .fx{color:#fff}
+  a.lk{color:inherit;text-decoration:underline;text-decoration-color:#F97316;text-underline-offset:3px;font-weight:600}
+  a.lk:hover{color:#F97316}
+
+  /* Diseño */
+  .hero .plan .amp path{animation:reg 6s ease-in-out infinite}
+  .hero .plan .lbl1{animation:lbl1 6s ease-in-out infinite}
+  .hero .plan .lbl2{animation:lbl2 6s ease-in-out infinite}
+  @keyframes reg{0%,35%{stroke-dasharray:7 6}55%,90%{stroke-dasharray:200 0}100%{stroke-dasharray:7 6}}
+  @keyframes lbl1{0%,40%{opacity:1}50%,92%{opacity:0}100%{opacity:1}}
+  @keyframes lbl2{0%,45%{opacity:0}58%,90%{opacity:1}100%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.hero .plan .amp path,.hero .plan .lbl1,.hero .plan .lbl2{animation:none}.hero .plan .lbl1{opacity:0}.hero .plan .amp path{fill-opacity:1}}
+  .proof{background:var(--bp-l);padding:18px 0}
+  .proof .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center}
+  .proof a,.proof div{display:block;text-decoration:none;color:var(--navy)}
+  .proof b{display:block;font-size:19px;color:var(--navy)}
+  .proof span{display:block;font-size:13px;color:var(--muted)}
+  @media (max-width:760px){.proof .wrap{grid-template-columns:1fr 1fr}}
+  .pain .card .ico{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:#FFF1E6;color:#F97316;margin-bottom:12px}
+  .pain .card .ico svg{width:26px;height:26px}
+  .pain .card b{font-size:19px;display:block;margin-bottom:6px}
+  .pain .card p{margin:0;color:var(--muted)}
+  .pi{display:flex;justify-content:center;margin-bottom:6px}
+  .pi svg{width:26px;height:26px;color:var(--orange)}
+  .ei{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:var(--bp-l);color:var(--bp);margin-bottom:10px}
+  .ei svg{width:24px;height:24px}
+  .era.hoy .ei{background:#E3F6EA;color:var(--ok)}
+  .era.nueva .ei{background:#FFF1E6;color:var(--orange)}
+  .yi{display:inline-flex;vertical-align:-5px;margin-right:8px}
+  .yi svg{width:26px;height:26px}
+  .yesno .si .yi{color:var(--ok)}
+  .yesno .no .yi{color:var(--orange)}
+  .tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 26px;padding-top:22px}
+  .tl::before{content:"";position:absolute;left:12%;right:12%;top:30px;height:4px;border-radius:2px;background:#cbd5e1}
+  .tp{position:relative;text-align:center;padding:0 6px}
+  .tp .dot{display:block;width:18px;height:18px;border-radius:50%;margin:0 auto 10px;background:#fff;border:4px solid var(--ok);position:relative}
+  .tp.to .dot{border-color:var(--orange)}
+  .tp b{display:block;font-size:17px;color:var(--navy)}
+  .tp small{display:block;font-size:13.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+  @media (max-width:640px){
+    .tl{grid-template-columns:1fr;gap:16px;padding:0 0 0 30px}
+    .tl::before{left:8px;right:auto;top:6px;bottom:6px;width:4px;height:auto;background:#cbd5e1}
+    .tp{text-align:left;padding:0}
+    .tp .dot{position:absolute;left:-30px;top:2px;margin:0}
+  }
+  .vslx{padding:34px 0 6px}
+  .vframe{position:relative;max-width:820px;margin:0 auto;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background-color:var(--bp);background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:28px 28px;box-shadow:0 16px 36px rgba(15,23,42,.22);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
+  .vin{display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px}
+  .vin b{font-size:clamp(18px,3.6vw,30px);line-height:1.2;color:#fff;max-width:560px}
+  .vplay{display:flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;background:var(--orange);color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+  .vplay svg{width:40px;height:40px;margin-left:4px}
+  .vsoon{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px}
+  @media (max-width:560px){.vplay{width:64px;height:64px}.vplay svg{width:30px;height:30px}}
+  .eras{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:820px){.eras{grid-template-columns:1fr}}
+  .era{background:#fff;border:1.5px solid var(--line);border-top:6px solid var(--navy);border-radius:14px;padding:20px}
+  .era.hoy{border-top-color:var(--ok)}
+  .era.nueva{border-top-color:var(--orange)}
+  .era .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .era b{display:block;color:var(--navy);font-size:18px;margin:6px 0 8px;line-height:1.3}
+  .era p{margin:0;font-size:15px;color:var(--ink)}
+  .when{background:var(--bp);color:#fff;border-radius:20px;padding:26px;max-width:820px;margin:26px auto 0}
+  .when h3{margin:0 0 14px;font-size:20px;color:#fff}
+  .when .opts{grid-template-columns:1fr;gap:12px}
+  .when .hint{margin:-6px 0 16px;color:#cfe0f5;font-size:15px}
+  .opt2{display:flex;align-items:center;gap:14px;width:100%;font:inherit;font-weight:700;font-size:17px;line-height:1.25;text-align:left;background:#fff;color:var(--navy);border:0;border-radius:999px;padding:15px 20px 15px 16px;cursor:pointer;box-shadow:0 4px 0 rgba(8,27,56,.45);transition:transform .12s,box-shadow .12s,background .12s}
+  .opt2::before{content:"";flex:0 0 24px;height:24px;border-radius:50%;border:2.5px solid var(--bp);background:#fff;box-sizing:border-box}
+  .opt2::after{content:"→";margin-left:auto;font-size:22px;color:var(--orange);font-weight:800}
+  .opt2:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(8,27,56,.45)}
+  .opt2:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(8,27,56,.45)}
+  .opt2:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+  .opt2[aria-pressed=true]{background:var(--orange);color:#fff;box-shadow:0 4px 0 #b9500a}
+  .opt2[aria-pressed=true]::before{border-color:#fff;background:radial-gradient(circle,#fff 0 45%,transparent 50%)}
+  .opt2[aria-pressed=true]::after{color:#fff;content:"✓"}
+  .out{display:none;background:#fff;color:var(--ink);border-radius:14px;padding:20px;margin-top:16px}
+  .out p{margin:0 0 14px}
+  .steps4{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr 44px 1fr;gap:0;align-items:stretch}
+  .steps4 .card.stp{border:1.5px solid #cbd5e1;text-align:center;display:flex;flex-direction:column;align-items:center;padding:24px 16px 22px}
+  .steps4 .card.stp.last{border-color:var(--orange)}
+  .si-ico{display:flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;background:var(--orange);color:#fff;margin-bottom:14px;box-shadow:0 8px 18px rgba(249,115,22,.28)}
+  .si-ico svg{width:46px;height:46px}
+  .paso{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .steps4 .card.stp b{font-size:19px;color:var(--navy);display:block;margin-bottom:8px;line-height:1.25}
+  .steps4 .card.stp p{margin:0;color:var(--muted);font-size:16px}
+  .steps4 .arr{display:flex;align-items:center;justify-content:center;color:#DC2626}
+  .steps4 .arr svg{width:44px;height:28px}
+  @media (max-width:860px){
+    .steps4{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+    .steps4 .arr{height:46px}
+    .steps4 .arr svg{transform:rotate(90deg);width:44px;height:28px}
+  }
+  .reviews{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px;margin:0 auto}
+  @media (max-width:760px){.reviews{grid-template-columns:1fr}}
+  .reviews figure{margin:0}
+  .reviews .stars{color:#F59E0B;font-size:20px;letter-spacing:2px;margin-bottom:8px}
+  .reviews blockquote{margin:0 0 12px;font-size:16px;color:var(--ink)}
+  .reviews figcaption{font-size:14px;color:var(--muted)}
+  .opt input{flex:0 0 18px}
+  .stick{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:var(--orange);color:#fff;text-align:center;font-weight:800;text-decoration:none;padding:15px;border-radius:12px;box-shadow:0 10px 24px rgba(15,23,42,.3)}
+  @media (max-width:760px){.stick.on{display:block}body{padding-bottom:0}}
+
+  a.lkw{color:#fff;text-decoration:underline;text-decoration-color:#F97316;text-underline-offset:3px;font-weight:600}
+  .vframe.yt{border:0;padding:0;width:100%;cursor:pointer;font:inherit;color:#fff;text-align:center}
+  .vframe.yt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+  .vframe.yt .vin{position:relative}
+  .vframe.yt:hover .vplay{background:var(--orange-d)}
+  .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .sk{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .skc{margin:0;background:#fff;border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+  .skd{background-color:var(--bp);background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:22px 22px;padding:14px}
+  .skd svg{display:block;width:100%;height:auto}
+  .skc figcaption{padding:14px 16px 18px}
+  .skc figcaption b{display:block;color:var(--navy);font-size:18px;margin-bottom:4px}
+  .skc figcaption span{color:var(--muted);font-size:15px}
+  @media (max-width:760px){
+    .sk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -20px;padding:0 20px 8px}
+    .skc{flex:0 0 80%;scroll-snap-align:center}
+    .pain .card{display:grid;grid-template-columns:48px 1fr;column-gap:14px;padding:16px}
+    .pain .card .ico{grid-row:1/3;margin:0}
+    .pain .card p{margin:4px 0 0;font-size:15px}
+    .steps4 .arr{display:none}
+    .steps4 .card.stp{display:grid;grid-template-columns:52px 1fr;column-gap:14px;text-align:left;align-items:start;padding:16px;margin-bottom:12px}
+    .steps4 .card.stp .si-ico{grid-row:1/4;width:52px;height:52px;margin:0}
+    .steps4 .card.stp .si-ico svg{width:28px;height:28px}
+    .steps4 .card.stp b{font-size:17px;margin-bottom:4px}
+    .steps4 .card.stp p{font-size:15px}
+  }
+  textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #cbd5e1;border-radius:10px;resize:vertical;background:#fff}
+  .ebook{max-width:560px;margin:30px auto 0;padding:18px 20px;border:1.5px dashed #cbd5e1;border-radius:14px;display:flex;flex-direction:column;gap:6px}
+  .ebook b{color:var(--navy)}
+  .ebook span{color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<div class="sitehead">
+  <div class="topbar">
+    <a href="/portal-cliente">Portal de Clientes</a><a href="/colaboradores">Red de Colaboradores</a><a href="/casos-de-exito">Casos de Éxito</a><a href="/revista">Revista Técnica</a><a href="/contacto">Contacto</a>
+  </div>
+  <nav class="nav">
+    <a class="brand" href="/"><img src="/images/logo-recortado.webp" alt="ArquitectoChile.com"><span>ArquitectoChile<i>.com</i></span></a>
+    <div class="links">
+      <div class="dd"><button type="button" aria-expanded="false">Servicios</button><div class="menu">
+      <a href="/asesoria-arquitectonica-terreno">Asesoría de Arquitectura a Domicilio</a>
+      <a href="/diseno-arquitectura" class="act">Diseño de Arquitectura</a>
+      <a href="/obras-menores-empresas">Obras Menores para Empresas</a>
+      <a href="/regularizacion-inmuebles">Regularización de Inmuebles</a>
+      <a href="/permiso-edificacion-recepcion-final">Permiso de Edificación y Recepción Final</a>
+      <a href="/revisor-independiente-de-arquitectura">Revisor Independiente de Arquitectura</a>
+      <a href="/subdivision">Subdivisión de Terrenos Urbanos</a>
+      <a href="/fusion-de-terrenos">Fusión de Terrenos Urbanos</a>
+      <a href="/tasacion-viviendas-urbanas">Tasación de Viviendas Urbanas</a>
+      </div></div>
+      <div class="dd ddcalc"><button type="button" aria-expanded="false">Calculadoras</button><div class="menu" style="width:260px">
+      <a href="/calculadora-costos">Calculadora de Costos</a>
+      <a href="/calculadora-carga-de-ocupacion">Carga de Ocupación (OGUC)</a>
+      </div></div>
+      <a class="hide-m" href="/blog">Blog</a>
+    </div>
+    <div class="right">
+      <a class="cta" href="/asesoria-arquitectonica-terreno"><span class="l">Arquitecto a Domicilio</span><span class="s">Asesoría</span></a>
+      <button class="burger" type="button" aria-label="Abrir menú"><i></i><i></i><i></i></button>
+    </div>
+  </nav>
+  <div class="drawer">
+    <b>Servicios</b>
+      <a href="/asesoria-arquitectonica-terreno">Asesoría de Arquitectura a Domicilio</a>
+      <a href="/diseno-arquitectura" class="act">Diseño de Arquitectura</a>
+      <a href="/obras-menores-empresas">Obras Menores para Empresas</a>
+      <a href="/regularizacion-inmuebles">Regularización de Inmuebles</a>
+      <a href="/permiso-edificacion-recepcion-final">Permiso de Edificación y Recepción Final</a>
+      <a href="/revisor-independiente-de-arquitectura">Revisor Independiente de Arquitectura</a>
+      <a href="/subdivision">Subdivisión de Terrenos Urbanos</a>
+      <a href="/fusion-de-terrenos">Fusión de Terrenos Urbanos</a>
+      <a href="/tasacion-viviendas-urbanas">Tasación de Viviendas Urbanas</a>
+    <b>Herramientas</b>
+      <a href="/calculadora-costos">Calculadora de Costos</a>
+      <a href="/calculadora-carga-de-ocupacion">Carga de Ocupación (OGUC)</a>
+    <b>ArquitectoChile.com</b>
+      <a href="/blog">Blog</a>
+      <a href="/revista">Revista Técnica</a>
+      <a href="/casos-de-exito">Casos de Éxito</a>
+      <a href="/colaboradores">Red de Colaboradores</a>
+      <a href="/portal-cliente">Portal de Clientes</a>
+      <a href="/contacto">Contacto</a>
+  </div>
+</div>
+<div class="back"><a href="/" onclick="if(history.length>1&&document.referrer.indexOf(location.host)>-1){history.back();return false}">← Volver</a></div>
+
+
+
+<!-- PORTADA -->
+<div class="hero"><div class="wrap">
+  <div>
+    <span class="kicker">Diseño de arquitectura · Santiago</span>
+    <h1>Diseñe su ampliación o su casa nueva <em>y véala terminada antes de construir</em></h1>
+    <p class="sub">Planos, <strong class="fx">renders 3D</strong> y permiso de edificación con un arquitecto que conoce la Dirección de Obras por dentro. Cuéntenos su proyecto y le respondo con una propuesta a su medida.</p>
+    <a class="btn" href="#proyecto">Cuéntenos su proyecto</a>
+    <p class="note">Respuesta personal del arquitecto · Sin compromiso · <a class="lkw" href="/antes-de-construir/agenda">o agende una visita a su casa</a></p>
+  </div>
+  <div class="plan" aria-hidden="true">
+    <svg viewBox="0 0 420 320" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke-width="1.7">
+        <path d="M200 250 L80 181 L80 121 L200 190 Z"/><path d="M200 250 L280 204 L280 144 L200 190 Z"/>
+        <path d="M80 121 L140 66 L260 135 L200 190"/><path d="M280 144 L260 135"/><path d="M140 66 L160 58"/>
+      </g>
+      <g stroke-width="1.1" opacity=".8">
+        <path d="M100 172 L124 186 L124 160 L100 146 Z"/><path d="M146 198 L170 212 L170 186 L146 172 Z"/><path d="M226 214 L252 199 L252 176 L226 191 Z"/>
+        <path d="M60 196 L200 277 L340 196" stroke-dasharray="4 6"/>
+      </g>
+      <g class="amp" stroke="#F97316" stroke-width="2.2">
+        <path d="M280 204 L340 169 L340 109 L280 144 Z"/><path d="M280 144 L340 109 L300 86 L260 109"/><path d="M300 150 L322 137 L322 120 L300 133 Z"/>
+      </g>
+      <g class="lbl1"><text x="330" y="52" fill="#F97316" stroke="none" font-family="Inter,sans-serif" font-weight="800" font-size="15" text-anchor="middle">Su ampliación</text></g>
+      <g class="lbl2"><rect x="268" y="30" width="124" height="34" rx="17" fill="#F97316" stroke="none"/><text x="330" y="52" fill="#fff" stroke="none" font-family="Inter,sans-serif" font-weight="800" font-size="15" text-anchor="middle">Vista en 3D</text></g>
+    </svg>
+  </div>
+</div></div>
+
+<!-- CONFIANZA -->
+<div class="proof"><div class="wrap">
+  <a href="https://www.google.com/maps/search/ArquitectoChile.com+Patricio+Becar+La+Florida" target="_blank" rel="noopener"><i class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></i><b>4,8 ★</b><span>39 reseñas en Google</span></a>
+  <div><i class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><b>27 años</b><span>de ejercicio, desde 1999</span></div>
+  <div><i class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/><path d="M10 11h4"/></svg></i><b>Ex Dirección de Obras</b><span>conoce la revisión por dentro</span></div>
+  <div><i class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><b>Revisor independiente</b><span>de arquitectura · MINVU</span></div>
+</div></div>
+
+<!-- VIDEO -->
+<section class="vslx"><div class="wrap">
+  <button class="vframe yt" type="button" data-id="N-tYdckEG5Y" aria-label="Reproducir el video: el error más caro al construir su casa">
+    <img src="https://i.ytimg.com/vi/N-tYdckEG5Y/hqdefault.jpg" alt="" loading="lazy">
+    <span class="vin">
+      <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+      <b>El error más caro al construir su casa</b>
+      <span class="vsoon">Video corto · con la voz del arquitecto</span>
+    </span>
+  </button>
+</div></section>
+
+<!-- ELIJA SU CASO -->
+<section class="bg" id="caso"><div class="wrap">
+  <h2 class="center">¿Qué quiere hacer en su casa?</h2>
+  <p class="lead center">Cada proyecto parte distinto. Marque el suyo y le contamos cómo trabajamos.</p>
+  <div class="when">
+    <div class="opts" role="group" aria-label="Tipo de proyecto">
+      <button class="opt2" type="button" data-k="amp">Ampliar: un segundo piso, una pieza o un quincho</button>
+      <button class="opt2" type="button" data-k="rem">Remodelar: cambiar la distribución de lo que ya tengo</button>
+      <button class="opt2" type="button" data-k="nueva">Construir una casa nueva, en terreno o parcela</button>
+      <button class="opt2" type="button" data-k="otro">Un local, oficina u otro proyecto</button>
+    </div>
+    <div class="out" id="out" aria-live="polite">
+      <p id="outTxt"></p>
+      <a class="btn" href="#proyecto">Quiero mi propuesta</a>
+    </div>
+  </div>
+</div></section>
+
+<!-- EL PROBLEMA -->
+<section><div class="wrap">
+  <h2 class="center">Lo caro no es el arquitecto, es corregir en obra</h2>
+  <p class="lead center">Lo que no se resuelve en el papel se paga después, con material, maestros y tiempo.</p>
+  <div class="grid3 pain">
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21V11h12v10"/><path d="M9 7l3-3 3 3"/><path d="M12 4v7"/></svg></span><b>Se arrepiente con el radier hecho</b><p>Una pieza oscura, un pasillo inútil o una escalera mal puesta se descubren cuando ya está construido. Cambiar en obra cuesta varias veces más que cambiar en el plano.</p></div>
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9.5 12.5l5 5M14.5 12.5l-5 5"/></svg></span><b>La Dirección de Obras lo observa</b><p>Rasantes, distanciamientos, altura y metros permitidos. Si el proyecto no los cumple, vuelve con observaciones y se pierden meses.</p></div>
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.5"/></svg></span><b>Presupuestos que no se pueden comparar</b><p>Sin planos ni especificaciones, cada maestro cotiza otra cosa. Con un proyecto claro, usted compara peras con peras.</p></div>
+  </div>
+</div></section>
+
+<!-- VÉALO ANTES -->
+<section class="bg"><div class="wrap">
+  <h2 class="center">Véalo antes de construir</h2>
+  <p class="lead center">Del croquis al render: usted aprueba cada etapa antes de pasar a la siguiente.</p>
+  <div class="sk">
+    <figure class="skc"><div class="skd" aria-hidden="true"><svg viewBox="0 0 240 170" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M30 30 H210 V140 H30 Z"/><path d="M110 30 V95 H30"/><path d="M110 95 H150 V140"/><path d="M150 30 V70 H210"/>
+      <path d="M60 30 V36 M80 30 V36" opacity=".7"/><path d="M110 60 h-4 M30 120 h6"/><path d="M128 95 a18 18 0 0 1 18 18" opacity=".7"/><path d="M178 70 a18 18 0 0 0 -18 18" opacity=".7"/>
+      <path d="M150 30 V22 M210 22 V30 M150 24 H210" stroke-width="1" opacity=".6"/>
+      <g stroke="#F97316" stroke-width="2.2"><path d="M150 140 V160 H210 V140"/></g>
+    </svg></div><figcaption><b>1 · Croquis y planta</b><span>Ordenamos los espacios con usted, antes de dibujar en limpio.</span></figcaption></figure>
+    <figure class="skc"><div class="skd" aria-hidden="true"><svg viewBox="0 0 240 170" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M120 150 L40 104 L40 64 L120 110 Z"/><path d="M120 150 L200 104 L200 64 L120 110 Z"/><path d="M40 64 L80 34 L160 80 L120 110"/><path d="M200 64 L160 80"/><path d="M80 34 L120 18 L200 64"/>
+      <g stroke-width="1.1" opacity=".75"><path d="M58 108 L74 117 L74 99 L58 90 Z"/><path d="M140 125 L160 114 L160 96 L140 107 Z"/><path d="M168 110 L188 99 L188 81 L168 92 Z"/></g>
+      <g stroke="#F97316" stroke-width="2.2"><path d="M200 104 L222 91 L222 58 L200 64"/></g>
+    </svg></div><figcaption><b>2 · Volumen en 3D</b><span>Vemos alturas, luz y cómo se integra a su casa y al terreno.</span></figcaption></figure>
+    <figure class="skc"><div class="skd" aria-hidden="true"><svg viewBox="0 0 240 170" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M34 22 H178 V148 H34 Z"/><path d="M34 128 H178"/><path d="M134 128 V148"/>
+      <path d="M50 108 H120 V68 H50 Z"/><path d="M50 68 L85 46 L120 68"/><path d="M70 108 V88 H86 V108" opacity=".75"/>
+      <path d="M142 134 H170 M142 140 H162" stroke-width="1" opacity=".7"/>
+      <g stroke="#F97316" stroke-width="2.2"><circle cx="194" cy="58" r="20"/><path d="M185 58 l6 6 11-12"/></g>
+    </svg></div><figcaption><b>3 · Planos para el permiso</b><span>Proyecto completo, listo para ingresar a la Dirección de Obras y cotizar la obra.</span></figcaption></figure>
+  </div>
+</div></section>
+
+<!-- CÓMO TRABAJAMOS -->
+<section><div class="wrap">
+  <h2 class="center">Cuatro pasos, de la idea al permiso</h2>
+  <p class="lead center">Usted decide en cada etapa. Nosotros hacemos el trámite.</p>
+  <div class="steps4">
+    <div class="card stp"><i class="si-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22L22 8l17 14"/><path d="M9 20v18h13"/><circle cx="31" cy="31" r="7"/><path d="M36 36l8 8"/></svg></i><span class="paso">Paso 1</span><b>Factibilidad</b><p>Con el CIP de su propiedad vemos cuánto y cómo se puede construir, antes de diseñar.</p></div>
+    <div class="arr" aria-hidden="true"><svg viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18C16 8 34 8 54 16"/><path d="M44 6l12 10-14 6"/></svg></div>
+    <div class="card stp"><i class="si-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6L6 16l18 10 18-10z"/><path d="M6 16v16l18 10 18-10V16"/><path d="M24 26v16"/></svg></i><span class="paso">Paso 2</span><b>Anteproyecto en 3D</b><p>Le mostramos la propuesta en planta y en 3D, y la ajustamos con usted.</p></div>
+    <div class="arr" aria-hidden="true"><svg viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18C16 8 34 8 54 16"/><path d="M44 6l12 10-14 6"/></svg></div>
+    <div class="card stp"><i class="si-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="30" height="30" rx="1"/><path d="M9 24h12M27 24h12M24 9v8M24 31v8"/><path d="M9 44h30M9 42v4M39 42v4"/></svg></i><span class="paso">Paso 3</span><b>Proyecto y expediente</b><p>Planos, especificaciones y todos los documentos que pide la Dirección de Obras.</p></div>
+    <div class="arr" aria-hidden="true"><svg viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18C16 8 34 8 54 16"/><path d="M44 6l12 10-14 6"/></svg></div>
+    <div class="card stp last"><i class="si-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18L24 6l20 12z"/><path d="M8 18v18M17 18v18M31 18v18M40 18v18"/><path d="M4 40h40M6 44h36"/></svg></i><span class="paso">Paso 4</span><b>Permiso de edificación</b><p>Ingresamos el expediente, respondemos las observaciones y le entregamos el permiso.</p></div>
+  </div>
+  <p class="note center" style="margin-top:16px">El plazo de la Dirección de Obras depende de cada comuna; se lo informamos en la propuesta. Después de construir, también tramitamos la <a class="lk" href="/permiso-edificacion-recepcion-final">recepción final</a>.</p>
+</div></section>
+
+<!-- QUÉ INCLUYE -->
+<section class="bg"><div class="wrap">
+  <h2 class="center">Qué hacemos, y qué no</h2>
+  <p class="lead center">Para que sepa exactamente qué está contratando.</p>
+  <div class="yesno">
+    <div class="card si"><h3><i class="yi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></i>Incluido</h3><ul>
+      <li>Revisión de la normativa de su terreno (CIP y plan regulador)</li>
+      <li>Diseño de arquitectura con imágenes en 3D</li>
+      <li>Planos y especificaciones para permiso y para cotizar la obra</li>
+      <li>Ingreso a la Dirección de Obras y respuesta a las observaciones</li>
+    </ul></div>
+    <div class="card no"><h3><i class="yi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg></i>Aparte</h3><ul>
+      <li>La construcción: usted elige al constructor, con planos claros para cotizar</li>
+      <li>Proyectos de especialidades (cálculo, instalaciones), cuando la obra los exige</li>
+      <li>Derechos municipales, que se pagan a la Dirección de Obras</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<!-- RESEÑAS -->
+<section><div class="wrap">
+  <h2 class="center">Lo que dicen nuestros clientes en Google</h2>
+  <p class="lead center">4,8 de 5 con 39 reseñas.</p>
+  <div class="reviews">
+    <figure class="card"><div class="stars" aria-label="5 estrellas">★★★★★</div><blockquote>Muy amable y claro. Tengo un proyecto de ampliación en mi casa y Patricio lo entendió muy bien, nos explicó cómo se podía llevar a cabo, qué resultados podíamos esperar y los pasos a seguir.</blockquote><figcaption><b>Denisse O.</b> · proyecto de ampliación</figcaption></figure>
+    <figure class="card"><div class="stars" aria-label="5 estrellas">★★★★★</div><blockquote>Muy buena experiencia con el Sr. Patricio Becar, contraté sus servicios para regularización de una ampliación, cumplió con todo el proceso desde el principio hasta el final. Buen profesional.</blockquote><figcaption><b>Cristian S.</b> · regularización de una ampliación</figcaption></figure>
+  </div>
+  <p class="center" style="margin-top:18px"><a class="lk" href="https://www.google.com/maps/search/ArquitectoChile.com+Patricio+Becar+La+Florida" target="_blank" rel="noopener">Ver las 39 reseñas en Google Maps →</a></p>
+</div></section>
+
+<!-- FORMULARIO -->
+<section class="bg" id="proyecto"><div class="wrap">
+  <h2 class="center">Cuéntenos su proyecto</h2>
+  <p class="lead center">Toma 2 minutos. Reviso su caso personalmente y le respondo con los siguientes pasos y una propuesta a su medida.</p>
+  <form id="f" novalidate>
+    <label class="f" for="nombre">Su nombre</label>
+    <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+    <div class="row">
+      <div><label class="f" for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="email" required></div>
+      <div><label class="f" for="tel">Teléfono o WhatsApp</label><input id="tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required></div>
+    </div>
+    <label class="f" for="dir">Dirección de la propiedad <span class="hint">· calle, número y comuna</span></label>
+    <input id="dir" name="direccion" type="text" autocomplete="street-address" required>
+    <div class="row">
+      <div><label class="f" for="tipo">¿Qué quiere hacer?</label>
+        <select id="tipo" name="tipo" required><option value="">Elija una opción</option><option>Ampliación</option><option>Remodelación</option><option>Casa nueva</option><option>Casa en parcela</option><option>Local, oficina u otro</option></select></div>
+      <div><label class="f" for="m2">Superficie aproximada</label>
+        <select id="m2" name="m2" required><option value="">Elija una opción</option><option>Menos de 30 m²</option><option>Entre 30 y 60 m²</option><option>Entre 60 y 120 m²</option><option>Más de 120 m²</option><option>No lo sé</option></select></div>
+    </div>
+    <label class="f">¿Cuándo le gustaría empezar?</label>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="plazo" value="Lo antes posible"> Lo antes posible</label>
+      <label class="opt"><input type="radio" name="plazo" value="En los próximos 3 meses"> En los próximos 3 meses</label>
+      <label class="opt"><input type="radio" name="plazo" value="En 6 meses o más"> En 6 meses o más</label>
+      <label class="opt"><input type="radio" name="plazo" value="Estoy explorando ideas" checked> Estoy explorando ideas</label>
+    </div>
+    <label class="f" for="idea">Cuéntenos su idea <span class="hint">· opcional</span></label>
+    <textarea id="idea" name="idea" rows="3" placeholder="Ej.: quiero agregar un segundo piso con dos dormitorios y un baño"></textarea>
+    <div class="hp" aria-hidden="true"><label>Empresa web<input type="text" name="empresa_web" tabindex="-1" autocomplete="off"></label></div>
+    <label class="check"><input type="checkbox" id="ok" required> Acepto que ArquitectoChile.com use estos datos para responderme. <a class="lk" href="/politica-privacidad" target="_blank" rel="noopener">Política de privacidad</a></label>
+    <div class="warn" id="warn" role="alert"></div>
+    <p style="margin:22px 0 0"><button class="btn" type="submit" id="send" style="width:100%">Quiero mi propuesta</button></p>
+    <p class="note" style="text-align:center;margin:12px 0 0">Después le pediré el CIP y, si es una ampliación, el plano o fotos de su casa. Le explico cómo sacarlos.</p>
+  </form>
+  <div class="ok" id="done">
+    <h3>¡Recibido!</h3>
+    <p>Le escribiré personalmente a su correo con los siguientes pasos. Si prefiere que vaya a ver su casa, puede agendar la visita ahora.</p>
+    <p><a class="btn" href="/antes-de-construir/agenda">Agendar visita a mi casa</a></p>
+    <p><a class="lk" href="https://wa.me/56950286387?text=Hola%2C%20acabo%20de%20enviar%20el%20formulario%20de%20dise%C3%B1o%20de%20arquitectura" target="_blank" rel="noopener">O escríbame por WhatsApp →</a></p>
+  </div>
+</div></section>
+
+<!-- QUIÉN LO HACE -->
+<section><div class="wrap">
+  <div class="author">
+    <img src="/images/patricio-circulo.png" alt="Patricio Becar Elissegaray, arquitecto">
+    <div><h2 style="margin-bottom:6px">Patricio Becar Elissegaray</h2>
+    <p style="margin:0">Arquitecto de la Universidad de Chile desde 1999. Trabajó en Direcciones de Obras Municipales y hoy es revisor independiente de arquitectura (Registro MINVU). Diseña pensando en cómo vive usted y en lo que revisa la Dirección de Obras, porque estuvo del otro lado del mesón.</p></div>
+  </div>
+  <div class="guarantee" style="margin-top:32px">
+    <div class="shield" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="50" cy="50" r="45" stroke="#F97316" stroke-width="4"/>
+      <circle cx="50" cy="50" r="37" stroke="#F97316" stroke-width="1.6" stroke-dasharray="3 4"/>
+      <path d="M31 51 C36 55 40 60 44 65 C51 52 59 42 70 33" stroke="#F97316" stroke-width="6"/>
+    </svg></div>
+    <div><h2 style="margin-bottom:8px">Primero la verdad</h2>
+    <p style="margin:0">Si lo que quiere construir no cabe en la normativa de su terreno, se lo digo antes de diseñar, y le propongo lo que sí se puede.</p></div>
+  </div>
+</div></section>
+
+<!-- PREGUNTAS FRECUENTES -->
+<section class="bg"><div class="wrap faq">
+  <h2 class="center">Preguntas frecuentes</h2>
+  <details><summary>¿Cuánto cuesta el diseño?</summary><p>Depende de los metros cuadrados, del tipo de obra y de su complejidad. Por eso primero revisamos su caso y le enviamos una propuesta personalizada. Si partimos con una visita a su casa y luego contrata el proyecto, el valor de la visita se descuenta.</p></details>
+  <details><summary>¿Necesito permiso para ampliar mi casa?</summary><p>En general sí: una ampliación necesita permiso de edificación y, al terminar, recepción final. Hay obras menores que no lo requieren. En la factibilidad le decimos qué aplica a su caso.</p></details>
+  <details><summary>¿Cuánto demora?</summary><p>El diseño toma algunas semanas, según el tamaño y cuántos ajustes pida. Luego la Dirección de Obras revisa el expediente; el plazo real depende de la comuna y de si hay observaciones. Se lo estimamos en la propuesta.</p></details>
+  <details><summary>¿Ustedes construyen?</summary><p>No. Le entregamos un proyecto claro para que cotice con el constructor que usted elija y compare presupuestos de forma justa.</p></details>
+  <details><summary>¿Qué necesito para partir?</summary><p>La dirección, el certificado de informaciones previas (CIP) y, si es una ampliación, el plano de su casa o fotos. <a class="lk" href="/como-pedir-cip">Cómo pedir el CIP</a>.</p></details>
+  <details><summary>¿Trabajan fuera de Santiago?</summary><p>Las visitas son en la Región Metropolitana. Para otras regiones partimos con una asesoría por videollamada y evaluamos el proyecto.</p></details>
+</div></section>
+
+<!-- CIERRE -->
+<section class="center"><div class="wrap">
+  <h2>Su casa, resuelta en el plano antes de gastar en obra</h2>
+  <a class="btn" href="#proyecto">Cuéntenos su proyecto</a>
+  <p class="note" style="margin-top:12px">Respuesta personal del arquitecto · <a class="lk" href="/antes-de-construir/agenda">Agendar visita</a> · <a class="lk" href="https://wa.me/56950286387?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20dise%C3%B1o%20de%20arquitectura" target="_blank" rel="noopener">WhatsApp</a></p>
+  <div class="ebook">
+    <b>¿Todavía está juntando ideas?</b>
+    <span>Descargue gratis el e-book <em>¿Cómo ampliar o remodelar mi casa en Santiago?</em></span>
+    <a class="lk" href="https://www.arquitectochile.cl/ebook" target="_blank" rel="noopener">Descargar el e-book →</a>
+  </div>
+</div></section>
+
+<a class="stick" id="stick" href="#proyecto">Cuéntenos su proyecto</a>
+
+<footer class="sitefoot"><div class="fw">
+  <div class="cols">
+    <div>
+      <a href="/"><img class="logo" src="/images/logo-recortado.webp" alt="ArquitectoChile.com"></a>
+      <p class="who">Arq. Patricio Becar Elissegaray</p>
+      <p class="cred">Universidad de Chile · Revisor independiente de arquitectura MINVU · MBA · Desde 1999</p>
+      <div class="soc"><a href="https://www.instagram.com/patricio.becar.elissegaray/" target="_blank" rel="noopener">Instagram</a><span>·</span><a href="https://www.linkedin.com/in/patriciobecar/" target="_blank" rel="noopener">LinkedIn</a><span>·</span><a href="https://www.facebook.com/arquitectoconstructor" target="_blank" rel="noopener">Facebook</a></div>
+    </div>
+    <div>
+      <h4>Servicios</h4>
+      <ul>
+          <li><a href="/asesoria-arquitectonica-terreno">Asesoría a Domicilio</a></li>
+          <li><a href="/diseno-arquitectura">Diseño de Arquitectura</a></li>
+          <li><a href="/regularizacion-inmuebles">Regularización de Inmuebles</a></li>
+          <li><a href="/fusion-de-terrenos">Fusión de Terrenos</a></li>
+          <li><a href="/subdivision">Subdivisión de Terrenos</a></li>
+          <li><a href="/revisor-independiente-de-arquitectura">Revisor Independiente de Arquitectura</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Recursos</h4>
+      <ul>
+          <li><a href="/calculadora-costos">Calculadora de Costos</a></li>
+          <li><a href="/calculadora-carga-de-ocupacion">Calculadora Carga de Ocupación</a></li>
+          <li><a href="/#ebook">Ebook Gratuito</a></li>
+          <li><a href="/revista">Revista</a></li>
+          <li><a href="/portal-cliente">Portal del Cliente</a></li>
+          <li><a href="/colaboradores">Colaboradores</a></li>
+      </ul>
+      <h4 class="mt">Legal</h4>
+      <ul>
+          <li><a href="/aviso-legal">Aviso Legal</a></li>
+          <li><a href="/politica-privacidad">Política de Privacidad</a></li>
+          <li><a href="/politica-cookies">Cookies</a></li>
+      </ul>
+    </div>
+    <div class="ct">
+      <h4>Contacto</h4>
+      <a href="mailto:contacto@arquitectochile.com">contacto@arquitectochile.com</a>
+      <a href="https://wa.me/56950286387?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20dise%C3%B1o%20y%20quiero%20consultar%20por%20mi%20proyecto" target="_blank" rel="noopener">WhatsApp +56 9 5028 6387</a>
+      <a href="tel:+56979316827">Llamar +56 9 7931 6827</a>
+      <div>Av. Vicuña Mackenna Pte. 7735<br>La Florida, Santiago<br>Región Metropolitana</div>
+      <a href="https://maps.app.goo.gl/2xs5GE5gcr3R5ouf9" target="_blank" rel="noopener">Ver en Google Maps →</a>
+      <a class="btnf" href="/contacto">Solicitar Asesoría →</a>
+    </div>
+  </div>
+  <div class="bottom">
+    <img src="/images/logo-recortado.webp" alt="ArquitectoChile.com">
+    <p>&copy; 2026 ArquitectoChile.com · Todos los derechos reservados</p>
+  </div>
+</div></footer>
+
+<script>
+(() => {
+  const $ = (s, c = document) => c.querySelector(s);
+  // Video: se carga YouTube solo al tocar (página más rápida)
+  const yt = $('.vframe.yt');
+  yt.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + yt.dataset.id + '?autoplay=1&rel=0';
+    f.title = 'El error más caro al construir su casa';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+    yt.replaceWith(Object.assign(document.createElement('div'), { className: 'vframe' }));
+    document.querySelector('.vslx .vframe').appendChild(f);
+  });
+  // Elija su caso
+  const msgs = {
+    amp: 'Para una ampliación partimos por su CIP: nos dice cuánto más puede construir y a qué distancia de los vecinos. Con el plano o fotos de su casa diseñamos la ampliación, se la mostramos en 3D y tramitamos el permiso.',
+    rem: 'En una remodelación estudiamos cómo vive hoy y qué le molesta de su casa. Proponemos una nueva distribución, se la mostramos en 3D y, si cambia estructura o metros, tramitamos el permiso.',
+    nueva: 'Para una casa nueva revisamos primero la normativa del terreno o parcela: cuánto se puede construir, a qué altura y con qué distanciamientos. Luego diseñamos con usted, en 3D, hasta el permiso de edificación.',
+    otro: 'Locales, oficinas y otros proyectos tienen exigencias distintas según su destino. Cuéntenos su caso en el formulario y le respondo con el camino y una propuesta.'
+  };
+  const tipoVal = { amp: 'Ampliación', rem: 'Remodelación', nueva: 'Casa nueva', otro: 'Local, oficina u otro' };
+  document.querySelectorAll('.opt2').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.opt2').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    b.setAttribute('aria-pressed', 'true');
+    $('#outTxt').textContent = msgs[b.dataset.k];
+    $('#out').style.display = 'block';
+    $('#tipo').value = tipoVal[b.dataset.k];
+  }));
+  // Barra fija en celular
+  const stick = $('#stick'), form = $('#proyecto'), hero = $('.hero');
+  if ('IntersectionObserver' in window) {
+    let heroOut = false, formIn = false;
+    const upd = () => stick.classList.toggle('on', heroOut && !formIn);
+    new IntersectionObserver(e => { heroOut = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; upd(); }).observe(hero);
+    new IntersectionObserver(e => { formIn = e[0].isIntersecting; upd(); }, { threshold: 0.15 }).observe(form);
+  }
+  // Envío del formulario
+  const f = $('#f'), warn = $('#warn');
+  f.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    warn.style.display = 'none';
+    const v = n => (f.elements[n].value || '').trim();
+    const plazo = (f.querySelector('input[name=plazo]:checked') || {}).value || '';
+    const falta = [];
+    if (!v('nombre')) falta.push('su nombre');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('correo'))) falta.push('un correo válido');
+    if (v('telefono').replace(/\D/g, '').length < 8) falta.push('su teléfono o WhatsApp');
+    if (!v('direccion')) falta.push('la dirección');
+    if (!v('tipo')) falta.push('qué quiere hacer');
+    if (!v('m2')) falta.push('la superficie aproximada');
+    if (!$('#ok').checked) falta.push('la aceptación de datos');
+    if (falta.length) { warn.textContent = 'Falta: ' + falta.join(', ') + '.'; warn.style.display = 'block'; return; }
+    const btn = $('#send'); btn.disabled = true; btn.textContent = 'Enviando…';
+    try {
+      const r = await fetch('/api/formulario', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          servicio: 'diseno-arquitectura', nombre: v('nombre'), correo: v('correo'), telefono: v('telefono'),
+          empresa_web: v('empresa_web'),
+          respuestas: [
+            { p: 'Dirección de la propiedad', r: v('direccion') },
+            { p: '¿Qué quiere hacer?', r: v('tipo') },
+            { p: 'Superficie aproximada', r: v('m2') },
+            { p: '¿Cuándo le gustaría empezar?', r: plazo },
+            { p: 'Su idea', r: v('idea') || '(no la escribió)' },
+            { p: 'Origen', r: 'Página /diseno-arquitectura (embudo)' }
+          ]
+        })
+      });
+      if (!r.ok) throw new Error('http ' + r.status);
+      f.style.display = 'none'; $('#done').style.display = 'block'; $('#done').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (e) {
+      warn.textContent = 'No pudimos enviarlo. Escríbanos por WhatsApp al +56 9 5028 6387 o a contacto@arquitectochile.com.'; warn.style.display = 'block';
+      btn.disabled = false; btn.textContent = 'Quiero mi propuesta';
+    }
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var dds=document.querySelectorAll('.nav .dd');
+  dds.forEach(function(d){d.querySelector('button').addEventListener('click',function(e){e.stopPropagation();var o=d.classList.contains('open');dds.forEach(function(x){x.classList.remove('open')});if(!o)d.classList.add('open')})});
+  document.addEventListener('click',function(){dds.forEach(function(x){x.classList.remove('open')})});
+  var dr=document.querySelector('.drawer');document.querySelector('.burger').addEventListener('click',function(){dr.classList.toggle('open')});
+  dr.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){dr.classList.remove('open')})});
+})();
+</script>
+</body>
+</html>

@@ -256,7 +256,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         { path: "/asesoria-arquitectonica-terreno", changefreq: "monthly", priority: "0.8" },
         { path: "/regularizacion-inmuebles", changefreq: "monthly", priority: "0.8" },
         { path: "/regularizacion-viviendas-la-florida", changefreq: "monthly", priority: "0.7" },
-        { path: "/disenemos-tus-nuevos-espacios", changefreq: "monthly", priority: "0.8" },
+        { path: "/diseno-arquitectura", changefreq: "monthly", priority: "0.8" },
         { path: "/fusion-de-terrenos", changefreq: "monthly", priority: "0.8" },
         { path: "/subdivision", changefreq: "monthly", priority: "0.8" },
         { path: "/guia-subdivision", changefreq: "monthly", priority: "0.6" },
