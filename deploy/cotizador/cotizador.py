@@ -57,14 +57,38 @@ COMUNAS_RM = {
 
 
 def obtener_uf(respaldo=None):
-    """Valor de la UF del día desde mindicador.cl; si falla, usa el respaldo."""
-    try:
-        with urllib.request.urlopen("https://mindicador.cl/api/uf", timeout=8) as r:
-            return float(json.load(r)["serie"][0]["valor"])
+    """Valor de la UF del día. Prueba 2 fuentes con reintentos; si todas fallan usa
+    la última UF guardada en disco; y por último el respaldo (--uf)."""
+    import time
+    cache = os.path.join(AQUI, "uf_cache.json")
+    fuentes = [
+        ("https://mindicador.cl/api/uf", lambda j: j["serie"][0]["valor"]),
+        ("https://api.boostr.cl/economy/indicator/uf.json", lambda j: j["data"]["value"]),
+    ]
+    for intento in range(2):
+        for url, extraer in fuentes:
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=15) as r:
+                    uf = float(extraer(json.load(r)))
+                if 10000 < uf < 200000:  # sanidad
+                    try:
+                        with open(cache, "w") as f:
+                            json.dump({"uf": uf, "fecha": date.today().isoformat()}, f)
+                    except OSError:
+                        pass
+                    return uf
+            except Exception:
+                pass
+        time.sleep(2)
+    try:  # última UF conocida (la UF varía poco entre días)
+        with open(cache) as f:
+            return float(json.load(f)["uf"])
     except Exception:
-        if respaldo:
-            return float(respaldo)
-        raise RuntimeError("No se pudo obtener la UF: indique --uf")
+        pass
+    if respaldo:
+        return float(respaldo)
+    raise RuntimeError("No se pudo obtener la UF: indique --uf")
 
 
 def clp(v):
