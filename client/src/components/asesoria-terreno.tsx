@@ -54,7 +54,7 @@ export default function AsesoriaTerreno() {
             Asesoría Arquitectónica en Terreno
           </h2>
           <p className="text-xl text-gray-600 mb-2">
-            El arquitecto va a tu casa por solo $45.000
+            El arquitecto va a tu casa
           </p>
           <p className="text-lg text-[#0f172a] font-semibold">
             Análisis profesional + presupuesto detallado + eliminación de dudas
@@ -71,7 +71,7 @@ export default function AsesoriaTerreno() {
               <p className="text-lg">
                 <strong>Imagínate tener al arquitecto en tu casa, analizando personalmente</strong> 
                 las posibilidades reales de tu ampliación o remodelación, respondiendo todas tus preguntas 
-                y eliminando la incertidumbre por solo $45.000.
+                y eliminando la incertidumbre.
               </p>
               <p>
                 Esta asesoría presencial te permite conocer mi metodología de trabajo, generar confianza 
@@ -93,7 +93,7 @@ export default function AsesoriaTerreno() {
             <div className="bg-[#0f172a] rounded-2xl p-6 text-white mb-8">
               <div className="flex items-center justify-between">
                 <div>
-                  <h4 className="text-2xl font-bold">Solo $45.000</h4>
+                  <h4 className="text-2xl font-bold">Asesoría a domicilio</h4>
                   <p className="opacity-90">Asesoría completa en tu terreno</p>
                 </div>
                 <div className="text-right">
@@ -197,7 +197,7 @@ export default function AsesoriaTerreno() {
             <blockquote className="text-xl font-medium mb-4">
               "La asesoría en terreno me dio la tranquilidad que necesitaba. Patricio me explicó 
               todo claramente y pude conocer su forma de trabajar antes de decidirme. 
-              Los $45.000 fueron la mejor inversión para mi proyecto."
+              La asesoría fue la mejor inversión para mi proyecto."
             </blockquote>
             <cite className="text-gray-300">
               - Carmen Silva, Las Condes (Ampliación 2024)
@@ -211,7 +211,7 @@ export default function AsesoriaTerreno() {
             ¿Listo para conocer las posibilidades reales de tu proyecto?
           </h3>
           <p className="text-lg text-gray-600 mb-8">
-            Por solo $45.000 obtienes análisis profesional + eliminación de dudas + presupuesto detallado
+            Obtienes análisis profesional + eliminación de dudas + presupuesto detallado
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

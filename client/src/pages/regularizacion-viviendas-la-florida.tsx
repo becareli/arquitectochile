@@ -59,7 +59,7 @@ export default function RegularizacionViviendasLaFloridaPage() {
               href="/contacto"
               className="inline-flex items-center gap-2 bg-[#f97316] text-white px-8 py-3.5 rounded-lg text-sm font-semibold hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/20"
             >
-              Solicitar Diagnóstico Técnico — $45.000
+              Solicitar Diagnóstico Técnico
               <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
             </a>
           </div>
@@ -303,7 +303,7 @@ export default function RegularizacionViviendasLaFloridaPage() {
               <div className="grid grid-cols-3 gap-4">
                 {[
                   { value: "27+", label: "Años de experiencia" },
-                  { value: "$45.000", label: "Diagnóstico Técnico" },
+                  { value: "Visita", label: "Diagnóstico Técnico en su propiedad" },
                   { value: "100%", label: "Compromiso profesional" },
                 ].map((stat) => (
                   <div key={stat.label} className="text-center bg-blueprint border border-gray-200 rounded-md p-4">
@@ -330,7 +330,7 @@ export default function RegularizacionViviendasLaFloridaPage() {
             Presupuestos personalizados tras Diagnóstico Técnico.
           </p>
           <p className="text-sm text-gray-400 mb-8">
-            Asesoría inicial: $45.000 — Respuesta en menos de 24 horas
+            Asesoría inicial — Respuesta en menos de 24 horas
           </p>
           <a
             href="/contacto"

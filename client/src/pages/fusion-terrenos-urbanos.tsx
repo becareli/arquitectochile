@@ -107,8 +107,8 @@ export default function FusionTerrenosUrbanos() {
             <div className="relative">
               <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 shadow-2xl">
                 <div className="text-center mb-6">
-                  <div className="text-4xl font-bold text-[#f97316]">$890.000</div>
-                  <div className="text-lg text-gray-300">Inversión inicial</div>
+                  <div className="text-4xl font-bold text-[#f97316]">Diagnóstico</div>
+                  <div className="text-lg text-gray-300">Sin costo</div>
                   <div className="text-sm text-gray-400">Retorno promedio: 300%-500%</div>
                 </div>
                 

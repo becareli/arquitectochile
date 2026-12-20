@@ -20,7 +20,7 @@ const TIDY_ONLINE = "https://tidycal.com/arquitectopatriciobecar/asesoria-online
 const FORM_CIP = "/formulario/diseno-arquitectura";
 const EBOOK = "/#ebook";
 
-// Comunas dentro o tangentes al anillo Américo Vespucio: $45.000. Fuera del anillo: $60.000.
+// Comunas dentro o tangentes al anillo Américo Vespucio, y fuera del anillo (el valor se confirma al agendar).
 const ANILLO = [
   "La Florida", "Ñuñoa", "Las Condes", "Vitacura", "La Reina", "Peñalolén", "Providencia", "Santiago",
   "Macul", "San Joaquín", "La Granja", "San Ramón", "La Cisterna", "El Bosque", "San Miguel", "Lo Espejo",
@@ -420,9 +420,9 @@ export function AntesDeConstruirAgenda() {
 
   let p: { label: string; price: string; note: string; cta: string; href: string } | null = null;
   if (tipo === "eq") p = { label: "Local, colegio o equipamiento", price: "Se cotiza", note: "Requiere un análisis previo. Envíe su CIP y le respondo con una propuesta.", cta: "Enviar mi CIP", href: FORM_CIP };
-  else if (ANILLO.includes(comuna)) p = { label: `Visita a domicilio en ${comuna}`, price: "$45.000", note: "Vivienda · 45 minutos en su propiedad", cta: "Agendar visita", href: TIDY_DOMICILIO };
-  else if (EXTERIOR.includes(comuna)) p = { label: `Visita a domicilio en ${comuna}`, price: "$60.000", note: "Vivienda · 45 minutos en su propiedad · incluye traslado", cta: "Agendar visita", href: TIDY_DOMICILIO };
-  else if (comuna === OTRA) p = { label: "Fuera de Santiago: asesoría online", price: "$40.000", note: "Videollamada de 30 minutos. Envíe antes su CIP y fotos o video del terreno.", cta: "Agendar videollamada", href: TIDY_ONLINE };
+  else if (ANILLO.includes(comuna)) p = { label: `Visita a domicilio en ${comuna}`, price: "Se confirma al agendar", note: "Vivienda · 45 minutos en su propiedad", cta: "Agendar visita", href: TIDY_DOMICILIO };
+  else if (EXTERIOR.includes(comuna)) p = { label: `Visita a domicilio en ${comuna}`, price: "Se confirma al agendar", note: "Vivienda · 45 minutos en su propiedad · incluye traslado", cta: "Agendar visita", href: TIDY_DOMICILIO };
+  else if (comuna === OTRA) p = { label: "Fuera de Santiago: asesoría online", price: "Se confirma al agendar", note: "Videollamada de 30 minutos. Envíe antes su CIP y fotos o video del terreno.", cta: "Agendar videollamada", href: TIDY_ONLINE };
 
   const tBtn = (on: boolean): CSSProperties => ({
     flex: 1, fontSize: 14, fontWeight: 600, padding: "10px 16px", borderRadius: 8, cursor: "pointer", minHeight: 44,
