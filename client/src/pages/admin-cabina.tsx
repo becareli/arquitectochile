@@ -42,6 +42,8 @@ const STAGES: { key: string; label: string; color: string }[] = [
   { key: "cotizado", label: "Cotizado", color: K.deep }, { key: "negociacion", label: "Negociación", color: K.orange }, { key: "ganado", label: "Ganado", color: K.navy },
 ];
 const LOST = { key: "perdido", label: "Perdido", color: K.red };
+const RESENA_URL = "https://g.page/r/CaKadtGO3qN9EBM/review";
+const waResena = (phone: string, name: string) => { const p = waLink(phone); const n = (name || "").trim().split(/\s+/)[0]; return `${p}?text=${encodeURIComponent(`Hola${n ? " " + n : ""}, ¿sería tan amable de dejarme una breve reseña en Google? Me sirve bastante: ${RESENA_URL} ¡Muchas gracias! Patricio Becar, ArquitectoChile.com`)}`; };
 const waLink = (phone: string) => { let d = phone.replace(/\D/g, ""); if (d.length === 9 && d.startsWith("9")) d = `56${d}`; return `https://wa.me/${d}`; };
 type LeadEdit = { name: string; phone: string; email: string; comuna: string; helpType: string; value: string; nextAction: string; notes: string; stage: string };
 const HEALTH_COLOR = { ok: K.blue, riesgo: K.orange, atrasado: K.red } as const;
@@ -405,6 +407,7 @@ export default function AdminCabina({ go }: { go: (tab: string) => void }) {
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                 {edit.phone && <a href={`tel:${edit.phone}`} style={{ ...btn, textDecoration: "none", display: "inline-flex", alignItems: "center" }}>Llamar</a>}
                 {edit.phone && <a href={waLink(edit.phone)} target="_blank" rel="noreferrer" style={{ ...ghost, textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 44 }}>WhatsApp ↗</a>}
+                {edit.phone && <a href={waResena(edit.phone, edit.name)} target="_blank" rel="noreferrer" style={{ ...ghost, textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 44 }}>Pedir reseña (WhatsApp) ↗</a>}
                 {edit.email && <a href={`mailto:${edit.email}`} style={{ ...ghost, textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 44 }}>Correo</a>}
               </div>
               <div style={{ fontSize: 12, color: K.muted }}>Origen: {openLead.source} · llegó el {new Date(openLead.createdAt).toLocaleDateString("es-CL")} · {openLead.days} días en esta etapa</div>
