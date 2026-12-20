@@ -35,7 +35,8 @@ from reportlab.platypus import (BaseDocTemplate, Frame, KeepTogether, PageTempla
 import hashlib
 import qrcode
 
-from cotizador import COMUNAS_RM, REGLAS as REGLAS_SUB, _fuentes, clp, obtener_uf, ufmt
+from cotizador import (COMUNAS_RM, REGLAS as REGLAS_SUB, _fuentes, a_pesos, clp, obtener_uf,
+                       pesos_en_texto, repartir_pagos, ufmt)
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 
@@ -51,7 +52,7 @@ SEGMENTOS = {
 REGLAS = {
     "uf_construcciones": 8,
     "margen_topografia": 0.25,  # coordinación del topógrafo     # construcciones con permiso y recepción que graficar
-    "validez_dias": 30,
+    "validez_dias": 15,
     "pago": REGLAS_SUB["pago"],  # 40/40/20, igual que subdivisión
     "retencion": REGLAS_SUB["retencion"],
     "url_verificacion": REGLAS_SUB["url_verificacion"],
@@ -98,15 +99,18 @@ def calcular(d, uf):
 
     hoy = date.fromisoformat(d["fecha"]) if d.get("fecha") else date.today()
     ret = REGLAS["retencion"].get(hoy.year, max(REGLAS["retencion"].values()))
-    neto = total * uf
+    neto = a_pesos(total, uf)
+    c_extra, c_constr = a_pesos(extra, uf), a_pesos(constr, uf)
+    c_base = neto - c_extra - c_constr
     return {
         "uf": uf, "segmento": seg, "segmento_cliente": seg_in, "seg_titulo": S["titulo"], "cabida": S["cabida"],
         "uf_base": base, "uf_predios": extra, "n_predios_extra": max(0, n - 2), "uf_extra_unit": S["extra"],
         "uf_construcciones": constr, "uf_total": total, "topografia_clp": topo, "clp_neto": neto,
+        "clp_base": c_base, "clp_predios": c_extra, "clp_construcciones": c_constr,
         "retencion": ret, "clp_bruto": neto / (1 - ret / 100), "derechos": 0,
         "alertas": alertas, "automatico": not alertas, "fecha": hoy,
         "validez": hoy + timedelta(days=REGLAS["validez_dias"]),
-        "pagos": [(t, p, total * p) for t, p in REGLAS["pago"]],
+        "pagos": repartir_pagos(neto, REGLAS["pago"]),
     }
 
 
@@ -201,19 +205,19 @@ def generar_pdf(d, c, salida):
         E.append(Paragraph("<b>e)</b> Graficación de las construcciones con Permiso de Edificación y Recepción Final.", S("li2", leftIndent=8)))
 
     E.append(Paragraph("3. Valor del servicio", H2))
-    filas = [["Concepto", "UF"], ["Fusión de 2 predios: plano, expediente, tramitación DOM y resolución", ufmt(c["uf_base"])]]
+    filas = [["Concepto", "Valor"], ["Fusión de 2 predios: plano, expediente, tramitación DOM y resolución", clp(c["clp_base"])]]
     if c["uf_predios"]:
-        filas.append([f"Predios adicionales ({c['n_predios_extra']} × {c['uf_extra_unit']} UF)", ufmt(c["uf_predios"])])
+        filas.append([f"Predios adicionales ({c['n_predios_extra']} × {clp(a_pesos(c['uf_extra_unit'], c['uf']))})", clp(c["clp_predios"])])
     if c["uf_construcciones"]:
-        filas.append(["Construcciones con permiso y recepción que graficar", ufmt(c["uf_construcciones"])])
+        filas.append(["Construcciones con permiso y recepción que graficar", clp(c["clp_construcciones"])])
     filas.append(["Rol único en el SII", "Incluido"])
-    filas.append([f"<b>Total neto</b> · ≈ {clp(c['clp_neto'])} con UF {clp(c['uf'])} del {c['fecha']:%d-%m-%Y}", f"<b>{ufmt(c['uf_total'])} UF</b>"])
+    filas.append(["<b>Total neto</b>", f"<b>{clp(c['clp_neto'])}</b>"])
     E.append(tabla(filas, [W - 32 * mm, 32 * mm], bold_last=True))
     E.append(Spacer(1, 3))
-    E.append(Paragraph(f"Se emite boleta de honorarios con la retención vigente ({ufmt(c['retencion'])}%): monto bruto ≈ {clp(c['clp_bruto'])}. "
-                       "Se paga en pesos, al valor de la UF del día de cada pago.", PS))
+    E.append(Paragraph(f"Valor fijo en pesos: no se reajusta hasta el {c['validez']:%d-%m-%Y}. "
+                       f"Se emite boleta de honorarios con la retención vigente ({ufmt(c['retencion'])}%): monto bruto {clp(c['clp_bruto'])}.", PS))
     E.append(Spacer(1, 4))
-    E.append(tabla([["Forma de pago", "%", "UF"]] + [[t, f"{round(p * 100)}%", ufmt(round(u, 2))] for t, p, u in c["pagos"]],
+    E.append(tabla([["Forma de pago", "%", "Monto"]] + [[t, f"{round(p * 100)}%", clp(v)] for t, p, v in c["pagos"]],
                    [W - 50 * mm, 18 * mm, 32 * mm]))
 
     if c["topografia_clp"]:
@@ -229,7 +233,7 @@ def generar_pdf(d, c, salida):
         [W - 52 * mm, 52 * mm])]))
 
     E.append(Paragraph("5. Complemento opcional", H2))
-    E.append(Paragraph(f"¿Quiere saber cuánto se puede construir en el terreno fusionado? {c['cabida']}. Pídalo al aceptar este presupuesto.", P))
+    E.append(Paragraph(f"¿Quiere saber cuánto se puede construir en el terreno fusionado? {pesos_en_texto(c['cabida'], c['uf'])}. Pídalo al aceptar este presupuesto.", P))
 
     E.append(Paragraph("6. Plazos", H2))
     E.append(Paragraph("Plano y expediente listos para ingreso en 10 días hábiles desde la recepción de todos los antecedentes. "
