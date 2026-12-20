@@ -126,30 +126,8 @@ const camposPostulacion = [
   "Disponibilidad y plazo típico de entrega"
 ];
 
-const colaboradoresDestacados = [
-  {
-    slug: "carlos-rodriguez",
-    name: "Carlos Rodríguez",
-    specialty: "Arquitecto",
-    experience: 8,
-    location: "Santiago",
-    rating: 4.8,
-    totalProjects: 23,
-    profileImage: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face",
-    description: "Especializado en diseño residencial y remodelaciones. Amplia experiencia en ampliación y Regularización de viviendas."
-  },
-  {
-    slug: "maria-gonzalez",
-    name: "María González",
-    specialty: "Ingeniera Estructural",
-    experience: 12,
-    location: "Viña del Mar",
-    rating: 4.9,
-    totalProjects: 45,
-    profileImage: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&h=300&fit=crop&crop=face",
-    description: "Más de 12 años en cálculo y diseño de estructuras residenciales y comerciales. Especialista en reforzamiento sísmico."
-  }
-];
+// Perfiles reales: se agregarán cuando los colaboradores acepten publicar su ficha.
+const colaboradoresDestacados: any[] = [];
 
 export default function ColaboradoresSection() {
   const [, setLocation] = useLocation();
@@ -324,7 +302,7 @@ export default function ColaboradoresSection() {
           </div>
         </div>
 
-        {/* Colaboradores en la red */}
+        {colaboradoresDestacados.length > 0 && (
         <div className="mb-20">
           <div className="text-center mb-10">
             <h2 className="font-serif text-3xl font-bold text-slate-900 mb-3">Colaboradores en la red</h2>
@@ -372,6 +350,7 @@ export default function ColaboradoresSection() {
             ))}
           </div>
         </div>
+        )}
 
         {/* CTA final */}
         <div className="max-w-3xl mx-auto">
