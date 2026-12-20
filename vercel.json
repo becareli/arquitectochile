@@ -3,7 +3,7 @@
   "redirects": [
     {
       "source": "/inspeccion-tecnica-viviendas",
-      "destination": "/asesoria-arquitectonica-terreno",
+      "destination": "/",
       "permanent": false
     },
     {
