@@ -275,11 +275,17 @@
   .era p{margin:0;font-size:15px;color:var(--ink)}
   .when{background:var(--bp);color:#fff;border-radius:20px;padding:26px;max-width:820px;margin:26px auto 0}
   .when h3{margin:0 0 14px;font-size:20px;color:#fff}
-  .when .opts{grid-template-columns:1fr 1fr}
-  @media (max-width:640px){.when .opts{grid-template-columns:1fr}}
-  .opt2{font:inherit;font-weight:600;text-align:left;background:#fff;color:var(--navy);border:2px solid transparent;border-radius:12px;padding:14px 16px;cursor:pointer}
-  .opt2:hover{border-color:var(--orange)}
-  .opt2[aria-pressed=true]{border-color:var(--orange);background:var(--soft)}
+  .when .opts{grid-template-columns:1fr;gap:12px}
+  .when .hint{margin:-6px 0 16px;color:#cfe0f5;font-size:15px}
+  .opt2{display:flex;align-items:center;gap:14px;width:100%;font:inherit;font-weight:700;font-size:17px;line-height:1.25;text-align:left;background:#fff;color:var(--navy);border:0;border-radius:999px;padding:15px 20px 15px 16px;cursor:pointer;box-shadow:0 4px 0 rgba(8,27,56,.45);transition:transform .12s,box-shadow .12s,background .12s}
+  .opt2::before{content:"";flex:0 0 24px;height:24px;border-radius:50%;border:2.5px solid var(--bp);background:#fff;box-sizing:border-box}
+  .opt2::after{content:"→";margin-left:auto;font-size:22px;color:var(--orange);font-weight:800}
+  .opt2:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(8,27,56,.45)}
+  .opt2:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(8,27,56,.45)}
+  .opt2:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+  .opt2[aria-pressed=true]{background:var(--orange);color:#fff;box-shadow:0 4px 0 #b9500a}
+  .opt2[aria-pressed=true]::before{border-color:#fff;background:radial-gradient(circle,#fff 0 45%,transparent 50%)}
+  .opt2[aria-pressed=true]::after{color:#fff;content:"✓"}
   .out{display:none;background:#fff;color:var(--ink);border-radius:14px;padding:20px;margin-top:16px}
   .out p{margin:0 0 14px}
   .steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -417,6 +423,7 @@
   </div>
   <div class="when" id="when">
     <h3>¿Cuándo se construyó o amplió lo que no tiene permiso?</h3>
+    <p class="hint">Toque una opción y le decimos cómo se regulariza su caso.</p>
     <div class="opts" role="group" aria-label="Año de construcción">
       <button class="opt2" type="button" data-k="antes">Antes de febrero de 2016</button>
       <button class="opt2" type="button" data-k="medio">Entre febrero de 2016 y noviembre de 2025</button>
