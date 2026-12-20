@@ -37,7 +37,6 @@ import PoliticaPrivacidad from "@/pages/politica-privacidad";
 import PoliticaCookies from "@/pages/politica-cookies";
 import Gracias from "@/pages/gracias";
 import AsesoriaArquitectonicaTerreno from "@/pages/asesoria-arquitectonica-terreno";
-import RegularizacionInmuebles from "@/pages/regularizacion-inmuebles";
 import Contacto from "@/pages/contacto";
 import ObrasMenoresEmpresas from "@/pages/obras-menores-empresas";
 import CasosDeExito from "@/pages/casos-de-exito";
@@ -102,7 +101,8 @@ function Router() {
       <Route path="/portal-cliente" component={ClientPortal} />
       <Route path="/servicios-a-domicilio" component={ServiciosADomicilio} />
       <Route path="/asesoria-arquitectonica-terreno" component={AsesoriaArquitectonicaTerreno} />
-      <Route path="/regularizacion-inmuebles" component={RegularizacionInmuebles} />
+      {/* Regularización: página de venta estática (public/regularizacion-inmuebles.html) */}
+      <Route path="/regularizacion-inmuebles">{() => { if (typeof window !== "undefined") window.location.replace("/regularizacion-inmuebles"); return null; }}</Route>
       <Route path="/colaboradores" component={Colaboradores} />
       <Route path="/colaboradores/:slug" component={ColaboradorProfile} />
       <Route path="/portal-cliente/login" component={PortalClienteLogin} />

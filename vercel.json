@@ -184,6 +184,10 @@
   ],
   "rewrites": [
     {
+      "source": "/regularizacion-inmuebles",
+      "destination": "/regularizacion-inmuebles.html"
+    },
+    {
       "source": "/certificado-de-informes-previos",
       "destination": "/certificado-de-informes-previos.html"
     },
