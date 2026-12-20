@@ -16,9 +16,9 @@ export const routeSeoFallbacks: Record<string, SEOOptions> = {
     path: "/servicios-a-domicilio",
   },
   "/asesoria-arquitectonica-terreno": {
-    title: "Asesoría Arquitectónica en Terreno - Arquitecto a Domicilio $45.000 | ArquitectoChile",
+    title: "Asesoría Arquitectónica en Terreno - Arquitecto a Domicilio | ArquitectoChile",
     description:
-      "Arquitecto a domicilio por $45.000. Asesoría profesional en tu terreno con análisis de factibilidad, recomendaciones expertas y presupuesto de arquitectura detallado.",
+      "Arquitecto a domicilio. Asesoría profesional en tu terreno con análisis de factibilidad, recomendaciones expertas y presupuesto de arquitectura detallado.",
     path: "/asesoria-arquitectonica-terreno",
   },
   "/regularizacion-inmuebles": {
@@ -40,9 +40,9 @@ export const routeSeoFallbacks: Record<string, SEOOptions> = {
     path: "/disenemos-tus-nuevos-espacios",
   },
   "/inspeccion-tecnica-viviendas": {
-    title: "Inspección Técnica de Viviendas Chile - Arquitecto Certificado MINVU | $180.000",
+    title: "Inspección Técnica de Viviendas Chile - Arquitecto Certificado MINVU",
     description:
-      "Inspección técnica profesional de viviendas en Chile por arquitecto certificado MINVU. Detecta defectos ocultos, filtraciones, problemas eléctricos antes de comprar. Evita reparaciones millonarias por solo $180.000.",
+      "Inspección técnica profesional de viviendas en Chile por arquitecto certificado MINVU. Detecta defectos ocultos, filtraciones, problemas eléctricos antes de comprar. Evita reparaciones millonarias.",
     path: "/inspeccion-tecnica-viviendas",
   },
   "/tasacion-viviendas-urbanas": {

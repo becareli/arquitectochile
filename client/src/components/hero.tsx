@@ -43,7 +43,7 @@ export default function Hero() {
                 onClick={() => scrollToSection('contacto')}
                 className="bg-[#f97316] text-white px-8 py-3.5 rounded-lg text-sm font-semibold hover:bg-orange-600 transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20"
               >
-                Asesoría a Domicilio — $45.000
+                Agendar asesoría a domicilio
                 <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
               </button>
               <button
@@ -71,7 +71,7 @@ export default function Hero() {
                 </p>
                 <div className="border-t border-white/10 pt-4 flex items-center justify-between">
                   <div>
-                    <p className="text-2xl font-bold text-[#f97316]">$45.000</p>
+                    <p className="text-2xl font-bold text-[#f97316]">Visita técnica</p>
                     <p className="text-xs text-gray-500">Consulta inicial</p>
                   </div>
                   <button

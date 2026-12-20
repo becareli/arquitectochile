@@ -61,7 +61,6 @@ export default function ViviendaAutor() {
                 </p>
                 <div className="grid grid-cols-3 gap-4 pt-4 border-t border-gray-100">
                   {[
-                    { label: "Diagnóstico", value: "$45.000" },
                     { label: "Plazo diseño", value: "30-45 días" },
                     { label: "Experiencia", value: "27+ años" },
                   ].map((stat) => (

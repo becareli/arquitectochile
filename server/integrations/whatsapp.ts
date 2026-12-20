@@ -226,19 +226,19 @@ Cada caso es único, pero generalmente:
 ¿En qué puedo ayudarte hoy?
 • 🏗️ Ampliaciones y remodelaciones
 • 📋 Permisos y tramitación  
-• 🏠 Asesoría a domicilio ($45.000)
+• 🏠 Asesoría a domicilio
 • ⚖️ Regularización de inmuebles
 
 Agenda tu consulta gratuita: ${this.getBookingLink()}`,
 
       pricing: `💰 **Nuestros Servicios Principales:**
 
-🏠 **Asesoría a Domicilio**: $45.000
+🏠 **Asesoría a Domicilio**
    → Análisis completo en terreno
    → Presupuesto detallado
    → Eliminación de dudas
 
-📋 **Permisos Municipales**: Desde $500.000
+📋 **Permisos Municipales**: Se cotiza según el proyecto
    → Planos + Tramitación completa
    → Seguimiento hasta aprobación
 

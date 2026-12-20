@@ -26,7 +26,7 @@ export default function InspeccionTecnicaViviendas() {
     // Scroll to top when component mounts
     window.scrollTo(0, 0);
     
-    document.title = "Inspección Técnica de Viviendas Chile - Arquitecto Certificado MINVU | $180.000";
+    document.title = "Inspección Técnica de Viviendas Chile - Arquitecto Certificado MINVU";
     
     // Meta description
     const setMetaTag = (name: string, content: string, isProperty = false) => {
@@ -46,7 +46,7 @@ export default function InspeccionTecnicaViviendas() {
       }
     };
 
-    setMetaTag('description', 'Inspección técnica profesional de viviendas en Chile por arquitecto certificado MINVU. Detecta defectos ocultos, filtraciones, problemas eléctricos antes de comprar. Evita reparaciones millonarias por solo $180.000.');
+    setMetaTag('description', 'Inspección técnica profesional de viviendas en Chile por arquitecto certificado MINVU. Detecta defectos ocultos, filtraciones, problemas eléctricos antes de comprar. Evita reparaciones millonarias.');
     setMetaTag('keywords', 'inspección técnica vivienda chile, inspector certificado MINVU, defectos ocultos casa, arquitecto inspección santiago, informe técnico vivienda, evaluación estructural chile, Revisor Independiente');
     setMetaTag('og:title', 'Inspección Técnica de Viviendas Chile - Evita Reparaciones Millonarias', true);
     setMetaTag('og:description', 'Arquitecto certificado MINVU realiza inspección técnica completa de viviendas. Detecta defectos ocultos y previene reparaciones millonarias. Informe completo en 48 horas.', true);
@@ -166,7 +166,7 @@ export default function InspeccionTecnicaViviendas() {
               </div>
               <Shield className="w-12 h-12 text-[#f97316] mx-auto mb-4" />
               <h3 className="text-xl font-bold mb-2">LA SOLUCIÓN</h3>
-              <p>Inspección técnica profesional por solo $180.000 que puede ahorrarle millones</p>
+              <p>Inspección técnica profesional que puede ahorrarle millones</p>
             </div>
           </div>
           
@@ -225,7 +225,7 @@ export default function InspeccionTecnicaViviendas() {
                     TOTAL GASTADO EN REPARACIONES: $7.7 MILLONES
                   </p>
                   <p className="text-lg text-gray-600 mt-2">
-                    Una inspección técnica de $180.000 habría detectado todo esto ANTES de la compra.
+                    Una inspección técnica habría detectado todo esto ANTES de la compra.
                   </p>
                 </div>
               </div>
@@ -289,7 +289,7 @@ export default function InspeccionTecnicaViviendas() {
           <div className="text-center">
             <div className="bg-[#f97316] text-white p-6 rounded-lg inline-block">
               <p className="text-2xl font-bold">
-                INVERSIÓN: $180.000 | AHORRO POTENCIAL: $2-8 MILLONES
+                AHORRO POTENCIAL: $2-8 MILLONES
               </p>
               <p className="text-xl mt-2">
                 ROI: HASTA 4,444% EN UNA SOLA INSPECCIÓN
@@ -651,11 +651,6 @@ export default function InspeccionTecnicaViviendas() {
                 <h3 className="text-xl font-bold mb-2">RIESGO AUMENTA</h3>
                 <p>Comprar sin inspección es apostar millones a ciegas</p>
               </div>
-              <div className="bg-white/20 backdrop-blur-sm rounded-lg p-6">
-                <TrendingUp className="w-12 h-12 mx-auto mb-4" />
-                <h3 className="text-xl font-bold mb-2">PRECIOS SUBIRÁN</h3>
-                <p>Este servicio aumentará a $250.000 en Septiembre</p>
-              </div>
             </div>
           </div>
         </div>
@@ -672,14 +667,10 @@ export default function InspeccionTecnicaViviendas() {
           </p>
           
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center mb-8">
-            <div className="bg-white text-[#0f172a] p-8 rounded-lg">
-              <h3 className="text-3xl font-bold mb-4 text-white">PRECIO ESPECIAL LANZAMIENTO</h3>
-              <div className="flex items-center justify-center mb-4">
-                <span className="text-2xl line-through text-gray-500 mr-4">$250.000</span>
-                <span className="text-4xl font-bold text-[#0f172a]">$180.000</span>
-              </div>
+            <div className="bg-[#f97316] text-white p-8 rounded-lg">
+              <h3 className="text-3xl font-bold mb-4">Inspección antes de comprar</h3>
               <p className="text-lg">
-                <strong>AHORRO: $70.000</strong> | Válido solo hasta fin de mes
+                Cupos limitados cada semana. Escríbanos y le confirmamos fecha y valor.
               </p>
             </div>
             <div>

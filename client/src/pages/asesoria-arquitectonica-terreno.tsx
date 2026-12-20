@@ -22,12 +22,12 @@ const faqs = [
     answer: "Si tienes planos o certificados prediales de tu propiedad, llévalos a mano — nos ahorran tiempo. Si no los tienes, no es problema: podemos obtenerlos. Ven con tus preguntas e ideas claras, eso es lo más importante."
   },
   {
-    question: "¿El presupuesto de arquitectura está incluido en los $45.000?",
+    question: "¿El presupuesto de arquitectura está incluido en la asesoría?",
     answer: "Sí. El presupuesto detallado de los servicios arquitectónicos necesarios para tu proyecto está incluido en el precio de la visita, sin costo adicional."
   },
   {
     question: "¿Atienden fuera de La Florida / Santiago?",
-    answer: "Sí atendemos otras comunas y regiones. El precio base de $45.000 corresponde a sectores cercanos a La Florida. Para otras zonas el valor puede ajustarse según distancia. Al agendar te confirmaremos el costo exacto."
+    answer: "Sí atendemos otras comunas y regiones. La visita base corresponde a sectores cercanos a La Florida. Para otras zonas el valor depende de la distancia. Al agendar te confirmaremos el costo exacto."
   },
   {
     question: "¿Estoy obligado a contratar después de la visita?",
@@ -42,7 +42,7 @@ export default function AsesoriaArquitectonicaTerreno() {
   useEffect(() => {
     window.scrollTo(0, 0);
     
-    document.title = "Asesoría Arquitectónica en Terreno - Arquitecto a Domicilio $45.000 | ArquitectoChile";
+    document.title = "Asesoría Arquitectónica en Terreno - Arquitecto a Domicilio | ArquitectoChile";
     
     const setMetaTag = (name: string, content: string, isProperty = false) => {
       const selector = isProperty ? `meta[property="${name}"]` : `meta[name="${name}"]`;
@@ -61,9 +61,9 @@ export default function AsesoriaArquitectonicaTerreno() {
       }
     };
 
-    setMetaTag('description', 'Arquitecto a domicilio por $45.000. Asesoría profesional en tu terreno con análisis de factibilidad, recomendaciones expertas y presupuesto de arquitectura detallado.');
+    setMetaTag('description', 'Arquitecto a domicilio. Asesoría profesional en tu terreno con análisis de factibilidad, recomendaciones expertas y presupuesto de arquitectura detallado.');
     setMetaTag('keywords', 'arquitecto a domicilio, asesoría terreno, visita arquitecto, presupuesto arquitectura, análisis factibilidad chile');
-    setMetaTag('og:title', 'Asesoría Arquitectónica en Terreno - El arquitecto va a tu casa por $45.000', true);
+    setMetaTag('og:title', 'Asesoría Arquitectónica en Terreno - El arquitecto va a tu casa', true);
     setMetaTag('og:description', 'Análisis profesional + presupuesto detallado + eliminación de dudas. Visita profesional al terreno con informe completo.', true);
     setMetaTag('og:type', 'website', true);
 
@@ -71,7 +71,7 @@ export default function AsesoriaArquitectonicaTerreno() {
       "@context": "https://schema.org",
       "@type": "Service",
       "name": "Asesoría Arquitectónica en Terreno",
-      "description": "Arquitecto a domicilio por $45.000. Análisis profesional del terreno con presupuesto de arquitectura detallado.",
+      "description": "Arquitecto a domicilio. Análisis profesional del terreno con presupuesto de arquitectura detallado.",
       "provider": {
         "@type": "Person",
         "name": "Patricio Becar Elissegaray",
@@ -124,8 +124,7 @@ export default function AsesoriaArquitectonicaTerreno() {
           </h1>
           
           <p className="text-2xl lg:text-3xl font-semibold mb-4 text-white/90">
-            El arquitecto va a tu casa por solo{" "}
-            <span className="text-[#f97316] font-extrabold">$45.000</span>
+            El arquitecto va a tu casa
           </p>
 
           <p className="text-lg text-white/70 mb-8 max-w-2xl mx-auto">
@@ -176,7 +175,7 @@ export default function AsesoriaArquitectonicaTerreno() {
           <div className="text-center mb-14">
             <p className="text-sm font-semibold text-[#f97316] uppercase tracking-[0.2em] mb-3">Lo que incluye</p>
             <h2 className="text-4xl font-bold text-[#0f172a] mb-4">
-              Todo lo que obtienes por $45.000
+              Todo lo que obtienes con la asesoría
             </h2>
             <p className="text-lg text-[#64748b] max-w-2xl mx-auto">
               Una visita profesional que puede ahorrarte meses de incertidumbre y errores costosos
@@ -321,7 +320,7 @@ export default function AsesoriaArquitectonicaTerreno() {
           <div className="text-center mb-12">
             <p className="text-sm font-semibold text-[#f97316] uppercase tracking-[0.2em] mb-3">Propuesta de valor</p>
             <h2 className="text-4xl font-bold text-[#0f172a] mb-4">
-              ¿Vale la pena invertir $45.000?
+              ¿Vale la pena la asesoría?
             </h2>
             <p className="text-lg text-[#64748b] max-w-2xl mx-auto">
               Compara las dos alternativas antes de decidir
@@ -339,7 +338,6 @@ export default function AsesoriaArquitectonicaTerreno() {
               </thead>
               <tbody>
                 {[
-                  ["Costo inicial", "$45.000", "$0"],
                   ["Claridad sobre tu proyecto", "Alta — sabes exactamente qué hacer", "Ninguna — sigues con dudas"],
                   ["Riesgo de errores costosos", "Muy bajo — vas con información real", "Alto — decisiones a ciegas"],
                   ["Presupuesto ajustado a realidad", "Sí, detallado y sin sorpresas", "No — cotizas sin base real"],
@@ -435,7 +433,7 @@ export default function AsesoriaArquitectonicaTerreno() {
             <div>
               <h3 className="font-bold text-[#0f172a] mb-1">Importante: precio según distancia</h3>
               <p className="text-[#64748b] text-sm leading-relaxed">
-                El precio base de <strong className="text-[#0f172a]">$45.000</strong> aplica para sectores 
+                La visita base aplica para sectores 
                 cercanos a <strong className="text-[#0f172a]">Vicuña Mackenna Poniente 7730, La Florida</strong>. 
                 Para otras comunas o regiones el precio puede variar. Te confirmamos el valor exacto al agendar.
               </p>
@@ -497,7 +495,7 @@ export default function AsesoriaArquitectonicaTerreno() {
             data-testid="button-agendar-visita-final"
           >
             <Calendar className="mr-3 h-6 w-6" />
-            AGENDAR MI VISITA — $45.000
+            AGENDAR MI VISITA
           </Button>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">

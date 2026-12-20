@@ -195,7 +195,7 @@ export default function EnergyCalculator() {
                 onClick={() => setLocation("/contacto")}
                 className="bg-[#f97316] text-white hover:bg-orange-600 font-semibold"
               >
-                Agendar Asesoría — $45.000
+                Agendar Asesoría
               </Button>
             </div>
 

@@ -7,7 +7,7 @@ export default function ObjectionHandling() {
       answer: "Los plazos municipales varían según la comuna y el tipo de proyecto. En promedio, un Permiso de Edificación toma entre 30 y 60 días hábiles. Nosotros nos encargamos de presentar una carpeta técnica completa para minimizar observaciones y agilizar la aprobación."
     },
     {
-      question: "¿Para qué sirve el Diagnóstico Técnico de $45.000?",
+      question: "¿Para qué sirve el Diagnóstico Técnico?",
       answer: "Es una visita profesional a tu terreno o propiedad donde evaluamos normativa municipal, factibilidad constructiva, cabida del terreno y te entregamos un informe con recomendaciones claras. Es el primer paso antes de cualquier proyecto, y su costo se descuenta si continúas con nosotros."
     },
     {

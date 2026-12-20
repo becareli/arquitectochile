@@ -463,10 +463,10 @@ export default function DisenemosNuevosEspacios() {
             </div>
 
             <div className="bg-gray-50 rounded-lg p-8 mb-8">
-              <h4 className="text-2xl font-bold text-center text-[#0f172a] mb-6">INVERSIÓN COMPLETA:</h4>
+              <h4 className="text-2xl font-bold text-center text-[#0f172a] mb-6">LO QUE INCLUYE:</h4>
               
               <div className="text-center mb-6">
-                <div className="text-6xl font-bold text-[#0f172a] mb-4">$2.490.000</div>
+                <div className="text-4xl font-bold text-[#0f172a] mb-4">Presupuesto a la medida</div>
                 <p className="text-xl text-[#64748b]">
                   <strong>Incluye TODO:</strong> Análisis, Diseño 3D, Planos Ejecutivos, Permisos y Acompañamiento
                 </p>

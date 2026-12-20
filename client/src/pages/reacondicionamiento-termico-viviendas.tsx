@@ -341,7 +341,7 @@ export default function ReacondicionamientoTermicoViviendas() {
                 🔍 INFORME DE DIAGNÓSTICO TÉRMICO
               </h3>
               <p className="text-lg mb-6 text-gray-200">
-                El primer paso inteligente y de bajo riesgo. Una inversión de $100.000 
+                El primer paso inteligente y de bajo riesgo. Una inversión menor 
                 que puede ahorrarle millones en soluciones incorrectas.
               </p>
               
@@ -384,7 +384,7 @@ export default function ReacondicionamientoTermicoViviendas() {
             </h2>
             <div className="bg-gray-50 border border-gray-200 rounded-lg p-6 mb-8">
               <p className="text-2xl font-bold text-[#0f172a]">
-                💰 Inversión: $100.000 CLP
+                💰 Diagnóstico con descuento en la obra
               </p>
               <p className="text-[#64748b] mt-2">
                 (Puede ahorrarse millones en soluciones incorrectas)
@@ -739,7 +739,7 @@ export default function ReacondicionamientoTermicoViviendas() {
               
               <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6">
                 <p className="text-[#0f172a] font-bold">
-                  💡 El costo del diagnóstico ($100.000) se descuenta completamente 
+                  💡 El costo del diagnóstico se descuenta completamente 
                   si decide ejecutar las mejoras con nosotros.
                 </p>
               </div>
@@ -824,11 +824,11 @@ export default function ReacondicionamientoTermicoViviendas() {
 
             <AccordionItem value="item-4" className="bg-white rounded-lg border border-gray-200 px-6">
               <AccordionTrigger className="text-left font-bold text-[#0f172a] hover:text-[#f97316] py-6">
-                ¿El diagnóstico de $100.000 se descuenta si contrato la instalación?
+                ¿El diagnóstico se descuenta si contrato la instalación?
               </AccordionTrigger>
               <AccordionContent className="text-[#64748b] pb-6">
                 <strong>Sí, completamente.</strong> Si decide ejecutar las mejoras recomendadas con nosotros, 
-                el costo total del diagnóstico ($100.000) se descuenta íntegramente del valor final de la obra. 
+                el costo total del diagnóstico se descuenta íntegramente del valor final de la obra. 
                 De esta manera, <strong>el diagnóstico le sale gratis</strong> y además tiene la garantía 
                 de que las mejoras se implementarán exactly como se recomendó en el informe técnico.
               </AccordionContent>

@@ -268,7 +268,7 @@ export default function RegularizacionInmuebles() {
             Expertos en Ley del Mono y Gestión Municipal. Presupuestos personalizados tras Diagnóstico Técnico.
           </p>
           <p className="text-sm text-gray-400 mb-8">
-            Asesoría inicial: $45.000 — Respuesta en menos de 24 horas
+            Asesoría inicial — Respuesta en menos de 24 horas
           </p>
           <a
             href="/formulario/regularizacion"

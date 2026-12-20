@@ -195,7 +195,7 @@ export default function Revista() {
             className="inline-flex items-center gap-2 bg-[#f97316] text-white font-bold rounded-lg hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/20"
             style={{ padding: "16px 32px" }}
           >
-            Diagnóstico Técnico — $45.000
+            Diagnóstico Técnico
             <ArrowRight className="w-5 h-5" strokeWidth={1.5} />
           </a>
         </div>
