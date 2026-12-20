@@ -22,7 +22,6 @@ import Recomendado from "@/pages/recomendado";
 import AdminPortal from "@/pages/admin-portal";
 import RevisorIndependienteDeArquitectura from "@/pages/revisor-independiente-de-arquitectura";
 import DisenemosNuevosEspacios from "@/pages/disenemos-tus-nuevos-espacios";
-import InspeccionTecnicaViviendas from "@/pages/inspeccion-tecnica-viviendas-pausada";
 import TasacionViviendasUrbanas from "@/pages/tasacion-viviendas-urbanas";
 import ReacondicionamientoTermicoViviendas from "@/pages/reacondicionamiento-termico-viviendas";
 import RegularizacionViviendasLaFlorida from "@/pages/regularizacion-viviendas-la-florida";
@@ -136,7 +135,6 @@ function Router() {
       {/* Fusión: página de venta estática (public/fusion-de-terrenos.html) */}
       <Route path="/fusion-de-terrenos">{() => irAPaginaEstatica("/fusion-de-terrenos")}</Route>
       <Route path="/fusion-terrenos-urbanos">{() => irAPaginaEstatica("/fusion-de-terrenos")}</Route>
-      <Route path="/inspeccion-tecnica-viviendas" component={InspeccionTecnicaViviendas} />
       <Route path="/tasacion-viviendas-urbanas" component={TasacionViviendasUrbanas} />
       {/* Subdivisión: página de venta estática (public/diagnostico-subdivision.html) */}
       <Route path="/subdivision">{() => irAPaginaEstatica("/subdivision")}</Route>
