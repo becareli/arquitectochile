@@ -78,7 +78,6 @@ export const FORMULARIOS: Record<string, FormularioServicio> = {
         opciones: [
           "Tengo una idea o terreno y necesito el diseño y planos de arquitectura",
           "Quiero diseñar una ampliación o remodelación para mi casa",
-          "Ya tengo el proyecto diseñado y solo busco construcción",
           "Solo necesito trámites aislados o regularización rápida",
         ],
       },
