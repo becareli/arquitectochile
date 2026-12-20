@@ -14,6 +14,7 @@ como BORRADOR para revisión personal de Patricio (nunca se envía solo).
 import hashlib
 import json
 import os
+import re
 import sys
 import urllib.request
 from datetime import date, timedelta
@@ -40,7 +41,7 @@ REGLAS = {
     "uf_afecta": 20,               # división afecta: cesión y perfiles
     "piso_uf_comercial": 80,       # destino comercial / industrial (a validar)
     "pct_derechos": 0.02,          # art. 130 N°1 LGUC
-    "validez_dias": 30,
+    "validez_dias": 15,
     "pago": [("Al aceptar el presupuesto", 0.40), ("Al ingresar el expediente a la DOM", 0.40),
              ("Con la resolución de aprobación", 0.20)],
     # Retención de boletas de honorarios (Ley 21.133). Confirmar cada enero con el contador.
@@ -89,6 +90,27 @@ def obtener_uf(respaldo=None):
     if respaldo:
         return float(respaldo)
     raise RuntimeError("No se pudo obtener la UF: indique --uf")
+
+
+def a_pesos(uf_val, uf):
+    """UF -> pesos, redondeado a los $1.000 (el cliente solo ve pesos)."""
+    return int(round(float(uf_val) * uf / 1000.0)) * 1000
+
+
+def repartir_pagos(neto, reglas):
+    """Cuotas en pesos redondeadas a $1.000; la última absorbe la diferencia para que sumen el total."""
+    out, acum = [], 0
+    for i, (t, p) in enumerate(reglas):
+        v = neto - acum if i == len(reglas) - 1 else int(round(neto * p / 1000.0)) * 1000
+        acum += v
+        out.append((t, p, v))
+    return out
+
+
+def pesos_en_texto(texto, uf):
+    """Reemplaza «15 UF» por su valor en pesos dentro de un texto para el cliente."""
+    return re.sub(r"(\d+(?:[.,]\d+)?) UF",
+                  lambda m: clp(a_pesos(float(m.group(1).replace(",", ".")), uf)), texto)
 
 
 def clp(v):
@@ -144,14 +166,17 @@ def calcular(d, uf):
     derechos = avaluo * R["pct_derechos"]
     hoy = date.fromisoformat(d["fecha"]) if d.get("fecha") else date.today()
     ret = R["retencion"].get(hoy.year, max(R["retencion"].values()))
-    neto_clp = total * uf
+    neto_clp = a_pesos(total, uf)
+    c_lotes, c_constr, c_afecta = a_pesos(extra, uf), a_pesos(constr, uf), a_pesos(afecta, uf)
+    c_base = neto_clp - c_lotes - c_constr - c_afecta
     return {
         "uf": uf, "uf_base": round(base, 2), "uf_pct": round(uf_pct, 2), "uf_lotes": extra, "n_lotes_extra": max(0, n - 2),
         "uf_construcciones": constr, "uf_afecta": afecta, "uf_total": total, "clp_neto": neto_clp,
+        "clp_base": c_base, "clp_lotes": c_lotes, "clp_construcciones": c_constr, "clp_afecta": c_afecta,
         "retencion": ret, "clp_bruto": neto_clp / (1 - ret / 100),
         "derechos": derechos, "sin_avaluo": sin_avaluo, "pendiente": bool(d.get("pendiente_notoria")),
         "alertas": alertas, "automatico": not alertas, "fecha": hoy, "validez": hoy + timedelta(days=R["validez_dias"]),
-        "pagos": [(t, p, total * p) for t, p in R["pago"]],
+        "pagos": repartir_pagos(neto_clp, R["pago"]),
     }
 
 
@@ -249,21 +274,21 @@ def generar_pdf(d, c, salida):
         E.append(Paragraph(it, S("li", leftIndent=8)))
 
     E.append(Paragraph("2. Valor del servicio", H2))
-    filas = [["Concepto", "UF"], ["Honorario base (2 lotes) · el mayor entre 40 UF y el 1% del avalúo del terreno", ufmt(c["uf_base"])]]
+    filas = [["Concepto", "Valor"], [f"Honorario base (2 lotes) · el mayor entre {clp(a_pesos(40, c['uf']))} y el 1% del avalúo del terreno", clp(c["clp_base"])]]
     if c["uf_lotes"]:
-        filas.append([f"Lotes adicionales ({c['n_lotes_extra']} × 10 UF)", ufmt(c["uf_lotes"])])
+        filas.append([f"Lotes adicionales ({c['n_lotes_extra']} × {clp(a_pesos(10, c['uf']))})", clp(c["clp_lotes"])])
     if c["uf_construcciones"]:
-        filas.append(["Edificaciones existentes con PE y RF (art. 2.6.3)", ufmt(c["uf_construcciones"])])
+        filas.append(["Edificaciones existentes con PE y RF (art. 2.6.3)", clp(c["clp_construcciones"])])
     if c["uf_afecta"]:
-        filas.append(["División afecta: cesión y perfiles (DDU 547)", ufmt(c["uf_afecta"])])
+        filas.append(["División afecta: cesión y perfiles (DDU 547)", clp(c["clp_afecta"])])
     filas.append(["Roles nuevos en el SII", "Incluido"])
-    filas.append([f"<b>Total neto</b> · ≈ {clp(c['clp_neto'])} con UF {clp(c['uf'])} del {c['fecha']:%d-%m-%Y}", f"<b>{ufmt(c['uf_total'])} UF</b>"])
+    filas.append(["<b>Total neto</b>", f"<b>{clp(c['clp_neto'])}</b>"])
     E.append(tabla(filas, [W - 32 * mm, 32 * mm], bold_last=True))
     E.append(Spacer(1, 3))
-    E.append(Paragraph(f"Se emite boleta de honorarios con la retención vigente ({ufmt(c['retencion'])}%): monto bruto ≈ {clp(c['clp_bruto'])}. "
-                       "Se paga en pesos, al valor de la UF del día de cada pago.", PS))
+    E.append(Paragraph(f"Valor fijo en pesos: no se reajusta hasta el {c['validez']:%d-%m-%Y}. "
+                       f"Se emite boleta de honorarios con la retención vigente ({ufmt(c['retencion'])}%): monto bruto {clp(c['clp_bruto'])}.", PS))
     E.append(Spacer(1, 4))
-    E.append(tabla([["Forma de pago", "%", "UF"]] + [[t, f"{round(p * 100)}%", ufmt(round(u, 2))] for t, p, u in c["pagos"]],
+    E.append(tabla([["Forma de pago", "%", "Monto"]] + [[t, f"{round(p * 100)}%", clp(v)] for t, p, v in c["pagos"]],
                    [W - 50 * mm, 18 * mm, 32 * mm]))
 
     E.append(KeepTogether([Paragraph("3. Costos de terceros estimados (los paga el propietario)", H2), tabla([["Concepto", "Monto estimado"],
@@ -286,7 +311,7 @@ def generar_pdf(d, c, salida):
     E.append(Paragraph("6. Condiciones", H2))
     cond = ["Término anticipado por el mandante: antes del ingreso a la DOM se paga el 50% del total; después del ingreso, el 100%.",
             "Construcciones sin permiso: la subdivisión no las regulariza; el mandante asume su responsabilidad. Su regularización puede cotizarse aparte.",
-            f"Validez del presupuesto: {REGLAS['validez_dias']} días (hasta el {c['validez']:%d-%m-%Y}), porque el valor de la UF y la vigencia del CIP cambian."]
+            f"Validez del presupuesto: {REGLAS['validez_dias']} días (hasta el {c['validez']:%d-%m-%Y}), porque el valor en pesos se fija con la UF del día de emisión y la vigencia del CIP cambia."]
     if c["pendiente"]:
         cond.insert(1, "Topografía: el terreno presenta pendiente notoria. Si la pendiente o la DOM lo exigen, el levantamiento se cotiza aparte "
                        "y el mandante puede elegir libremente al topógrafo.")
