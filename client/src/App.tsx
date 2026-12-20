@@ -22,7 +22,7 @@ import Recomendado from "@/pages/recomendado";
 import AdminPortal from "@/pages/admin-portal";
 import RevisorIndependienteDeArquitectura from "@/pages/revisor-independiente-de-arquitectura";
 import DisenemosNuevosEspacios from "@/pages/disenemos-tus-nuevos-espacios";
-import InspeccionTecnicaViviendas from "@/pages/inspeccion-tecnica-viviendas";
+import InspeccionTecnicaViviendas from "@/pages/inspeccion-tecnica-viviendas-pausada";
 import TasacionViviendasUrbanas from "@/pages/tasacion-viviendas-urbanas";
 import ReacondicionamientoTermicoViviendas from "@/pages/reacondicionamiento-termico-viviendas";
 import RegularizacionViviendasLaFlorida from "@/pages/regularizacion-viviendas-la-florida";

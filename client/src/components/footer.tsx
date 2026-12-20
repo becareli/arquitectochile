@@ -59,7 +59,6 @@ export default function Footer() {
                 { label: "Regularización de Inmuebles", href: "/regularizacion-inmuebles" },
                 { label: "Fusión de Terrenos", href: "/fusion-de-terrenos" },
                 { label: "Subdivisión de Terrenos", href: "/subdivision" },
-                { label: "Inspección de Viviendas", href: "/inspeccion-tecnica-viviendas" },
                 { label: "Revisor Independiente", href: "/revisor-independiente-de-arquitectura" },
               ].map((item) => (
                 <li key={item.href}>
