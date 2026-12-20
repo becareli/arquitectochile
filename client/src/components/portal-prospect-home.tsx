@@ -16,7 +16,7 @@ import Footer from "@/components/footer";
 const WHATSAPP_EMPRESA = "56950286387";
 
 const SERVICIOS = [
-  { icon: PenTool, title: "Diseño de arquitectura", text: "Diseñamos su casa, ampliación o remodelación a su medida: ideas, planos y renders para ver el resultado antes de construir.", href: "/disenemos-tus-nuevos-espacios" },
+  { icon: PenTool, title: "Diseño de arquitectura", text: "Diseñamos su casa, ampliación o remodelación a su medida: ideas, planos y renders para ver el resultado antes de construir.", href: "/diseno-arquitectura" },
   { icon: Stamp, title: "Permiso de edificación y recepción final", text: "Tramitamos su proyecto en la Dirección de Obras, desde el permiso hasta la recepción final.", href: "/permiso-edificacion-recepcion-final" },
   { icon: Home, title: "Asesoría a domicilio", text: "Un arquitecto visita su propiedad y le dice qué se puede hacer, cuánto cuesta y por dónde partir.", href: "/servicios-a-domicilio" },
   { icon: FileCheck2, title: "Regularización", text: "Ampliaciones sin permiso: las regularizamos ante la Dirección de Obras para que su propiedad quede al día.", href: "/regularizacion-inmuebles" },

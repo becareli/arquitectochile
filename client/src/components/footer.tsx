@@ -55,7 +55,7 @@ export default function Footer() {
             <ul className="space-y-2.5">
               {[
                 { label: "Asesoría a Domicilio", href: "/asesoria-arquitectonica-terreno" },
-                { label: "Diseño de Arquitectura", href: "/disenemos-tus-nuevos-espacios" },
+                { label: "Diseño de Arquitectura", href: "/diseno-arquitectura" },
                 { label: "Regularización de Inmuebles", href: "/regularizacion-inmuebles" },
                 { label: "Fusión de Terrenos", href: "/fusion-de-terrenos" },
                 { label: "Subdivisión de Terrenos", href: "/subdivision" },

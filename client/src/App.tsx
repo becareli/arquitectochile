@@ -21,7 +21,6 @@ import OficinaAcceso from "@/pages/oficina-acceso";
 import Recomendado from "@/pages/recomendado";
 import AdminPortal from "@/pages/admin-portal";
 import RevisorIndependienteDeArquitectura from "@/pages/revisor-independiente-de-arquitectura";
-import DisenemosNuevosEspacios from "@/pages/disenemos-tus-nuevos-espacios";
 import TasacionViviendasUrbanas from "@/pages/tasacion-viviendas-urbanas";
 import ReacondicionamientoTermicoViviendas from "@/pages/reacondicionamiento-termico-viviendas";
 import RegularizacionViviendasLaFlorida from "@/pages/regularizacion-viviendas-la-florida";
@@ -131,7 +130,9 @@ function Router() {
         )}
       </Route>
       <Route path="/revisor-independiente-de-arquitectura" component={RevisorIndependienteDeArquitectura} />
-      <Route path="/disenemos-tus-nuevos-espacios" component={DisenemosNuevosEspacios} />
+      {/* Diseño: página de venta estática (public/diseno-arquitectura.html); la URL antigua redirige con 301 */}
+      <Route path="/diseno-arquitectura">{() => irAPaginaEstatica("/diseno-arquitectura")}</Route>
+      <Route path="/disenemos-tus-nuevos-espacios">{() => irAPaginaEstatica("/diseno-arquitectura")}</Route>
       {/* Fusión: página de venta estática (public/fusion-de-terrenos.html) */}
       <Route path="/fusion-de-terrenos">{() => irAPaginaEstatica("/fusion-de-terrenos")}</Route>
       <Route path="/fusion-terrenos-urbanos">{() => irAPaginaEstatica("/fusion-de-terrenos")}</Route>

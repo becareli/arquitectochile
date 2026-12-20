@@ -34,7 +34,7 @@ const specialties = [
     title: "Vivienda de Autor",
     description: "Diseño arquitectónico personalizado con visión Universidad de Chile",
     icon: PenTool,
-    route: "/disenemos-tus-nuevos-espacios",
+    route: "/diseno-arquitectura",
     accent: "#f97316",
   },
   {

@@ -124,7 +124,7 @@ export default function Navigation() {
 
   const servicesMenuItems = [
     { label: "Asesoría de Arquitectura a Domicilio", href: "/asesoria-arquitectonica-terreno" },
-    { label: "Diseño de Arquitectura", href: "/disenemos-tus-nuevos-espacios" },
+    { label: "Diseño de Arquitectura", href: "/diseno-arquitectura" },
     { label: "Obras Menores para Empresas", href: "/obras-menores-empresas" },
     { label: "Regularización de Inmuebles", href: "/regularizacion-inmuebles" },
     { label: "Permiso de Edificación y Recepción Final", href: "/permiso-edificacion-recepcion-final" },

@@ -2,7 +2,7 @@ import { useLocation } from "wouter";
 
 const services = [
   { label: "Regularización de Inmuebles", href: "/regularizacion-inmuebles" },
-  { label: "Diseño de Arquitectura", href: "/disenemos-tus-nuevos-espacios" },
+  { label: "Diseño de Arquitectura", href: "/diseno-arquitectura" },
   { label: "Asesoría de Arquitectura a Domicilio", href: "/asesoria-arquitectonica-terreno" },
   { label: "Revisor Independiente de Arquitectura", href: "/revisor-independiente-de-arquitectura" },
   { label: "Registro de Colaboradores", href: "/colaboradores" },
