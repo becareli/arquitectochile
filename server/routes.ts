@@ -24,6 +24,7 @@ import { registerRfqRoutes } from "./office-rfq";
 import { registerChatRoutes } from "./office-chat";
 import { registerDashboardRoutes } from "./office-dashboard";
 import { registerCabinaRoutes } from "./cabina";
+import { registerNodReadRoutes } from "./nod-lectura";
 import { registerObraRoutes } from "./obra";
 import { registerTrelloSync } from "./trello-sync";
 import crypto from "crypto";
@@ -319,6 +320,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   registerChatRoutes(app, isAdminSession);
   registerDashboardRoutes(app, isAdminSession);
   registerCabinaRoutes(app, isAdminSession);
+  registerNodReadRoutes(app);
   registerObraRoutes(app, isAdminSession);
   registerTrelloSync(app, isAdminSession);
 
