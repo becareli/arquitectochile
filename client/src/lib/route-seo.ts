@@ -39,12 +39,6 @@ export const routeSeoFallbacks: Record<string, SEOOptions> = {
       "Transforme su hogar con diseño arquitectónico profesional. Arquitecto especialista en redistribución de espacios, ampliaciones y remodelaciones. Solo 3 proyectos por mes en Santiago.",
     path: "/disenemos-tus-nuevos-espacios",
   },
-  "/inspeccion-tecnica-viviendas": {
-    title: "Inspección Técnica de Viviendas Chile - Arquitecto Certificado MINVU",
-    description:
-      "Inspección técnica profesional de viviendas en Chile por arquitecto certificado MINVU. Detecta defectos ocultos, filtraciones, problemas eléctricos antes de comprar. Evita reparaciones millonarias.",
-    path: "/inspeccion-tecnica-viviendas",
-  },
   "/tasacion-viviendas-urbanas": {
     title: "Tasación de Viviendas Urbanas Chile - Arquitecto Tasador Universidad de Chile",
     description:

@@ -260,7 +260,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
         { path: "/fusion-de-terrenos", changefreq: "monthly", priority: "0.8" },
         { path: "/subdivision", changefreq: "monthly", priority: "0.8" },
         { path: "/guia-subdivision", changefreq: "monthly", priority: "0.6" },
-        { path: "/inspeccion-tecnica-viviendas", changefreq: "monthly", priority: "0.8" },
         { path: "/tasacion-viviendas-urbanas", changefreq: "monthly", priority: "0.8" },
         { path: "/reacondicionamiento-termico-viviendas", changefreq: "monthly", priority: "0.8" },
         { path: "/sistema-eifs", changefreq: "monthly", priority: "0.7" },

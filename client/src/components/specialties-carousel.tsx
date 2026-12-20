@@ -4,7 +4,6 @@ import {
   MapPin,
   PenTool,
   Building2,
-  ScanSearch,
   ClipboardCheck,
   GitBranch,
 } from "lucide-react";
@@ -36,13 +35,6 @@ const specialties = [
     description: "Diseño arquitectónico personalizado con visión Universidad de Chile",
     icon: PenTool,
     route: "/disenemos-tus-nuevos-espacios",
-    accent: "#f97316",
-  },
-  {
-    title: "Inspección Técnica ITV",
-    description: "Diagnóstico profesional de estructuras, instalaciones y patologías",
-    icon: ScanSearch,
-    route: "/inspeccion-tecnica-viviendas",
     accent: "#f97316",
   },
   {

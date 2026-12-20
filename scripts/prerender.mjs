@@ -17,7 +17,6 @@ const prerenderRoutes = [
   "/asesoria-arquitectonica-terreno",
   "/regularizacion-viviendas-la-florida",
   "/disenemos-tus-nuevos-espacios",
-  "/inspeccion-tecnica-viviendas",
   "/tasacion-viviendas-urbanas",
   "/reacondicionamiento-termico-viviendas",
   "/sistema-eifs",

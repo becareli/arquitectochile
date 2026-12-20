@@ -19,7 +19,6 @@ const MESSAGES: [string, string][] = [
   ["/subdivision", "Hola, vengo de la página de subdivisión de terrenos y quiero consultar por mi terreno"],
   ["/revisor-independiente-de-arquitectura", "Hola, vengo de la página de revisor independiente de arquitectura y quiero consultar por un expediente"],
   ["/disenemos-tus-nuevos-espacios", "Hola, vengo de la página de diseño de espacios y quiero consultar por mi proyecto de diseño"],
-  ["/inspeccion-tecnica-viviendas", "Hola, vengo de la página de inspección técnica de viviendas y quiero consultar por mi vivienda"],
   ["/tasacion-viviendas-urbanas", "Hola, vengo de la página de tasación de viviendas y quiero consultar por mi propiedad"],
   ["/reacondicionamiento-termico-viviendas", "Hola, vengo de la página de reacondicionamiento térmico y quiero consultar por mi vivienda"],
   ["/sistema-eifs", "Hola, vengo de la página del sistema EIFS y quiero consultar por mi proyecto"],
