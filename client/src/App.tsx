@@ -64,6 +64,19 @@ function RouteMetadata() {
   return fallback ? <RouteMetadataContent options={fallback} /> : null;
 }
 
+// Páginas estáticas (.html) que sirve Vercel en arquitectochile.com. En otro host
+// (portal.arquitectochile.com) no existen: se envía al sitio principal en vez de
+// recargarse a sí mismo sin fin.
+function irAPaginaEstatica(ruta: string) {
+  if (typeof window === "undefined") return null;
+  if (window.location.hostname.startsWith("portal.")) {
+    window.location.replace("https://www.arquitectochile.com" + ruta);
+  } else {
+    window.location.replace(ruta);
+  }
+  return null;
+}
+
 function Router() {
   return (
     <Switch>
@@ -100,7 +113,7 @@ function Router() {
       <Route path="/servicios-a-domicilio" component={ServiciosADomicilio} />
       <Route path="/asesoria-arquitectonica-terreno" component={AsesoriaArquitectonicaTerreno} />
       {/* Regularización: página de venta estática (public/regularizacion-inmuebles.html) */}
-      <Route path="/regularizacion-inmuebles">{() => { if (typeof window !== "undefined") window.location.replace("/regularizacion-inmuebles"); return null; }}</Route>
+      <Route path="/regularizacion-inmuebles">{() => irAPaginaEstatica("/regularizacion-inmuebles")}</Route>
       <Route path="/colaboradores" component={Colaboradores} />
       <Route path="/portal-cliente/login" component={PortalClienteLogin} />
       {/* La demo con datos ficticios se retiró: la presentación muestra el portal real */}
@@ -121,18 +134,18 @@ function Router() {
       <Route path="/revisor-independiente-de-arquitectura" component={RevisorIndependienteDeArquitectura} />
       <Route path="/disenemos-tus-nuevos-espacios" component={DisenemosNuevosEspacios} />
       {/* Fusión: página de venta estática (public/fusion-de-terrenos.html) */}
-      <Route path="/fusion-de-terrenos">{() => { if (typeof window !== "undefined") window.location.replace("/fusion-de-terrenos"); return null; }}</Route>
-      <Route path="/fusion-terrenos-urbanos">{() => { if (typeof window !== "undefined") window.location.replace("/fusion-de-terrenos"); return null; }}</Route>
+      <Route path="/fusion-de-terrenos">{() => irAPaginaEstatica("/fusion-de-terrenos")}</Route>
+      <Route path="/fusion-terrenos-urbanos">{() => irAPaginaEstatica("/fusion-de-terrenos")}</Route>
       <Route path="/inspeccion-tecnica-viviendas" component={InspeccionTecnicaViviendas} />
       <Route path="/tasacion-viviendas-urbanas" component={TasacionViviendasUrbanas} />
       {/* Subdivisión: página de venta estática (public/diagnostico-subdivision.html) */}
-      <Route path="/subdivision">{() => { if (typeof window !== "undefined") window.location.replace("/subdivision"); return null; }}</Route>
-      <Route path="/subdivision-terrenos-urbanos">{() => { if (typeof window !== "undefined") window.location.replace("/subdivision"); return null; }}</Route>
+      <Route path="/subdivision">{() => irAPaginaEstatica("/subdivision")}</Route>
+      <Route path="/subdivision-terrenos-urbanos">{() => irAPaginaEstatica("/subdivision")}</Route>
       <Route path="/reacondicionamiento-termico-viviendas" component={ReacondicionamientoTermicoViviendas} />
       <Route path="/regularizacion-viviendas-la-florida" component={RegularizacionViviendasLaFlorida} />
       <Route path="/sistema-eifs" component={SistemaEIFS} />
       {/* Permiso y recepción final: página de venta estática (public/permiso-edificacion-recepcion-final.html) */}
-      <Route path="/permiso-edificacion-recepcion-final">{() => { if (typeof window !== "undefined") window.location.replace("/permiso-edificacion-recepcion-final"); return null; }}</Route>
+      <Route path="/permiso-edificacion-recepcion-final">{() => irAPaginaEstatica("/permiso-edificacion-recepcion-final")}</Route>
       <Route path="/calculadora-costos" component={CalculadoraCostos} />
       <Route path="/calculadora-carga-de-ocupacion" component={CalculadoraCargaDeOcupacion} />
       <Route path="/revista" component={Revista} />
