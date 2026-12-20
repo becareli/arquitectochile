@@ -27,7 +27,6 @@ import TasacionViviendasUrbanas from "@/pages/tasacion-viviendas-urbanas";
 import ReacondicionamientoTermicoViviendas from "@/pages/reacondicionamiento-termico-viviendas";
 import RegularizacionViviendasLaFlorida from "@/pages/regularizacion-viviendas-la-florida";
 import SistemaEIFS from "@/pages/sistema-eifs";
-import PermisoEdificacionRecepcionFinal from "@/pages/permiso-edificacion-recepcion-final";
 import CalculadoraCostos from "@/pages/calculadora-costos";
 import CalculadoraCargaDeOcupacion from "@/pages/calculadora-carga-de-ocupacion";
 import Revista from "@/pages/revista";
@@ -132,7 +131,8 @@ function Router() {
       <Route path="/reacondicionamiento-termico-viviendas" component={ReacondicionamientoTermicoViviendas} />
       <Route path="/regularizacion-viviendas-la-florida" component={RegularizacionViviendasLaFlorida} />
       <Route path="/sistema-eifs" component={SistemaEIFS} />
-      <Route path="/permiso-edificacion-recepcion-final" component={PermisoEdificacionRecepcionFinal} />
+      {/* Permiso y recepción final: página de venta estática (public/permiso-edificacion-recepcion-final.html) */}
+      <Route path="/permiso-edificacion-recepcion-final">{() => { if (typeof window !== "undefined") window.location.replace("/permiso-edificacion-recepcion-final"); return null; }}</Route>
       <Route path="/calculadora-costos" component={CalculadoraCostos} />
       <Route path="/calculadora-carga-de-ocupacion" component={CalculadoraCargaDeOcupacion} />
       <Route path="/revista" component={Revista} />

@@ -7,6 +7,7 @@ const SERVICIOS = {
   "asesoria-domicilio": "Asesoría a domicilio",
   "diseno-arquitectura": "Diseño de arquitectura",
   regularizacion: "Regularización de inmuebles",
+  "permiso-recepcion": "Permiso de edificación y recepción final",
   "revisor-independiente": "Revisor independiente",
   colaboradores: "Postulación de colaborador",
   "calculadora-uso-publico": "Informe de carga de ocupación (calculadora)",
@@ -97,6 +98,7 @@ export default async function handler(req, res) {
     "asesoria-domicilio": "para realizar la Asesoría de Arquitectura a Domicilio",
     "diseno-arquitectura": "para el Diseño de Arquitectura de su proyecto",
     regularizacion: "para la Regularización de su inmueble",
+    "permiso-recepcion": "para su Permiso de Edificación y Recepción Final",
     "revisor-independiente": "para la Revisión Independiente de su proyecto",
     colaboradores: "de su postulación como colaborador",
   };

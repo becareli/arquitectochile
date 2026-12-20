@@ -184,6 +184,10 @@
   ],
   "rewrites": [
     {
+      "source": "/permiso-edificacion-recepcion-final",
+      "destination": "/permiso-edificacion-recepcion-final.html"
+    },
+    {
       "source": "/regularizacion-inmuebles",
       "destination": "/regularizacion-inmuebles.html"
     },
