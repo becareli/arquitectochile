@@ -15,7 +15,6 @@ const prerenderRoutes = [
   "/",
   "/servicios-a-domicilio",
   "/asesoria-arquitectonica-terreno",
-  "/regularizacion-inmuebles",
   "/regularizacion-viviendas-la-florida",
   "/disenemos-tus-nuevos-espacios",
   "/inspeccion-tecnica-viviendas",
@@ -167,7 +166,7 @@ async function main() {
     console.log(`Prerendered ${route} -> ${path.relative(root, outputPath)}`);
   }
   // Páginas de venta estáticas (client/public/*.html) que también van al sitemap
-  for (const route of ["/subdivision", "/guia-subdivision", "/como-pedir-cip", "/fusion-de-terrenos", "/certificado-de-informes-previos"]) {
+  for (const route of ["/subdivision", "/guia-subdivision", "/como-pedir-cip", "/fusion-de-terrenos", "/regularizacion-inmuebles", "/certificado-de-informes-previos"]) {
     sitemapEntries.push(`  <url>\n    <loc>${siteUrl}${route}</loc>\n    <lastmod>${buildDate}</lastmod>\n  </url>`);
   }
 
