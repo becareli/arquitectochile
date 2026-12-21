@@ -1,5 +1,6 @@
 import { Mail, MapPin, ArrowRight, MessageCircle, Phone } from "lucide-react";
-import logoImg from "@assets/ArquitectoChile.com_Logo_1771886286621.webp";
+// Versión nocturna del logo: solo para fondos azul oscuro (ver DESIGN.md)
+const logoImg = "/images/logo-nocturno.webp";
 
 export default function Footer() {
   return (
@@ -10,7 +11,10 @@ export default function Footer() {
             <img
               src={logoImg}
               alt="ArquitectoChile.com"
-              className="h-[100px] w-auto mb-5"
+              width={895}
+              height={606}
+              loading="lazy"
+              className="block w-[264px] max-w-none h-auto -mt-[17px] -ml-[17px] mb-1"
             />
             <p className="text-sm font-semibold text-white mb-1">
               Arq. Patricio Becar Elissegaray
@@ -164,7 +168,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-white/10 mt-12 pt-8 flex flex-col items-center gap-3">
-          <img src={logoImg} alt="ArquitectoChile.com" className="h-10 w-auto opacity-60" />
+          <img src={logoImg} alt="ArquitectoChile.com" width={895} height={606} loading="lazy" className="w-[138px] h-auto -m-2" />
           <p className="text-xs text-gray-500">
             &copy; 2025 ArquitectoChile.com · Todos los derechos reservados
           </p>

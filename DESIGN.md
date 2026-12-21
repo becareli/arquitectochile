@@ -50,7 +50,8 @@ Reglas:
 - Nunca publicar documentos con RUT, roles o direcciones de clientes sin anonimizar.
 
 ## Logo
-- No se recolorea, deforma ni lleva efectos. Fondo blanco o surface; sobre navy, usar placa blanca con margen.
+- No se recolorea, deforma ni lleva efectos. Fondo blanco o surface; sobre navy, usar la versión nocturna.
+- Versión nocturna (decisión de Patricio, 20-dic-2026; única excepción a lo anterior): sobre azul oscuro va sin placa blanca, con techos azul y verde luminosos, letras blancas y la ventana encendida en luz cálida. Archivo: `client/public/images/logo-nocturno.webp` (trae 56/895 de margen por lado para el resplandor; se compensa con margen negativo). Nunca usarla sobre fondos claros.
 - Ancho mínimo 120 px en piezas impresas y documentos. En el encabezado de la web manda la altura: mínimo 44 px de alto en celular.
 - Área de respeto: la altura de la ventana del logo por cada lado.
 - En la web se usa el archivo recortado al dibujo, sin margen transparente (`client/src/assets/ArquitectoChile_logo_recortado.webp`). El original cuadrado de 1024 px tiene mucho margen y hace que el logo se vea la mitad de grande.
