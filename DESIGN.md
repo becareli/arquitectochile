@@ -47,6 +47,7 @@ Reglas:
 - Íconos de línea (trazo 1,5–2 px) en navy o logo-blue. Sin 3D ni emojis en piezas formales.
 - Fotos reales de obras, expedientes, planos y de Patricio. No usar renders genéricos de casas de lujo ni fotos de stock como prueba de trabajo.
 - Diagramas: fondo blanco, líneas logo-blue, destacado orange, texto navy.
+- Croquis en páginas de venta (Patricio, 20-dic-2026): nada de esquemas técnicos duros ni genéricos. Escenas con vida a mano alzada: trazo blanco de pluma sobre azul, ventanas encendidas en luz cálida, lo nuevo en naranjo y personas usando la casa. Referencia: `client/public/images/diseno-arquitectura-*.webp`.
 - Nunca publicar documentos con RUT, roles o direcciones de clientes sin anonimizar.
 
 ## Logo
