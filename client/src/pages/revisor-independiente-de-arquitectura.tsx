@@ -528,7 +528,7 @@ export default function RevisorIndependienteDeArquitectura() {
         </section>
       </main>
 
-      <Footer />
+      <Footer cielo />
     </div>
   );
 }

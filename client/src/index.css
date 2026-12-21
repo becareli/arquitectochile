@@ -117,7 +117,11 @@
   position: relative;
   z-index: 1;
 }
-:has(+ .pie-casa):not(:has(> section:last-child))::after,
+.pie-cielo {
+  height: 132px;
+  background: #f8fafc;
+}
+:has(+ .pie-casa):not(.pie-cielo):not(:has(> section:last-child))::after,
 :has(+ .pie-casa) > section:last-child::after {
   content: "";
   display: block;

@@ -4,8 +4,12 @@ const logoImg = "/images/logo-nocturno.webp";
 // Misma casa con el interior en azul: se asoma sobre la línea superior del pie (estilos .pie-casa en index.css)
 const logoCasa = "/images/logo-nocturno-casa.webp";
 
-export default function Footer() {
+// cielo: franja clara sobre el pie, para páginas que terminan en una sección oscura,
+// así los techos se asoman igual que en el resto del sitio.
+export default function Footer({ cielo = false }: { cielo?: boolean }) {
   return (
+    <>
+    {cielo && <div className="pie-cielo" aria-hidden="true" />}
     <footer className="pie-casa bg-navy-grid text-white py-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
@@ -22,7 +26,7 @@ export default function Footer() {
               Arq. Patricio Becar Elissegaray
             </p>
             <p className="text-xs text-gray-400 leading-relaxed mb-4">
-              Universidad de Chile · Revisor Independiente MINVU · MBA · Desde 1999
+              Universidad de Chile · Revisor independiente de arquitectura MINVU · MBA · Desde 1999
             </p>
             <div className="flex items-center gap-3">
               <a
@@ -65,7 +69,7 @@ export default function Footer() {
                 { label: "Regularización de Inmuebles", href: "/regularizacion-inmuebles" },
                 { label: "Fusión de Terrenos", href: "/fusion-de-terrenos" },
                 { label: "Subdivisión de Terrenos", href: "/subdivision" },
-                { label: "Revisor Independiente", href: "/revisor-independiente-de-arquitectura" },
+                { label: "Revisor Independiente de Arquitectura", href: "/revisor-independiente-de-arquitectura" },
               ].map((item) => (
                 <li key={item.href}>
                   <a href={item.href} className="text-sm text-gray-400 hover:text-white transition-colors">
@@ -177,5 +181,6 @@ export default function Footer() {
         </div>
       </div>
     </footer>
+    </>
   );
 }

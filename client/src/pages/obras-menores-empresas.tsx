@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { Cpu, Gavel } from "lucide-react";
 import Navigation from "@/components/navigation";
+import Footer from "@/components/footer";
 import { useSEO } from "@/hooks/useSEO";
 
 export default function ObrasMenoresEmpresas() {
@@ -114,9 +115,7 @@ export default function ObrasMenoresEmpresas() {
         </div>
       </section>
 
-      <footer className="py-10 text-center text-gray-400 text-sm border-t border-gray-200">
-        &copy; 2026 ArquitectoChile.com - Todos los derechos reservados.
-      </footer>
+      <Footer />
     </div>
   );
 }

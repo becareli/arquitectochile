@@ -342,7 +342,7 @@ export default function RegularizacionViviendasLaFloridaPage() {
         </div>
       </section>
 
-      <Footer />
+      <Footer cielo />
     </div>
   );
 }
