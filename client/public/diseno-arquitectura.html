@@ -213,14 +213,17 @@
   .sitefoot li{margin-bottom:10px}
   .sitefoot a{color:#9ca3af;text-decoration:none;font-size:14px}
   .sitefoot a:hover{color:#fff}
-  .sitefoot .logo{height:88px;width:auto;margin-bottom:20px;background:#fff;border-radius:16px;padding:8px 14px;box-sizing:content-box}
+  /* La casa del logo se asoma sobre la línea superior del pie: la línea del suelo está a 110 px del borde superior de la imagen */
+  .sitefoot{position:relative;z-index:1}
+  .sitefoot .logo{display:block;width:301px;max-width:none;height:auto;margin:-174px 0 2px -19px}
+  :has(+ .sitefoot):not(.stick)::after,:has(+ .stick + .sitefoot)::after{content:"";display:block;height:76px}
   .sitefoot .who{font-size:14px;font-weight:600;margin:0 0 4px}
   .sitefoot .cred{font-size:12px;color:#9ca3af;line-height:1.6;margin:0 0 16px}
   .sitefoot .soc a{font-size:12px;color:#6b7280}.sitefoot .soc span{color:#374151;margin:0 6px}
   .sitefoot .ct a,.sitefoot .ct div{display:block;margin-bottom:12px;font-size:14px;color:#9ca3af;line-height:1.6}
   .sitefoot .ct .btnf{display:inline-block;margin-top:8px;background:#F97316;color:#fff;font-weight:700;padding:10px 16px;border-radius:8px}
   .sitefoot .bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:48px;padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .sitefoot .bottom img{height:34px;width:auto;background:#fff;border-radius:8px;padding:4px 8px;box-sizing:content-box}
+  .sitefoot .bottom img{width:138px;height:auto;margin:-8px}
   .sitefoot .bottom p{font-size:12px;color:#6b7280;margin:0}
   @media (max-width:1023px){.sitefoot .cols{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:639px){.sitefoot .cols{grid-template-columns:1fr}.sitefoot .bottom{flex-direction:column;text-align:center}}
@@ -356,8 +359,8 @@
   .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .sk{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .skc{margin:0;background:#fff;border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
-  .skd{background-color:var(--bp);background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:22px 22px;padding:14px}
-  .skd svg{display:block;width:100%;height:auto}
+  .skd{background-color:var(--bp)}
+  .skd img{display:block;width:100%;height:auto}
   .skc figcaption{padding:14px 16px 18px}
   .skc figcaption b{display:block;color:var(--navy);font-size:18px;margin-bottom:4px}
   .skc figcaption span{color:var(--muted);font-size:15px}
@@ -528,23 +531,9 @@
   <h2 class="center">Véalo antes de construir</h2>
   <p class="lead center">Del croquis al render: usted aprueba cada etapa antes de pasar a la siguiente.</p>
   <div class="sk">
-    <figure class="skc"><div class="skd" aria-hidden="true"><svg viewBox="0 0 240 170" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M30 30 H210 V140 H30 Z"/><path d="M110 30 V95 H30"/><path d="M110 95 H150 V140"/><path d="M150 30 V70 H210"/>
-      <path d="M60 30 V36 M80 30 V36" opacity=".7"/><path d="M110 60 h-4 M30 120 h6"/><path d="M128 95 a18 18 0 0 1 18 18" opacity=".7"/><path d="M178 70 a18 18 0 0 0 -18 18" opacity=".7"/>
-      <path d="M150 30 V22 M210 22 V30 M150 24 H210" stroke-width="1" opacity=".6"/>
-      <g stroke="#F97316" stroke-width="2.2"><path d="M150 140 V160 H210 V140"/></g>
-    </svg></div><figcaption><b>1 · Croquis y planta</b><span>Ordenamos los espacios con usted, antes de dibujar en limpio.</span></figcaption></figure>
-    <figure class="skc"><div class="skd" aria-hidden="true"><svg viewBox="0 0 240 170" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M120 150 L40 104 L40 64 L120 110 Z"/><path d="M120 150 L200 104 L200 64 L120 110 Z"/><path d="M40 64 L80 34 L160 80 L120 110"/><path d="M200 64 L160 80"/><path d="M80 34 L120 18 L200 64"/>
-      <g stroke-width="1.1" opacity=".75"><path d="M58 108 L74 117 L74 99 L58 90 Z"/><path d="M140 125 L160 114 L160 96 L140 107 Z"/><path d="M168 110 L188 99 L188 81 L168 92 Z"/></g>
-      <g stroke="#F97316" stroke-width="2.2"><path d="M200 104 L222 91 L222 58 L200 64"/></g>
-    </svg></div><figcaption><b>2 · Volumen en 3D</b><span>Vemos alturas, luz y cómo se integra a su casa y al terreno.</span></figcaption></figure>
-    <figure class="skc"><div class="skd" aria-hidden="true"><svg viewBox="0 0 240 170" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M34 22 H178 V148 H34 Z"/><path d="M34 128 H178"/><path d="M134 128 V148"/>
-      <path d="M50 108 H120 V68 H50 Z"/><path d="M50 68 L85 46 L120 68"/><path d="M70 108 V88 H86 V108" opacity=".75"/>
-      <path d="M142 134 H170 M142 140 H162" stroke-width="1" opacity=".7"/>
-      <g stroke="#F97316" stroke-width="2.2"><circle cx="194" cy="58" r="20"/><path d="M185 58 l6 6 11-12"/></g>
-    </svg></div><figcaption><b>3 · Planos para el permiso</b><span>Proyecto completo, listo para ingresar a la Dirección de Obras y cotizar la obra.</span></figcaption></figure>
+    <figure class="skc"><div class="skd"><img src="/images/diseno-arquitectura-croquis-planta.webp" width="1000" height="733" loading="lazy" alt="Croquis de una ampliación dibujado a mano sobre la mesa, con dos tazas de café y notas de la familia: cocina con sol de mañana y la mesa grande para todos"></div><figcaption><b>1 · Croquis y planta</b><span>Ordenamos los espacios con usted, antes de dibujar en limpio.</span></figcaption></figure>
+    <figure class="skc"><div class="skd"><img src="/images/diseno-arquitectura-casa-ampliada.webp" width="1000" height="733" loading="lazy" alt="Croquis de una familia llegando al atardecer a su casa ampliada, con las ventanas encendidas y la cordillera al fondo"></div><figcaption><b>2 · Volumen en 3D</b><span>Vemos alturas, luz y cómo se integra a su casa y al terreno.</span></figcaption></figure>
+    <figure class="skc"><div class="skd"><img src="/images/diseno-arquitectura-planos-permiso.webp" width="1000" height="733" loading="lazy" alt="Plano de elevación con la ampliación en naranjo, y la familia reunida en la terraza"></div><figcaption><b>3 · Planos para el permiso</b><span>Proyecto completo, listo para ingresar a la Dirección de Obras y cotizar la obra.</span></figcaption></figure>
   </div>
 </div></section>
 
@@ -689,7 +678,7 @@
 <footer class="sitefoot"><div class="fw">
   <div class="cols">
     <div>
-      <a href="/"><img class="logo" src="/images/logo-recortado.webp" alt="ArquitectoChile.com"></a>
+      <a href="/"><img class="logo" src="/images/logo-nocturno-casa.webp" width="895" height="606" loading="lazy" alt="ArquitectoChile.com"></a>
       <p class="who">Arq. Patricio Becar Elissegaray</p>
       <p class="cred">Universidad de Chile · Revisor independiente de arquitectura MINVU · MBA · Desde 1999</p>
       <div class="soc"><a href="https://www.instagram.com/patricio.becar.elissegaray/" target="_blank" rel="noopener">Instagram</a><span>·</span><a href="https://www.linkedin.com/in/patriciobecar/" target="_blank" rel="noopener">LinkedIn</a><span>·</span><a href="https://www.facebook.com/arquitectoconstructor" target="_blank" rel="noopener">Facebook</a></div>
@@ -733,7 +722,7 @@
     </div>
   </div>
   <div class="bottom">
-    <img src="/images/logo-recortado.webp" alt="ArquitectoChile.com">
+    <img src="/images/logo-nocturno.webp" width="895" height="606" loading="lazy" alt="ArquitectoChile.com">
     <p>&copy; 2026 ArquitectoChile.com · Todos los derechos reservados</p>
   </div>
 </div></footer>

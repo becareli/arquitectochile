@@ -47,10 +47,13 @@ Reglas:
 - Íconos de línea (trazo 1,5–2 px) en navy o logo-blue. Sin 3D ni emojis en piezas formales.
 - Fotos reales de obras, expedientes, planos y de Patricio. No usar renders genéricos de casas de lujo ni fotos de stock como prueba de trabajo.
 - Diagramas: fondo blanco, líneas logo-blue, destacado orange, texto navy.
+- Croquis en páginas de venta (Patricio, 20-dic-2026): nada de esquemas técnicos duros ni genéricos. Escenas con vida a mano alzada: trazo blanco de pluma sobre azul, ventanas encendidas en luz cálida, lo nuevo en naranjo y personas usando la casa. Referencia: `client/public/images/diseno-arquitectura-*.webp`.
 - Nunca publicar documentos con RUT, roles o direcciones de clientes sin anonimizar.
 
 ## Logo
-- No se recolorea, deforma ni lleva efectos. Fondo blanco o surface; sobre navy, usar placa blanca con margen.
+- No se recolorea, deforma ni lleva efectos. Fondo blanco o surface; sobre navy, usar la versión nocturna.
+- Versión nocturna (decisión de Patricio, 20-dic-2026; única excepción a lo anterior): sobre azul oscuro va sin placa blanca, con techos azul y verde luminosos, letras blancas y la ventana encendida en luz cálida. Archivo: `client/public/images/logo-nocturno.webp` (trae 56/895 de margen por lado para el resplandor; se compensa con margen negativo). Nunca usarla sobre fondos claros.
+- Pie de página (idea de Patricio, 20-dic-2026): la casa del logo rompe la línea superior del pie y se asoma sobre la sección anterior; la línea del pie es el suelo de la casa. Archivo: `client/public/images/logo-nocturno-casa.webp` (interior azul). La sección anterior lleva 76 px extra de aire para que los techos no tapen contenido.
 - Ancho mínimo 120 px en piezas impresas y documentos. En el encabezado de la web manda la altura: mínimo 44 px de alto en celular.
 - Área de respeto: la altura de la ventana del logo por cada lado.
 - En la web se usa el archivo recortado al dibujo, sin margen transparente (`client/src/assets/ArquitectoChile_logo_recortado.webp`). El original cuadrado de 1024 px tiene mucho margen y hace que el logo se vea la mitad de grande.

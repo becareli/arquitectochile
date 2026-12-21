@@ -1,16 +1,22 @@
 import { Mail, MapPin, ArrowRight, MessageCircle, Phone } from "lucide-react";
-import logoImg from "@assets/ArquitectoChile.com_Logo_1771886286621.webp";
+// Versión nocturna del logo: solo para fondos azul oscuro (ver DESIGN.md)
+const logoImg = "/images/logo-nocturno.webp";
+// Misma casa con el interior en azul: se asoma sobre la línea superior del pie (estilos .pie-casa en index.css)
+const logoCasa = "/images/logo-nocturno-casa.webp";
 
 export default function Footer() {
   return (
-    <footer className="bg-navy-grid text-white py-16">
+    <footer className="pie-casa bg-navy-grid text-white py-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           <div>
             <img
-              src={logoImg}
+              src={logoCasa}
               alt="ArquitectoChile.com"
-              className="h-[100px] w-auto mb-5"
+              width={895}
+              height={606}
+              loading="lazy"
+              className="block w-[301px] max-w-none h-auto -mt-[174px] -ml-[19px] mb-0.5"
             />
             <p className="text-sm font-semibold text-white mb-1">
               Arq. Patricio Becar Elissegaray
@@ -121,7 +127,7 @@ export default function Footer() {
                 className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
               >
                 <MessageCircle className="w-3.5 h-3.5" strokeWidth={1.5} />
-                WhatsApp +56 9 7931 6827
+                WhatsApp +56 9 5028 6387
               </a>
               <a
                 href="tel:+56979316827"
@@ -164,7 +170,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-white/10 mt-12 pt-8 flex flex-col items-center gap-3">
-          <img src={logoImg} alt="ArquitectoChile.com" className="h-10 w-auto opacity-60" />
+          <img src={logoImg} alt="ArquitectoChile.com" width={895} height={606} loading="lazy" className="w-[138px] h-auto -m-2" />
           <p className="text-xs text-gray-500">
             &copy; 2025 ArquitectoChile.com · Todos los derechos reservados
           </p>
