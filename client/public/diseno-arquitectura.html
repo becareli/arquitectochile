@@ -375,6 +375,15 @@
     .steps4 .card.stp p{font-size:15px}
   }
   textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #cbd5e1;border-radius:10px;resize:vertical;background:#fff}
+  .files{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .drop{position:relative;display:flex;flex-direction:column;gap:4px;border:1.5px dashed #94a3b8;border-radius:12px;padding:14px 16px;cursor:pointer;background:#fff}
+  .drop:hover,.drop:focus-within{border-color:var(--orange);background:#FFF7F0}
+  .drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .drop .dt{font-weight:600;color:var(--navy);font-size:15px}
+  .drop .dd{color:var(--muted);font-size:14px}
+  .drop.has{border-style:solid;border-color:var(--orange);background:#FFF7F0}
+  .drop.has .dd{color:#9a3412;font-weight:600}
+  @media (max-width:560px){.files{grid-template-columns:1fr}}
   .ebook{max-width:560px;margin:30px auto 0;padding:18px 20px;border:1.5px dashed #cbd5e1;border-radius:14px;display:flex;flex-direction:column;gap:6px}
   .ebook b{color:var(--navy)}
   .ebook span{color:var(--muted);font-size:15px}
@@ -616,11 +625,16 @@
     </div>
     <label class="f" for="idea">Cuéntenos su idea <span class="hint">· opcional</span></label>
     <textarea id="idea" name="idea" rows="3" placeholder="Ej.: quiero agregar un segundo piso con dos dormitorios y un baño"></textarea>
+    <label class="f">Adjunte sus documentos <span class="hint">· opcional, si los tiene a mano</span></label>
+    <div class="files">
+      <label class="drop"><input type="file" id="fCip" accept=".pdf,image/*"><span class="dt">Certificado de informaciones previas (CIP)</span><span class="dd" id="fCipN">PDF o foto · Elegir archivo</span></label>
+      <label class="drop"><input type="file" id="fPlanos" accept=".pdf,image/*" multiple><span class="dt">Planos, fotos o croquis de su casa</span><span class="dd" id="fPlanosN">PDF o fotos · puede elegir varios</span></label>
+    </div>
+    <p class="hint" style="margin:8px 0 0">Hasta 15 MB por archivo. Si no los tiene ahora, se los pido después y le explico cómo sacarlos.</p>
     <div class="hp" aria-hidden="true"><label>Empresa web<input type="text" name="empresa_web" tabindex="-1" autocomplete="off"></label></div>
     <label class="check"><input type="checkbox" id="ok" required> Acepto que ArquitectoChile.com use estos datos para responderme. <a class="lk" href="/politica-privacidad" target="_blank" rel="noopener">Política de privacidad</a></label>
     <div class="warn" id="warn" role="alert"></div>
     <p style="margin:22px 0 0"><button class="btn" type="submit" id="send" style="width:100%">Quiero mi propuesta</button></p>
-    <p class="note" style="text-align:center;margin:12px 0 0">Después le pediré el CIP y, si es una ampliación, el plano o fotos de su casa. Le explico cómo sacarlos.</p>
   </form>
   <div class="ok" id="done">
     <h3>¡Recibido!</h3>
@@ -775,6 +789,35 @@
     new IntersectionObserver(e => { heroOut = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; upd(); }).observe(hero);
     new IntersectionObserver(e => { formIn = e[0].isIntersecting; upd(); }, { threshold: 0.15 }).observe(form);
   }
+  // Adjuntos: muestra los nombres elegidos
+  const MAXB = 15 * 1024 * 1024;
+  [['fCip', 'fCipN', 'PDF o foto · Elegir archivo'], ['fPlanos', 'fPlanosN', 'PDF o fotos · puede elegir varios']].forEach(([id, out, def]) => {
+    const inp = $('#' + id);
+    inp.addEventListener('change', () => {
+      const fs = [...inp.files];
+      inp.closest('.drop').classList.toggle('has', fs.length > 0);
+      $('#' + out).textContent = fs.length ? fs.map(x => x.name).join(', ') : def;
+    });
+  });
+  async function subirAdjuntos(avance) {
+    const lista = [...$('#fCip').files].map(file => ({ etiqueta: 'CIP', file }))
+      .concat([...$('#fPlanos').files].map(file => ({ etiqueta: 'Planos, fotos o croquis', file })))
+      .slice(0, 12);
+    const urls = []; let fallo = 0;
+    if (!lista.length) return { urls, fallo };
+    let upload;
+    try { ({ upload } = await import('/js/blob-upload.mjs')); } catch (e) { return { urls, fallo: lista.length }; }
+    for (let i = 0; i < lista.length; i++) {
+      const { etiqueta, file } = lista[i];
+      avance('Subiendo archivo ' + (i + 1) + ' de ' + lista.length + '…');
+      try {
+        const limpio = file.name.normalize('NFD').replace(/[^\w.\-]+/g, '_');
+        const blob = await upload('contacto/' + Date.now() + '-' + limpio, file, { access: 'public', handleUploadUrl: '/api/upload' });
+        urls.push({ etiqueta, nombre: file.name, url: blob.url });
+      } catch (e) { console.error('Adjunto', e); fallo++; }
+    }
+    return { urls, fallo };
+  }
   // Envío del formulario
   const f = $('#f'), warn = $('#warn');
   f.addEventListener('submit', async (ev) => {
@@ -791,14 +834,18 @@
     if (!tipos.length) falta.push('qué quiere hacer');
     if (!v('m2')) falta.push('la superficie aproximada');
     if (!$('#ok').checked) falta.push('la aceptación de datos');
+    const grandes = [...$('#fCip').files, ...$('#fPlanos').files].filter(x => x.size > MAXB).map(x => x.name);
+    if (grandes.length) falta.push('achicar archivos sobre 15 MB (' + grandes.join(', ') + ')');
     if (falta.length) { warn.textContent = 'Falta: ' + falta.join(', ') + '.'; warn.style.display = 'block'; return; }
     const btn = $('#send'); btn.disabled = true; btn.textContent = 'Enviando…';
+    const { urls: adjuntos, fallo } = await subirAdjuntos(t => { btn.textContent = t; });
+    btn.textContent = 'Enviando…';
     try {
       const r = await fetch('/api/formulario', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           servicio: 'diseno-arquitectura', nombre: v('nombre'), correo: v('correo'), telefono: v('telefono'),
-          empresa_web: v('empresa_web'),
+          empresa_web: v('empresa_web'), adjuntos, adjuntosFallaron: fallo,
           respuestas: [
             { p: 'Dirección de la propiedad', r: v('direccion') },
             { p: '¿Qué quiere hacer?', r: tipos.join(', ') },
