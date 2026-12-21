@@ -194,6 +194,10 @@
   ],
   "rewrites": [
     {
+      "source": "/tasacion-viviendas-urbanas",
+      "destination": "/tasacion-viviendas-urbanas.html"
+    },
+    {
       "source": "/diseno-arquitectura",
       "destination": "/diseno-arquitectura.html"
     },

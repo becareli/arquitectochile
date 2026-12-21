@@ -33,12 +33,6 @@ export const routeSeoFallbacks: Record<string, SEOOptions> = {
       "Regularización de viviendas en La Florida bajo Ley del Mono. Especialistas en la DOM de La Florida con 27+ años de experiencia. Gestión profesional integral.",
     path: "/regularizacion-viviendas-la-florida",
   },
-  "/tasacion-viviendas-urbanas": {
-    title: "Tasación de Viviendas Urbanas Chile - Arquitecto Tasador Universidad de Chile",
-    description:
-      "Tasación profesional de viviendas urbanas por arquitecto con Diplomado Universidad de Chile. Conoce el valor real de tu propiedad. Informe detallado para venta o compra segura.",
-    path: "/tasacion-viviendas-urbanas",
-  },
   "/reacondicionamiento-termico-viviendas": {
     title: "Reacondicionamiento Térmico de Viviendas Chile - Arquitecto Especialista",
     description:
