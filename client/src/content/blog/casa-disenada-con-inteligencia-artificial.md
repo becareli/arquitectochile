@@ -89,4 +89,6 @@ Así que este es mi consejo, de arquitecto a quien está por construir su casa: 
 
 La IA le puede mostrar una casa. Darle vida sigue siendo trabajo de un arquitecto.
 
+Y si quiere saber cuánto le costará llevarla a la realidad, aquí está la [cuenta completa de construir una casa en Chile](/blog/cuanto-cuesta-construir-una-casa-en-chile).
+
 > **¿Está por construir o ampliar su casa?** Antes de diseñar, con o sin IA, [haga el test «Antes de construir»](/antes-de-construir): 6 preguntas, 1 minuto, y sabrá si le conviene una evaluación con un arquitecto en su propio terreno.

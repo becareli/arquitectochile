@@ -122,7 +122,7 @@ Un ejemplo con la tabla del 4° trimestre de 2026:
 | Derechos de obra nueva (1,5%) | **≈ $482.816** |
 | Con informe de Revisor Independiente (rebaja de 30%) | ≈ $337.971 |
 
-Fíjese en algo: la tabla MINVU es bastante más baja que lo que de verdad cuesta construir una casa en Santiago. Sirve solo para calcular los derechos. Por favor no la use para armar su presupuesto de obra, porque se va a quedar corto.
+Fíjese en algo: la tabla MINVU es bastante más baja que lo que de verdad cuesta construir una casa en Santiago. Sirve solo para calcular los derechos. Por favor no la use para armar su presupuesto de obra, porque se va a quedar corto. Para eso vea [cuánto cuesta construir una casa de 100 a 150 m²](/blog/cuanto-cuesta-construir-una-casa-en-chile).
 
 Los derechos se pagan cuando la DOM aprueba el permiso. En algunas comunas se cobra además algo al ingresar. Si quiere ver el cálculo con más detalle, se lo explico en [cuánto vale un Permiso de Edificación en Chile](/blog/cuanto-vale-un-permiso-de-edificacion-en-chile).
 

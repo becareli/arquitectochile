@@ -46,7 +46,7 @@ Y esa tabla va bastante por debajo del precio de mercado. Por ejemplo, para el 4
 | Calidad 4 (regular) | $191.560 |
 | Calidad 5 (deficiente) | $103.445 |
 
-Construir una casa de albañilería hoy cuesta bastante más que $268.231 el m². Pero para los derechos municipales, lo que manda es la tabla.
+Construir una casa de albañilería hoy cuesta bastante más que $268.231 el m². Los valores reales de mercado se los muestro en [cuánto cuesta construir una casa en Chile](/blog/cuanto-cuesta-construir-una-casa-en-chile). Pero para los derechos municipales, lo que manda es la tabla.
 
 O sea: dos casas del mismo tamaño pueden pagar derechos distintos, según de qué están hechas y su nivel de terminaciones.
 
