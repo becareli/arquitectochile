@@ -111,6 +111,19 @@
   background-size: 20px 20px;
 }
 
+/* Pie de página: la casa del logo se asoma sobre la línea superior.
+   El ::after le da aire a la sección anterior para que los techos no tapen contenido. */
+.pie-casa {
+  position: relative;
+  z-index: 1;
+}
+:has(+ .pie-casa):not(:has(> section:last-child))::after,
+:has(+ .pie-casa) > section:last-child::after {
+  content: "";
+  display: block;
+  height: 76px;
+}
+
 @layer utilities {
   .section-padding {
     @apply py-16 sm:py-20 lg:py-24;

@@ -1,20 +1,22 @@
 import { Mail, MapPin, ArrowRight, MessageCircle, Phone } from "lucide-react";
 // Versión nocturna del logo: solo para fondos azul oscuro (ver DESIGN.md)
 const logoImg = "/images/logo-nocturno.webp";
+// Misma casa con el interior en azul: se asoma sobre la línea superior del pie (estilos .pie-casa en index.css)
+const logoCasa = "/images/logo-nocturno-casa.webp";
 
 export default function Footer() {
   return (
-    <footer className="bg-navy-grid text-white py-16">
+    <footer className="pie-casa bg-navy-grid text-white py-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           <div>
             <img
-              src={logoImg}
+              src={logoCasa}
               alt="ArquitectoChile.com"
               width={895}
               height={606}
               loading="lazy"
-              className="block w-[264px] max-w-none h-auto -mt-[17px] -ml-[17px] mb-1"
+              className="block w-[301px] max-w-none h-auto -mt-[174px] -ml-[19px] mb-0.5"
             />
             <p className="text-sm font-semibold text-white mb-1">
               Arq. Patricio Becar Elissegaray
