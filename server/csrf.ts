@@ -49,7 +49,7 @@ export function csrfTokenMiddleware(req: Request, res: Response, next: NextFunct
 
   // Skip CSRF for standalone lead capture (contacto.html) y para la entrada de leads
   // desde Vercel (/api/formulario), que trae su propia clave x-intake-key
-  if (req.path === '/api/lead' || req.path === '/api/office/intake/lead' || req.path === '/api/office/intake/stage') {
+  if (req.path === '/api/lead' || req.path === '/api/office/intake/lead' || req.path === '/api/office/intake/stage' || req.path === '/api/office/intake/respuesta') {
     return next();
   }
 

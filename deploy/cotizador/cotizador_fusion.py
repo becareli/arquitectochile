@@ -36,7 +36,8 @@ import hashlib
 import qrcode
 
 from cotizador import (COMUNAS_RM, REGLAS as REGLAS_SUB, _fuentes, a_pesos, clp, obtener_uf,
-                       pesos_en_texto, repartir_pagos, ufmt)
+                       pesos_en_texto, repartir_pagos, ufmt,
+                       TEXTO_RESERVA, guardar_resultado)
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 
@@ -54,6 +55,7 @@ REGLAS = {
     "margen_topografia": 0.25,  # coordinación del topógrafo     # construcciones con permiso y recepción que graficar
     "validez_dias": 15,
     "pago": REGLAS_SUB["pago"],  # 40/40/20, igual que subdivisión
+    "reserva_clp": REGLAS_SUB["reserva_clp"],
     "retencion": REGLAS_SUB["retencion"],
     "url_verificacion": REGLAS_SUB["url_verificacion"],
 }
@@ -110,7 +112,7 @@ def calcular(d, uf):
         "retencion": ret, "clp_bruto": neto / (1 - ret / 100), "derechos": 0,
         "alertas": alertas, "automatico": not alertas, "fecha": hoy,
         "validez": hoy + timedelta(days=REGLAS["validez_dias"]),
-        "pagos": repartir_pagos(neto, REGLAS["pago"]),
+        "pagos": repartir_pagos(neto, REGLAS["pago"], REGLAS["reserva_clp"]),
     }
 
 
@@ -217,8 +219,12 @@ def generar_pdf(d, c, salida):
     E.append(Paragraph(f"Valor fijo en pesos: no se reajusta hasta el {c['validez']:%d-%m-%Y}. "
                        f"Se emite boleta de honorarios con la retención vigente ({ufmt(c['retencion'])}%): monto bruto {clp(c['clp_bruto'])}.", PS))
     E.append(Spacer(1, 4))
-    E.append(tabla([["Forma de pago", "%", "Monto"]] + [[t, f"{round(p * 100)}%", clp(v)] for t, p, v in c["pagos"]],
-                   [W - 50 * mm, 18 * mm, 32 * mm]))
+    E.append(tabla([["Pago", "Cuándo se paga", "Monto"]] + [[p["nombre"], p["cuando"], clp(p["monto"])] for p in c["pagos"]]
+                   + [["<b>Total neto</b>", "", f"<b>{clp(c['clp_neto'])}</b>"]],
+                   [28 * mm, W - 60 * mm, 32 * mm], bold_last=True))
+    if c["pagos"][0]["clave"] == "reserva":
+        E.append(Spacer(1, 3))
+        E.append(Paragraph(TEXTO_RESERVA, PS))
 
     if c["topografia_clp"]:
         E.append(Spacer(1, 4))
@@ -246,7 +252,7 @@ def generar_pdf(d, c, salida):
 
     E.append(Paragraph("8. Condiciones", H2))
     for x in ["Todos los predios deben quedar a nombre de un mismo propietario antes del ingreso (persona, sociedad o sucesión).",
-              "Término anticipado por el mandante: antes del ingreso a la DOM se paga el 50% del total; después del ingreso, el 100%.",
+              "Término anticipado por el mandante: comenzado el trabajo y antes del ingreso a la DOM se paga el 50% del total; después del ingreso, el 100%.",
               f"Validez del presupuesto: {REGLAS['validez_dias']} días (hasta el {c['validez']:%d-%m-%Y})."]:
         E.append(Paragraph("• " + x, S("c", leftIndent=8)))
 
@@ -269,7 +275,8 @@ def generar_pdf(d, c, salida):
     os.remove(qr_png)
     return {"folio": folio, "huella": huella, "url_verificacion": url, "automatico": c["automatico"],
             "alertas": c["alertas"], "uf_total": c["uf_total"], "clp_neto": round(c["clp_neto"]), "derechos": 0,
-            "segmento": c["segmento"], "segmento_cliente": c["segmento_cliente"], "topografia_clp": c["topografia_clp"]}
+            "segmento": c["segmento"], "segmento_cliente": c["segmento_cliente"], "topografia_clp": c["topografia_clp"],
+            "pagos": c["pagos"]}
 
 
 if __name__ == "__main__":
@@ -278,4 +285,6 @@ if __name__ == "__main__":
     datos = json.load(open(sys.argv[1], encoding="utf-8"))
     uf_resp = sys.argv[sys.argv.index("--uf") + 1] if "--uf" in sys.argv else None
     uf = float(uf_resp) if uf_resp else obtener_uf()
-    print(json.dumps(generar_pdf(datos, calcular(datos, uf), sys.argv[2]), ensure_ascii=False, indent=2))
+    res = generar_pdf(datos, calcular(datos, uf), sys.argv[2])
+    guardar_resultado(sys.argv[2], res)
+    print(json.dumps(res, ensure_ascii=False, indent=2))

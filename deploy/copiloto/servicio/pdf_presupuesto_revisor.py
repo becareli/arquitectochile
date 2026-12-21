@@ -61,6 +61,9 @@ def _fecha(v) -> date:
 RETENCION = {2025: 14.5, 2026: 15.25, 2027: 16.0, 2028: 17.0}  # Ley 21.133; confirmar cada enero
 
 
+RESERVA = 200_000  # cabe en la primera transferencia a un destinatario nuevo; se descuenta de la Cuota 1
+
+
 def pago_inicial(total: float) -> int:
     """Misma regla que el correo: $500.000 o la mitad (redondeada a miles) si el total es mayor."""
     total = int(round(total))
@@ -110,23 +113,26 @@ def generar(d: dict) -> bytes:
         c.drawPath(p, stroke=1, fill=0)
 
     # ── Cabecera azul marino con el logo circular ───────────────────────────────
-    alto_cab = 108
+    # Con mucho desglose o nota se compacta la cabecera y la firma, para que todo quepa en una hoja
+    compacto = (0 if d.get("ajustado") else len(d.get("desglose") or [])) + (2 if str(d.get("nota") or "").strip() else 0) >= 1
+    sube = 24 if compacto else 0
+    alto_cab = 108 - sube
     c.setFillColor(NAVY)
     c.rect(0, H - alto_cab, W, alto_cab, stroke=0, fill=1)
     c.setFillColor(NARANJO)
     c.rect(0, H - alto_cab - 4, W, 4, stroke=0, fill=1)
-    d_logo = 84
+    d_logo = 84 - sube * 0.75
     xl, yl = M, H - alto_cab + (alto_cab - d_logo) / 2
     c.drawImage(ImageReader(os.path.join(RECURSOS, "logo-circular.png")), xl, yl, d_logo, d_logo, mask="auto")
     c.linkURL(URL_SITIO, (xl, yl, xl + d_logo, yl + d_logo), relative=0)
     xr = W - M
-    texto(xr, H - 38, "PRESUPUESTO DE HONORARIOS", "Inter-B", 19, white, derecha=True)
-    texto(xr, H - 57, "Revisión independiente de arquitectura", "Inter-SB", 11.5, NARANJO, derecha=True)
-    texto(xr, H - 76, f"Folio {folio}   ·   Emitido {emitido:%d-%m-%Y}", "Inter", 9, HexColor("#CBD5E1"), derecha=True)
-    texto(xr, H - 90, f"Válido hasta el {vence:%d-%m-%Y}", "Inter-SB", 9, white, derecha=True)
+    texto(xr, H - 38 + sube * 0.4, "PRESUPUESTO DE HONORARIOS", "Inter-B", 19, white, derecha=True)
+    texto(xr, H - 57 + sube * 0.6, "Revisión independiente de arquitectura", "Inter-SB", 11.5, NARANJO, derecha=True)
+    texto(xr, H - 76 + sube * 0.75, f"Folio {folio}   ·   Emitido {emitido:%d-%m-%Y}", "Inter", 9, HexColor("#CBD5E1"), derecha=True)
+    texto(xr, H - 90 + sube * 0.9, f"Válido hasta el {vence:%d-%m-%Y}", "Inter-SB", 9, white, derecha=True)
 
     # ── Destinatario y datos del proyecto ───────────────────────────────────────
-    y = H - alto_cab - 28
+    y = H - alto_cab - (22 if compacto else 28)
     nombre = " ".join(p.capitalize() for p in str(d.get("nombre") or "").split())
     texto(M, y, "Señor(a)", "Inter", 9, GRIS)
     texto(M, y - 15, nombre or "—", "Inter-B", 12.5, NAVY)
@@ -173,14 +179,14 @@ def generar(d: dict) -> bytes:
     texto(M + ancho - 18, y - 85, f"Boleta bruta aprox.: {clp(bruto)}", "Inter", 8, GRIS, derecha=True)
     xp = M + ancho - 200
     texto(xp, y - 24, "FORMA DE PAGO", "Inter-SB", 8.5, GRIS)
+    pagos = [("Reserva", "al aceptar", RESERVA), ("Cuota 1", "antes de comenzar", inicial - RESERVA)] if inicial > RESERVA else [("Cuota 1", "al aceptar", inicial)]
     if saldo > 0:
-        texto(xp, y - 44, "Al aceptar", "Inter", 9.2, TEXTO)
-        texto(M + ancho - 18, y - 44, clp(inicial), "Inter-B", 10, NAVY, derecha=True)
-        texto(xp, y - 62, "Contra informe favorable", "Inter", 9.2, TEXTO)
-        texto(M + ancho - 18, y - 62, clp(saldo), "Inter-B", 10, NAVY, derecha=True)
-    else:
-        texto(xp, y - 44, "Al aceptar", "Inter", 9.2, TEXTO)
-        texto(M + ancho - 18, y - 44, clp(inicial), "Inter-B", 10, NAVY, derecha=True)
+        pagos.append(("Cuota 2", "contra informe", saldo))
+    for i, (nombre_pago, cuando, monto) in enumerate(pagos):
+        yp = y - 40 - i * 15
+        texto(xp, yp, nombre_pago, "Inter-SB", 9, TEXTO)
+        texto(xp + 42, yp, cuando, "Inter", 8.2, GRIS)
+        texto(M + ancho - 18, yp, clp(monto), "Inter-B", 9.8, NAVY, derecha=True)
     if desglose:
         yd = y - 104
         c.setStrokeColor(HexColor("#FED7AA"))
@@ -218,24 +224,30 @@ def generar(d: dict) -> bytes:
     y = parrafo(M, y, "Plazos: 7 días hábiles para la primera revisión y 3 días hábiles para emitir el informe una vez "
                 "subsanadas las observaciones. No incluye courier ni gestión municipal.", ancho, tam=8.6, inter=11.6, color=GRIS)
 
+    if inicial > RESERVA:
+        y = parrafo(M, y - 3, "Reserva: aparta su cupo en la agenda y ya está descontada de la Cuota 1. La revisión comienza al completar la Cuota 1. "
+                    "Si desiste antes, se le devuelve completa; una vez comenzada, no se devuelve.", ancho, tam=8.6, inter=11.6, color=GRIS)
+
     # ── Vigencia ───────────────────────────────────────────────────────────────
-    y -= 6
+    y -= 0 if compacto else 6
     alto_v = 58
     c.setFillColor(NAVY)
     c.roundRect(M, y - alto_v, ancho, alto_v, 8, stroke=0, fill=1)
     texto(M + 16, y - 19, f"Vigente hasta el {vence:%d-%m-%Y}.", "Inter-B", 10.5, NARANJO)
     texto(M + 16, y - 35, "Pasada esa fecha, me reservo el derecho de actualizar el valor, y el inicio queda sujeto a mi agenda.",
           "Inter", 8.6, white)
-    texto(M + 16, y - 49, "Para aceptar, responda el correo con el que recibió este presupuesto y le envío los datos del primer pago.",
+    texto(M + 16, y - 49, "Para aceptar, responda el correo con el que recibió este presupuesto y le envío los datos "
+          + ("de la reserva." if inicial > RESERVA else "de pago."),
           "Inter-SB", 8.6, white)
 
     # ── Firma (tipo tinta) y QR de verificación ────────────────────────────────
     pie = 34
     yf = pie + 14
-    texto(M, yf + 112, "Atentamente,", "Inter", 9.2, TEXTO)
+    if not compacto:
+        texto(M, yf + 112, "Atentamente,", "Inter", 9.2, TEXTO)
     rubrica = os.path.join(RECURSOS, "rubrica.png")
     if os.path.exists(rubrica):
-        c.drawImage(ImageReader(rubrica), M - 12, yf + 22, 140, 88, mask="auto", preserveAspectRatio=True, anchor="sw")
+        c.drawImage(ImageReader(rubrica), M - 12, yf + 22, 140, 62 if compacto else 88, mask="auto", preserveAspectRatio=True, anchor="sw")
     else:
         c.saveState()
         c.translate(M + 4, yf + 44)

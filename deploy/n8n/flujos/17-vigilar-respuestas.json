@@ -1,0 +1,794 @@
+{
+ "name": "Oficina · Vigilar respuestas a presupuestos",
+ "nodes": [
+  {
+   "id": "2e45bcda-44b0-523b-94e6-40c3892da8d8",
+   "name": "Cada 10 minutos",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    260
+   ],
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "cronExpression",
+       "expression": "*/10 * * * *"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "5547aadc-f308-5b1d-ad96-ac7b7d231f5b",
+   "name": "Subdivisión: leer planilla",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    220,
+    0
+   ],
+   "parameters": {
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "id",
+     "value": "1057799722"
+    },
+    "options": {}
+   },
+   "onError": "continueRegularOutput",
+   "alwaysOutputData": false
+  },
+  {
+   "id": "ef9a09d4-6e07-5560-9b4d-d9727638af91",
+   "name": "Subdivisión: enviados",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    0
+   ],
+   "parameters": {
+    "jsCode": "// Presupuestos enviados que aún no tienen respuesta\nreturn $input.all().map((i) => i.json).filter((r) => r.estado === 'enviado' && r.thread_id).map((r) => ({ json: r }));"
+   }
+  },
+  {
+   "id": "ed81c0c2-dd21-555e-b494-a805bd53fdec",
+   "name": "Subdivisión: leer hilo",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    660,
+    0
+   ],
+   "parameters": {
+    "resource": "thread",
+    "operation": "get",
+    "threadId": "={{ $json.thread_id }}",
+    "options": {}
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "fbc7f359-ca15-5d04-b532-78fd6f5edfe6",
+   "name": "Subdivisión: ¿respondió?",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    880,
+    0
+   ],
+   "parameters": {
+    "jsCode": "// ¿Hay un mensaje del cliente en el hilo? (los nuestros salen de @arquitectochile.com)\nconst filas = $('Subdivisión: enviados').all();\nconst de = (m) => String(m.from?.value?.[0]?.address || m.From || m.from || '').toLowerCase();\nconst limpio = (t) => String(t || '').replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&quot;/g, '\"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\\s+/g, ' ').trim();\nconst out = [];\n$input.all().forEach((it, i) => {\n  const r = filas[i]?.json;\n  const suyos = (it.json.messages || []).filter((m) => de(m) && !de(m).includes('@arquitectochile.com') && !/mailer-daemon|postmaster/.test(de(m)));\n  if (r && suyos.length) out.push({ json: { ...r, respuesta: limpio(suyos[suyos.length - 1].snippet || suyos[suyos.length - 1].text).slice(0, 600) }, pairedItem: { item: i } });\n});\nreturn out;"
+   }
+  },
+  {
+   "id": "40baa28e-8c94-5a06-8fbd-62e510c4ca52",
+   "name": "Subdivisión: leer cuotas",
+   "type": "n8n-nodes-base.executeCommand",
+   "typeVersion": 1,
+   "position": [
+    1100,
+    0
+   ],
+   "parameters": {
+    "executeOnce": false,
+    "command": "=cat \"/opt/n8n/datos/subdivision/{{ String($json.folio).replace(/[^A-Za-z0-9_-]/g, '') }}.res.json\" 2>/dev/null || echo '{}'"
+   }
+  },
+  {
+   "id": "f0f91551-104d-510b-9d9d-dc0145321cc2",
+   "name": "Subdivisión: armar aviso",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1320,
+    0
+   ],
+   "parameters": {
+    "jsCode": "// Cuotas exactas del presupuesto que recibió el cliente (las guardó el cotizador)\nreturn $input.all().map((it, i) => {\n  const r = $('Subdivisión: ¿respondió?').all()[i].json;\n  let c = {}; try { c = JSON.parse(it.json.stdout || '{}'); } catch (e) { /* presupuesto anterior a la reserva */ }\n  return { json: { fila: r.folio, aviso: { servicio: 'subdivision', folio: String(r.folio), nombre: String(r.nombre || ''), email: String(r.correo || ''), telefono: String(r.telefono || ''),\n    direccion: String(r.direccion || ''), comuna: String(r.comuna || ''), respuesta: r.respuesta, ...(c.pagos ? { total: c.clp_neto, pagos: c.pagos } : {}) } }, pairedItem: { item: i } };\n});"
+   }
+  },
+  {
+   "id": "3ac20ea7-3696-50e4-b751-5cd994cbe75d",
+   "name": "Subdivisión: avisar (Telegram y cabina)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1540,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://portal.arquitectochile.com/api/office/intake/respuesta",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.aviso) }}",
+    "options": {
+     "timeout": 10000
+    }
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "name": "Cabina (x-intake-key)"
+    }
+   }
+  },
+  {
+   "id": "c8255363-23ce-5174-8806-f2e4904a50f4",
+   "name": "Subdivisión: marcar respondió",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1760,
+    0
+   ],
+   "parameters": {
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "id",
+     "value": "1057799722"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "matchingColumns": [
+      "folio"
+     ],
+     "value": {
+      "folio": "={{ $('Subdivisión: armar aviso').item.json.fila }}",
+      "estado": "respondio"
+     },
+     "schema": [
+      {
+       "id": "folio",
+       "displayName": "folio",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "estado",
+       "displayName": "estado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {
+     "cellFormat": "RAW"
+    }
+   }
+  },
+  {
+   "id": "c93a810d-1be9-52d9-906e-55a5fbf24293",
+   "name": "Fusión: leer planilla",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    220,
+    260
+   ],
+   "parameters": {
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1DyWvA1-eZqCCjhiNnNs_IQ6YGrg7FHfDyZC06NOIfh8/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "id",
+     "value": "1872411854"
+    },
+    "options": {}
+   },
+   "onError": "continueRegularOutput",
+   "alwaysOutputData": false
+  },
+  {
+   "id": "49fbfe3f-3830-5258-b8c0-d8269fecee10",
+   "name": "Fusión: enviados",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    260
+   ],
+   "parameters": {
+    "jsCode": "// Presupuestos enviados que aún no tienen respuesta\nreturn $input.all().map((i) => i.json).filter((r) => r.estado === 'enviado' && r.thread_id).map((r) => ({ json: r }));"
+   }
+  },
+  {
+   "id": "bbd21432-9430-5267-a157-c6bdb5aa871e",
+   "name": "Fusión: leer hilo",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    660,
+    260
+   ],
+   "parameters": {
+    "resource": "thread",
+    "operation": "get",
+    "threadId": "={{ $json.thread_id }}",
+    "options": {}
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "866ef5c3-c4ab-551e-ae9a-7e6c5c057c46",
+   "name": "Fusión: ¿respondió?",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    880,
+    260
+   ],
+   "parameters": {
+    "jsCode": "// ¿Hay un mensaje del cliente en el hilo? (los nuestros salen de @arquitectochile.com)\nconst filas = $('Fusión: enviados').all();\nconst de = (m) => String(m.from?.value?.[0]?.address || m.From || m.from || '').toLowerCase();\nconst limpio = (t) => String(t || '').replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&quot;/g, '\"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\\s+/g, ' ').trim();\nconst out = [];\n$input.all().forEach((it, i) => {\n  const r = filas[i]?.json;\n  const suyos = (it.json.messages || []).filter((m) => de(m) && !de(m).includes('@arquitectochile.com') && !/mailer-daemon|postmaster/.test(de(m)));\n  if (r && suyos.length) out.push({ json: { ...r, respuesta: limpio(suyos[suyos.length - 1].snippet || suyos[suyos.length - 1].text).slice(0, 600) }, pairedItem: { item: i } });\n});\nreturn out;"
+   }
+  },
+  {
+   "id": "8005e705-6647-554b-a79f-1ff04a91fb9f",
+   "name": "Fusión: leer cuotas",
+   "type": "n8n-nodes-base.executeCommand",
+   "typeVersion": 1,
+   "position": [
+    1100,
+    260
+   ],
+   "parameters": {
+    "executeOnce": false,
+    "command": "=cat \"/opt/n8n/datos/fusion/{{ String($json.folio).replace(/[^A-Za-z0-9_-]/g, '') }}.res.json\" 2>/dev/null || echo '{}'"
+   }
+  },
+  {
+   "id": "03ade399-8917-573f-9b95-48968512edd6",
+   "name": "Fusión: armar aviso",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1320,
+    260
+   ],
+   "parameters": {
+    "jsCode": "// Cuotas exactas del presupuesto que recibió el cliente (las guardó el cotizador)\nreturn $input.all().map((it, i) => {\n  const r = $('Fusión: ¿respondió?').all()[i].json;\n  let c = {}; try { c = JSON.parse(it.json.stdout || '{}'); } catch (e) { /* presupuesto anterior a la reserva */ }\n  return { json: { fila: r.folio, aviso: { servicio: 'fusion', folio: String(r.folio), nombre: String(r.nombre || ''), email: String(r.correo || ''), telefono: String(r.telefono || ''),\n    direccion: String(r.direccion || ''), comuna: String(r.comuna || ''), respuesta: r.respuesta, ...(c.pagos ? { total: c.clp_neto, pagos: c.pagos } : {}) } }, pairedItem: { item: i } };\n});"
+   }
+  },
+  {
+   "id": "57b584a7-f800-56f4-bf21-efa1f3333921",
+   "name": "Fusión: avisar (Telegram y cabina)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1540,
+    260
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://portal.arquitectochile.com/api/office/intake/respuesta",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.aviso) }}",
+    "options": {
+     "timeout": 10000
+    }
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "name": "Cabina (x-intake-key)"
+    }
+   }
+  },
+  {
+   "id": "817db4e3-6e22-5920-bf16-a66e9a811801",
+   "name": "Fusión: marcar respondió",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1760,
+    260
+   ],
+   "parameters": {
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1DyWvA1-eZqCCjhiNnNs_IQ6YGrg7FHfDyZC06NOIfh8/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "id",
+     "value": "1872411854"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "matchingColumns": [
+      "folio"
+     ],
+     "value": {
+      "folio": "={{ $('Fusión: armar aviso').item.json.fila }}",
+      "estado": "respondio"
+     },
+     "schema": [
+      {
+       "id": "folio",
+       "displayName": "folio",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "estado",
+       "displayName": "estado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {
+     "cellFormat": "RAW"
+    }
+   }
+  },
+  {
+   "id": "53565cd8-a23f-586d-b7d8-0071c3447b8f",
+   "name": "Revisor: leer planilla",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    220,
+    520
+   ],
+   "parameters": {
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Presupuestos revisor"
+    },
+    "options": {}
+   },
+   "onError": "continueRegularOutput",
+   "alwaysOutputData": false
+  },
+  {
+   "id": "becef18f-8443-5941-8e33-6b2075ce7b9b",
+   "name": "Revisor: enviados",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    520
+   ],
+   "parameters": {
+    "jsCode": "// Presupuestos enviados que aún no tienen respuesta\nreturn $input.all().map((i) => i.json).filter((r) => r.estado === 'enviado' && r.thread_id).map((r) => ({ json: r }));"
+   }
+  },
+  {
+   "id": "e80c1f9f-e000-59d0-a3bf-32efa53ee211",
+   "name": "Revisor: leer hilo",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    660,
+    520
+   ],
+   "parameters": {
+    "resource": "thread",
+    "operation": "get",
+    "threadId": "={{ $json.thread_id }}",
+    "options": {}
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "4b30cdf3-72ad-5578-b710-95203555630e",
+   "name": "Revisor: ¿respondió?",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    880,
+    520
+   ],
+   "parameters": {
+    "jsCode": "// ¿Hay un mensaje del cliente en el hilo? (los nuestros salen de @arquitectochile.com)\nconst filas = $('Revisor: enviados').all();\nconst de = (m) => String(m.from?.value?.[0]?.address || m.From || m.from || '').toLowerCase();\nconst limpio = (t) => String(t || '').replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&quot;/g, '\"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\\s+/g, ' ').trim();\nconst out = [];\n$input.all().forEach((it, i) => {\n  const r = filas[i]?.json;\n  const suyos = (it.json.messages || []).filter((m) => de(m) && !de(m).includes('@arquitectochile.com') && !/mailer-daemon|postmaster/.test(de(m)));\n  if (r && suyos.length) out.push({ json: { ...r, respuesta: limpio(suyos[suyos.length - 1].snippet || suyos[suyos.length - 1].text).slice(0, 600) }, pairedItem: { item: i } });\n});\nreturn out;"
+   }
+  },
+  {
+   "id": "e7c27373-954c-5ee4-8fcc-af7205aff246",
+   "name": "Revisor: armar aviso",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1320,
+    520
+   ],
+   "parameters": {
+    "jsCode": "// Mismas reglas del PDF: reserva $200.000, Cuota 1 = mitad (mínimo $500.000) menos la reserva, Cuota 2 contra informe\nconst RESERVA = 200000;\nreturn $input.all().map((it, i) => {\n  const r = it.json;\n  const total = Math.round(Number(r.total_final || r.total));\n  const inicial = total > 500000 ? Math.max(500000, Math.ceil(total / 2000) * 1000) : total;\n  const pagos = inicial > RESERVA\n    ? [{ clave: 'reserva', nombre: 'Reserva', cuando: 'Al aceptar el presupuesto', monto: RESERVA }, { clave: 'cuota1', nombre: 'Cuota 1', cuando: 'Antes de comenzar la revisión', monto: inicial - RESERVA }]\n    : [{ clave: 'cuota1', nombre: 'Cuota 1', cuando: 'Al aceptar el presupuesto', monto: inicial }];\n  if (total > inicial) pagos.push({ clave: 'cuota2', nombre: 'Cuota 2', cuando: 'Contra el informe favorable', monto: total - inicial });\n  return { json: { fila: r.id, aviso: { servicio: 'revisor', folio: String(r.id), nombre: String(r.nombre || ''), email: String(r.correo || ''), telefono: String(r.telefono || ''),\n    direccion: String(r.direccion || ''), comuna: String(r.comuna || ''), respuesta: r.respuesta, ...(total > 0 ? { total, pagos } : {}) } }, pairedItem: { item: i } };\n});"
+   }
+  },
+  {
+   "id": "9d2a4e88-aae2-5c09-afc8-a7efce9ace02",
+   "name": "Revisor: avisar (Telegram y cabina)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1540,
+    520
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://portal.arquitectochile.com/api/office/intake/respuesta",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.aviso) }}",
+    "options": {
+     "timeout": 10000
+    }
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "name": "Cabina (x-intake-key)"
+    }
+   }
+  },
+  {
+   "id": "6e6db65c-da87-5088-98e3-b08b9a7499e8",
+   "name": "Revisor: marcar respondió",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1760,
+    520
+   ],
+   "parameters": {
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Presupuestos revisor"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "matchingColumns": [
+      "id"
+     ],
+     "value": {
+      "id": "={{ $('Revisor: armar aviso').item.json.fila }}",
+      "estado": "respondio"
+     },
+     "schema": [
+      {
+       "id": "id",
+       "displayName": "id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "estado",
+       "displayName": "estado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {
+     "cellFormat": "RAW"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Cada 10 minutos": {
+   "main": [
+    [
+     {
+      "node": "Subdivisión: leer planilla",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Fusión: leer planilla",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Revisor: leer planilla",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Subdivisión: leer planilla": {
+   "main": [
+    [
+     {
+      "node": "Subdivisión: enviados",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Subdivisión: enviados": {
+   "main": [
+    [
+     {
+      "node": "Subdivisión: leer hilo",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Subdivisión: leer hilo": {
+   "main": [
+    [
+     {
+      "node": "Subdivisión: ¿respondió?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Subdivisión: ¿respondió?": {
+   "main": [
+    [
+     {
+      "node": "Subdivisión: leer cuotas",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Subdivisión: leer cuotas": {
+   "main": [
+    [
+     {
+      "node": "Subdivisión: armar aviso",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Subdivisión: armar aviso": {
+   "main": [
+    [
+     {
+      "node": "Subdivisión: avisar (Telegram y cabina)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Subdivisión: avisar (Telegram y cabina)": {
+   "main": [
+    [
+     {
+      "node": "Subdivisión: marcar respondió",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Fusión: leer planilla": {
+   "main": [
+    [
+     {
+      "node": "Fusión: enviados",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Fusión: enviados": {
+   "main": [
+    [
+     {
+      "node": "Fusión: leer hilo",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Fusión: leer hilo": {
+   "main": [
+    [
+     {
+      "node": "Fusión: ¿respondió?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Fusión: ¿respondió?": {
+   "main": [
+    [
+     {
+      "node": "Fusión: leer cuotas",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Fusión: leer cuotas": {
+   "main": [
+    [
+     {
+      "node": "Fusión: armar aviso",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Fusión: armar aviso": {
+   "main": [
+    [
+     {
+      "node": "Fusión: avisar (Telegram y cabina)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Fusión: avisar (Telegram y cabina)": {
+   "main": [
+    [
+     {
+      "node": "Fusión: marcar respondió",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Revisor: leer planilla": {
+   "main": [
+    [
+     {
+      "node": "Revisor: enviados",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Revisor: enviados": {
+   "main": [
+    [
+     {
+      "node": "Revisor: leer hilo",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Revisor: leer hilo": {
+   "main": [
+    [
+     {
+      "node": "Revisor: ¿respondió?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Revisor: ¿respondió?": {
+   "main": [
+    [
+     {
+      "node": "Revisor: armar aviso",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Revisor: armar aviso": {
+   "main": [
+    [
+     {
+      "node": "Revisor: avisar (Telegram y cabina)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Revisor: avisar (Telegram y cabina)": {
+   "main": [
+    [
+     {
+      "node": "Revisor: marcar respondió",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "America/Santiago"
+ },
+ "pinData": {}
+}

@@ -544,6 +544,7 @@ export function OficinaCliente({ demo = false }: { demo?: boolean }) {
                           <div className="flex items-center gap-3">
                             <span className="font-bold tabular-nums">{clp(p.amount)}</span>
                             <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#DCFCE7] text-[#15803D]">Pagado</span>
+                            <a href={`/api/portal/payments/${p.id}/comprobante`} className="inline-flex items-center gap-1 text-sm font-bold text-[#1E4E86]"><Receipt className="w-4 h-4" aria-hidden="true" />Comprobante</a>
                             {p.hasReceipt && <a href={`/api/portal/payments/${p.id}/receipt`} className="inline-flex items-center gap-1 text-sm font-bold text-[#C2410C]"><Receipt className="w-4 h-4" aria-hidden="true" />{RECEIPT_LABEL(p.receiptType)}</a>}
                           </div>
                         </li>

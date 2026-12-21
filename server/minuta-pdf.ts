@@ -28,7 +28,7 @@ export type MinutaData = {
 
 const PLATFORM_LABEL: Record<string, string> = { meet: "Google Meet", zoom: "Zoom", teams: "Microsoft Teams", otra: "Videollamada" };
 
-function loadLogo(): Buffer | null {
+export function loadLogo(): Buffer | null {
   for (const p of [path.resolve(process.cwd(), "server/assets/logo-minuta.png"), path.resolve(process.cwd(), "assets/logo-minuta.png")]) {
     try {
       return fs.readFileSync(p);
@@ -39,7 +39,7 @@ function loadLogo(): Buffer | null {
   return null; // sin logo, el encabezado usa el nombre en texto
 }
 
-const fechaLarga = (d: Date) => d.toLocaleDateString("es-CL", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Santiago" });
+export const fechaLarga = (d: Date) => d.toLocaleDateString("es-CL", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Santiago" });
 
 export function buildMinutaPdf(data: MinutaData): Promise<Buffer> {
   return new Promise((resolve, reject) => {

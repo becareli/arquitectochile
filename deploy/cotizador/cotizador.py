@@ -42,7 +42,10 @@ REGLAS = {
     "piso_uf_comercial": 80,       # destino comercial / industrial (a validar)
     "pct_derechos": 0.02,          # art. 130 N°1 LGUC
     "validez_dias": 15,
-    "pago": [("Al aceptar el presupuesto", 0.40), ("Al ingresar el expediente a la DOM", 0.40),
+    # Reserva fija en pesos: cabe en la primera transferencia a un destinatario nuevo (CuentaRUT: $200.000).
+    # Es parte del total y se descuenta de la Cuota 1.
+    "reserva_clp": 200_000,
+    "pago": [("Antes de comenzar el trabajo", 0.40), ("Al ingresar el expediente a la DOM", 0.40),
              ("Con la resolución de aprobación", 0.20)],
     # Retención de boletas de honorarios (Ley 21.133). Confirmar cada enero con el contador.
     "retencion": {2025: 14.5, 2026: 15.25, 2027: 16.0, 2028: 17.0},
@@ -97,14 +100,30 @@ def a_pesos(uf_val, uf):
     return int(round(float(uf_val) * uf / 1000.0)) * 1000
 
 
-def repartir_pagos(neto, reglas):
-    """Cuotas en pesos redondeadas a $1.000; la última absorbe la diferencia para que sumen el total."""
-    out, acum = [], 0
-    for i, (t, p) in enumerate(reglas):
+def repartir_pagos(neto, reglas, reserva=0):
+    """Reserva + Cuota 1, 2, 3… en pesos. La reserva sale de la Cuota 1 y la última cuota
+    absorbe el redondeo, así que todo suma exactamente el total."""
+    cuotas, acum = [], 0
+    for i, (cuando, p) in enumerate(reglas):
         v = neto - acum if i == len(reglas) - 1 else int(round(neto * p / 1000.0)) * 1000
         acum += v
-        out.append((t, p, v))
-    return out
+        cuotas.append({"clave": f"cuota{i + 1}", "nombre": f"Cuota {i + 1}", "cuando": cuando, "monto": v})
+    if reserva and cuotas[0]["monto"] > reserva:  # en un trabajo muy chico no hay reserva aparte
+        cuotas[0]["monto"] -= reserva
+        cuotas.insert(0, {"clave": "reserva", "nombre": "Reserva", "cuando": "Al aceptar el presupuesto", "monto": reserva})
+    return cuotas
+
+
+TEXTO_RESERVA = ("La reserva aparta su cupo en la agenda y ya está descontada de la Cuota 1: no es un cobro adicional. "
+                 "El trabajo comienza al completar la Cuota 1. Si desiste antes de ese momento, se le devuelve completa; "
+                 "una vez comenzado el trabajo, no se devuelve.")
+
+
+def guardar_resultado(salida, res):
+    """Deja las cuotas junto al PDF ({folio}.res.json) para que el aviso de respuesta y la cabina usen los mismos montos."""
+    ruta = os.path.join(os.path.dirname(os.path.abspath(salida)), f"{os.path.basename(str(res['folio']))}.res.json")
+    with open(ruta, "w", encoding="utf-8") as f:
+        json.dump(res, f, ensure_ascii=False)
 
 
 def pesos_en_texto(texto, uf):
@@ -176,7 +195,7 @@ def calcular(d, uf):
         "retencion": ret, "clp_bruto": neto_clp / (1 - ret / 100),
         "derechos": derechos, "sin_avaluo": sin_avaluo, "pendiente": bool(d.get("pendiente_notoria")),
         "alertas": alertas, "automatico": not alertas, "fecha": hoy, "validez": hoy + timedelta(days=R["validez_dias"]),
-        "pagos": repartir_pagos(neto_clp, R["pago"]),
+        "pagos": repartir_pagos(neto_clp, R["pago"], R["reserva_clp"]),
     }
 
 
@@ -288,8 +307,12 @@ def generar_pdf(d, c, salida):
     E.append(Paragraph(f"Valor fijo en pesos: no se reajusta hasta el {c['validez']:%d-%m-%Y}. "
                        f"Se emite boleta de honorarios con la retención vigente ({ufmt(c['retencion'])}%): monto bruto {clp(c['clp_bruto'])}.", PS))
     E.append(Spacer(1, 4))
-    E.append(tabla([["Forma de pago", "%", "Monto"]] + [[t, f"{round(p * 100)}%", clp(v)] for t, p, v in c["pagos"]],
-                   [W - 50 * mm, 18 * mm, 32 * mm]))
+    E.append(tabla([["Pago", "Cuándo se paga", "Monto"]] + [[p["nombre"], p["cuando"], clp(p["monto"])] for p in c["pagos"]]
+                   + [["<b>Total neto</b>", "", f"<b>{clp(c['clp_neto'])}</b>"]],
+                   [28 * mm, W - 60 * mm, 32 * mm], bold_last=True))
+    if c["pagos"][0]["clave"] == "reserva":
+        E.append(Spacer(1, 3))
+        E.append(Paragraph(TEXTO_RESERVA, PS))
 
     E.append(KeepTogether([Paragraph("3. Costos de terceros estimados (los paga el propietario)", H2), tabla([["Concepto", "Monto estimado"],
                     ["Derechos municipales de subdivisión: 2% del avalúo fiscal del terreno (art. 130 N°1 LGUC)", "Por confirmar*" if c["sin_avaluo"] else clp(c["derechos"])],
@@ -309,7 +332,7 @@ def generar_pdf(d, c, salida):
                        "está afecto a utilidad pública, y cualquier ítem no indicado expresamente.", P))
 
     E.append(Paragraph("6. Condiciones", H2))
-    cond = ["Término anticipado por el mandante: antes del ingreso a la DOM se paga el 50% del total; después del ingreso, el 100%.",
+    cond = ["Término anticipado por el mandante: comenzado el trabajo y antes del ingreso a la DOM se paga el 50% del total; después del ingreso, el 100%.",
             "Construcciones sin permiso: la subdivisión no las regulariza; el mandante asume su responsabilidad. Su regularización puede cotizarse aparte.",
             f"Validez del presupuesto: {REGLAS['validez_dias']} días (hasta el {c['validez']:%d-%m-%Y}), porque el valor en pesos se fija con la UF del día de emisión y la vigencia del CIP cambia."]
     if c["pendiente"]:
@@ -346,7 +369,7 @@ def generar_pdf(d, c, salida):
     doc.build(E)
     os.remove(qr_png)
     return {"folio": folio, "huella": huella, "url_verificacion": url, "automatico": c["automatico"], "alertas": c["alertas"],
-            "uf_total": c["uf_total"], "clp_neto": round(c["clp_neto"]), "derechos": round(c["derechos"]), "sin_avaluo": c["sin_avaluo"]}
+            "uf_total": c["uf_total"], "clp_neto": round(c["clp_neto"]), "derechos": round(c["derechos"]), "sin_avaluo": c["sin_avaluo"], "pagos": c["pagos"]}
 
 
 if __name__ == "__main__":
@@ -356,4 +379,5 @@ if __name__ == "__main__":
     uf_resp = sys.argv[sys.argv.index("--uf") + 1] if "--uf" in sys.argv else None
     uf = float(uf_resp) if uf_resp else obtener_uf()
     res = generar_pdf(datos, calcular(datos, uf), sys.argv[2])
+    guardar_resultado(sys.argv[2], res)
     print(json.dumps(res, ensure_ascii=False, indent=2))

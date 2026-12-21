@@ -148,6 +148,7 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
       value: l.estimatedValue ? Number(l.estimatedValue) : null, nextAction: l.nextAction,
       days: Math.floor((now - new Date(l.stageChangedAt ?? l.createdAt).getTime()) / DAY), phone: l.phone,
       email: l.email, notes: l.message, createdAt: l.createdAt,
+      presupuesto: (l.conversionData as { presupuesto?: unknown } | null)?.presupuesto ?? null, // folio, total y cuotas del presupuesto respondido
       // Ficha completa = contacto, ubicación, motivo y documentos.
       missing: [
         !(l.phone || "").trim() ? "teléfono" : null,
