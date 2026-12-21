@@ -127,7 +127,7 @@ export default function Footer() {
                 className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
               >
                 <MessageCircle className="w-3.5 h-3.5" strokeWidth={1.5} />
-                WhatsApp +56 9 7931 6827
+                WhatsApp +56 9 5028 6387
               </a>
               <a
                 href="tel:+56979316827"
