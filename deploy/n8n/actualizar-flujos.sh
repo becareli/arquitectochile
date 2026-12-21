@@ -22,7 +22,8 @@ python3 -c "import sqlite3,sys; n=sqlite3.connect('$BASE/.n8n/database.sqlite').
 chown -R n8n:n8n "$TMP"
 run n8n import:workflow --separate --input="$TMP/out/" >/dev/null
 # El import deja los flujos sin publicar (los webhooks quedarían inactivos): publicarlos de nuevo
-for id in $(python3 -c "import json,glob; [print(json.load(open(f))['id']) for f in sorted(glob.glob('$TMP/out/*.json'))]"); do
+# Los ids se leen de la base (los flujos nuevos no traen id en el JSON y antes cortaban el bucle)
+for id in $(python3 -c "import sqlite3; [print(r[0]) for r in sqlite3.connect('$BASE/.n8n/database.sqlite').execute('select id from workflow_entity')]"); do
   run n8n publish:workflow --id="$id" >/dev/null 2>&1 || echo "[!!] No se pudo publicar el flujo $id: publíquelo a mano en n8n"
 done
 rm -rf "$TMP"
