@@ -309,13 +309,17 @@
   .when .opts{grid-template-columns:1fr;gap:12px}
   .when .hint{margin:-6px 0 16px;color:#cfe0f5;font-size:15px}
   .opt2{display:flex;align-items:center;gap:14px;width:100%;font:inherit;font-weight:700;font-size:17px;line-height:1.25;text-align:left;background:#fff;color:var(--navy);border:0;border-radius:999px;padding:15px 20px 15px 16px;cursor:pointer;box-shadow:0 4px 0 rgba(8,27,56,.45);transition:transform .12s,box-shadow .12s,background .12s}
-  .opt2::before{content:"";flex:0 0 24px;height:24px;border-radius:50%;border:2.5px solid var(--bp);background:#fff;box-sizing:border-box}
+  .opt2::before{content:"";flex:0 0 24px;height:24px;border-radius:6px;border:2.5px solid var(--bp);background:#fff;box-sizing:border-box}
   .opt2::after{content:"→";margin-left:auto;font-size:22px;color:var(--orange);font-weight:800}
   .opt2:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(8,27,56,.45)}
   .opt2:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(8,27,56,.45)}
   .opt2:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
   .opt2[aria-pressed=true]{background:var(--orange);color:#fff;box-shadow:0 4px 0 #b9500a}
-  .opt2[aria-pressed=true]::before{border-color:#fff;background:radial-gradient(circle,#fff 0 45%,transparent 50%)}
+  .opt2[aria-pressed=true]::before{border-color:#fff;background:#fff}
+  #outTxt p{margin:0 0 12px}
+  #outTxt p b{color:var(--navy)}
+  .opts.chk{grid-template-columns:1fr 1fr;margin-bottom:6px}
+  @media (max-width:560px){.opts.chk{grid-template-columns:1fr}}
   .opt2[aria-pressed=true]::after{color:#fff;content:"✓"}
   .out{display:none;background:#fff;color:var(--ink);border-radius:14px;padding:20px;margin-top:16px}
   .out p{margin:0 0 14px}
@@ -484,16 +488,16 @@
 <!-- ELIJA SU CASO -->
 <section class="bg" id="caso"><div class="wrap">
   <h2 class="center">¿Qué quiere hacer en su casa?</h2>
-  <p class="lead center">Cada proyecto parte distinto. Marque el suyo y le contamos cómo trabajamos.</p>
+  <p class="lead center">Cada proyecto parte distinto. Puede marcar más de una opción y le contamos cómo trabajamos.</p>
   <div class="when">
-    <div class="opts" role="group" aria-label="Tipo de proyecto">
+    <div class="opts" role="group" aria-label="Tipo de proyecto (puede marcar varias)">
       <button class="opt2" type="button" data-k="amp">Diseñar una ampliación: segundo piso, pieza o quincho</button>
       <button class="opt2" type="button" data-k="rem">Rediseñar la distribución de mi casa</button>
       <button class="opt2" type="button" data-k="nueva">Diseñar una casa nueva, en terreno o parcela</button>
       <button class="opt2" type="button" data-k="otro">Diseñar un local, oficina u otro proyecto</button>
     </div>
     <div class="out" id="out" aria-live="polite">
-      <p id="outTxt"></p>
+      <div id="outTxt"></div>
       <a class="btn" href="#proyecto">Quiero mi propuesta</a>
     </div>
   </div>
@@ -593,12 +597,16 @@
     </div>
     <label class="f" for="dir">Dirección de la propiedad <span class="hint">· calle, número y comuna</span></label>
     <input id="dir" name="direccion" type="text" autocomplete="street-address" required>
-    <div class="row">
-      <div><label class="f" for="tipo">¿Qué quiere hacer?</label>
-        <select id="tipo" name="tipo" required><option value="">Elija una opción</option><option>Ampliación</option><option>Remodelación</option><option>Casa nueva</option><option>Casa en parcela</option><option>Local, oficina u otro</option></select></div>
-      <div><label class="f" for="m2">Superficie aproximada</label>
-        <select id="m2" name="m2" required><option value="">Elija una opción</option><option>Menos de 30 m²</option><option>Entre 30 y 60 m²</option><option>Entre 60 y 120 m²</option><option>Más de 120 m²</option><option>No lo sé</option></select></div>
+    <label class="f">¿Qué quiere hacer? <span class="hint">· puede marcar más de una</span></label>
+    <div class="opts chk" id="tipos">
+      <label class="opt"><input type="checkbox" name="tipo" value="Ampliación"> Ampliación</label>
+      <label class="opt"><input type="checkbox" name="tipo" value="Remodelación"> Remodelación</label>
+      <label class="opt"><input type="checkbox" name="tipo" value="Casa nueva"> Casa nueva</label>
+      <label class="opt"><input type="checkbox" name="tipo" value="Casa en parcela"> Casa en parcela</label>
+      <label class="opt"><input type="checkbox" name="tipo" value="Local, oficina u otro"> Local, oficina u otro</label>
     </div>
+    <label class="f" for="m2">Superficie aproximada <span class="hint">· en total</span></label>
+    <select id="m2" name="m2" required><option value="">Elija una opción</option><option>Menos de 30 m²</option><option>Entre 30 y 60 m²</option><option>Entre 60 y 120 m²</option><option>Más de 120 m²</option><option>No lo sé</option></select>
     <label class="f">¿Cuándo le gustaría empezar?</label>
     <div class="opts">
       <label class="opt"><input type="radio" name="plazo" value="Lo antes posible"> Lo antes posible</label>
@@ -737,12 +745,27 @@
     otro: 'Locales, oficinas y otros proyectos tienen exigencias distintas según su destino. Cuéntenos su caso en el formulario y le respondo con el camino y una propuesta.'
   };
   const tipoVal = { amp: 'Ampliación', rem: 'Remodelación', nueva: 'Casa nueva', otro: 'Local, oficina u otro' };
+  const titulos = { amp: 'Ampliación', rem: 'Remodelación', nueva: 'Casa nueva', otro: 'Local u oficina' };
+  const chk = val => document.querySelector('#tipos input[value="' + val + '"]');
+  const pintar = () => {
+    const sel = [...document.querySelectorAll('.opt2[aria-pressed=true]')];
+    const box = $('#outTxt'); box.textContent = '';
+    sel.forEach(b => {
+      const p = document.createElement('p'), t = document.createElement('b');
+      t.textContent = (sel.length > 1 ? titulos[b.dataset.k] + ': ' : '');
+      p.append(t, msgs[b.dataset.k]); box.appendChild(p);
+    });
+    $('#out').style.display = sel.length ? 'block' : 'none';
+  };
   document.querySelectorAll('.opt2').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('.opt2').forEach(x => x.setAttribute('aria-pressed', 'false'));
-    b.setAttribute('aria-pressed', 'true');
-    $('#outTxt').textContent = msgs[b.dataset.k];
-    $('#out').style.display = 'block';
-    $('#tipo').value = tipoVal[b.dataset.k];
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    chk(tipoVal[b.dataset.k]).checked = on;
+    pintar();
+  }));
+  document.querySelectorAll('#tipos input').forEach(i => i.addEventListener('change', () => {
+    const k = Object.keys(tipoVal).find(k => tipoVal[k] === i.value);
+    if (k) { document.querySelector('.opt2[data-k="' + k + '"]').setAttribute('aria-pressed', i.checked ? 'true' : 'false'); pintar(); }
   }));
   // Barra fija en celular
   const stick = $('#stick'), form = $('#proyecto'), hero = $('.hero');
@@ -764,7 +787,8 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('correo'))) falta.push('un correo válido');
     if (v('telefono').replace(/\D/g, '').length < 8) falta.push('su teléfono o WhatsApp');
     if (!v('direccion')) falta.push('la dirección');
-    if (!v('tipo')) falta.push('qué quiere hacer');
+    const tipos = [...document.querySelectorAll('#tipos input:checked')].map(i => i.value);
+    if (!tipos.length) falta.push('qué quiere hacer');
     if (!v('m2')) falta.push('la superficie aproximada');
     if (!$('#ok').checked) falta.push('la aceptación de datos');
     if (falta.length) { warn.textContent = 'Falta: ' + falta.join(', ') + '.'; warn.style.display = 'block'; return; }
@@ -777,7 +801,7 @@
           empresa_web: v('empresa_web'),
           respuestas: [
             { p: 'Dirección de la propiedad', r: v('direccion') },
-            { p: '¿Qué quiere hacer?', r: v('tipo') },
+            { p: '¿Qué quiere hacer?', r: tipos.join(', ') },
             { p: 'Superficie aproximada', r: v('m2') },
             { p: '¿Cuándo le gustaría empezar?', r: plazo },
             { p: 'Su idea', r: v('idea') || '(no la escribió)' },
