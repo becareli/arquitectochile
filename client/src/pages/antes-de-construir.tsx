@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "wouter";
+import Footer from "@/components/footer";
 import { useSEO } from "@/hooks/useSEO";
 import logo from "@assets/ArquitectoChile.com_Logo_1771886286621.webp";
 import foto from "@assets/patricio-circulo-naranjo.webp";
@@ -73,21 +74,6 @@ function TopBar() {
         </span>
       </div>
     </div>
-  );
-}
-
-function MiniFooter() {
-  const l: CSSProperties = { color: "#CBD5E1", textDecoration: "none" };
-  return (
-    <footer style={{ background: "#0F172A", color: "#CBD5E1" }}>
-      <div className="max-w-[1120px] mx-auto px-6 py-7 flex flex-wrap gap-x-8 gap-y-4 justify-between" style={{ fontSize: 13 }}>
-        <span>© {new Date().getFullYear()} ArquitectoChile.com · Arq. Patricio Becar Elissegaray</span>
-        <span className="flex flex-wrap gap-5">
-          <Link href="/aviso-legal" style={l}>Aviso legal</Link>
-          <Link href="/politica-privacidad" style={l}>Privacidad</Link>
-        </span>
-      </div>
-    </footer>
   );
 }
 
@@ -402,7 +388,7 @@ export default function AntesDeConstruir() {
         </div>
       </Section>
       <Section bg="#fff" narrow><div id="test"><Test /></div></Section>
-      <MiniFooter />
+      <Footer />
     </div>
   );
 }
@@ -478,7 +464,7 @@ export function AntesDeConstruirAgenda() {
           </aside>
         </div>
       </section>
-      <MiniFooter />
+      <Footer />
     </div>
   );
 }

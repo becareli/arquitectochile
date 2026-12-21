@@ -515,7 +515,7 @@ export default function AsesoriaArquitectonicaTerreno() {
         </div>
       </section>
 
-      <Footer />
+      <Footer cielo />
     </div>
   );
 }

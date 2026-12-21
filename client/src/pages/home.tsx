@@ -143,7 +143,7 @@ export default function HomePage() {
 
       <Contact />
       <SpecialtiesCarousel />
-      <Footer />
+      <Footer cielo />
       <CookieConsent />
     </div>
   );

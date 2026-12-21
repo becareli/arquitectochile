@@ -41,7 +41,6 @@
   .lnk span{display:block;font-weight:400;color:var(--muted);font-size:14px}
   .note{font-size:14px;color:var(--muted)}
   .cta{background:var(--bg);border-radius:16px;padding:26px;margin:36px 0 50px;text-align:center}
-  footer{border-top:1px solid var(--line);padding:22px 0;font-size:14px;color:var(--muted);text-align:center}
   /* barra de navegación del sitio (igual a la del resto de arquitectochile.com) */
   .sitehead{position:sticky;top:0;z-index:60;background:#fff}
   .topbar{background:#0f172a;height:36px;display:flex;justify-content:flex-end;align-items:center;gap:20px;padding:0 40px}
@@ -97,6 +96,31 @@
   }
   .nav .cta{margin:0}
 
+
+  /* pie de página común del sitio */
+  .sitefoot{background:#0f172a;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:20px 20px;color:#fff;padding:64px 0 28px}
+  .sitefoot .fw{max-width:1152px;margin:0 auto;padding:0 24px}
+  .sitefoot .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+  .sitefoot h4{font-size:12px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#9ca3af;margin:0 0 20px}
+  .sitefoot h4.mt{margin-top:32px}
+  .sitefoot ul{list-style:none;margin:0;padding:0}
+  .sitefoot li{margin-bottom:10px}
+  .sitefoot a{color:#9ca3af;text-decoration:none;font-size:14px}
+  .sitefoot a:hover{color:#fff}
+  /* La casa del logo se asoma sobre la línea superior del pie: la línea del suelo está a 110 px del borde superior de la imagen */
+  .sitefoot{position:relative;z-index:1}
+  .sitefoot .logo{display:block;width:301px;max-width:none;height:auto;margin:-174px 0 2px -19px}
+  :has(+ .sitefoot):not(.stick)::after,:has(+ .stick + .sitefoot)::after{content:"";display:block;height:76px}
+  .sitefoot .who{display:block;color:#fff;font-size:14px;font-weight:600;margin:0 0 4px}
+  .sitefoot .cred{font-size:12px;color:#9ca3af;line-height:1.6;margin:0 0 16px}
+  .sitefoot .soc a{font-size:12px;color:#6b7280}.sitefoot .soc span{color:#374151;margin:0 6px}
+  .sitefoot .ct a,.sitefoot .ct div{display:block;margin-bottom:12px;font-size:14px;color:#9ca3af;line-height:1.6}
+  .sitefoot .ct .btnf{display:inline-block;margin-top:8px;background:#F97316;color:#fff;font-weight:700;padding:10px 16px;border-radius:8px}
+  .sitefoot .bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:48px;padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .sitefoot .bottom img{width:138px;height:auto;margin:-8px}
+  .sitefoot .bottom p{font-size:12px;color:#6b7280;margin:0}
+  @media (max-width:1023px){.sitefoot .cols{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:639px){.sitefoot .cols{grid-template-columns:1fr}.sitefoot .bottom{flex-direction:column;text-align:center}}
 </style>
 </head>
 <body>
@@ -198,7 +222,58 @@
   </div>
 </main>
 
-<footer>ArquitectoChile.com · Patricio Becar Elissegaray, Arquitecto U. de Chile · La Florida, Santiago</footer>
+<footer class="sitefoot"><div class="fw">
+  <div class="cols">
+    <div>
+      <a href="/"><img class="logo" src="/images/logo-nocturno-casa.webp" width="895" height="606" loading="lazy" alt="ArquitectoChile.com"></a>
+      <p class="who">Arq. Patricio Becar Elissegaray</p>
+      <p class="cred">Universidad de Chile · Revisor independiente de arquitectura MINVU · MBA · Desde 1999</p>
+      <div class="soc"><a href="https://www.instagram.com/patricio.becar.elissegaray/" target="_blank" rel="noopener">Instagram</a><span>·</span><a href="https://www.linkedin.com/in/patriciobecar/" target="_blank" rel="noopener">LinkedIn</a><span>·</span><a href="https://www.facebook.com/arquitectoconstructor" target="_blank" rel="noopener">Facebook</a></div>
+    </div>
+    <div>
+      <h4>Servicios</h4>
+      <ul>
+          <li><a href="/asesoria-arquitectonica-terreno">Asesoría a Domicilio</a></li>
+          <li><a href="/diseno-arquitectura">Diseño de Arquitectura</a></li>
+          <li><a href="/regularizacion-inmuebles">Regularización de Inmuebles</a></li>
+          <li><a href="/fusion-de-terrenos">Fusión de Terrenos</a></li>
+          <li><a href="/subdivision">Subdivisión de Terrenos</a></li>
+          <li><a href="/revisor-independiente-de-arquitectura">Revisor Independiente de Arquitectura</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Recursos</h4>
+      <ul>
+          <li><a href="/antes-de-construir">Antes de Construir</a></li>
+          <li><a href="/calculadora-costos">Calculadora de Costos</a></li>
+          <li><a href="/calculadora-carga-de-ocupacion">Calculadora Carga de Ocupación</a></li>
+          <li><a href="/#ebook">Ebook Gratuito</a></li>
+          <li><a href="/revista">Revista</a></li>
+          <li><a href="/portal-cliente">Portal del Cliente</a></li>
+          <li><a href="/colaboradores">Colaboradores</a></li>
+      </ul>
+      <h4 class="mt">Legal</h4>
+      <ul>
+          <li><a href="/aviso-legal">Aviso Legal</a></li>
+          <li><a href="/politica-privacidad">Política de Privacidad</a></li>
+          <li><a href="/politica-cookies">Cookies</a></li>
+      </ul>
+    </div>
+    <div class="ct">
+      <h4>Contacto</h4>
+      <a href="mailto:contacto@arquitectochile.com">contacto@arquitectochile.com</a>
+      <a href="https://wa.me/56950286387?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20del%20Certificado%20de%20Informes%20Previos%20y%20quiero%20consultar%20por%20mi%20proyecto" target="_blank" rel="noopener">WhatsApp +56 9 5028 6387</a>
+      <a href="tel:+56979316827">Llamar +56 9 7931 6827</a>
+      <div>Av. Vicuña Mackenna Pte. 7735<br>La Florida, Santiago<br>Región Metropolitana</div>
+      <a href="https://maps.app.goo.gl/2xs5GE5gcr3R5ouf9" target="_blank" rel="noopener">Ver en Google Maps →</a>
+      <a class="btnf" href="/contacto">Solicitar Asesoría →</a>
+    </div>
+  </div>
+  <div class="bottom">
+    <img src="/images/logo-nocturno.webp" width="895" height="606" loading="lazy" alt="ArquitectoChile.com">
+    <p>&copy; 2026 ArquitectoChile.com · Todos los derechos reservados</p>
+  </div>
+</div></footer>
 
 <script>
   const COMUNAS = ["Alhué","Buin","Calera de Tango","Cerrillos","Cerro Navia","Colina","Conchalí","Curacaví","El Bosque","El Monte","Estación Central","Huechuraba","Independencia","Isla de Maipo","La Cisterna","La Florida","La Granja","La Pintana","La Reina","Lampa","Las Condes","Lo Barnechea","Lo Espejo","Lo Prado","Macul","Maipú","María Pinto","Melipilla","Ñuñoa","Padre Hurtado","Paine","Pedro Aguirre Cerda","Peñaflor","Peñalolén","Pirque","Providencia","Pudahuel","Puente Alto","Quilicura","Quinta Normal","Recoleta","Renca","San Bernardo","San Joaquín","San José de Maipo","San Miguel","San Pedro","San Ramón","Santiago","Talagante","Tiltil","Vitacura"];

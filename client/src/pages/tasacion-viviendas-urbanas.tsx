@@ -657,7 +657,7 @@ export default function TasacionViviendasUrbanas() {
         </div>
       </section>
 
-      <Footer />
+      <Footer cielo />
     </div>
   );
 }
