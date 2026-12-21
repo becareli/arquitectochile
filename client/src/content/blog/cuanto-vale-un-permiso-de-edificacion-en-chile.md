@@ -30,6 +30,8 @@ Lo fija la ley, no el alcalde. El artículo 130 de la LGUC establece los derecho
 | Demolición | 0,5% |
 | Subdivisión y loteo | 2,0% del avalúo fiscal del terreno |
 
+Si lo suyo es dividir el sitio, vea [cuánto cuesta y cuánto demora subdividir un terreno urbano](/blog/cuanto-cuesta-subdividir-un-terreno-urbano).
+
 ## ¿Cómo se calcula el presupuesto de la obra?
 
 Aquí está el detalle que pocos conocen, y es muy importante: el presupuesto **no es el valor comercial** de la obra, ni lo que usted le va a pagar a la constructora. La DOM lo calcula con una **tabla oficial de costos unitarios por m²** que publica el MINVU y que se reajusta cada trimestre. El valor depende de la **clase** de construcción (A y B hormigón o acero, C albañilería, E madera, entre otras) y de su **calidad** (de 1, superior, a 5, deficiente).

@@ -94,6 +94,8 @@ Le doy un consejo de amigo, según su caso:
 
 Ojo con esto: cuando la ley se publique, miles de familias van a llegar al mismo tiempo a las DOM. Lo vi cada vez que la ley se amplió, cuando estaba del otro lado del mesón en Peñalolén, Santiago y La Florida. El que llega primero con la carpeta completa sale primero.
 
+Si además quiere dividir el terreno, son dos trámites distintos: aquí le explico [cómo subdividir un terreno con casa construida](/blog/cuanto-cuesta-subdividir-un-terreno-urbano).
+
 ## ¿Qué necesito para regularizar con la Ley del Mono?
 
 Lo básico que pide la DOM:

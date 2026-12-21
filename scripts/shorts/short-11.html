@@ -1,0 +1,114 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#1E4E86}svg{display:block}</style><div id="r"></div><script>
+// Short animado estilo croquis. draw(t) dibuja el segundo t; render.cjs lo captura cuadro a cuadro.
+const W="#fff",A="#F97015",G="#F6D9A0",B="#1E4E86",N="#14386A";
+const DUR=45;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ez=x=>{x=cl(x);return 1-Math.pow(1-x,3)}, pr=(t,a,d=.7)=>ez((t-a)/d);
+const bounce=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// trazo que se dibuja solo
+const P=(d,p=1,w=6,o={})=>p<=0?'':`<path d="${d}" pathLength="1" fill="${o.f&&p>.85?o.f:'none'}" stroke="${o.c||W}" stroke-width="${w}" stroke-dasharray="${p>=1?'none':`${p} 1.1`}" opacity="${o.o??1}"/>`;
+const T=(x,y,s,txt,o={})=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${o.w||800}" fill="${o.c||W}" opacity="${o.o??1}" text-anchor="${o.a||'middle'}" stroke="none" ${o.ls?`letter-spacing="${o.ls}"`:''}>${txt}</text>`;
+const grp=(op,tr,s)=>op<=0?'':`<g opacity="${op}" transform="${tr||''}">${s}</g>`;
+const pop=(x,y,k,s)=>k<=0?'':`<g transform="translate(${x} ${y}) scale(${Math.max(.01,bounce(k))}) translate(${-x} ${-y})">${s}</g>`;
+const tree=(x,y,r,h,p)=>P(`M${x-6} ${y}C${x-4} ${y-h*.5} ${x-7} ${y-h*.8} ${x-4} ${y-h}M${x+7} ${y}C${x+5} ${y-h*.5} ${x+7} ${y-h*.8} ${x+5} ${y-h}`,p,5)+P(`M${x-r} ${y-h-r*.5}C${x-r*1.25} ${y-h-r*1.5} ${x-r*.5} ${y-h-r*2.1} ${x} ${y-h-r*1.9}C${x+r*.6} ${y-h-r*2.2} ${x+r*1.3} ${y-h-r*1.4} ${x+r} ${y-h-r*.5}C${x+r*.8} ${y-h+r*.25} ${x-r*.8} ${y-h+r*.25} ${x-r} ${y-h-r*.5}Z`,p,6,{f:'rgba(255,255,255,.09)'});
+const win=(x,y,w,h,p,lit)=>P(`M${x} ${y}h${w}v${h}h${-w}Z`,p,6,{f:lit>0?`rgba(246,217,160,${lit})`:N})+(lit>0?P(`M${x+w/2} ${y}v${h}M${x} ${y+h*.45}h${w}`,p,3.5,{c:B}):'');
+// casa centrada en cx sobre y: p trazo, lit luces 0..1, rough=obra gruesa
+const house=(cx,y,k,p,lit,rough,t=0)=>`<g transform="translate(${cx} ${y}) scale(${k})">`
+ +(lit>0?`<ellipse cx="0" cy="-130" rx="330" ry="240" fill="url(#glow)" stroke="none" opacity="${lit}"/>`:'')
+ +P('M-210 0V-250L0 -410L210 -250V0',p,9,{f:'rgba(255,255,255,.08)'})+P('M-252 -218L0 -420L254 -216',p,5)
+ +(rough?'':P('M108 -334V-410h46V-296',p,6,{f:B})+P(`M131 -428c${-20+6*Math.sin(t*2)} -26 18 -40 2 -66s14 -30 4 -54`,p*lit,4,{o:.6}))
+ +win(-168,-206,88,82,p,rough?0:lit)+win(82,-206,88,82,p,rough?0:lit)
+ +P('M-42 0V-150Q0 -174 42 -150V0',p,7,{f:rough||!lit?N:`rgba(246,217,160,${lit*.9})`})
+ +(rough?P('M-236 0V-300M236 0V-300M-236 -100H-120M-236 -220H-150M236 -100H120M236 -220H150M-236 0L-150 -100M236 0L150 -100',p,4,{o:.75}):P('M0 -292m-26 0a26 26 0 1 0 52 0a26 26 0 1 0 -52 0',p,5,{f:lit?G:N}))+'</g>';
+const person=(x,y,s,girl,t,sad)=>{const b=Math.sin(t*2.4+(girl?0:1.2))*2,h=sad?7:0;return `<g transform="translate(${x} ${y}) scale(${s})"><g transform="translate(0 ${b*.5})"><circle cx="0" cy="${-98+h}" r="13" fill="${B}" stroke-width="3.4"/>`
+ +(girl?`<path d="M-13 ${-99+h}C-15 ${-121+h} 15 ${-121+h} 13 ${-97+h}q8 16 2 30M-8 -82L-20 -32Q0 -26 20 -32L8 -82Z" fill="rgba(255,255,255,.18)" stroke-width="3.4"/>`:`<path d="M-13 ${-102+h}q11 -12 25 -2M-12 -82L-12 -40H12V-82Q0 -88 -12 -82Z" fill="rgba(255,255,255,.18)" stroke-width="3.4"/>`)
+ +`<path d="M-9 -76q${sad?-9:-16} 18 ${sad?-5:-9+b} ${sad?38:30}M9 -76q${sad?9:16} 18 ${sad?5:9} ${sad?38:30}" stroke-width="3.4"/></g><path d="M-7 -33V0M7 -33V0" stroke-width="3.4"/></g>`};
+const ground=(y,p=1)=>P(`M60 ${y}C300 ${y-14} 560 ${y-8} 760 ${y}S980 ${y+6} 1020 ${y-4}`,p,9);
+// Terreno isométrico tipo "torta": pieza de atrás [0,L1], corte naranjo, pieza de adelante
+function isoSet(ox,oy,s){return (x,y,z=0)=>[ox+(x-y)*.87*s,oy+(x+y)*.5*s-z*s]}
+const pt=a=>a.map(n=>n.toFixed(1)).join(' '), poly=(I,ps)=>'M'+ps.map(p=>pt(I(...p))).join('L')+'Z';
+function isoPiece(I,x0,x1,w,h,p,cut){return P(poly(I,[[x0,0],[x1,0],[x1,w],[x0,w]]),p,5,{f:'rgba(255,255,255,.10)'})
+ +P(poly(I,[[x0,w],[x1,w],[x1,w,-h],[x0,w,-h]]),p,5,{f:'rgba(20,56,106,.75)'})+P(poly(I,[[x0,w,-h*.36],[x1,w,-h*.36],[x1,w,-h*.62],[x0,w,-h*.62]]),p,2,{f:'rgba(246,217,160,.75)'})
+ +P(poly(I,[[x1,0],[x1,w],[x1,w,-h],[x1,0,-h]]),p,5,{f:cut?A:'rgba(20,56,106,.9)',c:cut?A:W})+(cut?'':P(poly(I,[[x1,0,-h*.36],[x1,w,-h*.36],[x1,w,-h*.62],[x1,0,-h*.62]]),p,2,{f:'rgba(246,217,160,.75)'}))}
+function isoHouse(I,x0,x1,y0,y1,h,r,p,lit,ghost){const m=(y0+y1)/2,e=.9;const f=ghost?'rgba(255,255,255,.05)':'#2C62A1',D=ghost?`stroke-dasharray="16 13"`:'';
+ const q=(ps,w,fill,c)=>ghost?(p>0?`<path d="${poly(I,ps)}" fill="${fill}" stroke="${W}" stroke-width="${w}" ${D} opacity="${p*.85}"/>`:''):P(poly(I,ps),p,w,{f:fill,c});
+ let s=q([[x0,y1],[x1,y1],[x1,y1,h],[x0,y1,h]],5,f)+q([[x1,y0],[x1,y1],[x1,y1,h],[x1,m,h+r],[x1,y0,h]],5,f)+q([[x0-e,y1+e,h-.5],[x1+e,y1+e,h-.5],[x1+e,m,h+r+.1],[x0-e,m,h+r+.1]],5.5,ghost?'none':'#3E76B6');
+ if(!ghost){const n=x1-x0;const wy=(a,b,z0,z1)=>P(poly(I,[[a,y1,z0],[b,y1,z0],[b,y1,z1],[a,y1,z1]]),p,4,{f:lit?G:N});
+  s+=wy(x0+n*.1,x0+n*.3,1,2.3)+wy(x0+n*.4,x0+n*.6,1,2.3)+P(poly(I,[[x0+n*.72,y1,0],[x0+n*.88,y1,0],[x0+n*.88,y1,2.3],[x0+n*.72,y1,2.3]]),p,4,{f:N})
+  +P(poly(I,[[x1,m-1.6,1],[x1,m+1.6,1],[x1,m+1.6,2.5],[x1,m-1.6,2.5]]),p,4,{f:lit?G:N})}
+ return s}
+const CAP=[[0,3,"Partir un terreno parece como partir una torta."],[3.2,5.3,"Pero si una tajada queda muy chica,"],[5.3,7.6,"la municipalidad no la aprueba."],
+[7.9,10.6,"Un papá le promete a su hija el patio de atrás."],[10.6,12.9,"Tira una lienza entre dos estacas."],[13.1,16.2,"El banco dice que no: ese pedazo no tiene rol."],
+[16.5,19.4,"Y la lienza pasa a 1,20 m de la ventana."],[19.4,21.6,"La norma pide 3 metros."],[21.8,23.4,"Corren la línea:"],[23.4,25.4,"dos lotes, dos roles."],
+[25.6,28.6,"¿Cuánto cuesta? En derechos, el 2%"],[28.6,30.8,"del avalúo fiscal del terreno,"],[30.8,33.2,"más honorarios y Conservador."],
+[33.6,36.4,"¿Y cuánto demora? La DOM tiene 25 días hábiles."],[36.4,39.2,"El trámite completo, unos 4 a 6 meses."],
+[39.5,40.8,"Antes de tirar la lienza,"],[40.8,42.1,"revise su terreno."],[42.1,45,"Se lo explico paso a paso en mi blog."]];
+function caption(t){const c=CAP.find(c=>t>=c[0]&&t<c[1]);if(!c)return'';const ws=c[2].split(' '),tot=c[2].length;let k=(t-c[0])/((c[1]-c[0])*.86)*tot,acc=0,hi=-1;ws.forEach((w,i)=>{if(k>=acc)hi=i;acc+=w.length+1});
+ const lines=[[]];let len=0;ws.forEach((w,i)=>{if(len+w.length>24&&len){lines.push([]);len=0}lines.at(-1).push([w,i]);len+=w.length+1});
+ const s=.94+.06*ez((t-c[0])/.15),y0=1395-(lines.length-1)*38;
+ return `<g transform="translate(540 1380) scale(${s}) translate(-540 -1380)" paint-order="stroke" stroke="#0d2747" stroke-width="14" stroke-linejoin="round">`+lines.map((l,j)=>`<text x="540" y="${y0+j*82}" font-size="66" font-weight="800" text-anchor="middle" xml:space="preserve">${l.map(([w,i])=>`<tspan fill="${i===hi?'#FF9A4D':W}">${w}</tspan>`).join(' ')}</text>`).join('')+'</g>'}
+const vis=(t,a,b)=>Math.min(cl((t-a)/.35),cl((b-t)/.35));
+
+
+const stake=(x,y,p)=>P(`M${x} ${y}V${y-120}M${x-9} ${y-8}L${x} ${y+12}L${x+9} ${y-8}`,p,9);
+function scene(t){let s='';
+ // 1 torta
+ {const v=vis(t,-1,7.8);if(v>0){const l=t+.6,p=pr(l,-.6,1.2),c=pr(l,1.7,.7),m=pr(l,2.7,.8),x0=230,x1=850,xc=715,y0=800,y1=1040;const d=80*m;let g=P('M130 1120C360 1112 700 1114 950 1120',p,8)+P('M180 1066C300 1100 780 1100 900 1066',p,7,{f:'rgba(255,255,255,.12)'});
+  const part=(a,b,dx)=>`<g transform="translate(${dx} 0)">`+P(`M${a} ${y0}L${a} ${y1}C${a+(b-a)*.3} ${y1+22} ${a+(b-a)*.7} ${y1+22} ${b} ${y1}V${y0}Z`,p,8,{f:'rgba(255,255,255,.10)'})+P(`M${a} 890H${b}V950H${a}Z`,p,4,{f:'rgba(246,217,160,.8)'})
+   +P(`M${a} ${y0}C${a+(b-a)*.2} ${y0-46} ${a+(b-a)*.8} ${y0-46} ${b} ${y0}`+(b-a>200?`c-20 46 -60 46 -80 4c-20 50 -70 50 -90 0c-20 44 -65 44 -85 0c-20 50 -70 50 -90 0c-20 40 -40 40 -60 10`:`c-15 40 -50 40 -65 0c-15 36 -50 36 -70 0`),p,7,{f:'rgba(255,255,255,.2)'})+'</g>';
+  g+=part(x0,xc,-d*.35)+part(xc,x1,d);
+  [330,450,570].forEach((x,i)=>g+=P(`M${x-d*.35} 765V690`,pr(l,.5+i*.12,.4),9)+(l>.9?`<path d="M${x-d*.35} 678c-16 -16 -6 -30 0 -${44+4*Math.sin(t*9+i)}c8 14 18 28 0 ${44+4*Math.sin(t*9+i)}Z" fill="${G}" stroke="${G}" stroke-width="3"/>`:''));
+  if(c>0&&l<4.2)g+=P(`M${xc} 640V${640+420*c}`,1,10,{c:A});
+  if(l>3.9)g+=pop(850,600,pr(l,3.9,.45),T(850,560,52,'Muy chica',{c:'#FF9A4D'})+`<path d="M868 590C880 640 872 690 862 730M842 708L861 734L884 712" stroke="${A}" stroke-width="8"/>`);
+  s+=grp(v,'',g)}}
+ // 2 papá, hija y lienza
+ {const v=vis(t,7.8,13);if(v>0){const l=t-7.8,k=pr(l,2.8,1.1);let g=ground(1180,pr(l,0,.7))+house(290,1174,1.02,pr(l,.1,1.1),pr(l,.9,.7),false,t)+tree(960,1176,60,150,pr(l,.5,.9));
+  g+=person(655,1190,2.2,false,t)+person(780,1192,2.05,true,t);
+  g+=l>1?pop(730,760,pr(l,1,.5),`<path d="M560 640h340q40 0 40 40v80q0 40 -40 40h-130l-50 52l-6 -52H560q-40 0 -40 -40v-80q0 -40 40 -40Z" fill="${N}" stroke-width="6"/>`+T(730,708,44,'“Ese pedazo')+T(730,762,44,'es para ti”')):'';
+  if(l>2.4)g+=stake(560,1228,pr(l,2.4,.4))+stake(900,1226,pr(l,2.5,.4))+P(`M560 1130Q730 ${1150-14*k} 900 1128`,k,9,{c:A});
+  s+=grp(v,'',g)}}
+ // 3 banco
+ {const v=vis(t,13,16.4);if(v>0){const l=t-13;let g=ground(1180)+P('M200 1174V800M330 1174V800M470 1174V800M610 1174V800M740 1174V800M150 800H790V750H150ZM150 750L470 570L790 750M170 1174H770',pr(l,-.2,.9),8)+T(470,722,60,'BANCO',{o:pr(l,.3)});
+  g+=person(880,1184,2.3,true,t,true)+person(985,1186,2.4,false,t,true);
+  g+=l>1.2?`<g transform="rotate(-9 470 1000)">`+pop(470,1000,pr(l,1.2,.35),`<rect x="215" y="900" width="510" height="180" rx="24" fill="${A}" stroke="#fff" stroke-width="7"/>`+T(470,1023,92,'SIN ROL'))+'</g>':'';
+  s+=grp(v,'',g)}}
+ // 4 planta a escala: 15 x 40 m, 20,5 px por metro
+ {const v=vis(t,16.4,25.4);if(v>0){const l=t-16.4,q=20.5,X=300,Y=1245,w=15*q,Lm=40*q,mv=pr(l,4.3,1),lm=25+1.8*mv,yl=Y-lm*q,yh=Y-23.8*q,sx=X+12*q;const p=pr(l,-.2,1);
+  let g=P(`M${X} ${Y}V${Y-Lm}H${X+w}V${Y}Z`,p,8,{f:'rgba(255,255,255,.06)'})+P(`M120 ${Y}H960`,p,5)+T(790,1236,32,'calle',{w:600,o:p});
+  if(mv>=.99)g+=`<path d="M${X} ${yl}H${sx}V${Y}H${X+w}V${Y-Lm}H${X}Z" fill="${A}" stroke="none" opacity="${.28*pr(l,5.4,.5)}"/>`;
+  g+=P(`M${X+1.2*q} ${Y-5*q}H${X+10*q}V${yh}H${X+1.2*q}Z`,pr(l,.4,.8),7,{f:'rgba(255,255,255,.18)'})+P(`M${X+1.2*q} ${Y-5*q}L${X+5.6*q} ${Y-9.4*q}V${yh+4.4*q}L${X+1.2*q} ${yh}M${X+10*q} ${Y-5*q}L${X+5.6*q} ${Y-9.4*q}M${X+10*q} ${yh}L${X+5.6*q} ${yh+4.4*q}`,pr(l,.8,.7),3.5,{o:.7});
+  g+=P(`M${X+3.4*q} ${yh}H${X+7.8*q}`,pr(l,1,.4),13,{c:G});
+  g+=P(`M${X} ${yl}H${sx}V${Y}`,pr(l,.9,1),10,{c:A});
+  const fixed=mv>.99,co=fixed?'#fff':'#FF9A4D';
+  g+=P(`M${X-28} ${yh}V${yl}M${X-44} ${yh}h32M${X-44} ${yl}h32`,pr(l,1.5,.4),5,{c:co})+T(X-58,(yh+yl)/2+16,50,(1.2+1.8*mv).toFixed(2).replace('.',',')+' m',{a:'end',c:co,o:pr(l,1.6,.4)});
+  if(l>3&&l<5.3)g+=pop(810,yh-6,pr(l,3,.4),T(810,yh-20,46,'Mínimo')+T(810,yh+44,64,'3,00 m',{c:'#FF9A4D'}));
+  if(l>5.4){const o=pr(l,5.5,.45);g+=pop(820,560,o,T(820,545,40,'Lote de la hija',{w:700})+T(820,615,72,'278 m²',{c:'#FF9A4D'}))+pop(820,930,pr(l,5.9,.45),T(820,915,40,'Lote de los papás',{w:700})+T(820,985,72,'322 m²'))+T(X+w/2,Y-34*q,42,'ROL 2',{o})+T(X+5.6*q,Y-14*q,42,'ROL 1',{o:pr(l,5.9)})}
+  s+=grp(v,'',g)}}
+ // 5 costo
+ {const v=vis(t,25.4,33.4);if(v>0){const l=t-25.4;let g=pop(540,560,pr(l,.8,.5),T(540,640,250,'2%',{c:'#FF9A4D'}))+T(540,712,44,'del avalúo fiscal del terreno',{w:700,o:pr(l,2.4)});
+  const row=(y,a,b,at,c)=>{const o=pr(l,at,.4);return o>0?T(150,y,42,a,{a:'start',w:700,o})+T(930,y,52,b,{a:'end',o,c})+`<path d="M150 ${y+30}H930" stroke-width="3" opacity="${o*.5}"/>`:''};
+  g+=row(850,'Avalúo del terreno','$90 millones',3.1)+row(960,'Derechos (2%)','$1,8 millones',3.7,'#FF9A4D')+row(1070,'Honorarios','aparte',5.4)+row(1180,'Conservador','aparte',5.9);
+  s+=grp(v,'',g)}}
+ // 6 plazo
+ {const v=vis(t,33.4,39.3);if(v>0){const l=t-33.4;let g=P('M250 520H830V1010H250Z',pr(l,-.1,.8),9,{f:'rgba(255,255,255,.08)'})+P('M250 620H830M370 480V555M710 480V555',pr(l,.2,.6),9);
+  const n=Math.floor(25*cl((l-.7)/1.9));for(let i=0;i<25;i++){const x=290+(i%5)*104,y=648+Math.floor(i/5)*70;g+=`<rect x="${x}" y="${y}" width="84" height="52" rx="10" fill="${i<n?A:'rgba(255,255,255,.08)'}" stroke-width="3" opacity="${pr(l,.3)}"/>`}
+  g+=T(540,597,46,'25 días hábiles',{o:pr(l,.5)});
+  if(l>2.9)g+=pop(540,1130,pr(l,2.9,.5),T(540,1115,46,'Trámite completo',{w:700})+T(540,1210,96,'4 a 6 meses',{c:'#FF9A4D'}));
+  s+=grp(v,'',g)}}
+ // 7 cierre: terreno dividido
+ {const v=cl((t-39.3)/.35);if(v>0){const l=t-39.3,g0=3.2*pr(l,1.2,.9),I=isoSet(405,690,17.5);let g='';
+  g+=isoPiece(I,-g0,13,15,3,pr(l,0,.8),true)+isoHouse(I,2-g0,10,3.5,10.5,3.4,2.6,pr(l,1.6,.8),1,false);
+  const F=isoSet(405+g0*15,690+g0*9,17.5);g+=isoPiece(F,13,33,15,3,pr(l,.1,.8),false)+isoHouse(F,18,29,3,11,3.8,3,pr(l,.5,.9),1,false);
+  const a=F(32.3,14);g+=person(a[0]-190,a[1]-98,1.1,false,t)+person(a[0]-150,a[1]-76,1.05,true,t);
+  g+=l>2.8?pop(540,500,pr(l,2.8,.5),`<rect x="110" y="425" width="860" height="130" rx="65" fill="${A}" stroke="none"/>`+T(540,511,58,'arquitectochile.com/blog')):'';
+  s+=grp(v,'',g)}}
+ return s}
+window.DUR=DUR;
+window.draw=t=>{const seed=3+Math.floor(t*6)%4;document.getElementById('r').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" font-family="Inter,Arial"><defs>
+<filter id="h" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="2" seed="${seed}"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+<radialGradient id="b" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#2F67A8"/><stop offset="1" stop-color="${B}"/></radialGradient><radialGradient id="glow"><stop offset="0" stop-color="${G}" stop-opacity=".45"/><stop offset="1" stop-color="${G}" stop-opacity="0"/></radialGradient>
+<pattern id="g" width="45" height="45" patternUnits="userSpaceOnUse"><path d="M45 0H0V45" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="1.5"/></pattern></defs>
+<rect width="1080" height="1920" fill="url(#b)"/><rect width="1080" height="1920" fill="url(#g)"/><rect width="${1080*t/DUR}" height="12" fill="${A}"/>
+${T(540,176,30,'ARQUITECTOCHILE.COM',{c:'#FF9A4D',ls:8,w:700})}${T(540,272,60,'¿Cuánto cuesta y demora')}${T(540,342,60,'subdividir un terreno?')}
+<g fill="none" stroke="${W}" stroke-linecap="round" stroke-linejoin="round" filter="url(#h)">${scene(t)}</g>${caption(t)}
+<path d="M440 1570H640" stroke="${A}" stroke-width="4"/>${T(540,1632,40,'Patricio Becar Elissegaray',{w:700})}${T(540,1682,30,'Arquitecto U. de Chile · ex DOM',{w:500,c:'#D6E4F5'})}</svg>`};
+draw(0)</script>

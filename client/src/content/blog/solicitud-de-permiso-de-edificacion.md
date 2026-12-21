@@ -38,7 +38,7 @@ Yo pasé años del otro lado del mesón, en las Direcciones de Obras de Peñalol
 
 El Certificado de Informaciones Previas, que en la DOM todos llaman "el CIP". Piense en él como la ficha médica de su terreno: le dice qué puede construir y qué no. Cuánta altura, cuánta superficie, a qué distancia del vecino, si hay antejardín obligatorio y si una parte del terreno está reservada para ensanchar una calle.
 
-Se pide en la misma DOM y es barato. Y aquí va mi primer consejo de amigo: **si todavía no compra el terreno, pida el CIP antes de firmar la promesa.** Lo he visto demasiadas veces: alguien compra pensando en hacer tres casas y el CIP le permite una.
+Se pide en la misma DOM y es barato. Y aquí va mi primer consejo de amigo: **si todavía no compra el terreno, pida el CIP antes de firmar la promesa.** Lo he visto demasiadas veces: alguien compra pensando en hacer tres casas y el CIP le permite una. Y si piensa dividirlo, revise antes [cuánto cuesta subdividir un terreno urbano](/blog/cuanto-cuesta-subdividir-un-terreno-urbano).
 
 Ojo con esto: si el plan regulador de la comuna cambia, un CIP antiguo puede quedar desactualizado.
 
