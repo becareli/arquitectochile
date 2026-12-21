@@ -86,6 +86,7 @@ export default function Footer({ cielo = false }: { cielo?: boolean }) {
             </h4>
             <ul className="space-y-2.5">
               {[
+                { label: "Antes de Construir", href: "/antes-de-construir" },
                 { label: "Calculadora de Costos", href: "/calculadora-costos" },
                 { label: "Calculadora Carga de Ocupación", href: "/calculadora-carga-de-ocupacion" },
                 { label: "Ebook Gratuito", href: "/#ebook" },
