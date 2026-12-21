@@ -15,13 +15,9 @@ interface LeadAviso {
   message?: string | null;
 }
 
-const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c] as string);
+export const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c] as string);
 
 export function avisarLeadTelegram(lead: LeadAviso, repetido = false): void {
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chat = process.env.TELEGRAM_CHAT_ID;
-  if (!token || !chat) return;
-
   const tel = (lead.phone ?? "").replace(/[^\d]/g, "");
   const linea = (k: string, v?: string | null) => (v && v.trim() ? `${k}: ${esc(v.trim().slice(0, 300))}` : null);
   const texto = [
@@ -38,6 +34,14 @@ export function avisarLeadTelegram(lead: LeadAviso, repetido = false): void {
     `<a href="https://arquitectochile.com/admin/portal">Abrir la cabina</a>`,
   ].filter(Boolean).join("\n");
 
+  enviarTelegram(texto);
+}
+
+/** Envía un texto (HTML de Telegram) a Patricio. Sin claves no hace nada; nunca lanza errores. */
+export function enviarTelegram(texto: string): void {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chat = process.env.TELEGRAM_CHAT_ID;
+  if (!token || !chat) return;
   fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

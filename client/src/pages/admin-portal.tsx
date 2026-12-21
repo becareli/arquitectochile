@@ -237,7 +237,8 @@ function ProjectPanel({ clientId, projectId }: { clientId: number; projectId: nu
                 <span>{x.description} · ${Number(x.amount).toLocaleString("es-CL")} · vence {new Date(x.dueDate).toLocaleDateString("es-CL")}</span>
                 <Badge variant="outline">{x.status}{x.receiptNumber ? ` · N° ${x.receiptNumber}` : ""}</Badge>
               </div>
-              {x.status !== "paid" && (recFile?.id === x.id ? (
+              {x.status === "paid" && <a className="text-sm font-semibold underline" href={`/api/portal/admin/payments/${x.id}/comprobante`}>Descargar comprobante</a>}
+              {(x.status !== "paid" || !x.receiptNumber) && (recFile?.id === x.id ? (
                 <div className="grid sm:grid-cols-4 gap-2">
                   <select className={sel} value={recFile.type} onChange={(e) => setRecFile({ ...recFile, type: e.target.value })}><option value="boleta">Boleta de honorarios</option><option value="factura_exenta">Factura exenta</option><option value="factura">Factura</option></select>
                   <Input placeholder="N°" value={recFile.number} onChange={(e) => setRecFile({ ...recFile, number: e.target.value })} />
@@ -245,13 +246,13 @@ function ProjectPanel({ clientId, projectId }: { clientId: number; projectId: nu
                   <Button size="sm" onClick={() => run(async () => {
                     const up = recFile.file ? await uploadPrivate(recFile.file) : null;
                     await send("PATCH", `/api/portal/admin/payments/${x.id}`, {
-                      status: "paid", paidDate: new Date().toISOString(), receiptType: recFile.type,
+                      status: "paid", ...(x.status !== "paid" ? { paidDate: new Date().toISOString() } : {}), receiptType: recFile.type,
                       ...(recFile.number ? { receiptNumber: recFile.number } : {}), ...(up ? { receiptUrl: up.path } : {}), notify: true,
                     });
                     setRecFile(null);
-                  }, "Pago registrado y comprobante enviado al cliente")}>Marcar pagado y avisar</Button>
+                  }, x.status === "paid" ? "Boleta guardada y avisada al cliente" : "Pago registrado y comprobante enviado al cliente")}>{x.status === "paid" ? "Guardar boleta y avisar" : "Marcar pagado y avisar"}</Button>
                 </div>
-              ) : <Button size="sm" variant="outline" onClick={() => setRecFile({ id: x.id, file: null, type: "boleta", number: "" })}>Registrar pago</Button>)}
+              ) : <Button size="sm" variant="outline" onClick={() => setRecFile({ id: x.id, file: null, type: "boleta", number: "" })}>{x.status === "paid" ? "Adjuntar boleta" : "Registrar pago"}</Button>)}
             </div>
           ))}
           <div className="grid sm:grid-cols-3 gap-2">

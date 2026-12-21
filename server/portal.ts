@@ -21,6 +21,7 @@ import {
 import { ObjectStorageService, ObjectNotFoundError, contentTypeOf } from "./objectStorage";
 import { assignProjectCode, nextDocVersion } from "./classification";
 import { recordLedger, ADMIN_NAME } from "./ledger";
+import { comprobanteDePago } from "./comprobante";
 import { DISCIPLINE_CODES, DOC_KIND_CODES, extensionOf, slugify, stdFileName } from "@shared/classification";
 
 /**
@@ -164,13 +165,14 @@ function sendLoginEmail(to: string, name: string, link: string) {
 }
 
 // Guarda el mensaje en el portal y lo envía por correo (con aviso para entrar a verlo)
-async function postMessage(input: {
+export async function postMessage(input: {
   clientId: number;
   projectId?: number | null;
   kind: "official" | "receipt" | "notice";
   subject: string;
   body: string;
   attachmentUrl?: string | null;
+  attachments?: { filename: string; content: Buffer; contentType: string }[]; // van adjuntos en el correo
 }) {
   const [client] = await db.select().from(clients).where(eq(clients.id, input.clientId)).limit(1);
   if (!client) throw new Error("Cliente no encontrado");
@@ -182,7 +184,8 @@ async function postMessage(input: {
       <p style="white-space:pre-line">${escapeHtml(input.body)}</p>
       ${input.attachmentUrl ? "<p>Adjuntamos el documento en tu portal.</p>" : ""}
       <p style="margin:24px 0"><a href="${PORTAL_BASE_URL}/portal-cliente/login" style="background:#1e3a5f;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none">Ver en mi portal</a></p>`),
-  ).catch(() => false);
+    input.attachments,
+  ).catch((e) => { console.error("portal correo:", (e as Error).message); return false; });
   const [row] = await db
     .insert(clientMessages)
     .values({
@@ -214,8 +217,10 @@ async function createLoginLink(clientId: number): Promise<string> {
 
 // ---------- resumen de pagos ----------
 
-function withComputedPaymentStatus<T extends { status: string; dueDate: Date; paidDate: Date | null }>(p: T) {
+function withComputedPaymentStatus<T extends { status: string; dueDate: Date; paidDate: Date | null; triggerStage?: string | null; triggeredAt?: Date | null }>(p: T) {
   if (p.status === "paid" || p.paidDate) return { ...p, status: "paid" };
+  // Una cuota ligada a una etapa no está atrasada mientras el proyecto no llegue a esa etapa
+  if (p.triggerStage && !p.triggeredAt) return { ...p, status: "pending" };
   if (new Date(p.dueDate).getTime() < Date.now()) return { ...p, status: "overdue" };
   return { ...p, status: "pending" };
 }
@@ -331,7 +336,7 @@ const referralInput = z.object({
 const NOTIFY_EMAIL = process.env.PORTAL_NOTIFY_EMAIL || "contacto@arquitectochile.com";
 
 // Código corto y fácil de dictar (sin letras que se confunden)
-function newReferralCode(): string {
+export function newReferralCode(): string {
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const bytes = crypto.randomBytes(8);
   return Array.from(bytes, (b) => alphabet[b % alphabet.length]).join("");
@@ -596,6 +601,15 @@ export function registerPortalRoutes(app: Express, isAdmin: RequestHandler) {
 
     const label = `${row.pay.receiptType ?? "comprobante"}-${row.pay.receiptNumber ?? row.pay.id}.pdf`;
     return streamObject(res, row.pay.receiptUrl, label);
+  });
+
+  // Comprobante de recepción del dinero (se genera al momento; no reemplaza la boleta)
+  app.get("/api/portal/payments/:id/comprobante", requirePortalClient, async (req, res) => {
+    const client = (req as any).portalClient;
+    const id = parseId(req.params.id);
+    const doc = id ? await comprobanteDePago(id, client.id) : null;
+    if (!doc) return res.status(404).json({ error: "Comprobante no disponible." });
+    res.set({ "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="${doc.filename}"`, "Cache-Control": "private, no-store" }).send(doc.pdf);
   });
 
   // ===== Acceso con cuenta de Google =====
@@ -979,6 +993,7 @@ export function registerPortalRoutes(app: Express, isAdmin: RequestHandler) {
     const parsed = paymentInput.partial().safeParse(req.body);
     if (!id || !parsed.success) return res.status(400).json({ error: "Datos inválidos." });
     const { notify, ...changes } = parsed.data;
+    const [prev] = await db.select().from(clientPayments).where(eq(clientPayments.id, id)).limit(1);
     const [updated] = await db.update(clientPayments).set(changes).where(eq(clientPayments.id, id)).returning();
     if (!updated) return res.status(404).json({ error: "Pago no encontrado." });
 
@@ -986,19 +1001,34 @@ export function registerPortalRoutes(app: Express, isAdmin: RequestHandler) {
       const [project] = await db.select().from(clientProjects).where(eq(clientProjects.id, updated.projectId)).limit(1);
       if (project) {
         const doc = updated.receiptType === "factura_exenta" ? "factura exenta" : updated.receiptType === "factura" ? "factura" : "boleta de honorarios";
+        // Si ya estaba pagado (p. ej. la reserva), lo nuevo es la boleta; si no, va el comprobante de recepción adjunto
+        const soloBoleta = prev?.status === "paid";
+        const comprobante = soloBoleta ? null : await comprobanteDePago(updated.id, project.clientId);
         await postMessage({
           clientId: project.clientId,
           projectId: project.id,
           kind: "receipt",
-          subject: `Comprobante de pago: ${updated.description}`,
-          body: `Recibimos tu pago de ${Number(updated.amount).toLocaleString("es-CL")} CLP por "${updated.description}". Gracias.${
-            updated.receiptNumber ? `\nTu ${doc} N° ${updated.receiptNumber} está disponible en tu portal.` : ""
+          subject: soloBoleta ? `Su ${doc}: ${updated.description}` : `Comprobante de pago: ${updated.description}`,
+          body: `${soloBoleta ? "" : `Recibimos su pago de $${Number(updated.amount).toLocaleString("es-CL")} por "${updated.description}". Muchas gracias.\n`}${
+            updated.receiptNumber ? `Su ${doc} N° ${updated.receiptNumber} está disponible en su portal.` : "Puede ver el detalle en su portal."
           }`,
           attachmentUrl: updated.receiptUrl,
+          attachments: comprobante ? [{ filename: comprobante.filename, content: comprobante.pdf, contentType: "application/pdf" }] : undefined,
         }).catch((e) => console.error("portal receipt message error:", e.message));
+        // Con la Cuota 1 pagada parte el trabajo: el próximo paso pasa a la oficina
+        if (!soloBoleta && project.nextStep?.startsWith("Completar la Cuota 1")) {
+          await db.update(clientProjects).set({ ballOwner: "oficina", nextStep: "Comenzamos a preparar su expediente", nextStepDate: null }).where(eq(clientProjects.id, project.id));
+        }
       }
     }
     res.json(updated);
+  });
+
+  app.get(`${admin}/payments/:id/comprobante`, isAdmin, async (req, res) => {
+    const id = parseId(req.params.id);
+    const doc = id ? await comprobanteDePago(id) : null;
+    if (!doc) return res.status(404).json({ error: "Comprobante no disponible: el pago no está registrado como pagado." });
+    res.set({ "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="${doc.filename}"`, "Cache-Control": "private, no-store" }).send(doc.pdf);
   });
 
   app.post(`${admin}/projects/:id/timeline`, isAdmin, async (req, res) => {

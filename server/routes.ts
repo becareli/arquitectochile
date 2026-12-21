@@ -26,6 +26,7 @@ import { registerDashboardRoutes } from "./office-dashboard";
 import { registerCabinaRoutes } from "./cabina";
 import { registerNodReadRoutes } from "./nod-lectura";
 import { registerObraRoutes } from "./obra";
+import { registerReservaRoutes } from "./reserva";
 import { registerTrelloSync } from "./trello-sync";
 import crypto from "crypto";
 import path from "path";
@@ -321,6 +322,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   registerCabinaRoutes(app, isAdminSession);
   registerNodReadRoutes(app);
   registerObraRoutes(app, isAdminSession);
+  registerReservaRoutes(app, isAdminSession);
   registerTrelloSync(app, isAdminSession);
 
   // Admin session endpoints (password verified server-side; credential never sent back to client)

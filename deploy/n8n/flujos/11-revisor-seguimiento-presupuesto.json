@@ -258,99 +258,6 @@
         }
       },
       "onError": "continueRegularOutput"
-    },
-    {
-      "parameters": {
-        "jsCode": "return $input.all().map((i) => ({ json: { id: i.json.id, estado: 'respondio' } }));"
-      },
-      "id": "8213f9da-6cd8-4481-ba72-1300db202397",
-      "name": "Datos respondió",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1320,
-        200
-      ]
-    },
-    {
-      "parameters": {
-        "operation": "update",
-        "documentId": {
-          "__rl": true,
-          "mode": "url",
-          "value": "https://docs.google.com/spreadsheets/d/1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk/edit"
-        },
-        "sheetName": {
-          "__rl": true,
-          "mode": "name",
-          "value": "Presupuestos revisor"
-        },
-        "columns": {
-          "mappingMode": "autoMapInputData",
-          "matchingColumns": [
-            "id"
-          ],
-          "value": {},
-          "schema": []
-        },
-        "options": {
-          "handlingExtraData": "insertInNewColumn"
-        }
-      },
-      "id": "1c570726-86b4-425b-8d60-5157613b1bc6",
-      "name": "Marcar respondió",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.5,
-      "position": [
-        1540,
-        200
-      ]
-    },
-    {
-      "parameters": {
-        "sendTo": "contacto@arquitectochile.com",
-        "subject": "={{ '🔔 Respondió el cliente del presupuesto: ' + $('Filtrar').item.json.nombre }}",
-        "message": "={{ '<p><b>' + $('Filtrar').item.json.nombre + '</b> (' + $('Filtrar').item.json.correo + ') respondió en el hilo del presupuesto de <b>' + ($('Filtrar').item.json.proyecto || 'revisor') + '</b>. Los seguimientos automáticos se detuvieron: respóndale usted.</p>' }}",
-        "options": {
-          "appendAttribution": false
-        }
-      },
-      "id": "ef269577-f004-41b3-85a9-38c5627b87f9",
-      "name": "Avisar a Patricio",
-      "type": "n8n-nodes-base.gmail",
-      "typeVersion": 2.1,
-      "position": [
-        1760,
-        200
-      ]
-    },
-    {
-      "parameters": {
-        "method": "POST",
-        "url": "https://portal.arquitectochile.com/api/office/intake/stage",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ email: $('Filtrar').item.json.correo, status: 'negociacion', nextAction: 'Respondió el presupuesto: contestarle hoy', note: 'El cliente respondió el correo del presupuesto' }) }}",
-        "options": {
-          "timeout": 10000
-        }
-      },
-      "id": "5159b1b1-6787-442d-897d-0bf377d7657b",
-      "name": "Cabina: respondió",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        1980,
-        200
-      ],
-      "credentials": {
-        "httpHeaderAuth": {
-          "name": "Cabina (x-intake-key)"
-        }
-      },
-      "onError": "continueRegularOutput"
     }
   ],
   "connections": {
@@ -418,13 +325,7 @@
             "index": 0
           }
         ],
-        [
-          {
-            "node": "Datos respondió",
-            "type": "main",
-            "index": 0
-          }
-        ]
+        []
       ]
     },
     "¿Correo al cliente?": {
@@ -483,39 +384,6 @@
         [
           {
             "node": "Cabina: seguimiento",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Datos respondió": {
-      "main": [
-        [
-          {
-            "node": "Marcar respondió",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Marcar respondió": {
-      "main": [
-        [
-          {
-            "node": "Avisar a Patricio",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Avisar a Patricio": {
-      "main": [
-        [
-          {
-            "node": "Cabina: respondió",
             "type": "main",
             "index": 0
           }

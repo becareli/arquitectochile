@@ -30,3 +30,12 @@ El CRM de WhatsApp (crm.arquitectochile.com) sigue aparte, sin cambios.
 - Estado: `systemctl is-active portal` · Registro: `journalctl -u portal --since "30 min ago" --no-pager`
 - Respaldos: `/opt/portal/respaldos/`
 - Volver atrás Caddy: `cp /etc/caddy/Caddyfile.antes-del-portal /etc/caddy/Caddyfile && systemctl reload caddy`
+
+## Reserva de $200.000 y comprobantes
+
+1. **Presupuestos** (subdivisión, fusión y revisor): Reserva, Cuota 1, Cuota 2… La reserva se descuenta de la Cuota 1. El monto está en `cotizador.py` (`reserva_clp`), `pdf_presupuesto_revisor.py` (`RESERVA`), `construir_respuestas.py` y `server/reserva.ts`.
+2. **El cliente responde el correo:** el flujo n8n «Oficina · Vigilar respuestas a presupuestos» lo detecta cada 10 minutos, avisa por Telegram y pasa la ficha a Negociación.
+3. **Llega la transferencia:** en la cabina, ficha del lead > *Registrar reserva recibida*. Crea el cliente, el proyecto y sus cuotas, y envía el comprobante.
+4. **Correo:** requiere `SMTP_HOST`, `SMTP_USER` y `SMTP_PASS` en `/opt/portal/.env`. Sin ellas el comprobante queda en el portal y se descarga desde la cabina, pero no sale por correo.
+
+Orden para publicar: primero el portal (`actualizar.sh`), después n8n (`actualizar-flujos.sh`) y el copiloto (`copiloto/instalar.sh`).

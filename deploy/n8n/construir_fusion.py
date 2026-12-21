@@ -119,14 +119,15 @@ return Object.entries(bins).map(([k, v]) => ({ json: { campo: k, folder }, binar
 const row = $input.all().map(i => i.json).find(r => r.folio === q.folio);
 if (!row || row.token !== q.t) throw new Error('Folio o token inválido');
 if (row.estado !== 'por_aprobar') return [{ json: { ...row, ya: true } }];
-const validez = new Date(Date.now() + 30 * 864e5).toLocaleDateString('es-CL');
+const validez = new Date(Date.now() + 15 * 864e5).toLocaleDateString('es-CL');
 const lugar = [row.direccion, row.comuna].filter(Boolean).join(', ');
 const saludo = ['constructor', 'inmobiliaria'].includes(row.segmento) ? 'Estimados:' : 'Estimado propietario:';
 const FIRMA = `__FIRMA__`;
 const html = `<p>${saludo}</p>
 <p>Junto con saludar. Le comento que revisé los antecedentes de sus predios en ${lugar} y la fusión es factible de tramitar.</p>
 <p>Le adjunto el diagnóstico y presupuesto, válido hasta el ${validez}. A la municipalidad solo se paga una cuota de ahorro CORVI, un monto bajo; el resto lo explica el documento.</p>
-<p>Si le acomoda, lo conversamos por WhatsApp o respóndame aquí mismo.</p>
+<p><b>Para aceptar, responda este correo.</b> ${Number(row.uf_total) >= 14 ? "Le enviaré los datos para apartar su cupo con una reserva de $200.000, que ya está descontada de la Cuota 1." : "Le enviaré los datos de pago."}</p>
+<p>Si tiene dudas, lo conversamos por WhatsApp o respóndame aquí mismo.</p>
 <p>Saludos cordiales,</p>${FIRMA}`;
 const asunto = 'Su diagnóstico y presupuesto de fusión' + (lugar ? ' para ' + lugar : '');
 return [{ json: { ...row, html, asunto, validez } }];""",
@@ -136,7 +137,7 @@ const PASOS = {
  2: ['¿Le llegó bien?', n => `<p>${n}, ¿pudo abrir el presupuesto?</p><p>Las tres dudas que más me hacen:</p><ol><li>A la municipalidad solo se paga una cuota de ahorro CORVI, un monto bajo.</li><li>Usted no va a la DOM: yo ingreso el expediente y respondo las observaciones.</li><li>El rol único en el SII también lo pedimos nosotros.</li></ol><p>¿Le queda alguna otra?</p>`],
  5: ['Tres lotes, un solo predio', n => `<p>${n}:</p><p>Le cuento un caso. En el centro de Santiago unimos tres lotes de 218, 192 y 194 m² en un solo predio de 605 m².</p><p>Ingresamos en enero, la DOM hizo observaciones, las respondimos, y en mayo la fusión quedó aprobada. Desde ahí el terreno funciona como uno solo, con un solo rol.</p><p>Su caso se parece más de lo que cree.</p>`],
  9: ['El 30% que casi nadie revisa', n => `<p>${n}:</p><p>El artículo 63 de la Ley General de Urbanismo sube en un 30% el coeficiente de constructibilidad del predio fusionado.</p><p>Pero no es automático: la altura y la densidad siguen mandando, y en zonas con incentivos normativos del Plan Regulador no aplica. Por eso lo reviso en su CIP antes de prometerle nada.</p><p>¿Quiere que veamos cuánto le suma a su terreno?</p>`],
- 15: ['¿Cierro su carpeta?', (n, v) => `<p>${n}:</p><p>No quiero insistir. Su presupuesto vence el ${v}.</p><p>Le recuerdo que el pago va en tres partes: 40% al partir, 40% al ingresar a la DOM y 20% con la resolución.</p><p>¿Sigue interesado en fusionar, o archivo su caso por ahora? Si lo archivo, le enviaré una vez al mes un correo corto con ideas útiles sobre su terreno.</p>`],
+ 15: ['¿Cierro su carpeta?', (n, v) => `<p>${n}:</p><p>No quiero insistir. Su presupuesto vence el ${v}.</p><p>Le recuerdo que parte con una reserva de $200.000 y que el resto se paga en tres cuotas: antes de comenzar, al ingresar a la DOM y con la resolución.</p><p>¿Sigue interesado en fusionar, o archivo su caso por ahora? Si lo archivo, le enviaré una vez al mes un correo corto con ideas útiles sobre su terreno.</p>`],
 };
 const out = [];
 for (const it of $input.all()) {
@@ -145,7 +146,7 @@ for (const it of $input.all()) {
   const dias = Math.floor((Date.now() - new Date(r.fecha_envio)) / 864e5);
   const paso = Number(r.paso || 0);
   const toca = Object.keys(PASOS).map(Number).filter(d => d > paso && d <= dias).pop();
-  const venc = new Date(new Date(r.fecha_envio).getTime() + 30 * 864e5).toLocaleDateString('es-CL');
+  const venc = new Date(new Date(r.fecha_envio).getTime() + 15 * 864e5).toLocaleDateString('es-CL');
   if (toca) out.push({ json: { ...r, accion: 'correo', dia: toca, asunto: PASOS[toca][0], html: PASOS[toca][1](String(r.nombre).split(' ')[0], venc) + FIRMA } });
   else if (paso >= 15 && dias >= 22) out.push({ json: { ...r, accion: 'boletin' } });
 }

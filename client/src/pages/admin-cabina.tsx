@@ -2,6 +2,7 @@ import { useState, type CSSProperties, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { Drawer } from "@/components/BrandUI";
+import ReservaForm, { type PresupuestoLead } from "@/components/reserva-form";
 import TableroObra, { waLink as waText } from "@/pages/admin-obra";
 
 /**
@@ -11,7 +12,7 @@ import TableroObra, { waLink as waText } from "@/pages/admin-obra";
  * Solo muestra datos reales; lo que aún no tiene fuente dice "Por conectar".
  */
 
-type Lead = { id: number; name: string; address?: string | null; stage: string; service: string | null; comuna: string | null; source: string; value: number | null; nextAction: string | null; days: number; phone: string | null; email: string | null; notes: string | null; createdAt: string; missing?: string[] };
+type Lead = { presupuesto?: PresupuestoLead | null; id: number; name: string; address?: string | null; stage: string; service: string | null; comuna: string | null; source: string; value: number | null; nextAction: string | null; days: number; phone: string | null; email: string | null; notes: string | null; createdAt: string; missing?: string[] };
 type Cabina = {
   generatedAt: string;
   health: { total: number | null; finanzas: number | null; ventas: number | null; operaciones: number | null; marketing: number | null };
@@ -411,6 +412,7 @@ export default function AdminCabina({ go }: { go: (tab: string) => void }) {
                 {edit.email && <a href={`mailto:${edit.email}`} style={{ ...ghost, textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 44 }}>Correo</a>}
               </div>
               <div style={{ fontSize: 12, color: K.muted }}>Origen: {openLead.source} · llegó el {new Date(openLead.createdAt).toLocaleDateString("es-CL")} · {openLead.days} días en esta etapa</div>
+              {openLead.stage !== "perdido" && <ReservaForm key={openLead.id} lead={openLead} btn={btn} ghost={ghost} input={input} onDone={() => { setOpenLead({ ...openLead, stage: "ganado" }); setEdit({ ...edit, stage: "ganado", nextAction: "Cobrar la Cuota 1" }); refresh(); }} />}
               <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: 10 }}>
                 {([["name", "Nombre"], ["phone", "Teléfono"], ["email", "Correo"], ["comuna", "Comuna"], ["helpType", "Servicio"], ["value", "Valor estimado ($)"]] as [keyof LeadEdit, string][]).map(([f, label]) => (
                   <label key={f} style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 12, fontWeight: 600, color: K.muted }}>{label}
