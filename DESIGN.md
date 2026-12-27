@@ -69,6 +69,38 @@ Reglas:
 - Sutil y con propósito. Entradas suaves (ease-out), sin rebotes ni efectos que distraigan.
 - Máximo un efecto destacado por pantalla (por ejemplo, en el hero).
 
+## Videos (Shorts y Reels) — decisión de Patricio, 27-dic-2026
+Meta: que todos los videos de ArquitectoChile se parezcan entre sí, se reconozcan al primer segundo y sean altamente educativos.
+
+**Voz de Patricio, siempre**
+- Cada video lleva la voz real de Patricio: tienen más engagement que los que solo traen música. No se usa voz sintética, voz clonada ni avatar salvo que él lo pida para un video puntual.
+- Flujo: el Doc del artículo trae un "Guion para grabar" de 45 a 55 segundos (unas 110 a 130 palabras): texto limpio para leer en voz alta, con los números en palabras, las siglas dichas completas ("Dirección de Obras", no "DOM") y un párrafo por escena. Patricio lo graba con el celular, con 2 segundos de pausa entre párrafos, y lo sube a la carpeta "Shorts ArquitectoChile" de su Google Drive con el número y el tema del artículo (ej.: "12 Revisor independiente").
+- El video se arma sobre esa voz: cada párrafo es una escena (se detectan las pausas) y los subtítulos siguen sus palabras. La música propia queda muy baja bajo la voz, o no va.
+- Si la grabación no ha llegado, el artículo se puede publicar con su portada, pero el video espera la voz.
+
+**Estilo: una línea continua**
+- Una sola línea blanca de pluma, con temblor de mano, que no se corta en todo el video: dibuja la primera escena y se transforma en la siguiente (el suelo se vuelve el terreno, el terreno la planta, la planta la casa). Sin cortes duros: la cámara se desliza o acerca siguiendo la línea.
+- Fondo azul plano #1E4E86 con grilla fina y un brillo suave al centro. Luz cálida #F6D9A0 en ventanas. Un solo acento naranjo #F97316 por escena: es la idea clave (lo nuevo, lo que cambia, el número que importa).
+- Escenas con vida, como las portadas del blog: casas con luz encendida, árboles de copa redonda, personas usando la casa.
+- Movimiento sutil y con propósito: entradas suaves (ease-out), sin rebotes ni efectos que distraigan.
+
+**Pantalla fija (igual en todos)**
+- Arriba: barra de avance naranjo, "ARQUITECTOCHILE.COM" y la pregunta del video en Inter 800, máximo dos líneas.
+- Centro: la línea dibujando la escena.
+- Abajo: subtítulos grandes en Inter 800 blanco, con la palabra que se está diciendo en naranjo claro; bajo ellos, "Patricio Becar Elissegaray · Arquitecto U. de Chile · ex DOM".
+- Vertical 1080 × 1920, 30 cuadros por segundo. Nada de texto importante en los 200 px de abajo (lo tapan los botones de las redes).
+
+**Estructura educativa (cinco tiempos)**
+1. Gancho (0–4 s): una pregunta o una analogía cotidiana, nunca la norma de entrada.
+2. Historia: el caso que Patricio vio repetirse, con personas, problema y desenlace.
+3. El dato: un solo número grande en pantalla, con su fuente (artículo, ley o tabla MINVU).
+4. El consejo de amigo: qué hacer.
+5. Cierre igual en todos: la línea dibuja el logo, "Soy Patricio Becar, arquitecto" y la ruta exacta del artículo (arquitectochile.com/blog/<slug>).
+- Una idea por video. Sin emojis, sin promesas de plazos que dependen de la DOM y con las mismas cifras del artículo.
+
+**Herramientas**
+- Se hacen con los programas de `scripts/shorts` del repositorio (render.cjs, musica.py y un short-N.html por video). No se generan con vidIQ ni con otras herramientas de video con IA.
+
 ## Para Claude / Impeccable
 - Antes de cambiar estilos, leer este archivo.
 - Colores: respetar los actuales del sitio; no reemplazar por los del manual.
