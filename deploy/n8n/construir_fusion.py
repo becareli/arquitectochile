@@ -135,7 +135,7 @@ return [{ json: { ...row, html, asunto, validez } }];""",
 // Decide qué correo de seguimiento toca hoy a cada cliente de fusión (días 2, 5, 9 y 15)
 const PASOS = {
  2: ['¿Le llegó bien?', n => `<p>${n}, ¿pudo abrir el presupuesto?</p><p>Las tres dudas que más me hacen:</p><ol><li>A la municipalidad solo se paga una cuota de ahorro CORVI, un monto bajo.</li><li>Usted no va a la DOM: yo ingreso el expediente y respondo las observaciones.</li><li>El rol único en el SII también lo pedimos nosotros.</li></ol><p>¿Le queda alguna otra?</p>`],
- 5: ['Tres lotes, un solo predio', n => `<p>${n}:</p><p>Le cuento un caso. En el centro de Santiago unimos tres lotes de 218, 192 y 194 m² en un solo predio de 605 m².</p><p>Ingresamos en enero, la DOM hizo observaciones, las respondimos, y en mayo la fusión quedó aprobada. Desde ahí el terreno funciona como uno solo, con un solo rol.</p><p>Su caso se parece más de lo que cree.</p>`],
+ 5: ['Tres lotes, un solo predio', n => `<p>Estimado(a) ${n}:</p><p>Le cuento un caso. En el centro de Santiago unimos tres lotes de 218, 192 y 194 m² en un solo predio de 605 m².</p><p>Ingresamos en enero, la DOM hizo observaciones, las respondimos, y en mayo la fusión quedó aprobada. Desde ahí el terreno funciona como uno solo, con un solo rol.</p><p>Su caso se parece más de lo que cree.</p><p>Para que lo decida con calma, le dejo mi guía: cuándo conviene fusionar, cuándo es mejor frenar y cómo es el trámite.</p><p style="margin:18px 0"><a href="https://arquitectochile.com/guias/guia-fusion-de-terrenos.pdf" style="background:#F97316;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:8px;display:inline-block">Descargar la guía en PDF (6 páginas)</a></p>`],
  9: ['El 30% que casi nadie revisa', n => `<p>${n}:</p><p>El artículo 63 de la Ley General de Urbanismo sube en un 30% el coeficiente de constructibilidad del predio fusionado.</p><p>Pero no es automático: la altura y la densidad siguen mandando, y en zonas con incentivos normativos del Plan Regulador no aplica. Por eso lo reviso en su CIP antes de prometerle nada.</p><p>¿Quiere que veamos cuánto le suma a su terreno?</p>`],
  15: ['¿Cierro su carpeta?', (n, v) => `<p>${n}:</p><p>No quiero insistir. Su presupuesto vence el ${v}.</p><p>Le recuerdo que parte con una reserva de $200.000 y que el resto se paga en tres cuotas: antes de comenzar, al ingresar a la DOM y con la resolución.</p><p>¿Sigue interesado en fusionar, o archivo su caso por ahora? Si lo archivo, le enviaré una vez al mes un correo corto con ideas útiles sobre su terreno.</p>`],
 };
@@ -147,7 +147,7 @@ for (const it of $input.all()) {
   const paso = Number(r.paso || 0);
   const toca = Object.keys(PASOS).map(Number).filter(d => d > paso && d <= dias).pop();
   const venc = new Date(new Date(r.fecha_envio).getTime() + 15 * 864e5).toLocaleDateString('es-CL');
-  if (toca) out.push({ json: { ...r, accion: 'correo', dia: toca, asunto: PASOS[toca][0], html: PASOS[toca][1](String(r.nombre).split(' ')[0], venc) + FIRMA } });
+  if (toca) out.push({ json: { ...r, accion: 'correo', dia: toca, asunto: PASOS[toca][0], html: PASOS[toca][1](String(r.nombre).trim().split(' ')[0].replace(/^./, c => c.toUpperCase()), venc) + FIRMA } });
   else if (paso >= 15 && dias >= 22) out.push({ json: { ...r, accion: 'boletin' } });
 }
 return out;""",
