@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { Drawer } from "@/components/BrandUI";
 import ReservaForm, { type PresupuestoLead } from "@/components/reserva-form";
+import Presupuestos from "@/components/presupuestos";
 import TableroObra, { waLink as waText } from "@/pages/admin-obra";
 
 /**
@@ -178,7 +179,7 @@ export default function AdminCabina({ go }: { go: (tab: string) => void }) {
   const btn: CSSProperties = { background: K.orange, color: K.navy, border: 0, borderRadius: 8, padding: "10px 14px", font: "700 13px Inter, sans-serif", minHeight: 44, cursor: "pointer" };
   const ghost: CSSProperties = { background: "#fff", color: K.navy, border: `1px solid #C9D3DE`, borderRadius: 8, padding: "8px 12px", font: "600 13px Inter, sans-serif", cursor: "pointer" };
   const input: CSSProperties = { border: `1px solid #C9D3DE`, borderRadius: 8, padding: "10px 12px", font: "14px Inter, sans-serif", minWidth: 0 };
-  const NAV = [["resumen", "Resumen"], ["dinero", "Sigue el dinero"], ["ventas", "Ventas y finanzas"], ["marketing", "Marketing"], ["leads", "Leads y viaje del cliente"], ["operaciones", "Operaciones"], ["sop", "SOP y colaboradores"], ["desarrollo", "Desarrollo"], ["mapa", "Mapa del negocio"], ["agentes", "Agentes"], ["mision", "Misión y visión"]];
+  const NAV = [["resumen", "Resumen"], ["dinero", "Sigue el dinero"], ["ventas", "Ventas y finanzas"], ["marketing", "Marketing"], ["leads", "Leads y viaje del cliente"], ["presupuestos", "Presupuestos"], ["operaciones", "Operaciones"], ["sop", "SOP y colaboradores"], ["desarrollo", "Desarrollo"], ["mapa", "Mapa del negocio"], ["agentes", "Agentes"], ["mision", "Misión y visión"]];
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 48, fontFamily: "Inter, system-ui, sans-serif", color: K.ink }}>
@@ -439,6 +440,11 @@ export default function AdminCabina({ go }: { go: (tab: string) => void }) {
             </div>
           )}
         </Drawer>
+      </Section>
+
+      {/* 3c · Presupuestos enviados */}
+      <Section id="presupuestos" title="Presupuestos" source="Los del sistema entran solos al enviarse; los hechos a mano se agregan aquí">
+        <Presupuestos />
       </Section>
 
       {/* 4 · Operaciones */}

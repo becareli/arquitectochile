@@ -474,6 +474,79 @@
      }
     }
    }
+  },
+  {
+   "parameters": {
+    "command": "=cat \"/opt/n8n/datos/fusion/{{ String($('Validar y armar correo').first().json.folio).replace(/[^A-Za-z0-9_-]/g, '') }}.res.json\" 2>/dev/null || echo '{}'"
+   },
+   "id": "3b6e5420-1cf0-5ec5-967e-acde4b615085",
+   "name": "Cabina: monto",
+   "type": "n8n-nodes-base.executeCommand",
+   "typeVersion": 1,
+   "position": [
+    1160,
+    380
+   ],
+   "onError": "continueRegularOutput",
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "method": "POST",
+    "url": "https://portal.arquitectochile.com/api/office/intake/presupuesto",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ folio: $('Validar y armar correo').first().json.folio, servicio: 'fusion', nombre: $('Validar y armar correo').first().json.nombre, email: $('Validar y armar correo').first().json.correo, telefono: $('Validar y armar correo').first().json.telefono || '', direccion: $('Validar y armar correo').first().json.direccion || '', comuna: $('Validar y armar correo').first().json.comuna || '', total: (() => { try { return JSON.parse($json.stdout || '{}').clp_neto; } catch (e) { return undefined; } })() }) }}",
+    "options": {
+     "timeout": 10000
+    }
+   },
+   "id": "12ffb5f3-0e9a-5bb1-ab65-624b6e87b513",
+   "name": "Cabina: presupuesto",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1380,
+    380
+   ],
+   "credentials": {
+    "httpHeaderAuth": {
+     "name": "Cabina (x-intake-key)"
+    }
+   },
+   "onError": "continueRegularOutput",
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "method": "PUT",
+    "url": "=https://portal.arquitectochile.com/api/office/intake/presupuesto/{{ encodeURIComponent($('Validar y armar correo').first().json.folio) }}/pdf",
+    "sendBody": true,
+    "contentType": "binaryData",
+    "inputDataFieldName": "presupuesto",
+    "options": {
+     "timeout": 20000
+    }
+   },
+   "id": "a4435b8b-d5d2-5fad-ac90-48a20793a8a2",
+   "name": "Cabina: PDF",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    880,
+    520
+   ],
+   "credentials": {
+    "httpHeaderAuth": {
+     "name": "Cabina (x-intake-key)"
+    }
+   },
+   "onError": "continueRegularOutput",
+   "alwaysOutputData": true
   }
  ],
  "connections": {
@@ -517,6 +590,11 @@
       "node": "Enviar al cliente",
       "type": "main",
       "index": 0
+     },
+     {
+      "node": "Cabina: PDF",
+      "type": "main",
+      "index": 0
      }
     ]
    ]
@@ -537,6 +615,11 @@
     [
      {
       "node": "Respuesta",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Cabina: monto",
       "type": "main",
       "index": 0
      }
@@ -588,6 +671,17 @@
     [
      {
       "node": "Descargar PDF",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Cabina: monto": {
+   "main": [
+    [
+     {
+      "node": "Cabina: presupuesto",
       "type": "main",
       "index": 0
      }
