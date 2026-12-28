@@ -1,4 +1,5 @@
 import type { Express, Request, Response, RequestHandler } from "express";
+import { MARCA_POSTULACION } from "./postulantes";
 import crypto from "crypto";
 import rateLimit from "express-rate-limit";
 import { z } from "zod";
@@ -724,6 +725,7 @@ export function registerOfficeRoutes(app: Express, isAdmin: RequestHandler) {
         specialty: c.specialty,
         roleCode: c.roleCode,
         active: c.active,
+        postulacion: !c.active && !c.onboardedAt && c.description?.startsWith(MARCA_POSTULACION) ? c.description : null,
         onboarded: Boolean(c.onboardedAt),
         discipline: c.discipline,
         canDo3d: c.canDo3d,

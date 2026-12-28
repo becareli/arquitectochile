@@ -10,6 +10,7 @@ import {
 } from "@shared/schema";
 import { domReviews, type PermitRow } from "./office-dashboard";
 import { loadFollowTheMoney } from "./obra";
+import { crearPostulante, ORIGEN_POSTULACION } from "./postulantes";
 
 /**
  * Cabina de mando: una sola respuesta con todo lo que la página única necesita.
@@ -262,6 +263,10 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
     const parsed = intakeInput.safeParse(req.body);
     if (!parsed.success) return res.status(400).json({ error: "Datos inválidos." });
     const d = parsed.data;
+    // Postulación a la red: además del lead, deja la ficha pendiente. Si falla, el lead se guarda igual.
+    if (d.source === ORIGEN_POSTULACION) {
+      await crearPostulante(d).catch((err) => console.error("ficha de postulante:", (err as Error).message));
+    }
     // Asesoría a domicilio: la reserva se confirma por WhatsApp, junto con los datos de pago.
     const accion = /domicilio/i.test(d.source) ? "WhatsApp: confirmar visita y enviar datos de pago" : "Contactar dentro de 24 h";
     // Una sola ficha por cliente: si ya existe un lead abierto con el mismo correo, se completa ese.
