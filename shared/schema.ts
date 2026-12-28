@@ -63,6 +63,32 @@ export const leads = pgTable("leads", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
+// Cabina de mando: presupuestos enviados a clientes, uno por propiedad. Las fechas son solo día (AAAA-MM-DD).
+export const sentBudgets = pgTable("sent_budgets", {
+  id: serial("id").primaryKey(),
+  folio: text("folio").unique(), // los hechos a mano pueden no tener folio
+  service: text("service").notNull(), // subdivision, fusion, revisor, otro
+  clientName: text("client_name").notNull(),
+  email: text("email"),
+  phone: text("phone"),
+  address: text("address").notNull(),
+  comuna: text("comuna"),
+  amount: integer("amount"),
+  sentDate: text("sent_date").notNull(),
+  validUntil: text("valid_until").notNull(),
+  status: text("status").notNull().default("enviado"), // enviado, respondio, aceptado, no_resulto
+  automatic: boolean("automatic").notNull().default(false), // lo sigue un flujo de n8n
+  followDay: integer("follow_day").notNull().default(2), // próximo seguimiento manual: días desde el envío
+  remindedDate: text("reminded_date"),
+  hasPdf: boolean("has_pdf").notNull().default(false),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const sentBudgetFiles = pgTable("sent_budget_files", {
+  budgetId: integer("budget_id").primaryKey().references(() => sentBudgets.id, { onDelete: "cascade" }),
+  content: text("content").notNull(), // PDF en base64: entra en el respaldo diario de la base
+});
+
 export const calculatorResults = pgTable("calculator_results", {
   id: serial("id").primaryKey(),
   type: text("type").notNull(), // 'construction' or 'energy'

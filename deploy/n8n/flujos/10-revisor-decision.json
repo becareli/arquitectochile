@@ -1097,6 +1097,122 @@
       },
       "onError": "continueRegularOutput",
       "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "method": "POST",
+        "url": "https://portal.arquitectochile.com/api/office/intake/presupuesto",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ folio: $('Validar (Aprobar)').first().json.pdf.folio, servicio: 'revisor', nombre: $('Validar (Aprobar)').first().json.pdf.nombre, email: $('Validar (Aprobar)').first().json.correo, direccion: $('Validar (Aprobar)').first().json.pdf.direccion, comuna: $('Validar (Aprobar)').first().json.pdf.comuna, total: Number($('Validar (Aprobar)').first().json.total_final) }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "be5c8f17-22d4-508a-9be7-6d6a00907ca2",
+      "name": "Cabina: presupuesto (Aprobar)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1600,
+        180
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Cabina (x-intake-key)"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "method": "PUT",
+        "url": "=https://portal.arquitectochile.com/api/office/intake/presupuesto/{{ encodeURIComponent($('Validar (Aprobar)').first().json.pdf.folio) }}/pdf",
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "pdf",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "52d40b5c-521c-5580-b65d-e84a0de0d9a0",
+      "name": "Cabina: PDF (Aprobar)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        320
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Cabina (x-intake-key)"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "method": "POST",
+        "url": "https://portal.arquitectochile.com/api/office/intake/presupuesto",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ folio: $('Validar (Ajustar (envío))').first().json.pdf.folio, servicio: 'revisor', nombre: $('Validar (Ajustar (envío))').first().json.pdf.nombre, email: $('Validar (Ajustar (envío))').first().json.correo, direccion: $('Validar (Ajustar (envío))').first().json.pdf.direccion, comuna: $('Validar (Ajustar (envío))').first().json.pdf.comuna, total: Number($('Validar (Ajustar (envío))').first().json.total_final) }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "973e47f7-46df-540d-974a-6a3a27f10ca1",
+      "name": "Cabina: presupuesto (Ajustar (envío))",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1600,
+        440
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Cabina (x-intake-key)"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "method": "PUT",
+        "url": "=https://portal.arquitectochile.com/api/office/intake/presupuesto/{{ encodeURIComponent($('Validar (Ajustar (envío))').first().json.pdf.folio) }}/pdf",
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "pdf",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "b2c6b0d9-8304-5fdc-a1fe-cd9cd23a0021",
+      "name": "Cabina: PDF (Ajustar (envío))",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        580
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Cabina (x-intake-key)"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
     }
   ],
   "connections": {
@@ -1178,6 +1294,11 @@
         [
           {
             "node": "Cabina: cotizado (Aprobar)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Cabina: presupuesto (Aprobar)",
             "type": "main",
             "index": 0
           }
@@ -1273,6 +1394,11 @@
         [
           {
             "node": "Cabina: cotizado (Ajustar (envío))",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Cabina: presupuesto (Ajustar (envío))",
             "type": "main",
             "index": 0
           }
@@ -1403,6 +1529,11 @@
             "node": "Enviar al cliente (Aprobar)",
             "type": "main",
             "index": 0
+          },
+          {
+            "node": "Cabina: PDF (Aprobar)",
+            "type": "main",
+            "index": 0
           }
         ]
       ]
@@ -1412,6 +1543,11 @@
         [
           {
             "node": "Enviar al cliente (Ajustar (envío))",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Cabina: PDF (Ajustar (envío))",
             "type": "main",
             "index": 0
           }

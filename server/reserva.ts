@@ -10,6 +10,7 @@ import { clp, comprobanteDePago } from "./comprobante";
 import { ADMIN_NAME, recordLedger } from "./ledger";
 import { newReferralCode, PORTAL_BASE_URL, postMessage } from "./portal";
 import { onLeadChanged } from "./cabina";
+import { marcarPresupuesto } from "./presupuestos";
 
 /**
  * Del "acepto" al cliente dentro de su portal:
@@ -94,6 +95,7 @@ export function registerReservaRoutes(app: Express, isAdmin: RequestHandler) {
       ? await db.update(leads).set({ ...comun, message: [prev.message, nota].filter(Boolean).join("\n\n"), phone: prev.phone || d.telefono, calle: prev.calle || d.direccion || null, comuna: prev.comuna || d.comuna || null, ...(d.total ? { estimatedValue: String(d.total) } : {}) }).where(eq(leads.id, prev.id)).returning()
       : await db.insert(leads).values({ ...comun, name: d.nombre || correo, email: correo, phone: d.telefono, calle: d.direccion || null, comuna: d.comuna || null, helpType: NOMBRE[d.servicio], source: "Presupuesto", message: nota, estimatedValue: d.total ? String(d.total) : null }).returning();
     onLeadChanged(lead.id);
+    await marcarPresupuesto(d.folio, "respondio");
 
     const primer = d.nombre.trim().split(/\s+/)[0] || "";
     const lugar = [d.direccion, d.comuna].filter(Boolean).join(", ");
@@ -168,6 +170,7 @@ export function registerReservaRoutes(app: Express, isAdmin: RequestHandler) {
     const { client, project, reservaId } = r;
     const code = await assignProjectCode(project.id, project.createdAt).catch(() => null);
     onLeadChanged(id);
+    await marcarPresupuesto(d.folio, "aceptado");
     const pagado = d.pagos[0], cuota1 = d.pagos[1];
     await recordLedger({ projectId: project.id, action: `Registró ${pagado.nombre.toLowerCase()}`, role: "Aprobó", actorType: "admin", actorName: ADMIN_NAME, detail: `${clp(pagado.monto)} · total ${clp(total)}` });
 

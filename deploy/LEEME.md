@@ -39,3 +39,9 @@ El CRM de WhatsApp (crm.arquitectochile.com) sigue aparte, sin cambios.
 4. **Correo:** requiere `SMTP_HOST`, `SMTP_USER` y `SMTP_PASS` en `/opt/portal/.env`. Sin ellas el comprobante queda en el portal y se descarga desde la cabina, pero no sale por correo.
 
 Orden para publicar: primero el portal (`actualizar.sh`), después n8n (`actualizar-flujos.sh`) y el copiloto (`copiloto/instalar.sh`).
+
+## Presupuestos enviados (cabina → Presupuestos)
+
+- Los de revisor, fusión y subdivisión entran solos al enviarse (con su PDF). Los hechos a mano se agregan en la cabina; cuando toca seguirlos aparecen en el briefing y llegan por Telegram desde las 9:00.
+- Publicar: primero el portal (`actualizar.sh`) y después n8n (`actualizar-flujos.sh`).
+- Si se regeneran los flujos 2, 10 o 13, volver a correr `python3 deploy/n8n/parche_presupuestos.py`.

@@ -10,6 +10,8 @@ import {
 } from "@shared/schema";
 import { domReviews, type PermitRow } from "./office-dashboard";
 import { loadFollowTheMoney } from "./obra";
+import { listarPresupuestos } from "./presupuestos";
+import { proximoPaso } from "@shared/presupuestos";
 
 /**
  * Cabina de mando: una sola respuesta con todo lo que la página única necesita.
@@ -211,6 +213,10 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
     leadCards.filter((l) => ["cotizado", "negociacion"].includes(l.stage) && l.days >= 3).forEach((l) => briefing.push({ tone: "orange", axis: "Ventas", title: `Seguimiento: ${l.address || l.name}`, detail: `${l.stage === "cotizado" ? "Cotización enviada" : "En negociación"} hace ${l.days} días${l.nextAction ? ` · ${l.nextAction}` : ""}`, action: "Ver lead", href: "#leads" }));
     leadCards.filter((l) => l.stage === "nuevo" && l.days >= 1).forEach((l) => briefing.push({ tone: "orange", axis: "Ventas", title: `Lead sin contactar: ${l.address || l.name}`, detail: `Llegó hace ${l.days} días${l.service ? ` · ${l.service}` : ""}`, action: "Ver lead", href: "#leads" }));
     rfqs.forEach((q) => briefing.push({ tone: "blue", axis: "Colaboradores", title: `Cotización abierta: ${q.title}`, detail: "Revise las ofertas de los colaboradores", action: "Comparar", href: "oficina" }));
+
+    // Presupuestos a mano que toca seguir (si la tabla aún no existe, la cabina igual carga)
+    (await listarPresupuestos().catch(() => [])).filter((b) => !b.automatic && b.status === "enviado" && proximoPaso(b).atrasado)
+      .forEach((b) => briefing.push({ tone: "orange", axis: "Ventas", title: `${proximoPaso(b).accion}: ${b.address}`, detail: `Presupuesto de ${b.clientName} enviado el ${b.sentDate.split("-").reverse().join("-")}`, action: "Ver presupuesto", href: "#presupuestos" }));
 
     // ---------- Salud (solo con lo medible) ----------
     const overdueAmount = aging[1] + aging[2] + aging[3] + aging[4];
