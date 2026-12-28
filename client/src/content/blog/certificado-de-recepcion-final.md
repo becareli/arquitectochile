@@ -37,7 +37,7 @@ Si su casa ya fue recibida, solo necesita una copia. Se pide en la **DOM de su c
 
 No es caro: normalmente cuesta **menos de $10.000**, aunque cada municipalidad cobra distinto. Lo que sí cuesta es **el tiempo**: muchas veces no se la entregan en el momento y hay que volver a retirarla varios días después. Mi consejo: pídala apenas sepa que la va a necesitar, no la semana de la firma.
 
-En algunas comunas también se puede pedir por **DOM en Línea** (domenlinea.minvu.cl) con su Clave Única. Y antes de ir, revise la carpeta de la compraventa: a veces la copia ya está ahí.
+En algunas comunas también se puede pedir por **DOM en Línea** (domenlinea.minvu.cl) con su Clave Única. Y antes de ir, revise la carpeta de la compraventa: a veces la copia ya está ahí. Si además necesita los planos, vea [cómo pedir la copia del expediente](/blog/donde-consigo-los-planos-de-mi-casa).
 
 ## La sorpresa: cuando su casa no es la casa que se recibió
 

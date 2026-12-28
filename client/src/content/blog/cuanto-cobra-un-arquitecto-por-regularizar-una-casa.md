@@ -38,7 +38,7 @@ No le voy a mentir: dos casas del mismo tamaño pueden costar muy distinto. Lo q
 
 - **La superficie a regularizar.** No es lo mismo una logia de 8 m² que un segundo piso completo.
 - **El camino legal.** La Ley del Mono pide menos antecedentes que un permiso normal. Menos papeles, menos horas.
-- **Si existen planos anteriores.** Si la casa original tiene permiso y recepción, se parte de ese expediente. Si no hay nada, hay que levantar todo desde cero.
+- **Si existen planos anteriores.** Si la casa original tiene permiso y recepción, se parte de ese expediente. Si no hay nada, hay que levantar todo desde cero. Si no sabe dónde están, le explico [dónde conseguir los planos de su casa](/blog/donde-consigo-los-planos-de-mi-casa).
 - **La estructura.** Un segundo piso o una losa casi siempre necesita un ingeniero calculista, que cobra aparte.
 - **Las instalaciones.** Electricidad, gas y agua tienen sus propios certificados, con sus propios instaladores.
 - **La comuna.** Cada DOM tiene sus criterios y sus tiempos. Lo sé porque estuve en tres.

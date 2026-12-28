@@ -55,7 +55,7 @@ No le voy a mentir: en una casa habitada hace años, la multa no es lo que más 
 
 ## ¿Cómo se resuelve una casa sin Recepción Final?
 
-Depende de cuál es su caso. Hay tres situaciones típicas:
+Depende de cuál es su caso. Antes de nada, pida la [copia del expediente en la DOM](/blog/donde-consigo-los-planos-de-mi-casa) para saber qué se aprobó. Hay tres situaciones típicas:
 
 1. **La obra tiene permiso, se terminó tal cual, pero nunca se pidió la recepción.** Es el caso más fácil. Se ingresa la solicitud de **Recepción Final** con los certificados de agua, alcantarillado, electricidad y gas. Lo explico paso a paso en [Permiso de Edificación y Recepción Final](/permiso-edificacion-recepcion-final).
 2. **La casa tiene recepción, pero después se amplió sin permiso.** Hay que regularizar lo nuevo. Para viviendas existe un camino simplificado: la **Regularización** de la Ley 20.898, conocida como "ley del mono". Hoy rige hasta el 31 de diciembre de 2027, y el Congreso ya despachó su ampliación hasta 2029, que le explico en [Ley del Mono hasta 2029: quién califica](/blog/ley-del-mono-2029-quien-califica). Si quiere saber cuánto le costaría, se lo detallo en [cuánto cobra un arquitecto por regularizar una casa](/blog/cuanto-cobra-un-arquitecto-por-regularizar-una-casa).
