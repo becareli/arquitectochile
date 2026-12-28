@@ -87,15 +87,21 @@ Meta: que todos los videos de ArquitectoChile se parezcan entre sí, se reconozc
 **Pantalla fija (igual en todos)**
 - Arriba: barra de avance naranjo, "ARQUITECTOCHILE.COM" y la pregunta del video en Inter 800, máximo dos líneas.
 - Centro: la línea dibujando la escena.
-- Abajo: subtítulos grandes en Inter 800 blanco, con la palabra que se está diciendo en naranjo claro; bajo ellos, "Patricio Becar Elissegaray · Arquitecto U. de Chile · ex DOM".
+- Abajo: subtítulos grandes en Inter 800 blanco, con la palabra que se está diciendo en naranjo claro; bajo ellos, la firma de siempre: "Patricio Becar Elissegaray" y, debajo, "Arquitecto, Universidad de Chile".
 - Vertical 1080 × 1920, 30 cuadros por segundo. Nada de texto importante en los 200 px de abajo (lo tapan los botones de las redes).
+
+**El guion: una historia, no frases sueltas (Patricio, 27-dic-2026)**
+- El Short se cuenta como un relato con intención: gancho → problema → desarrollo → solución → cierre. Cada frase empuja a la siguiente; si se saca una, la historia se cae.
+- Frases completas y conversadas, con conectores ("y ahí", "pero", "por eso", "¿y sabe qué pasó?"). Nada de estilo telegráfico ni frases de tres palabras en cadena: suenan planas y el que escucha se pierde.
+- No se come pasos: si la historia dice que la pareja tenía un problema, dice cuál, qué hicieron y cómo terminó.
+- Prueba antes de entregar: leerlo en voz alta de corrido. Si suena a lista, a titulares o a resumen, se reescribe.
 
 **Estructura educativa (cinco tiempos)**
 1. Gancho (0–4 s): una pregunta o una analogía cotidiana, nunca la norma de entrada.
 2. Historia: el caso que Patricio vio repetirse, con personas, problema y desenlace.
 3. El dato: un solo número grande en pantalla, con su fuente (artículo, ley o tabla MINVU).
 4. El consejo de amigo: qué hacer.
-5. Cierre igual en todos: la línea dibuja el logo, "Soy Patricio Becar, arquitecto" y la ruta exacta del artículo (arquitectochile.com/blog/<slug>).
+5. Cierre igual en todos: la línea dibuja el logo, Patricio dice "Soy Patricio Becar Elissegaray, arquitecto de la Universidad de Chile" y aparece la ruta exacta del artículo (arquitectochile.com/blog/<slug>).
 - Una idea por video. Sin emojis, sin promesas de plazos que dependen de la DOM y con las mismas cifras del artículo.
 
 **Herramientas**
