@@ -76,7 +76,7 @@ El precio de los profesionales depende de la superficie, del tipo de trámite, d
 
 ## ¿Se pueden pagar menos derechos municipales?
 
-Sí, hay un camino legal. Si el proyecto lo revisa un [Revisor Independiente](/revisor-independiente-de-arquitectura), los derechos municipales tienen una rebaja del **30%** y la DOM tiene plazos más cortos para responder. En proyectos grandes, el ahorro en derechos puede pagar buena parte de los honorarios del revisor.
+Sí, hay un camino legal. Si el proyecto lo revisa un [Revisor Independiente](/revisor-independiente-de-arquitectura), los derechos municipales tienen una rebaja del **30%** y la DOM tiene plazos más cortos para responder. En proyectos grandes, el ahorro en derechos puede pagar buena parte de los honorarios del revisor. Le explico con números cuándo conviene y qué gana con el [informe favorable de un Revisor Independiente](/blog/informe-favorable-revisor-independiente).
 
 Lo que no recomiendo es ahorrar en el proyecto. Lo veo seguido en la DOM: expedientes baratos que vuelven con observaciones una, dos, tres veces. Cada vuelta es tiempo, y a veces más plata de la que se ahorró.
 

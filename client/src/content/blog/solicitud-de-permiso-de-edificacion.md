@@ -81,7 +81,7 @@ Aquí es donde la mayoría se enreda, así que se lo dejo ordenado tal como yo r
 
 **Lo que se agrega solo en algunos casos**
 
-11. El informe favorable de **Revisor Independiente** de arquitectura. En una casa es voluntario, pero acorta el plazo y baja los derechos.
+11. El informe favorable de **Revisor Independiente** de arquitectura. En una casa es voluntario, pero acorta el plazo y baja los derechos ([le explico cuánto aquí](/blog/informe-favorable-revisor-independiente)).
 12. El informe del revisor de cálculo estructural, en edificios de uso público y otros casos que fija la ley.
 13. La resolución de anteproyecto, si lo tramitó antes.
 14. El estudio de impacto vial (IMIV), si el proyecto lo requiere. Una casa sola normalmente no.

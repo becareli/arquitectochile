@@ -70,7 +70,7 @@ El grueso se paga al final, cuando la DOM ya aprobó. Al ingresar la carpeta le 
 
 ## ¿Cuánto demora subdividir un terreno?
 
-Aquí hay buenas noticias. Desde junio de 2026, con la Ley 21.826, la DOM tiene **25 días hábiles** para pronunciarse sobre una subdivisión. Son unas cinco semanas. Y si la carpeta va con el informe favorable de un [Revisor Independiente](/revisor-independiente-de-arquitectura), el plazo baja a **15 días hábiles**. Así lo instruye la Circular DDU 555 del MINVU, de noviembre de 2026.
+Aquí hay buenas noticias. Desde junio de 2026, con la Ley 21.826, la DOM tiene **25 días hábiles** para pronunciarse sobre una subdivisión. Son unas cinco semanas. Y si la carpeta va con el informe favorable de un [Revisor Independiente](/revisor-independiente-de-arquitectura), el plazo baja a **15 días hábiles**. Así lo instruye la Circular DDU 555 del MINVU, de noviembre de 2026. Le cuento cómo funciona en [informe favorable del Revisor Independiente](/blog/informe-favorable-revisor-independiente).
 
 Ahora el consejo de amigo: no arme su calendario con ese número solo. Este es el recorrido completo:
 
