@@ -14,7 +14,7 @@ imageAlt: "Croquis a mano de una casa con luz cálida en las ventanas y una carp
 
 ¿Sabía que su ficha médica no es del médico, sino suya? El hospital la guarda, pero usted tiene derecho a pedir una copia cuando la necesita. Con su casa pasa algo muy parecido: si se construyó con permiso, la Dirección de Obras guardó sus planos durante todos estos años. Y casi nadie sabe dónde ni cómo pedirlos, hasta el día en que un banco, un comprador o su arquitecto se los exige.
 
-**En corto:** los planos aprobados de su casa están en el expediente que guarda la Dirección de Obras Municipales (DOM) de su comuna. Como propietario, usted puede pedir ahí copia de cuatro documentos: el **Permiso de Edificación**, la solicitud y el certificado de **Recepción Final**, el **Certificado de Informaciones Previas** y los **planos de arquitectura** (las plantas de cada piso). Si es una vivienda social, pida también el **certificado de vivienda social**. Las copias cuestan poco, porque cada municipio fija valores bajos en su ordenanza, pero no se entregan en el acto: normalmente le avisan que pase a retirarlas después de una semana o más. Con esos antecedentes, su arquitecto ya puede hacer un proyecto de ampliación, remodelación o alteración.
+**En corto:** los planos aprobados de su casa están en el expediente que guarda la Dirección de Obras Municipales (DOM) de su comuna. Como propietario, usted puede pedir ahí copia de cinco documentos: el **Permiso de Edificación**, la solicitud y el certificado de **Recepción Final**, el **Certificado de Informaciones Previas**, los **planos de arquitectura** (las plantas de cada piso) y el **plano de loteo**, con las medidas legales de su terreno. Si es una vivienda social, pida también el **certificado de vivienda social**. Las copias cuestan poco, porque cada municipio fija valores bajos en su ordenanza, pero no se entregan en el acto: normalmente le avisan que pase a retirarlas después de una semana o más. Con esos antecedentes, su arquitecto ya puede hacer un proyecto de ampliación, remodelación o alteración.
 
 Ahora le cuento para qué sirve cada documento, cómo pedirlos y qué hacer si no aparecen.
 
@@ -50,7 +50,10 @@ Este es el corazón del asunto. No pida solo "el plano": pida el paquete complet
 | Copia de la solicitud y el certificado de **Recepción Final** | Si la obra se terminó y la DOM la recibió conforme | Vender, pedir un crédito hipotecario o regularizar |
 | **Certificado de Informaciones Previas** | Lo que el Plan Regulador permite hoy en su terreno: alturas, distanciamientos, constructibilidad | Saber cuánto puede ampliar antes de dibujar una línea |
 | Copia de los **planos de arquitectura** (plantas de cada piso) | Cómo se aprobó la casa: muros, recintos, superficies | La base para un proyecto de ampliación, remodelación o alteración |
+| Copia del **plano de loteo** | Las medidas legales de su terreno: frente, fondo y superficie predial exacta | Evitar problemas de deslindes y proyectar sobre la superficie real del terreno |
 | **Certificado de vivienda social** (solo si lo es) | Que la casa tiene esa calidad | Acceder a los beneficios y tramitaciones especiales de la vivienda social |
+
+Ojo con el plano de loteo, porque los problemas con las dimensiones de los terrenos son mucho más comunes de lo que la gente cree. Ahí aparecen las medidas legales de su terreno, y en esas medidas importan hasta los decimales del frente y del fondo, y la superficie predial exacta. Con esos números se calcula cuánto puede construir y se resuelven las diferencias con un vecino, así que pídalo junto con lo demás.
 
 Aproveche el mismo viaje: el **Certificado de Informaciones Previas** se pide en la misma DOM, y es lo primero que va a necesitar su arquitecto para saber qué se puede hacer.
 
@@ -66,6 +69,31 @@ Cada DOM tiene su propia forma de hacerlo, pero en casi todas el camino es este:
 4. **Espere el aviso.** No se entregan en el momento. Lo normal es que la DOM le avise que pase a retirarlas, después de una semana o más.
 
 No le voy a mentir: esa espera es la que más atrasa los proyectos. Por eso le insisto en pedirlas antes de que las necesite.
+
+## Su lista para llevar a la Dirección de Obras
+
+Imprímala o sáquele una foto y llévela al mesón. Así no se le queda nada y no tiene que volver otro día.
+
+**Lleve con usted:**
+
+- [ ] La dirección exacta de la propiedad.
+- [ ] El rol de avalúo, que sale en la boleta de contribuciones. Se lo van a pedir en el mesón.
+- [ ] Su carnet y un certificado de dominio vigente, o un poder si va en nombre del dueño.
+- [ ] El número y la fecha del permiso, si los tiene.
+
+**Pida copia de:**
+
+- [ ] El **Permiso de Edificación**.
+- [ ] La solicitud y el certificado de **Recepción Final**.
+- [ ] Los planos de arquitectura: las plantas de cada piso.
+- [ ] El plano de loteo, con las medidas legales de su terreno.
+
+**Y aproveche de pedir:**
+
+- [ ] El **Certificado de Informaciones Previas**.
+- [ ] El certificado de vivienda social, solo si su casa lo es.
+
+Antes de irse, pregunte cuánto debe pagar y cómo le van a avisar para retirar las copias.
 
 ## ¿Cuánto cuestan las copias?
 
@@ -107,7 +135,7 @@ Si los planos no aparecen o no calzan con su casa, en ArquitectoChile hacemos el
 En la Dirección de Obras Municipales de la comuna donde está la casa, dentro del expediente del **Permiso de Edificación**, si la casa se construyó con permiso.
 
 **¿Qué documentos debo pedir en la DOM?**
-Copia del **Permiso de Edificación**, de la solicitud y el certificado de **Recepción Final**, de los planos de arquitectura, y el **Certificado de Informaciones Previas**. Si es vivienda social, también el certificado de vivienda social.
+Copia del **Permiso de Edificación**, de la solicitud y el certificado de **Recepción Final**, de los planos de arquitectura y del plano de loteo, más el **Certificado de Informaciones Previas**. Si es vivienda social, también el certificado de vivienda social.
 
 **¿Quién puede pedir las copias?**
 El propietario, acreditando que es dueño, o alguien con un poder suyo.
