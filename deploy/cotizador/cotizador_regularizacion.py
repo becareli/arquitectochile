@@ -25,15 +25,15 @@ from reportlab.lib.pagesizes import LETTER
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.lib.utils import ImageReader
-from reportlab.platypus import (BaseDocTemplate, Frame, KeepTogether, PageTemplate,
-                                Paragraph, Spacer, Table, TableStyle)
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfgen.canvas import Canvas
+from reportlab.platypus import Paragraph
 import hashlib
 from xml.sax.saxutils import escape
 import qrcode
 
 from cotizador import (REGLAS as REGLAS_SUB, _fuentes, a_pesos, clp, obtener_uf,
-                       repartir_pagos, ufmt,
-                       TEXTO_RESERVA, guardar_resultado)
+                       guardar_resultado, repartir_pagos, ufmt)
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 
@@ -102,144 +102,239 @@ def folio_y_huella(d, c):
     return folio, h[:12]
 
 
-NAVY, ORANGE, INK, MUTED, LINE, SOFT, BP = (HexColor(x) for x in
-                                            ("#0F172A", "#F97316", "#1F2937", "#64748B", "#E2E8F0", "#FFF7ED", "#1E4E86"))
+# ---------------------------------------------------------------- PDF
+NAVY, ORANGE, INK, MUTED, LINE, SOFT, BP, OK, RED = (HexColor(x) for x in (
+    "#0F172A", "#F97316", "#1F2937", "#52606F", "#D8E0EA", "#FFF7ED", "#1E4E86", "#16A34A", "#DC2626"))
+PASO = [HexColor(x) for x in ("#4F93D2", "#2C6CB0", "#163B66", "#16A34A")]
+ANCHO, ALTO = LETTER
+M = 16 * mm
 
 
 def generar_pdf(d, c, salida):
+    """Dos páginas dibujadas a medida: 1) qué obtiene y cuánto vale; 2) cómo se hace, condiciones y firma."""
     _fuentes()
+    pdfmetrics.registerFontFamily("Inter", normal="Inter", bold="Inter-B", italic="Inter", boldItalic="Inter-B")
     folio, huella = folio_y_huella(d, c)
     url = f"{REGLAS['url_verificacion']}?folio={folio}&h={huella}"
-    qr_png = os.path.join(os.path.dirname(os.path.abspath(salida)), f".qr_{folio}.png")
-    qrcode.make(url, box_size=6, border=1).save(qr_png)
+    normal = c["tramo"] == "normal"
+    vence = f"{c['validez']:%d-%m-%Y}"
+    cv = Canvas(salida, pagesize=LETTER)
+    cv.setTitle(f"Presupuesto {folio}"); cv.setAuthor("Patricio Becar Elissegaray · ArquitectoChile.com")
+    W = ANCHO - 2 * M
 
-    S = lambda name, **k: ParagraphStyle(name, fontName=k.pop("f", "Inter"), fontSize=k.pop("s", 9.4),
-                                         leading=k.pop("l", 12.8), textColor=k.pop("c", INK), **k)
-    H2 = S("h2", f="Inter-B", s=11.2, l=14, c=NAVY, spaceBefore=8, spaceAfter=3)
-    P, PS, PB = S("p"), S("ps", s=8.6, l=12, c=MUTED), S("pb", f="Inter-SB")
+    def txt(x, y, t, s=10.5, f="Inter", col=INK, al="l"):
+        cv.setFont(f, s); cv.setFillColor(col)
+        {"l": cv.drawString, "c": cv.drawCentredString, "r": cv.drawRightString}[al](x, y, t)
 
-    def deco(cv, doc):
-        W, Hh = LETTER
-        cv.saveState()
-        cv.setFillColor(BP); cv.rect(0, Hh - 30 * mm, W, 30 * mm, fill=1, stroke=0)
-        cv.setStrokeColor(HexColor("#2F64A0")); cv.setLineWidth(0.4)  # cuadrícula de plano
-        for x in range(0, int(W), 20):
-            cv.line(x, Hh - 30 * mm, x, Hh)
-        cv.setFillColor(ORANGE); cv.rect(0, Hh - 31.2 * mm, W, 1.2 * mm, fill=1, stroke=0)
-        cv.setFillColor(white); cv.roundRect(16 * mm, Hh - 26 * mm, 36 * mm, 22 * mm, 2.5 * mm, fill=1, stroke=0)
-        cv.drawImage(ImageReader(os.path.join(AQUI, "logo.png")), 18 * mm, Hh - 24.5 * mm, 32 * mm, 19 * mm,
-                     preserveAspectRatio=True, mask="auto")
-        cv.setFillColor(white); cv.setFont("Inter-XB", 15)
-        cv.drawString(58 * mm, Hh - 14 * mm, "Diagnóstico y presupuesto · Regularización")
-        cv.setFont("Inter", 9); cv.setFillColor(HexColor("#DCE7F5"))
-        cv.drawString(58 * mm, Hh - 20 * mm, f"Folio {folio}  ·  Emitido {c['fecha']:%d-%m-%Y}  ·  Válido hasta {c['validez']:%d-%m-%Y}")
-        cv.setStrokeColor(LINE); cv.line(16 * mm, 18 * mm, W - 16 * mm, 18 * mm)
-        cv.setFillColor(MUTED); cv.setFont("Inter", 7.8)
-        cv.drawString(16 * mm, 13 * mm, "ArquitectoChile.com · contacto@arquitectochile.com · +56 9 7931 6827 · La Florida, Santiago")
-        cv.drawRightString(W - 16 * mm, 13 * mm, f"Página {doc.page}")
+    def par(x, y, w, t, s=10.5, f="Inter", col=INK, l=None, al=0):
+        """Párrafo con el borde superior en y; devuelve el borde inferior."""
+        p = Paragraph(t, ParagraphStyle("p", fontName=f, fontSize=s, leading=l or s * 1.42, textColor=col, alignment=al))
+        h = p.wrap(w, 2000)[1]; p.drawOn(cv, x, y - h)
+        return y - h
+
+    def ajusta(t, w, s, f, minimo):
+        while s > minimo and pdfmetrics.stringWidth(t, f, s) > w:
+            s -= 0.5
+        return s
+
+    def caja(x, y, w, h, fill=None, borde=None, r=9, g=1.2):
+        cv.setLineWidth(g)
+        if fill: cv.setFillColor(fill)
+        if borde: cv.setStrokeColor(borde)
+        cv.roundRect(x, y, w, h, r, fill=1 if fill else 0, stroke=1 if borde else 0)
+
+    def marca(x, y, ok, s=5):
+        cv.saveState(); cv.setStrokeColor(OK if ok else RED); cv.setLineWidth(2); cv.setLineCap(1); cv.setLineJoin(1)
+        if ok:
+            p = cv.beginPath(); p.moveTo(x, y + s * .5); p.lineTo(x + s * .55, y); p.lineTo(x + s * 1.6, y + s * 1.35); cv.drawPath(p)
+        else:
+            cv.line(x, y, x + s * 1.2, y + s * 1.2); cv.line(x, y + s * 1.2, x + s * 1.2, y)
         cv.restoreState()
 
-    doc = BaseDocTemplate(salida, pagesize=LETTER, leftMargin=16 * mm, rightMargin=16 * mm, topMargin=38 * mm,
-                          bottomMargin=24 * mm, title=f"Presupuesto {folio}",
-                          author="Patricio Becar Elissegaray · ArquitectoChile.com")
-    doc.addPageTemplates([PageTemplate(frames=[Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="f")], onPage=deco)])
+    def flecha(x, y, w=22):
+        cv.setFillColor(RED); p = cv.beginPath()
+        for i, q in enumerate(((0, 3), (w * .5, 3), (w * .5, 8.5), (w, 0), (w * .5, -8.5), (w * .5, -3), (0, -3))):
+            (p.lineTo if i else p.moveTo)(x + q[0], y + q[1])
+        p.close(); cv.drawPath(p, fill=1, stroke=0)
 
-    def tabla(filas, widths, head=True, bold_last=False):
-        t = Table([[Paragraph(str(x), PB if (head and i == 0) or (bold_last and i == len(filas) - 1) else P) for x in f]
-                   for i, f in enumerate(filas)], colWidths=widths, repeatRows=1 if head else 0)
-        st = [("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LINEBELOW", (0, 0), (-1, -1), 0.5, LINE),
-              ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 4)]
-        if head:
-            st.append(("BACKGROUND", (0, 0), (-1, 0), HexColor("#F1F5F9")))
-        if bold_last:
-            st.append(("BACKGROUND", (0, -1), (-1, -1), SOFT))
-        t.setStyle(TableStyle(st))
-        return t
+    def plano(y, h):
+        cv.saveState(); p = cv.beginPath(); p.rect(0, y, ANCHO, h); cv.clipPath(p, stroke=0)
+        cv.setFillColor(BP); cv.rect(0, y, ANCHO, h, fill=1, stroke=0)
+        cv.setStrokeColor(HexColor("#2F64A0")); cv.setLineWidth(0.4)
+        for i in range(0, int(ANCHO), 20): cv.line(i, y, i, y + h)
+        for i in range(0, int(h), 20): cv.line(0, y + h - i, ANCHO, y + h - i)
+        cv.restoreState()
 
-    W = doc.width
-    normal = c["tramo"] == "normal"
-    E = [tabla([
-        ["Mandante", escape(str(d["nombre"]))],
-        ["Propiedad", escape(", ".join(x for x in (d.get("direccion"), d.get("comuna")) if x))],
-        ["Superficie a regularizar", {"m120": "Hasta 120 m²", "m180": "Entre 120 y 180 m²", "mas": "Más de 180 m²",
-                                      "micro": "Microempresa o equipamiento social"}.get(c["m2"], "Por confirmar en el levantamiento")],
-    ], [45 * mm, W - 45 * mm], head=False)]
+    def logo(x, y, w, h):
+        caja(x, y, w, h, white, r=7)
+        cv.drawImage(ImageReader(os.path.join(AQUI, "logo.png")), x + 6, y + 5, w - 12, h - 10, preserveAspectRatio=True, mask="auto")
 
-    E.append(Paragraph("1. Lo que usted obtiene", H2))
-    if normal:
-        E.append(Paragraph("Su construcción queda reconocida por la municipalidad con permiso de edificación y recepción final. "
-                           "Por su fecha o su superficie, su caso se tramita por la vía normal y no por la Ley del Mono.", P))
-    else:
-        E.append(Paragraph("Su construcción queda reconocida por la municipalidad: permiso y recepción final en un solo trámite, por la Ley 20.898, "
-                           "conocida como Ley del Mono. Es el papel que pide el banco cuando su comprador necesita un crédito hipotecario.", P))
-        if not LEY_VIGENTE:
-            E.append(Spacer(1, 3))
-            E.append(Paragraph("La ampliación de esta ley (hasta 180 m² y construcciones anteriores al 28 de noviembre de 2025) fue despachada por el Congreso "
-                               "el 1 de diciembre de 2026 y rige desde su publicación en el Diario Oficial. Mientras tanto dejamos listos el levantamiento, "
-                               "los planos y el expediente, e ingresamos apenas su caso pueda acogerse.", PS))
+    def pie(n):
+        cv.setStrokeColor(LINE); cv.setLineWidth(.6); cv.line(M, 34, ANCHO - M, 34)
+        txt(M, 21, "ArquitectoChile.com  ·  contacto@arquitectochile.com  ·  +56 9 7931 6827", 8.5, col=MUTED)
+        txt(ANCHO - M, 21, f"Folio {folio}  ·  {n} de 2", 8.5, col=MUTED, al="r")
 
-    E.append(Paragraph("2. Alcance del servicio", H2))
-    for it in ["<b>a)</b> Revisión de antecedentes: permisos y recepciones anteriores, CIP, avalúo fiscal y fecha de construcción.",
-               "<b>b)</b> Levantamiento en terreno de lo construido, con sus medidas.",
-               "<b>c)</b> Planos, especificaciones resumidas e informe técnico firmado por arquitecto.",
-               "<b>d)</b> Expediente completo, ingreso a la Dirección de Obras y respuesta a sus observaciones.",
-               "<b>e)</b> Retiro y entrega de su certificado" + (" de recepción final." if normal else " de regularización, que equivale a permiso y recepción final.")]:
-        E.append(Paragraph(it, S("li", leftIndent=8)))
+    def icono(n, x, y):
+        """Iconos de trazo, centrados en (x, y)."""
+        cv.saveState(); cv.translate(x, y); cv.setStrokeColor(white); cv.setLineWidth(1.8); cv.setLineCap(1); cv.setLineJoin(1)
+        def ln(*q):
+            p = cv.beginPath(); p.moveTo(*q[0])
+            for a in q[1:]: p.lineTo(*a)
+            cv.drawPath(p)
+        if n in (0, 3):
+            ln((-13, 1), (-2, 11), (9, 1)); ln((-10, 3), (-10, -10), (-1, -10))
+            cv.circle(6, -5, 5.5, fill=0)
+            if n == 0: ln((10, -9), (14, -13))
+            else: ln((3.2, -5), (5.4, -7.2), (9, -2.8))
+        elif n == 1:
+            cv.rect(-10, -10, 20, 20, fill=0); ln((-10, 0), (-2, 0)); ln((3, 0), (10, 0)); ln((0, 10), (0, 4)); ln((0, -10), (0, -4))
+        else:
+            ln((-13, 4), (0, 12), (13, 4), (-13, 4))
+            for a in (-9, -3, 3, 9): ln((a, 4), (a, -7))
+            ln((-13, -10), (13, -10))
+        cv.restoreState()
 
-    E.append(Paragraph("3. Valor del servicio", H2))
-    E.append(tabla([["Concepto", "Valor"], [f"Regularización · {c['tramo_titulo']}", clp(c["clp_neto"])],
-                    ["<b>Total neto</b>", f"<b>{clp(c['clp_neto'])}</b>"]], [W - 32 * mm, 32 * mm], bold_last=True))
-    E.append(Spacer(1, 3))
-    E.append(Paragraph(f"Valor fijo en pesos: no se reajusta hasta el {c['validez']:%d-%m-%Y}. "
-                       f"Se emite boleta de honorarios con la retención vigente ({ufmt(c['retencion'])}%): monto bruto {clp(c['clp_bruto'])}.", PS))
-    E.append(Spacer(1, 4))
-    E.append(tabla([["Pago", "Cuándo se paga", "Monto"]] + [[p["nombre"], p["cuando"], clp(p["monto"])] for p in c["pagos"]]
-                   + [["<b>Total neto</b>", "", f"<b>{clp(c['clp_neto'])}</b>"]],
-                   [28 * mm, W - 60 * mm, 32 * mm], bold_last=True))
+    # ============================================================ página 1
+    hb = 224
+    plano(ALTO - hb, hb)
+    ih = ANCHO * 560 / 1820
+    cv.saveState(); p = cv.beginPath(); p.rect(0, ALTO - hb, ANCHO, hb); cv.clipPath(p, stroke=0)
+    cv.drawImage(ImageReader(os.path.join(AQUI, "regularizacion-portada.jpg")), 0, ALTO - hb - 6, ANCHO, ih)
+    cv.setFillColor(BP); cv.rect(0, ALTO - 72, ANCHO, 72, fill=1, stroke=0); cv.restoreState()
+    logo(M, ALTO - 64, 86, 54)
+    txt(M + 100, ALTO - 35, "Presupuesto de Regularización", 21, "Inter-XB", white)
+    txt(M + 100, ALTO - 54, f"Folio {folio}   ·   Emitido {c['fecha']:%d-%m-%Y}   ·   Válido hasta {vence}", 9.5, "Inter-SB", HexColor("#DCE7F5"))
+    cv.setFillColor(ORANGE); cv.rect(0, ALTO - hb - 4, ANCHO, 4, fill=1, stroke=0)
+
+    y = ALTO - hb - 29
+    dire = ", ".join(x for x in (d.get("direccion"), d.get("comuna")) if x)
+    txt(M, y, dire, ajusta(dire, W, 18, "Inter-XB", 10), "Inter-XB", NAVY)
+    sup = {"m120": "Hasta 120 m² por regularizar", "m180": "Entre 120 y 180 m² por regularizar", "mas": "Más de 180 m² por regularizar",
+           "micro": "Microempresa o equipamiento social"}.get(c["m2"], "Superficie por confirmar en el levantamiento")
+    linea = f"Preparado para {d['nombre']}  ·  {sup}"
+    txt(M, y - 17, linea, ajusta(linea, W, 11, "Inter", 8), col=MUTED)
+
+    y -= 44
+    txt(M, y, "Lo que usted obtiene", 14, "Inter-XB", BP)
+    y = par(M, y - 9, W, ("<b>Su construcción reconocida por la municipalidad</b>, con permiso de edificación y Recepción Final. "
+                          "Por su fecha o su superficie, su caso va por la vía normal y no por la Ley del Mono." if normal else
+                          "<b>Su construcción reconocida por la municipalidad</b>: permiso y Recepción Final en un solo trámite, por la Ley del Mono "
+                          "(Ley 20.898). Es el papel que pide el banco cuando su comprador necesita un crédito hipotecario."), 11.5)
+
+    # precio
+    y -= 16; h = 104
+    caja(M, y - h, W, h, NAVY, r=12)
+    cv.setFillColor(ORANGE); cv.roundRect(M, y - h, 7, h, 3, fill=1, stroke=0)
+    txt(M + 26, y - 27, "Valor total de mis honorarios", 12, "Inter-SB", HexColor("#CBD5E1"))
+    txt(M + 26, y - 67, clp(c["clp_neto"]), 41, "Inter-XB", white)
+    txt(M + 26, y - 88, "Líquidos, en pesos y sin reajuste", 10.5, col=HexColor("#CBD5E1"))
+    x2 = M + W * .60
+    cv.setStrokeColor(HexColor("#334155")); cv.setLineWidth(1); cv.line(x2 - 16, y - 18, x2 - 16, y - h + 18)
+    yy = par(x2, y - 18, M + W - x2 - 16, f"<b>{escape(c['tramo_titulo'])}</b>", 12, "Inter-SB", white)
+    par(x2, yy - 6, M + W - x2 - 16, f"Boleta de honorarios: monto bruto {clp(c['clp_bruto'])}, con la retención de {ufmt(c['retencion'])}%.", 10, col=HexColor("#CBD5E1"))
+    y -= h + 28
+
+    # pagos
+    txt(M, y, "Usted paga por avance, no todo al comienzo", 14, "Inter-XB", BP)
+    y -= 30; n = len(c["pagos"]); w = W / n
+    cv.setStrokeColor(LINE); cv.setLineWidth(4); cv.line(M + w / 2, y, M + W - w / 2, y)
+    col = PASO[-n:] if n < 4 else PASO
+    base = y
+    for i, p in enumerate(c["pagos"]):
+        cx = M + w * i + w / 2
+        cv.setFillColor(col[i]); cv.setStrokeColor(white); cv.setLineWidth(3); cv.circle(cx, y, 13, fill=1, stroke=1)
+        txt(cx, y - 4, str(i + 1), 11.5, "Inter-XB", white, "c")
+        txt(cx, y - 32, clp(p["monto"]), 15.5, "Inter-XB", NAVY, "c")
+        txt(cx, y - 47, p["nombre"], 10.5, "Inter-SB", INK, "c")
+        base = min(base, par(cx - w / 2 + 7, y - 51, w - 14, p["cuando"], 10, col=MUTED, al=1))
+    y = base - 18
+
     if c["pagos"][0]["clave"] == "reserva":
-        E.append(Spacer(1, 3))
-        E.append(Paragraph(TEXTO_RESERVA, PS))
+        t = Paragraph(f"<b>La reserva de {clp(c['pagos'][0]['monto'])} no es un cobro adicional:</b> aparta su cupo y ya está descontada de la Cuota 1. "
+                      "El trabajo comienza al completar la Cuota 1. Si desiste antes, se la devuelvo completa; una vez comenzado el trabajo, no se devuelve.",
+                      ParagraphStyle("r", fontName="Inter", fontSize=10.5, leading=15, textColor=INK))
+        hh = t.wrap(W - 28, 500)[1]
+        caja(M, y - hh - 20, W, hh + 20, SOFT, HexColor("#FDBA74")); t.drawOn(cv, M + 14, y - hh - 10)
+        y -= hh + 34
+    if not normal and not LEY_VIGENTE:
+        y = par(M, y, W, "<b>Sobre la ley nueva.</b> El Congreso la despachó el 1 de diciembre de 2026 y rige desde su publicación en el Diario Oficial. "
+                         "Si su caso depende de ella, dejo listos el levantamiento, los planos y el expediente, e ingreso apenas pueda acogerse.", 10, col=MUTED)
+    if y < 40:
+        raise ValueError(f"La página 1 no cabe ({y:.0f})")
+    pie(1); cv.showPage()
 
-    derechos = ("Los fija la DOM" if normal else {"m120": "Sin costo en este tramo", "m180": "La mitad del valor normal"}.get(c["tramo"], "Los fija la DOM")
-                if LEY_VIGENTE else "Los fija la DOM según la ley vigente al ingresar")
-    E.append(KeepTogether([Paragraph("4. Costos de terceros (los paga el propietario)", H2), tabla([["Concepto", "Monto"],
-        ["Derechos municipales", derechos],
-        ["Certificados (CIP, dominio vigente, avalúo)", "Arancel de cada oficina"],
-        ["Obras o certificados de instalaciones que exija la DOM", "Solo si se piden"]],
-        [W - 66 * mm, 66 * mm])]))
+    # ============================================================ página 2
+    plano(ALTO - 40, 40); cv.setFillColor(ORANGE); cv.rect(0, ALTO - 43, ANCHO, 3, fill=1, stroke=0)
+    txt(M, ALTO - 26, "Así trabajamos", 15, "Inter-XB", white)
+    txt(ANCHO - M, ALTO - 25, "ArquitectoChile.com", 11, "Inter-SB", white, "r")
+    y = ALTO - 76; w = W / 4
+    pasos = [("Diagnóstico", "Reviso permisos anteriores, CIP, avalúo y fecha."),
+             ("Medidas y planos", "Mido en terreno y dibujo lo construido. 15 días hábiles.*"),
+             ("Ingreso a la DOM", "Presento el expediente y respondo observaciones."),
+             ("Recepción Final", "Retiro su certificado y se lo entrego.")]
+    base = y
+    for i, (a, b) in enumerate(pasos):
+        cx = M + w * i + w / 2
+        cv.setFillColor(PASO[i]); cv.circle(cx, y, 22, fill=1, stroke=0); icono(i, cx, y)
+        if i < 3: flecha(cx + w / 2 - 12, y, 24)
+        txt(cx, y - 39, a, 11.5, "Inter-XB", NAVY, "c")
+        base = min(base, par(cx - w / 2 + 5, y - 43, w - 10, b, 10, col=INK, al=1))
+    y = par(M, base - 7, W, "* Desde la visita y la entrega de todos los antecedentes. El plazo de revisión lo pone la Dirección de Obras.", 9, col=MUTED, al=1) - 14
 
-    E.append(Paragraph("5. Plazos", H2))
-    E.append(Paragraph("Planos y expediente listos para ingreso en 15 días hábiles desde la visita y la recepción de todos los antecedentes. "
-                       "El plazo de la Dirección de Obras no depende de nosotros.", P))
+    # incluido / no incluido
+    der = ("los fija la municipalidad" if normal or not LEY_VIGENTE else
+           {"m120": "sin costo en su tramo", "m180": "la mitad del valor normal"}.get(c["tramo"], "los fija la municipalidad"))
+    cols = [(True, "Incluido", ["Visita y levantamiento con medidas", "Planos y especificaciones resumidas", "Informe técnico firmado por arquitecto",
+                                "Expediente e ingreso a la DOM", "Respuesta a las observaciones", "Retiro del certificado"]),
+            (False, "No incluido", [f"Derechos municipales: {der}", "Certificados (CIP, dominio vigente, avalúo)", "Proyectos de especialidades",
+                                    "Obras de reparación o demolición", "Trámites en el Conservador"])]
+    cw = (W - 14) / 2; EST = ParagraphStyle("i", fontName="Inter", fontSize=10.5, leading=14, textColor=INK)
+    ps = [[Paragraph(t, EST) for t in its] for _, _, its in cols]
+    hs = [sum(q.wrap(cw - 44, 200)[1] + 6 for q in L) + 44 for L in ps]; hh = max(hs)
+    for k, (ok, tit, _) in enumerate(cols):
+        x = M + k * (cw + 14)
+        caja(x, y - hh, cw, hh, HexColor("#F0FDF4" if ok else "#FEF2F2"), HexColor("#86EFAC" if ok else "#FCA5A5"))
+        txt(x + 16, y - 24, tit, 13, "Inter-XB", NAVY); yy = y - 34
+        for q in ps[k]:
+            q.drawOn(cv, x + 32, yy - q.height); marca(x + 16, yy - 11, ok); yy -= q.height + 6
+    y -= hh + 24
 
-    E.append(Paragraph("6. No incluido", H2))
-    E.append(Paragraph("Derechos y certificados (arriba), proyectos de especialidades, obras de reparación o adecuación, demoliciones, "
-                       "trámites en el Conservador de Bienes Raíces y cualquier ítem no indicado expresamente.", P))
+    txt(M, y, "Reglas claras", 13.5, "Inter-XB", BP); y -= 6
+    for t in ["<b>Si la DOM observa mi trabajo, lo corrijo sin costo.</b> Y si al revisar sus antecedentes veo que su caso no califica, se lo digo antes de que pague.",
+              "<b>El valor corresponde al tramo indicado.</b> Si el levantamiento muestra otra superficie o destino, se lo informo antes de seguir.",
+              "<b>Si usted termina antes el encargo:</b> con el trabajo comenzado y antes del ingreso a la DOM se paga el 50% del total; después del ingreso, el 100%.",
+              f"<b>Este presupuesto vale por {REGLAS['validez_dias']} días,</b> hasta el {vence}."]:
+        cv.setFillColor(ORANGE); cv.circle(M + 4, y - 9.5, 2.6, fill=1, stroke=0)
+        y = par(M + 15, y - 2, W - 15, t, 10.5) - 3
 
-    E.append(Paragraph("7. Condiciones", H2))
-    for x in ["El valor corresponde al tramo indicado. Si el levantamiento muestra otra superficie o destino, se lo informamos antes de seguir.",
-              "Término anticipado por el mandante: comenzado el trabajo y antes del ingreso a la DOM se paga el 50% del total; después del ingreso, el 100%.",
-              f"Validez del presupuesto: {REGLAS['validez_dias']} días (hasta el {c['validez']:%d-%m-%Y})."]:
-        E.append(Paragraph("• " + x, S("c", leftIndent=8)))
+    # aceptar
+    y -= 9; h = 69
+    caja(M, y - h, W, h, BP, r=11)
+    txt(M + 18, y - 25, "¿Cómo aceptar?", 15, "Inter-XB", white)
+    reserva = c["pagos"][0]["clave"] == "reserva"
+    par(M + 18, y - 31, W - 36, "Responda <b>«Acepto»</b> al correo donde recibió este presupuesto. Le envío los datos para "
+        + ("la reserva y agendamos la visita." if reserva else "el primer pago y agendamos la visita."), 11, col=white)
+    y -= h + 12
 
-    E.append(Paragraph("8. Garantía", H2))
-    E.append(Paragraph("Si la Dirección de Obras observa los planos o el expediente que preparamos, los corregimos sin costo adicional. "
-                       "Y si al revisar sus antecedentes vemos que su caso no califica, se lo decimos antes de que pague.", P))
-
-    from reportlab.platypus import Image as RLImage
+    # firma + QR
+    h = 134
+    if y - h < 40:
+        raise ValueError(f"La página 2 no cabe ({y - h:.0f})")
+    caja(M, y - h, W, h, None, LINE, r=11)
     firma = os.path.join(AQUI, "rubrica.png")
-    firma_cell = [Paragraph("Atentamente,", P)]
-    firma_cell.append(RLImage(firma, width=48 * mm, height=30 * mm, kind="proportional") if os.path.exists(firma) else Spacer(1, 14 * mm))
-    firma_cell += [Paragraph("<b>Patricio Becar Elissegaray</b>", P),
-                   Paragraph("Arquitecto Universidad de Chile desde 1999 · Revisor Independiente de Arquitectura MINVU", PS)]
-    qr_cell = [RLImage(qr_png, width=24 * mm, height=24 * mm),
-               Paragraph(f"Verifique este presupuesto<br/>Folio {folio}", S("q", s=7.4, l=9.6, c=MUTED, alignment=1))]
-    t = Table([[firma_cell, qr_cell]], colWidths=[W - 40 * mm, 40 * mm])
-    t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "BOTTOM"), ("ALIGN", (1, 0), (1, 0), "CENTER")]))
-    E += [Spacer(1, 10), KeepTogether(t)]
-
-    doc.build(E)
-    os.remove(qr_png)
+    if os.path.exists(firma):
+        cv.drawImage(ImageReader(firma), M + 14, y - 98, 160, 95, preserveAspectRatio=True, anchor="w", mask="auto")
+    txt(M + 18, y - 111, "Patricio Becar Elissegaray", 11.5, "Inter-XB", NAVY)
+    txt(M + 18, y - 124, "Arquitecto, Universidad de Chile, desde 1999  ·  Revisor Independiente de Arquitectura", 8.8, col=MUTED)
+    qr = qrcode.QRCode(box_size=6, border=1); qr.add_data(url); qr.make(fit=True); mt = qr.get_matrix(); q = 74 / len(mt)
+    qx, qy = M + W - 92, y - 92; cv.setFillColor(NAVY)
+    for a, fila in enumerate(mt):
+        for b, v in enumerate(fila):
+            if v: cv.rect(qx + b * q, qy + 74 - (a + 1) * q, q + .05, q + .05, fill=1, stroke=0)
+    cv.linkURL(url, (qx, qy, qx + 74, qy + 74))
+    par(qx - 138, y - 26, 126, "<b>Compruebe que es auténtico.</b> Escanee el código y verá el folio registrado.", 9.5, col=INK, al=2)
+    txt(M + W - 18, y - 106, folio, 8.6, "Inter-SB", INK, "r"); txt(M + W - 18, y - 117, f"Huella {huella}", 7.6, col=MUTED, al="r")
+    pie(2); cv.save()
     return {"folio": folio, "huella": huella, "url_verificacion": url, "automatico": c["automatico"],
             "alertas": c["alertas"], "uf_total": c["uf_total"], "clp_neto": round(c["clp_neto"]), "derechos": 0,
             "tramo": c["tramo"], "tramo_titulo": c["tramo_titulo"], "cuando": c["cuando"], "m2": c["m2"],

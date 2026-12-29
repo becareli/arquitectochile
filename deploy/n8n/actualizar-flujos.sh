@@ -14,6 +14,7 @@ done
 curl -fsSL "$RAW/cotizador/cotizador.py" -o /opt/cotizador/cotizador.py  # cotizador al día
 curl -fsSL "$RAW/cotizador/cotizador_fusion.py" -o /opt/cotizador/cotizador_fusion.py  # cotizador de fusión
 curl -fsSL "$RAW/cotizador/cotizador_regularizacion.py" -o /opt/cotizador/cotizador_regularizacion.py  # cotizador de regularización
+curl -fsSL "$RAW/cotizador/regularizacion-portada.jpg" -o /opt/cotizador/regularizacion-portada.jpg  # dibujo del presupuesto
 mkdir -p /opt/n8n/datos/fusion /opt/n8n/datos/regularizacion && chown n8n:n8n /opt/n8n/datos/fusion /opt/n8n/datos/regularizacion
 chown -R n8n:n8n "$TMP"
 run n8n export:workflow --all --separate --output="$TMP/out/" >/dev/null
