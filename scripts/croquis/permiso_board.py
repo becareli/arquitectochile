@@ -62,12 +62,15 @@ def f7(g):
 
 
 def f8(g):
-    for x, t, d, p, c, h in ((560, "Sin revisor", "25", "100 %", MID, 420), (1360, "Con informe favorable", "15", "− 30 %", OR, 252)):
-        g.rr(x - 150, 780 - h, 300, h, 14, c, 1, WH if not g.paper else AZ, 5)
-        g.tx(d, x, 780 - h / 2 + 34, 150, WH); g.tx("días hábiles", x, 780 - h / 2 + 88, 40, WH)
-        g.tx(t, x, 850, 50, WH)
-    g.arr(790, 470, 1130, 560, 0, 0, w=14, h=44, bend=-.12)
-    sello(g, "− 30 % de derechos", 1420, 380, 54, GREEN, -.05)
+    """el camino del punto A al punto B"""
+    pts = [(250, 735), (520, 700), (690, 560), (900, 480), (1090, 600), (1290, 640), (1500, 500), (1640, 420)]
+    g.ln(pts, 0, 0, w=74, c=MID, smooth=True); g.ln(pts, 0, 0, w=8, c=ORL, smooth=True, dash=(4, 26))
+    for x, y, n, t, dy in ((560, 668, 1, "Preparación", 130), (930, 484, 2, "Permiso", -78), (1300, 640, 3, "Obra", 124)):
+        g.num(n, x, y, 0, 50, OR); g.tx(t, x, y + dy, 50, WH)
+    for x, y, t, c in ((250, 735, "A", OR), (1640, 420, "B", GREEN)):
+        g.c.new_path(); g.num(t, x, y, 0, 66, c)
+    g.tx("Su idea", 250, 855, 50, WH); g.tx("Las llaves", 1640, 540, 50, WH)
+    house(g, 1520, 850, .8, lit=1, smk=False); key(g, 1700, 330, .7, 0, -.5, ORL)
 
 
 def f9(g):
@@ -82,14 +85,14 @@ def f10(g):
 
 
 B = [
-    ("1 · Gancho", "pap", f1, "Dos papeles: *uno al partir, otro al terminar*", "uno al partir y otro al terminar."),
-    ("2 · El problema", "az", f2, "Y la carpeta *vuelve*", "Y la carpeta vuelve."),
-    ("3 · Lo que duele", "az", f3, "Llegó marzo, y el constructor *se fue*", "tomé otra obra."),
-    ("3 · Lo que duele", "pap", f4, "Desde junio de 2026, *más estricto*", "en los primeros cinco días hábiles"),
-    ("4 · La solución", "az", f5, "Los dos papeles, *un solo arquitecto*", "de principio a fin."),
+    ("1 · Gancho", "az", f3, "Su obra, *parada por una carpeta*", "Es una carpeta de papeles."),
+    ("3 · La historia", "az", f2, "Llega un acta: *no calza un número*", "Y la carpeta vuelve."),
+    ("4 · La solución", "az", f5, "De la idea *a las llaves*", "del punto A al punto B."),
     ("5 · Autoridad", "az", f6, "Estuve *del otro lado del mesón*", "revisando carpetas como la suya."),
-    ("6 · Cómo funciona", "pap", f7, "La reviso *antes que ellos*", "digan lo mismo."),
-    ("6 · El dato", "az", f8, "Menos plazo y *menos derechos*", "en vez de veinticinco."),
+    ("6 · El camino", "az", f8, "Doce pasos, *tres etapas*", "Se los resumo en tres etapas."),
+    ("6 · La trampa", "pap", f4, "Incompleta, *no entra*", "en los primeros cinco días hábiles"),
+    ("6 · El permiso", "pap", f7, "La reviso *antes que ellos*", "digan lo mismo."),
+    ("9 · Imagínese", "pap", f1, "Dos papeles *y duerme tranquilo*", "los dos papeles en el cajón."),
     ("10 · Advertencia", "no", f9, "Sin Recepción Final, *no se puede habitar*", "lo dice la ley."),
     ("7, 9 y 11 · Llamados", "az", f10, "El primer paso es *el diagnóstico*", "Haga clic en el botón de abajo"),
 ]
