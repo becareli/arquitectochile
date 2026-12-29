@@ -28,8 +28,12 @@ TMP=$(mktemp -d)
 curl -fsSL "https://codeload.github.com/becareli/arquitectochile/tar.gz/$REF" | tar xz -C "$TMP"
 SRC=$(find "$TMP" -maxdepth 3 -type d -path '*/deploy/copiloto' | head -1)
 [ -n "$SRC" ] || { echo "No encontré deploy/copiloto en la versión $REF"; exit 1; }
+# La firma no está en el repositorio: vive en /opt/cotizador y se copia al armar el copiloto
+FIRMA=/opt/cotizador/rubrica.png
+[ -f "$FIRMA" ] || { [ -f "$APP/servicio/recursos/rubrica.png" ] && mkdir -p /opt/cotizador && cp "$APP/servicio/recursos/rubrica.png" "$FIRMA"; } || true
 rm -rf "$APP/servicio" "$APP/src" "$APP/corpus"
 cp -r "$SRC/." "$APP/"
+if [ -f "$FIRMA" ]; then install -m 644 "$FIRMA" "$APP/servicio/recursos/rubrica.png"; else echo "[!!] Falta $FIRMA: los presupuestos del revisor saldrán sin firma"; fi
 rm -rf "$TMP"
 ok "Código en $APP"
 
