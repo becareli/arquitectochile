@@ -85,8 +85,7 @@ function scenes(t){let s='';const L=(k)=>t-PT[k];
   const lg=at('soy')-PT[6];
   s+=fade(1-pr(l,lg+1.4,.6),excav(o+300,pr(l,0,1.2),Math.sin(t*2.2))+P(`M${o+560} ${gy(560)}V${gy(560)-260}h300V${gy(860)}M${o+560} ${gy(560)-130}h300M${o+560} ${gy(560)-260}l300 130M${o+560} ${gy(560)-130}l300 130`,pr(l,.4,1.6),5)+person(o+940,1.4,true,t)+person(o+1000,1.5,false,t));
   const r=pr(l,lg-.1,1.4);
-  if(r>0){s+=P(`M${o+330} 740L${o+440} 640L${o+550} 740M${o+500} 740L${o+610} 650L${o+720} 740`,r,9,{c:W});
-   s+=`<image href="${LOGO}" x="${o+215}" y="470" width="650" height="${650*0.6774}" opacity="${pr(l,lg+1.1,.8)}"/>`;}
+  if(r>0){s+=`<image href="${LOGO}" x="${o+215}" y="470" width="650" height="${650*0.6774}" opacity="${pr(l,lg+1.1,.8)}"/>`;}
   if(l>lg+1.8)s+=fade(pr(l,lg+1.8,.6),`<rect x="${o+90}" y="${GY-120}" width="900" height="106" rx="24" fill="${N}" stroke="${W}" stroke-width="2"/>`+T(o+540,GY-76,30,'arquitectochile.com/blog/',{w:700,c:'#D6E4F5'})+T(o+540,GY-36,34,'informe-favorable-revisor-independiente',{w:800}));
  }}
  return s}

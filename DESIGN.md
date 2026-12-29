@@ -51,7 +51,7 @@ Reglas:
 - Nunca publicar documentos con RUT, roles o direcciones de clientes sin anonimizar.
 
 ## Logo
-- No se recolorea, deforma ni lleva efectos. Fondo blanco o surface; sobre navy, usar la versión nocturna.
+- No se recolorea, deforma ni lleva efectos, ni se le agregan techos o líneas dibujadas encima (tampoco en los videos). Fondo blanco o surface; sobre navy, usar la versión nocturna.
 - Versión nocturna (decisión de Patricio, 20-dic-2026; única excepción a lo anterior): sobre azul oscuro va sin placa blanca, con techos azul y verde luminosos, letras blancas y la ventana encendida en luz cálida. Archivo: `client/public/images/logo-nocturno.webp` (trae 56/895 de margen por lado para el resplandor; se compensa con margen negativo). Nunca usarla sobre fondos claros.
 - Pie de página (idea de Patricio, 20-dic-2026): la casa del logo rompe la línea superior del pie y se asoma sobre la sección anterior; la línea del pie es el suelo de la casa. Archivo: `client/public/images/logo-nocturno-casa.webp` (interior azul). La sección anterior lleva 76 px extra de aire para que los techos no tapen contenido. Debe verse igual en todas las páginas, siempre sobre fondo claro (Patricio, 21-dic-2026): si la página termina en una sección oscura, usar `<Footer cielo />`, que agrega una franja clara. No crear pies de página distintos.
 - Ancho mínimo 120 px en piezas impresas y documentos. En el encabezado de la web manda la altura: mínimo 44 px de alto en celular.
@@ -101,7 +101,7 @@ Meta: que todos los videos de ArquitectoChile se parezcan entre sí, se reconozc
 2. Historia: el caso que Patricio vio repetirse, con personas, problema y desenlace.
 3. El dato: un solo número grande en pantalla, con su fuente (artículo, ley o tabla MINVU).
 4. El consejo de amigo: qué hacer.
-5. Cierre igual en todos: la línea dibuja el logo, Patricio dice "Soy Patricio Becar Elissegaray, arquitecto de la Universidad de Chile" y aparece la ruta exacta del artículo (arquitectochile.com/blog/<slug>).
+5. Cierre igual en todos: la línea termina y aparece el logo tal cual es (techo azul, techo verde, ventana amarilla y "ARQUITECTO Chile.com"), Patricio dice "Soy Patricio Becar Elissegaray, arquitecto de la Universidad de Chile" y aparece la ruta exacta del artículo (arquitectochile.com/blog/<slug>). Nunca se dibujan techos, triángulos ni trazos blancos sobre el logo o junto a él: lo ensucian y así no es el logo (Patricio, 28-dic-2026).
 - Una idea por video. Sin emojis, sin promesas de plazos que dependen de la DOM y con las mismas cifras del artículo.
 
 **Herramientas**

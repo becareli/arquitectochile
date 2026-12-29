@@ -108,8 +108,7 @@ function scenes(t){let s='';const L=k=>t-PT[k];
  // 8 · cierre con logo y ruta
  {const l=L(8),o=panel(8);if(t>PT[8]-1.6){
   const r=pr(l,-.1,1.4);
-  if(r>0){s+=P(`M${o+330} 740L${o+440} 640L${o+550} 740M${o+500} 740L${o+610} 650L${o+720} 740`,r,9,{c:W});
-   s+=`<image href="${LOGO}" x="${o+215}" y="470" width="650" height="${650*0.6774}" opacity="${pr(l,1.1,.8)}"/>`;}
+  if(r>0){s+=`<image href="${LOGO}" x="${o+215}" y="470" width="650" height="${650*0.6774}" opacity="${pr(l,1.1,.8)}"/>`;}
   if(l>1.8)s+=fade(pr(l,1.8,.6),`<rect x="${o+90}" y="${GY-120}" width="900" height="106" rx="24" fill="${N}" stroke="${W}" stroke-width="2"/>`+T(o+540,GY-76,30,'arquitectochile.com/blog/',{w:700,c:'#D6E4F5'})+T(o+540,GY-36,34,'donde-consigo-los-planos-de-mi-casa',{w:800}));
  }}
  return s}
