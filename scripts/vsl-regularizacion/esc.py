@@ -321,7 +321,7 @@ def h1(g,s,e):
     with drift(g,s,e,1,1.05,900,700):
         ground(g,GY,at=s-.4);tree(g,170,GY,230,s-.4);house(g,340,GY,1.5,s-.4,ext=s,fl2=s+.2,qui=None)
         doc(g,1400,520,400,500,s+.5,("PERMISO DE","EDIFICACIÓN"),rot=.05,n=5)
-        g.crs(1400,560,330,a+.2,RED,16) if g.t<a+9 else 0
+        g.crs(1400,560,330,a+.2,RED,16) if g.t<a+99 else 0
 @sc(Q("Y hoy tiene más alcance"),paper=True)
 def h2(g,s,e):
     c=Q("Sirve para ampliaciones");d=Q("del 28 de noviembre")
@@ -560,7 +560,7 @@ def m2(g,s,e):
     t=Q("Tiene plazo");p=Q("Pasada esa fecha");d=Q("se vuelve más difícil");c=Q("más caro",blk="10")
     g.title("La ley es *transitoria*",s+.15,out=t-.15);g.title("*Tiene plazo*",t,out=p-.2);g.title("Después, *ya no hay atajo*",p+.1,out=d-.15);g.title("Más difícil *y más caro*",d)
     k=eio(P(g.t,p-.1,.8))
-    with g.at(0,0,1,0,1-k):hourglass(g,620,530,1.75,s,P(g.t,s,p-s));cal(g,1300,520,1.5,t-.2,"FINES DE","2029")
+    with g.at(0,0,1,0,1-k):hourglass(g,620,530,1.75,s,P(g.t,s,p-s));cal(g,1300,520,1.5,t-.2,"FINES DE",__import__("os").environ.get("VSL_PLAZO","2029"))
     if k>0:
         with g.at(0,0,1,0,k):
             pts=[(150,800),(420,790),(560,690),(760,672),(880,590),(1080,574),(1200,490),(1420,474),(1560,430)];g.ln(pts,p,1.2,w=9);g.ln([(150,806),(1780,806)],p,.6,w=6)
