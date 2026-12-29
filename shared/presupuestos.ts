@@ -1,13 +1,14 @@
 /** Reglas de seguimiento de los presupuestos, iguales en el servidor y en la cabina. */
-export const SERVICIOS_PRESUPUESTO = ["revisor", "fusion", "subdivision", "otro"] as const;
+export const SERVICIOS_PRESUPUESTO = ["revisor", "fusion", "subdivision", "regularizacion", "otro"] as const;
 export type ServicioPresupuesto = (typeof SERVICIOS_PRESUPUESTO)[number];
-export const NOMBRE_SERVICIO: Record<ServicioPresupuesto, string> = { revisor: "Revisor independiente", fusion: "Fusión de terrenos", subdivision: "Subdivisión", otro: "Otro servicio" };
-export const VALIDEZ_DIAS: Record<ServicioPresupuesto, number> = { revisor: 7, fusion: 15, subdivision: 15, otro: 15 };
+export const NOMBRE_SERVICIO: Record<ServicioPresupuesto, string> = { revisor: "Revisor independiente", fusion: "Fusión de terrenos", subdivision: "Subdivisión", regularizacion: "Regularización", otro: "Otro servicio" };
+export const VALIDEZ_DIAS: Record<ServicioPresupuesto, number> = { revisor: 7, fusion: 15, subdivision: 15, regularizacion: 15, otro: 15 };
 
 /** Días desde el envío en que actúa cada flujo automático (ver deploy/n8n/flujos). */
 const AUTOMATICO: Partial<Record<ServicioPresupuesto, [number, string][]>> = {
   revisor: [[2, "Correo automático"], [3, "Llamarle"], [5, "Correo automático"], [7, "Vence"], [10, "Cierre automático"]],
   fusion: [[2, "Correo automático"], [5, "Correo automático"], [9, "Correo automático"], [15, "Correo automático"]],
+  regularizacion: [[2, "Correo automático"], [5, "Correo automático"], [9, "Correo automático"], [15, "Correo automático"]],
 };
 
 const DIA = 86_400_000;

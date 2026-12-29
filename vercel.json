@@ -230,6 +230,10 @@
       "destination": "/guia-subdivision.html"
     },
     {
+      "source": "/guia-casa-lista-para-vender",
+      "destination": "/guia-casa-lista-para-vender.html"
+    },
+    {
       "source": "/como-pedir-cip",
       "destination": "/como-pedir-cip.html"
     },

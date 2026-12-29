@@ -20,6 +20,8 @@ def tipo_de(n):
     (Turnstile = httpCustomAuth, copiloto = httpHeaderAuth); sin autenticación, ninguna."""
     if n["type"] == "n8n-nodes-base.httpRequest":
         return n.get("parameters", {}).get("genericAuthType")
+    if n["type"] == "n8n-nodes-base.webhook" and n.get("parameters", {}).get("authentication") == "headerAuth":
+        return "httpHeaderAuth"  # webhooks que solo aceptan a nuestro servidor (clave de la cabina)
     return TIPOS.get(n["type"])
 
 todas = {}

@@ -169,6 +169,17 @@ export default async function handler(req, res) {
         }).then((r) => { if (!r.ok) throw new Error(`n8n respondió ${r.status}`); }),
       );
     }
+    // Regularización: n8n arma el borrador de presupuesto por tramo y se lo envía a Patricio para aprobar.
+    if (body.servicio === "regularizacion" && process.env.LEADS_INTAKE_KEY) {
+      tareas.push(
+        fetch("https://n8n.arquitectochile.com/webhook/regularizacion", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-intake-key": process.env.LEADS_INTAKE_KEY },
+          body: JSON.stringify({ nombre, correo, telefono, respuestas }),
+          signal: AbortSignal.timeout(5000),
+        }).then((r) => { if (!r.ok) throw new Error(`n8n respondió ${r.status}`); }),
+      );
+    }
     // Lead de la calculadora: n8n lo anota y le hace el seguimiento (busca el hilo de este correo en Gmail).
     if (esCalculadora) {
       tareas.push(

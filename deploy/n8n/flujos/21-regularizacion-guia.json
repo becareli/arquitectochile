@@ -1,0 +1,458 @@
+{
+ "name": "Regularización 4 · Guía y sus correos",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "guia-regularizacion",
+    "responseMode": "onReceived",
+    "options": {}
+   },
+   "id": "4268aff5-227e-53cd-8e06-e1bcb383145f",
+   "name": "Formulario guía",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    200
+   ],
+   "webhookId": "141c57c8-90e1-5c1c-a7cd-2a7994d98392"
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $json.body || $json;\nreturn [{ json: { nombre: String(b.nombre || '').trim(), correo: String(b.correo || '').trim().toLowerCase(), comuna: b.comuna || '',\n  fecha: new Date().toISOString().slice(0, 10), paso: 0, estado: 'activo' } }];"
+   },
+   "id": "d0434e9f-7c90-511f-af32-1ab0d10c6eb9",
+   "name": "Datos",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "appendOrUpdate",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1RLeDRfWojj3A7pOxMlR1DoePKx7t2bnT6iKAMz9IX9c/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Guía"
+    },
+    "columns": {
+     "mappingMode": "autoMapInputData",
+     "matchingColumns": [
+      "correo"
+     ],
+     "value": {},
+     "schema": [
+      {
+       "id": "nombre",
+       "displayName": "nombre",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "correo",
+       "displayName": "correo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "comuna",
+       "displayName": "comuna",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "fecha",
+       "displayName": "fecha",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "paso",
+       "displayName": "paso",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "estado",
+       "displayName": "estado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {
+     "cellFormat": "RAW"
+    }
+   },
+   "id": "dafe91e9-1d38-5c38-ad84-fe64417c1415",
+   "name": "Guardar contacto",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    440,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "sendTo": "={{ $('Datos').first().json.correo }}",
+    "subject": "Su guía: ¿su casa está lista para vender?",
+    "message": "=<p>{{ $('Datos').first().json.nombre ? 'Hola ' + $('Datos').first().json.nombre.split(' ')[0] + ':' : 'Hola:' }}</p><p>Aquí tiene la guía <b>«¿Su casa está lista para vender?»</b>.</p><p style='margin:18px 0'><a href='https://arquitectochile.com/guias/guia-casa-lista-para-vender.pdf' style='background:#F97316;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:8px;display:inline-block'>Descargar la guía en PDF (7 páginas)</a></p><p>Si solo tiene cinco minutos, haga esto hoy:</p><ol><li>Pida en la Dirección de Obras el certificado de recepción final de su casa.</li><li>Compare los metros que dice con los metros que tiene.</li><li>Si no calzan, busque una foto o una boleta que muestre cuándo construyó.</li></ol><p>¿Quiere que vea su caso? <a href='https://arquitectochile.com/regularizacion-inmuebles#diagnostico'>Pida su diagnóstico sin costo</a> o respóndame este correo; lo leo yo.</p><p>Saludos cordiales,</p><table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin-top:18px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#334155;line-height:1.55\"><tr><td style=\"padding-right:14px;vertical-align:middle\"><img src=\"https://arquitectochile.com/images/firma-patricio.png\" width=\"92\" height=\"105\" alt=\"Patricio Becar\" style=\"display:block;border:0\"></td><td style=\"border-left:3px solid #4CAF50;padding-left:14px;vertical-align:middle\"><b style=\"font-size:15px;color:#0F172A\">Patricio Becar Elissegaray</b><br>Arquitecto U. de Chile · desde 1999<br><b style=\"color:#1d6fa5\">Revisor Independiente de Arquitectura</b> · MINVU N° 237-13<br><a href=\"tel:+56979316827\" style=\"color:#334155;text-decoration:none\">+56 9 7931 6827</a> · <a href=\"https://www.arquitectochile.com/\" style=\"color:#1d6fa5;font-weight:bold;text-decoration:none\">ArquitectoChile.com</a><br><a href=\"https://maps.google.com/?q=Vicu%C3%B1a+Mackenna+Poniente+7735,+La+Florida,+Santiago,+Chile\" style=\"color:#64748b;text-decoration:none\">Vicuña Mackenna Poniente N° 7735, Santiago, Chile</a></td></tr></table>",
+    "options": {
+     "appendAttribution": false
+    }
+   },
+   "id": "e2da60b8-576b-58b1-9035-3ff3485ece2b",
+   "name": "Enviar guía",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    660,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "cronExpression",
+       "expression": "30 10 * * *"
+      }
+     ]
+    }
+   },
+   "id": "ca15ea71-1fee-52e6-8efd-c99e95731b72",
+   "name": "Todos los días 10:30",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    460
+   ]
+  },
+  {
+   "parameters": {
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1RLeDRfWojj3A7pOxMlR1DoePKx7t2bnT6iKAMz9IX9c/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Guía"
+    },
+    "options": {}
+   },
+   "id": "ee1ac1d4-c233-580c-8b8e-debb8a0661ec",
+   "name": "Leer contactos",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    220,
+    460
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const FIRMA = `<p>Saludos cordiales,</p><table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin-top:18px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#334155;line-height:1.55\"><tr><td style=\"padding-right:14px;vertical-align:middle\"><img src=\"https://arquitectochile.com/images/firma-patricio.png\" width=\"92\" height=\"105\" alt=\"Patricio Becar\" style=\"display:block;border:0\"></td><td style=\"border-left:3px solid #4CAF50;padding-left:14px;vertical-align:middle\"><b style=\"font-size:15px;color:#0F172A\">Patricio Becar Elissegaray</b><br>Arquitecto U. de Chile · desde 1999<br><b style=\"color:#1d6fa5\">Revisor Independiente de Arquitectura</b> · MINVU N° 237-13<br><a href=\"tel:+56979316827\" style=\"color:#334155;text-decoration:none\">+56 9 7931 6827</a> · <a href=\"https://www.arquitectochile.com/\" style=\"color:#1d6fa5;font-weight:bold;text-decoration:none\">ArquitectoChile.com</a><br><a href=\"https://maps.google.com/?q=Vicu%C3%B1a+Mackenna+Poniente+7735,+La+Florida,+Santiago,+Chile\" style=\"color:#64748b;text-decoration:none\">Vicuña Mackenna Poniente N° 7735, Santiago, Chile</a></td></tr></table>`;\nconst hola = n => n ? `Hola ${n}:` : 'Hola:';\nconst D = {\n 2: ['El papel que pide el banco', n => `<p>${hola(n)}</p><p>De todos los papeles de una venta, el que más ventas frena es el certificado de recepción final.</p><p>Lo entrega la Dirección de Obras de su comuna. Pídalo hoy y compare los metros que dice con los metros que tiene su casa. Si no calzan, ahí está lo que hay que regularizar.</p><p>¿Ya lo tiene?</p>`],\n 4: ['Busque una foto antigua', n => `<p>${hola(n)}</p><p>Para regularizar, la fecha en que construyó lo es todo. Y casi nadie la puede probar a la primera.</p><p>Sirven fotos con fecha, boletas de materiales, contribuciones donde aparezca la superficie o una cuenta de luz. Busque una esta semana y guárdela con los papeles de la casa.</p>`],\n 7: ['¿Vemos su caso?', n => `<p>${hola(n)}</p><p>Si quiere saber si su casa califica y cuánto cuesta dejarla en regla, cuénteme de ella aquí: <a href=\"https://arquitectochile.com/regularizacion-inmuebles#diagnostico\">pedir mi diagnóstico</a>. Son 2 minutos.</p><p>Le respondo con un diagnóstico y un presupuesto, sin costo. Y si su casa no califica, se lo digo antes de que pague.</p>`],\n};\nconst out = [];\nfor (const it of $input.all()) {\n  const r = it.json; if (r.estado !== 'activo') continue;\n  const dias = Math.floor((Date.now() - new Date(r.fecha)) / 864e5), paso = Number(r.paso || 0);\n  const toca = Object.keys(D).map(Number).filter(d => d > paso && d <= dias).pop();\n  if (toca) out.push({ json: { ...r, dia: toca, asunto: D[toca][0], html: D[toca][1](String(r.nombre || '').split(' ')[0]) + FIRMA } });\n}\nreturn out;"
+   },
+   "id": "42b6be10-b864-5fc8-a444-1e177482737a",
+   "name": "Qué correo toca",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    460
+   ]
+  },
+  {
+   "parameters": {
+    "sendTo": "={{ $json.correo }}",
+    "subject": "={{ $json.asunto }}",
+    "message": "={{ $json.html }}",
+    "options": {
+     "appendAttribution": false
+    }
+   },
+   "id": "36ed86a7-2150-51cd-888a-6bd60d2b8606",
+   "name": "Enviar correo del día",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    660,
+    460
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1RLeDRfWojj3A7pOxMlR1DoePKx7t2bnT6iKAMz9IX9c/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Guía"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "matchingColumns": [
+      "correo"
+     ],
+     "value": {
+      "correo": "={{ $('Qué correo toca').item.json.correo }}",
+      "paso": "={{ $('Qué correo toca').item.json.dia }}",
+      "estado": "={{ $('Qué correo toca').item.json.dia >= 7 ? 'boletin' : 'activo' }}"
+     },
+     "schema": [
+      {
+       "id": "nombre",
+       "displayName": "nombre",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "correo",
+       "displayName": "correo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "comuna",
+       "displayName": "comuna",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "fecha",
+       "displayName": "fecha",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "paso",
+       "displayName": "paso",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "estado",
+       "displayName": "estado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {
+     "cellFormat": "RAW"
+    }
+   },
+   "id": "b1e3008e-7c72-565a-95e1-9836e4bef723",
+   "name": "Actualizar paso",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    880,
+    460
+   ]
+  },
+  {
+   "id": "8630ab18-899d-5559-b4e1-a78a10a1383f",
+   "name": "Verificar Turnstile (guía)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    60,
+    400
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpCustomAuth",
+    "sendBody": true,
+    "specifyBody": "keypair",
+    "bodyParameters": {
+     "parameters": [
+      {
+       "name": "response",
+       "value": "={{ $json.body['cf-turnstile-response'] || '' }}"
+      }
+     ]
+    },
+    "options": {
+     "timeout": 10000
+    }
+   }
+  },
+  {
+   "id": "72dd1245-b430-53e0-9b3e-143b10131c7c",
+   "name": "¿Es una persona? (guía)",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    280,
+    400
+   ],
+   "parameters": {
+    "jsCode": "const b = $('Formulario guía').first().json.body || {};\nif (!$json.success || String(b.sitio_web || '').trim()) return [];\nreturn [{ json: $('Formulario guía').first().json }];"
+   }
+  }
+ ],
+ "connections": {
+  "Formulario guía": {
+   "main": [
+    [
+     {
+      "node": "Verificar Turnstile (guía)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Datos": {
+   "main": [
+    [
+     {
+      "node": "Guardar contacto",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Guardar contacto": {
+   "main": [
+    [
+     {
+      "node": "Enviar guía",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Todos los días 10:30": {
+   "main": [
+    [
+     {
+      "node": "Leer contactos",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer contactos": {
+   "main": [
+    [
+     {
+      "node": "Qué correo toca",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Qué correo toca": {
+   "main": [
+    [
+     {
+      "node": "Enviar correo del día",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Enviar correo del día": {
+   "main": [
+    [
+     {
+      "node": "Actualizar paso",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Verificar Turnstile (guía)": {
+   "main": [
+    [
+     {
+      "node": "¿Es una persona? (guía)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Es una persona? (guía)": {
+   "main": [
+    [
+     {
+      "node": "Datos",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "America/Santiago"
+ },
+ "pinData": {}
+}
