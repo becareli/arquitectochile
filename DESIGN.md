@@ -75,7 +75,7 @@ Meta: que todos los videos de ArquitectoChile se parezcan entre sí, se reconozc
 **Voz de Patricio, siempre**
 - Cada video lleva la voz real de Patricio: tienen más engagement que los que solo traen música. No se usa voz sintética, voz clonada ni avatar salvo que él lo pida para un video puntual.
 - Flujo: el Doc del artículo trae un "Guion para grabar" de 45 a 55 segundos (unas 110 a 130 palabras): texto limpio para leer en voz alta, con los números en palabras, las siglas dichas completas ("Dirección de Obras", no "DOM") y un párrafo por escena. Patricio lo graba con el celular, con 2 segundos de pausa entre párrafos, y lo sube a la carpeta "Shorts ArquitectoChile" de su Google Drive con el número y el tema del artículo (ej.: "12 Revisor independiente").
-- El video se arma sobre esa voz: cada párrafo es una escena (se detectan las pausas) y los subtítulos siguen sus palabras. La música propia queda muy baja bajo la voz, o no va.
+- El video se arma sobre esa voz: cada párrafo es una escena (se detectan las pausas) y los subtítulos siguen sus palabras. La música propia es opcional y se decide según el sentido de cada video (Patricio, 28-dic-2026): si acompaña, va muy baja bajo la voz; si el video pide que solo se escuche a Patricio, no va.
 - Si la grabación no ha llegado, el artículo se puede publicar con su portada, pero el video espera la voz.
 
 **Estilo: una línea continua**
