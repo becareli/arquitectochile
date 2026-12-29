@@ -16,6 +16,7 @@ SUB, FUS = "1pn_KJ5KCbzhoRcvjjQgkct6h4zhFQbefOyis8mrHGBk", "1DyWvA1-eZqCCjhiNnNs
 SERVICIOS = [
     dict(n="Subdivisión", clave="subdivision", doc=SUB, hoja={"mode": "id", "value": "1057799722"}, id="folio", datos="/opt/n8n/datos/subdivision"),
     dict(n="Fusión", clave="fusion", doc=FUS, hoja={"mode": "id", "value": "1872411854"}, id="folio", datos="/opt/n8n/datos/fusion"),
+    dict(n="Regularización", clave="regularizacion", doc="1OZd4v3gPJrUpA_mFm-KP3139nl4PWRtePbBMXQd6SmM", hoja={"mode": "name", "value": "Presupuestos"}, id="folio", datos="/opt/n8n/datos/regularizacion"),
     dict(n="Revisor", clave="revisor", doc=SUB, hoja={"mode": "name", "value": "Presupuestos revisor"}, id="id", datos=None),
 ]
 

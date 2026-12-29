@@ -8,15 +8,15 @@ import { apiRequest } from "@/lib/queryClient";
 
 type Pago = { clave: string; nombre: string; cuando: string; monto: number };
 export type PresupuestoLead = { folio: string; servicio: Servicio; total: number | null; pagos: Pago[] | null };
-type Servicio = "subdivision" | "fusion" | "revisor" | "otro";
+type Servicio = "subdivision" | "fusion" | "regularizacion" | "revisor" | "otro";
 type Resultado = { emailed: boolean; paymentId: number; whatsapp: string; code: string | null };
 
 const RESERVA = 200_000;
-const NOMBRE: Record<Servicio, string> = { subdivision: "Subdivisión de terreno", fusion: "Fusión de terrenos", revisor: "Revisión independiente de arquitectura", otro: "Proyecto" };
+const NOMBRE: Record<Servicio, string> = { subdivision: "Subdivisión de terreno", fusion: "Fusión de terrenos", regularizacion: "Regularización de inmueble", revisor: "Revisión independiente de arquitectura", otro: "Proyecto" };
 const clp = (n: number) => `$${Math.round(n).toLocaleString("es-CL")}`;
 const miles = (n: number) => Math.round(n / 1000) * 1000;
 
-const detectar = (texto: string | null): Servicio => (/subdivi/i.test(texto ?? "") ? "subdivision" : /fusi[oó]n/i.test(texto ?? "") ? "fusion" : /revis/i.test(texto ?? "") ? "revisor" : "otro");
+const detectar = (texto: string | null): Servicio => (/subdivi/i.test(texto ?? "") ? "subdivision" : /fusi[oó]n/i.test(texto ?? "") ? "fusion" : /regulariz/i.test(texto ?? "") ? "regularizacion" : /revis/i.test(texto ?? "") ? "revisor" : "otro");
 
 /** Mismas reglas que los presupuestos automáticos, para casos sin presupuesto registrado. */
 export function planDePagos(servicio: Servicio, total: number): Pago[] {

@@ -378,13 +378,191 @@
    }
   },
   {
+   "id": "81dffb55-2cbd-5291-aa04-ff966df2617e",
+   "name": "Regularización: leer planilla",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    220,
+    520
+   ],
+   "parameters": {
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1OZd4v3gPJrUpA_mFm-KP3139nl4PWRtePbBMXQd6SmM/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Presupuestos"
+    },
+    "options": {}
+   },
+   "onError": "continueRegularOutput",
+   "alwaysOutputData": false
+  },
+  {
+   "id": "27e50372-aaaf-57d0-8d4f-d9467535da9b",
+   "name": "Regularización: enviados",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    520
+   ],
+   "parameters": {
+    "jsCode": "// Presupuestos enviados que aún no tienen respuesta\nreturn $input.all().map((i) => i.json).filter((r) => r.estado === 'enviado' && r.thread_id).map((r) => ({ json: r }));"
+   }
+  },
+  {
+   "id": "ff2ba378-77f7-5f99-b47e-2a0a43b675c6",
+   "name": "Regularización: leer hilo",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    660,
+    520
+   ],
+   "parameters": {
+    "resource": "thread",
+    "operation": "get",
+    "threadId": "={{ $json.thread_id }}",
+    "options": {}
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "e8cb4bb9-0bf4-5eab-aa00-8f22ec866fe6",
+   "name": "Regularización: ¿respondió?",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    880,
+    520
+   ],
+   "parameters": {
+    "jsCode": "// ¿Hay un mensaje del cliente en el hilo? (los nuestros salen de @arquitectochile.com)\nconst filas = $('Regularización: enviados').all();\nconst de = (m) => String(m.from?.value?.[0]?.address || m.From || m.from || '').toLowerCase();\nconst limpio = (t) => String(t || '').replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&quot;/g, '\"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\\s+/g, ' ').trim();\nconst out = [];\n$input.all().forEach((it, i) => {\n  const r = filas[i]?.json;\n  const suyos = (it.json.messages || []).filter((m) => de(m) && !de(m).includes('@arquitectochile.com') && !/mailer-daemon|postmaster/.test(de(m)));\n  if (r && suyos.length) out.push({ json: { ...r, respuesta: limpio(suyos[suyos.length - 1].snippet || suyos[suyos.length - 1].text).slice(0, 600) }, pairedItem: { item: i } });\n});\nreturn out;"
+   }
+  },
+  {
+   "id": "e9b379c2-36e3-5df7-ba20-b7852dee0cb3",
+   "name": "Regularización: leer cuotas",
+   "type": "n8n-nodes-base.executeCommand",
+   "typeVersion": 1,
+   "position": [
+    1100,
+    520
+   ],
+   "parameters": {
+    "executeOnce": false,
+    "command": "=cat \"/opt/n8n/datos/regularizacion/{{ String($json.folio).replace(/[^A-Za-z0-9_-]/g, '') }}.res.json\" 2>/dev/null || echo '{}'"
+   }
+  },
+  {
+   "id": "d8cf6918-d725-52ba-92e7-e1b9b6f56ef9",
+   "name": "Regularización: armar aviso",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1320,
+    520
+   ],
+   "parameters": {
+    "jsCode": "// Cuotas exactas del presupuesto que recibió el cliente (las guardó el cotizador)\nreturn $input.all().map((it, i) => {\n  const r = $('Regularización: ¿respondió?').all()[i].json;\n  let c = {}; try { c = JSON.parse(it.json.stdout || '{}'); } catch (e) { /* presupuesto anterior a la reserva */ }\n  return { json: { fila: r.folio, aviso: { servicio: 'regularizacion', folio: String(r.folio), nombre: String(r.nombre || ''), email: String(r.correo || ''), telefono: String(r.telefono || ''),\n    direccion: String(r.direccion || ''), comuna: String(r.comuna || ''), respuesta: r.respuesta, ...(c.pagos ? { total: c.clp_neto, pagos: c.pagos } : {}) } }, pairedItem: { item: i } };\n});"
+   }
+  },
+  {
+   "id": "025235ac-fbef-5b3f-a1e4-300a129c4cd1",
+   "name": "Regularización: avisar (Telegram y cabina)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1540,
+    520
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://portal.arquitectochile.com/api/office/intake/respuesta",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.aviso) }}",
+    "options": {
+     "timeout": 10000
+    }
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "name": "Cabina (x-intake-key)"
+    }
+   }
+  },
+  {
+   "id": "ed4eb140-bd47-5331-bb5e-f89d4418037e",
+   "name": "Regularización: marcar respondió",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1760,
+    520
+   ],
+   "parameters": {
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1OZd4v3gPJrUpA_mFm-KP3139nl4PWRtePbBMXQd6SmM/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Presupuestos"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "matchingColumns": [
+      "folio"
+     ],
+     "value": {
+      "folio": "={{ $('Regularización: armar aviso').item.json.fila }}",
+      "estado": "respondio"
+     },
+     "schema": [
+      {
+       "id": "folio",
+       "displayName": "folio",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "estado",
+       "displayName": "estado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {
+     "cellFormat": "RAW"
+    }
+   }
+  },
+  {
    "id": "53565cd8-a23f-586d-b7d8-0071c3447b8f",
    "name": "Revisor: leer planilla",
    "type": "n8n-nodes-base.googleSheets",
    "typeVersion": 4.5,
    "position": [
     220,
-    520
+    780
    ],
    "parameters": {
     "documentId": {
@@ -409,7 +587,7 @@
    "typeVersion": 2,
    "position": [
     440,
-    520
+    780
    ],
    "parameters": {
     "jsCode": "// Presupuestos enviados que aún no tienen respuesta\nreturn $input.all().map((i) => i.json).filter((r) => r.estado === 'enviado' && r.thread_id).map((r) => ({ json: r }));"
@@ -422,7 +600,7 @@
    "typeVersion": 2.1,
    "position": [
     660,
-    520
+    780
    ],
    "parameters": {
     "resource": "thread",
@@ -439,7 +617,7 @@
    "typeVersion": 2,
    "position": [
     880,
-    520
+    780
    ],
    "parameters": {
     "jsCode": "// ¿Hay un mensaje del cliente en el hilo? (los nuestros salen de @arquitectochile.com)\nconst filas = $('Revisor: enviados').all();\nconst de = (m) => String(m.from?.value?.[0]?.address || m.From || m.from || '').toLowerCase();\nconst limpio = (t) => String(t || '').replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&quot;/g, '\"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\\s+/g, ' ').trim();\nconst out = [];\n$input.all().forEach((it, i) => {\n  const r = filas[i]?.json;\n  const suyos = (it.json.messages || []).filter((m) => de(m) && !de(m).includes('@arquitectochile.com') && !/mailer-daemon|postmaster/.test(de(m)));\n  if (r && suyos.length) out.push({ json: { ...r, respuesta: limpio(suyos[suyos.length - 1].snippet || suyos[suyos.length - 1].text).slice(0, 600) }, pairedItem: { item: i } });\n});\nreturn out;"
@@ -452,7 +630,7 @@
    "typeVersion": 2,
    "position": [
     1320,
-    520
+    780
    ],
    "parameters": {
     "jsCode": "// Mismas reglas del PDF: reserva $200.000, Cuota 1 = mitad (mínimo $500.000) menos la reserva, Cuota 2 contra informe\nconst RESERVA = 200000;\nreturn $input.all().map((it, i) => {\n  const r = it.json;\n  const total = Math.round(Number(r.total_final || r.total));\n  const inicial = total > 500000 ? Math.max(500000, Math.ceil(total / 2000) * 1000) : total;\n  const pagos = inicial > RESERVA\n    ? [{ clave: 'reserva', nombre: 'Reserva', cuando: 'Al aceptar el presupuesto', monto: RESERVA }, { clave: 'cuota1', nombre: 'Cuota 1', cuando: 'Antes de comenzar la revisión', monto: inicial - RESERVA }]\n    : [{ clave: 'cuota1', nombre: 'Cuota 1', cuando: 'Al aceptar el presupuesto', monto: inicial }];\n  if (total > inicial) pagos.push({ clave: 'cuota2', nombre: 'Cuota 2', cuando: 'Contra el informe favorable', monto: total - inicial });\n  return { json: { fila: r.id, aviso: { servicio: 'revisor', folio: String(r.id), nombre: String(r.nombre || ''), email: String(r.correo || ''), telefono: String(r.telefono || ''),\n    direccion: String(r.direccion || ''), comuna: String(r.comuna || ''), respuesta: r.respuesta, ...(total > 0 ? { total, pagos } : {}) } }, pairedItem: { item: i } };\n});"
@@ -465,7 +643,7 @@
    "typeVersion": 4.2,
    "position": [
     1540,
-    520
+    780
    ],
    "parameters": {
     "method": "POST",
@@ -492,7 +670,7 @@
    "typeVersion": 4.5,
    "position": [
     1760,
-    520
+    780
    ],
    "parameters": {
     "operation": "update",
@@ -553,6 +731,11 @@
      },
      {
       "node": "Fusión: leer planilla",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Regularización: leer planilla",
       "type": "main",
       "index": 0
      },
@@ -712,6 +895,83 @@
     [
      {
       "node": "Fusión: marcar respondió",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Regularización: leer planilla": {
+   "main": [
+    [
+     {
+      "node": "Regularización: enviados",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Regularización: enviados": {
+   "main": [
+    [
+     {
+      "node": "Regularización: leer hilo",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Regularización: leer hilo": {
+   "main": [
+    [
+     {
+      "node": "Regularización: ¿respondió?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Regularización: ¿respondió?": {
+   "main": [
+    [
+     {
+      "node": "Regularización: leer cuotas",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Regularización: leer cuotas": {
+   "main": [
+    [
+     {
+      "node": "Regularización: armar aviso",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Regularización: armar aviso": {
+   "main": [
+    [
+     {
+      "node": "Regularización: avisar (Telegram y cabina)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Regularización: avisar (Telegram y cabina)": {
+   "main": [
+    [
+     {
+      "node": "Regularización: marcar respondió",
       "type": "main",
       "index": 0
      }

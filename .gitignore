@@ -9,3 +9,6 @@ attached_assets/
 
 # Datos de clientes importados de Trello: nunca al repositorio (es público)
 deploy/trello/datos.json
+
+# La firma de Patricio vive solo en el servidor (/opt/cotizador/rubrica.png): nunca al repositorio (es público)
+rubrica.png

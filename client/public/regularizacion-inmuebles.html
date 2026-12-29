@@ -315,6 +315,10 @@
   .reviews blockquote{margin:0 0 12px;font-size:16px;color:var(--ink)}
   .reviews figcaption{font-size:14px;color:var(--muted)}
   .opt input{flex:0 0 18px}
+  .gbox{display:grid;grid-template-columns:230px 1fr;gap:40px;align-items:center;background:var(--bp-l);border-radius:16px;padding:32px 36px;max-width:900px;margin:0 auto}
+  .gbox img{width:100%;height:auto;border-radius:10px;box-shadow:0 16px 36px rgba(15,23,42,.25);transform:rotate(-2deg);display:block}
+  .gbox h2{margin:8px 0 10px}.gbox p{margin:0 0 18px}.kicker2{color:var(--bp);font-weight:700;font-size:14px}
+  @media (max-width:760px){.gbox{grid-template-columns:1fr;gap:22px;padding:24px 20px;text-align:center}.gbox img{max-width:190px;margin:0 auto}}
   .stick{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:var(--orange);color:#fff;text-align:center;font-weight:800;text-decoration:none;padding:15px;border-radius:12px;box-shadow:0 10px 24px rgba(15,23,42,.3)}
   @media (max-width:760px){.stick.on{display:block}body{padding-bottom:0}}
 
@@ -449,7 +453,7 @@
   <a href="https://www.google.com/maps/search/ArquitectoChile.com+Patricio+Becar+La+Florida" target="_blank" rel="noopener"><i class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></i><b>4,8 ★</b><span>39 reseñas en Google</span></a>
   <div><i class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><b>Desde 1999</b><span>arquitecto, U. de Chile</span></div>
   <div><i class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/><path d="M10 11h4"/></svg></i><b>Ex Dirección de Obras</b><span>conoce la revisión por dentro</span></div>
-  <div><i class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><b>Revisor independiente</b><span>de arquitectura · MINVU</span></div>
+  <div><i class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><b>Revisor Independiente</b><span>de Arquitectura · MINVU</span></div>
 </div></div>
 
 <!-- EL PROBLEMA -->
@@ -573,7 +577,7 @@
       <div><label class="f" for="tel">Teléfono o WhatsApp</label><input id="tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required></div>
     </div>
     <label class="f" for="dir">Dirección de la propiedad <span class="hint">· calle, número y comuna</span></label>
-    <input id="dir" name="direccion" type="text" autocomplete="street-address" required>
+    <input id="dir" name="direccion" type="text" autocomplete="street-address" placeholder="Ej.: Los Aromos 123, La Florida" required>
     <div class="row">
       <div><label class="f" for="cuando">¿Cuándo se construyó o amplió?</label>
         <select id="cuando" name="cuando" required><option value="">Elija una opción</option><option>Antes de febrero de 2016</option><option>Entre febrero de 2016 y noviembre de 2025</option><option>Después de noviembre de 2025</option><option>No lo sé</option></select></div>
@@ -592,12 +596,23 @@
     <label class="check"><input type="checkbox" id="ok" required> Acepto que ArquitectoChile.com use estos datos para responderme. <a class="lk" href="/politica-privacidad" target="_blank" rel="noopener">Política de privacidad</a></label>
     <div class="warn" id="warn" role="alert"></div>
     <p style="margin:22px 0 0"><button class="btn" type="submit" id="send" style="width:100%">Quiero mi diagnóstico sin costo</button></p>
-    <p class="note" style="text-align:center;margin:12px 0 0">Después le pediré el CIP y el certificado de avalúo; le explico cómo sacarlos.</p>
+    <p class="note" style="text-align:center;margin:12px 0 0">Reviso su caso y le envío a su correo el diagnóstico con su presupuesto. Después le pediré el certificado de avalúo; le explico cómo sacarlo.</p>
   </form>
   <div class="ok" id="done">
     <h3>¡Recibido!</h3>
-    <p>Le escribiré personalmente a su correo con los siguientes pasos. Si es urgente, escríbame ahora por WhatsApp.</p>
+    <p>Revisaré su caso y le enviaré a su correo el diagnóstico con su presupuesto. Si es urgente, escríbame ahora por WhatsApp.</p>
     <p><a class="btn" href="https://wa.me/56950286387?text=Hola%2C%20acabo%20de%20enviar%20el%20formulario%20de%20regularizaci%C3%B3n" target="_blank" rel="noopener">Escribir por WhatsApp</a></p>
+  </div>
+</div></section>
+
+<!-- GUÍA -->
+<section><div class="wrap">
+  <div class="gbox">
+    <a href="/guia-casa-lista-para-vender"><img src="/guias/portada-guia-casa-lista-para-vender.jpg" width="765" height="990" loading="lazy" alt="Portada de la guía ¿Su casa está lista para vender?"></a>
+    <div><span class="kicker2">Guía gratuita · 7 páginas</span>
+    <h2>¿Todavía no está seguro? Revise su casa esta tarde</h2>
+    <p>Siete revisiones que puede hacer usted mismo antes de poner el letrero, con la lista de papeles para imprimir.</p>
+    <a class="btn" href="/guia-casa-lista-para-vender">Quiero la guía gratis</a></div>
   </div>
 </div></section>
 

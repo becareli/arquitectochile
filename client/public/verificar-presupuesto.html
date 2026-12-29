@@ -11,7 +11,8 @@ const p = new URLSearchParams(location.search);
 // Folios RI- son del revisor independiente (flujo 10); FUS-, de fusión (flujo 13); el resto, de subdivisión (flujo 2)
 const esRevisor = String(p.get('folio') || '').startsWith('RI-');
 const esFusion = String(p.get('folio') || '').startsWith('FUS-');
-const hook = esRevisor ? 'revisor-verificar' : esFusion ? 'fusion-verificar' : 'subdivision-verificar';
+const esRegul = String(p.get('folio') || '').startsWith('REG-'); // regularización (flujo 19)
+const hook = esRegul ? 'regularizacion-verificar' : esRevisor ? 'revisor-verificar' : esFusion ? 'fusion-verificar' : 'subdivision-verificar';
 fetch(`https://n8n.arquitectochile.com/webhook/${hook}?folio=${encodeURIComponent(p.get('folio'))}&h=${encodeURIComponent(p.get('h'))}`)
   .then(r => r.json()).then(j => {
     const t = document.getElementById('t');
@@ -19,7 +20,7 @@ fetch(`https://n8n.arquitectochile.com/webhook/${hook}?folio=${encodeURIComponen
     t.textContent = '✓ Presupuesto auténtico'; t.className = 'ok';
     const filas = esRevisor
       ? [['Folio', j.folio], ['Servicio', 'Revisión independiente de arquitectura'], ['Emitido', j.fecha], ['Mandante', j.mandante], ['Proyecto', j.proyecto], ['Comuna', j.comuna], ['Honorarios', j.total]]
-      : [['Folio', j.folio], ['Emitido', j.fecha], ['Mandante', j.mandante], ['Comuna', j.comuna], ['Total neto', j.uf_total + ' UF']];
+      : [['Folio', j.folio], ['Emitido', j.fecha], ['Mandante', j.mandante], ['Comuna', j.comuna], ...(esRegul ? [['Servicio', 'Regularización de inmueble']] : [['Total neto', j.uf_total + ' UF']])];
     document.getElementById('d').innerHTML = filas.filter(([, b]) => b)
       .map(([a, b]) => `<tr><td>${a}</td><td><b>${String(b).replace(/[<>&]/g, '')}</b></td></tr>`).join('');
   }).catch(() => { document.getElementById('t').textContent = 'No se pudo verificar ahora'; });
