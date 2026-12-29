@@ -28,9 +28,7 @@ python3 -c "import sqlite3,sys; n=sqlite3.connect('$BASE/.n8n/database.sqlite').
 chown -R n8n:n8n "$TMP"
 run n8n import:workflow --separate --input="$TMP/out/" >/dev/null
 # El import deja los flujos sin publicar (los webhooks quedarían inactivos): publicarlos de nuevo
-for id in $(python3 -c "import json,glob; [print(json.load(open(f))['id']) for f in sorted(glob.glob('$TMP/out/*.json'))]"); do
-  run n8n publish:workflow --id="$id" >/dev/null 2>&1 || echo "[!!] No se pudo publicar el flujo $id: publíquelo a mano en n8n"
-done
+curl -fsSL "$RAW/n8n/publicar-flujos.sh" -o "$TMP/publicar.sh"
+bash "$TMP/publicar.sh" || { rm -rf "$TMP"; echo "[!!] Hay flujos sin publicar: copie este mensaje completo"; exit 1; }
 rm -rf "$TMP"
-systemctl restart n8n
-echo "[OK] Flujos actualizados y publicados."
+echo "[OK] Flujos actualizados."
