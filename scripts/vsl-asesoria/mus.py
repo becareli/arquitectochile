@@ -107,7 +107,7 @@ fxs(pop(760),.2,"Una casa que quedó","Un local que hay","Una parcela recién",(
 fxs(thud(),.42,"es partir sin orden",("Botar un muro",None,.9),("ahí no se podía construir",None,0),("el peor lugar",None,.5),("Por eso existe la Asesoría",None,1.3),"Voy yo mismo",("le dije qué refuerzo",None,.1),"Esta asesoría es pagada","sí que cuesta dinero",("no lo obliga a contratarme",None,.5))
 fxs(bell(),.10,("y le ordeno la idea",None,1.1),"Y a veces basta con",("y de pronto todo calza",None,.6),"Ha sido muy clarificadora",("tiene un orden",None,.2),("con claridad","10",0))
 fxs(bell((784,1046.5,1318.5)),.09,("y yo le ayudo a ordenar",None,.8),("y pida su visita","7",.7))
-fxs(click(),.35,("haga clic en el botón de abajo",None,.8),("haga clic abajo",None,.85),("El botón está aquí abajo",None,.8),("y pida su visita","7",.1),("Pida su visita ahora",None,.7),("Nos vemos en su terreno",None,.5))
+fxs(click(),.35,("haga clic en el botón de abajo",None,.8),("haga clic abajo",None,.85),("El botón está aquí abajo",None,.8),("y pida su visita","7",.1),("Pida su visita ahora",None,.7),("Nos vemos en su domicilio",None,.5))
 for i in range(6):put(pop(500+i*80),Q("Más abajo puede leer")+.2+i*.13,.16)
 for i in range(11):put(click(),Q("Y pasan los meses")+i*(Q("Pero hay algo peor")-Q("Y pasan los meses"))/11,.12)
 # ---------- mezcla con ducking
