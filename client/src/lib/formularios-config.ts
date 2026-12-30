@@ -46,8 +46,9 @@ export const FORMULARIOS: Record<string, FormularioServicio> = {
         requerido: true,
         opciones: [
           "Ampliación o remodelación de vivienda",
-          "Construir una vivienda nueva",
-          "Local comercial, oficina u otro inmueble",
+          "Construir en un terreno o parcela",
+          "Local comercial, industria u oficina",
+          "Subdividir o sacarle mejor partido a un terreno",
           "Regularizar construcciones existentes",
           "Problema con un vecino o una construcción vecina",
           "Otro motivo",
