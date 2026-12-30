@@ -185,7 +185,15 @@ def tres(g):
     cajas(g, 775, GY, .95)
 
 
-WEB = [("permiso-dolor-1-carpeta", "az", uno), ("permiso-dolor-2-constructor", "az", dos), ("permiso-dolor-3-casa", "no", tres)]
+def ruta(g):
+    """una familia mira su casa sin saber por dónde empezar"""
+    ground(g, GY, 300, 1620); house(g, 880, GY, 1.5, lit=.9, smk=False)
+    who(g, 480, GY, 385, "m", face=1.2, la=(-13, -44), ra=(15, -46)); who(g, 625, GY, 355, "w", face=1.2, la=(-13, -44), ra=(30, -62))
+    who(g, 735, GY, 215, "k", face=1.2)
+    lens(g, 1150, 600, 128); g.tx("?", 1150, 652, 156, ORL)
+
+
+WEB = [("permiso-dolor-ruta", "az", ruta), ("permiso-dolor-1-carpeta", "az", uno), ("permiso-dolor-2-constructor", "az", dos), ("permiso-dolor-3-casa", "no", tres)]
 
 if __name__ == "__main__":
     if sys.argv[1] == "web":
