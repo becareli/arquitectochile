@@ -118,7 +118,7 @@ function Credenciales() {
   const items: [string, string][] = [
     ["Arquitecto U. de Chile,", "ejerciendo desde 1999."],
     ["Revisor Independiente,", "Registro MINVU Rol N° 237-13."],
-    ["Visita de 45 minutos:", "recorrido, medición y conversación."],
+    ["Visita de 45 minutos a 1 hora:", "recorrido, medición y conversación."],
     ["Propuesta por escrito", "en 1 a 2 días hábiles."],
   ];
   return (
