@@ -14,7 +14,6 @@ const buildDate = new Intl.DateTimeFormat("en-CA", {
 const prerenderRoutes = [
   "/",
   "/servicios-a-domicilio",
-  "/asesoria-arquitectonica-terreno",
   "/regularizacion-viviendas-la-florida",
   "/reacondicionamiento-termico-viviendas",
   "/sistema-eifs",
@@ -162,7 +161,7 @@ async function main() {
     console.log(`Prerendered ${route} -> ${path.relative(root, outputPath)}`);
   }
   // Páginas de venta estáticas (client/public/*.html) que también van al sitemap
-  for (const route of ["/subdivision", "/guia-subdivision", "/guia-casa-lista-para-vender", "/como-pedir-cip", "/fusion-de-terrenos", "/regularizacion-inmuebles", "/diseno-arquitectura", "/tasacion-viviendas-urbanas", "/permiso-edificacion-recepcion-final", "/certificado-de-informes-previos"]) {
+  for (const route of ["/asesoria-arquitectonica-terreno", "/subdivision", "/guia-subdivision", "/guia-casa-lista-para-vender", "/como-pedir-cip", "/fusion-de-terrenos", "/regularizacion-inmuebles", "/diseno-arquitectura", "/tasacion-viviendas-urbanas", "/permiso-edificacion-recepcion-final", "/certificado-de-informes-previos"]) {
     sitemapEntries.push(`  <url>\n    <loc>${siteUrl}${route}</loc>\n    <lastmod>${buildDate}</lastmod>\n  </url>`);
   }
 

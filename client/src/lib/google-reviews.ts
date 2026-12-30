@@ -1,6 +1,15 @@
 // Reseñas reales de Google Maps de ArquitectoChile.com (usadas en la home y en el portal de clientes)
 export const GOOGLE_REVIEWS = [
     {
+      id: 24,
+      clientName: "Denisse Ogaz",
+      clientTitle: "Reseña Google Maps",
+      content: "Muy amable y claro. Tengo un proyecto de ampliación en mi casa que implicará cambios en la fachada y Patricio lo entendió muy bien, nos explicó claramente las características de la casa, cómo se podía llevar a cabo, qué resultados podíamos esperar y los pasos a seguir. Recomendado sobre todo si tienen un proyecto así y no saben por dónde empezar.",
+      rating: 5,
+      gender: "female",
+      isGoogleReview: true
+    },
+    {
       id: 21,
       clientName: "Ivan Romaratti",
       clientTitle: "Reseña Google Maps · 23 horas",
@@ -85,7 +94,7 @@ export const GOOGLE_REVIEWS = [
       id: 9,
       clientName: "Waldo Varas",
       clientTitle: "Reseña Google Maps · 3 años",
-      content: "Quiero manifestarle que estoy muy agradecido de usted, por su disponibilidad a mi persona, por su correcto Profesionalismo de Arquitecto, siendo muy responsable en su trabajo.",
+      content: "Quiero manifestarle que estoy muy agradecido de usted, por su disponibilidad a mi persona, por su correcto Profesionalismo de Arquitecto, siendo muy amable, educado, cortés, respetuoso, lo que demuestra ser una gran persona. Quedé muy conforme y claro por su asesoría.",
       rating: 5,
       gender: "male",
       isGoogleReview: true
@@ -112,7 +121,7 @@ export const GOOGLE_REVIEWS = [
       id: 12,
       clientName: "Rafael Quiros",
       clientTitle: "Reseña Google Maps · 2 años",
-      content: "Estimado Patricio, gracias por la gestión de Regularización del año 2014 ante la DOM de la municipalidad de la Florida. Fui citado y está en orden toda tu gestión, saludos y gracias.",
+      content: "Estimado Patricio, gracias por la gestión de regularización del año 2014 ante la DOM de la municipalidad de la Florida. Fui citado y está en orden toda tu gestión, saludos y gracias.",
       rating: 5,
       gender: "male",
       isGoogleReview: true
