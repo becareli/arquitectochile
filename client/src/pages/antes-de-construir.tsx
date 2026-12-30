@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { Link } from "wouter";
 import Footer from "@/components/footer";
 import { useSEO } from "@/hooks/useSEO";
+import { whatsappLink } from "@/lib/site-config";
 import logo from "@assets/ArquitectoChile.com_Logo_1771886286621.webp";
 import foto from "@assets/patricio-circulo-naranjo.webp";
 
@@ -402,12 +403,13 @@ export function AntesDeConstruirAgenda() {
   });
   useLandingFonts();
   const [comuna, setComuna] = useState("");
-  const [tipo, setTipo] = useState<"viv" | "eq">("viv");
+  const [tipo, setTipo] = useState<"viv" | "eq" | "ter">("viv");
+  const tipoTexto = { viv: "Vivienda", eq: "Local, industria u otro", ter: "Terreno o parcela" }[tipo];
 
   let p: { label: string; price: string; note: string; cta: string; href: string } | null = null;
-  if (tipo === "eq") p = { label: "Local, colegio o equipamiento", price: "Se cotiza", note: "Requiere un análisis previo. Envíe su CIP y le respondo con una propuesta.", cta: "Enviar mi CIP", href: FORM_CIP };
-  else if (ANILLO.includes(comuna)) p = { label: `Visita a domicilio en ${comuna}`, price: "Se confirma al agendar", note: "Vivienda · 45 minutos en su propiedad", cta: "Agendar visita", href: TIDY_DOMICILIO };
-  else if (EXTERIOR.includes(comuna)) p = { label: `Visita a domicilio en ${comuna}`, price: "Se confirma al agendar", note: "Vivienda · 45 minutos en su propiedad · incluye traslado", cta: "Agendar visita", href: TIDY_DOMICILIO };
+  // Todos los tipos de propiedad reservan directo (decisión de Patricio, 30-dic-2026).
+  if (ANILLO.includes(comuna)) p = { label: `Asesoría en terreno en ${comuna}`, price: "Se confirma al agendar", note: `${tipoTexto} · entre 45 minutos y 1 hora en el lugar`, cta: "Agendar visita", href: TIDY_DOMICILIO };
+  else if (EXTERIOR.includes(comuna)) p = { label: `Asesoría en terreno en ${comuna}`, price: "Se confirma al agendar", note: `${tipoTexto} · entre 45 minutos y 1 hora en el lugar · incluye traslado`, cta: "Agendar visita", href: TIDY_DOMICILIO };
   else if (comuna === OTRA) p = { label: "Fuera de Santiago: asesoría online", price: "Se confirma al agendar", note: "Videollamada de 30 minutos. Envíe antes su CIP y fotos o video del terreno.", cta: "Agendar videollamada", href: TIDY_ONLINE };
 
   const tBtn = (on: boolean): CSSProperties => ({
@@ -437,7 +439,8 @@ export function AntesDeConstruirAgenda() {
               <span style={{ fontSize: 14, fontWeight: 600, color: NAVY }}>Tipo de propiedad</span>
               <div className="flex gap-2">
                 <button type="button" aria-pressed={tipo === "viv"} onClick={() => setTipo("viv")} style={tBtn(tipo === "viv")}>Vivienda</button>
-                <button type="button" aria-pressed={tipo === "eq"} onClick={() => setTipo("eq")} style={tBtn(tipo === "eq")}>Local, colegio u otro</button>
+                <button type="button" aria-pressed={tipo === "eq"} onClick={() => setTipo("eq")} style={tBtn(tipo === "eq")}>Local, industria u otro</button>
+                <button type="button" aria-pressed={tipo === "ter"} onClick={() => setTipo("ter")} style={tBtn(tipo === "ter")}>Terreno o parcela</button>
               </div>
             </div>
             {p && (
@@ -452,6 +455,11 @@ export function AntesDeConstruirAgenda() {
                   : <Link href={p.href} style={btnOrange}>{p.cta}</Link>}
               </div>
             )}
+            <p style={{ fontSize: 16, lineHeight: "26px", color: INK, background: SURFACE, borderRadius: 12, padding: "16px 20px" }}>
+              <strong>¿Ningún horario le acomoda?</strong> Escríbame por{" "}
+              <a href={whatsappLink("Hola, quiero agendar una asesoría en terreno, pero ningún horario de la agenda me acomoda. Yo podría: ")} target="_blank" rel="noopener" style={{ color: NAVY, fontWeight: 600, textDecoration: "underline" }}>WhatsApp</a>{" "}
+              con el día y la hora que usted puede, y vemos cómo reacomodar la agenda.
+            </p>
             <p style={{ fontSize: 14, lineHeight: "22px", color: INK }}><strong>Pago:</strong> el día de la visita, en efectivo o transferencia.</p>
             <p style={{ fontSize: 13, lineHeight: "20px", color: MUTED }}>
               Horarios: lunes a viernes 10:00 y 17:00, sábados 10:00. Reserve con al menos 24 horas de anticipación. Si por fuerza mayor no puedo asistir, reagendamos la visita sin costo para usted.
