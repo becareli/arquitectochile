@@ -521,11 +521,11 @@
 </div>
 <div class="back"><a href="/" onclick="if(history.length>1&&document.referrer.indexOf(location.host)>-1){history.back();return false}">← Volver</a></div>
 
-<!-- PORTADA. Cuando el video esté listo: poner su ruta en data-video (ej. /videos/permiso-recepcion-final.mp4) y aparece el botón de play -->
+<!-- PORTADA. El video se descarga recién al tocar play (preload none) -->
 <div class="hero"><div class="wrap">
   <h1>Obtenga su permiso y su Recepción&nbsp;Final <em>sin dar vueltas en la municipalidad</em></h1>
   <p class="sub">Diseño su proyecto, lo presento a la Dirección de Obras y respondo las observaciones, hasta que tenga su certificado.</p>
-  <div class="vid" id="vid" data-video="">
+  <div class="vid" id="vid" data-video="/videos/permiso-recepcion-final.mp4">
     <div class="vposter quieto" id="vposter">
       <img src="/images/portada-permiso.webp" width="1440" height="513" alt="Tres momentos de una obra: el proyecto, el permiso y la casa con su Recepción Final" fetchpriority="high">
       <span class="t">Del diseño a las llaves. <em>Un solo arquitecto.</em></span>

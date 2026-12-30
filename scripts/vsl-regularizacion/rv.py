@@ -56,8 +56,8 @@ def frame(ctx,T):
                 z=66;ws=[g.wd(w[3],z) for w in c];sp=18;tot=sum(ws)+sp*(len(ws)-1)
                 if tot>1700:z*=1700/tot;ws=[g.wd(w[3],z) for w in c];tot=sum(ws)+sp*(len(ws)-1)
                 x=960-tot/2;p=eo((T-a)/.14)
-                for w,wd in zip(c,ws):
-                    on=w[1]-.04<=T<max(w[2],w[1]+.12);g.tx(w[3],x,985+(1-p)*12,z,(hx("#FF9A4D") if dark else hx("#E85D04")) if on else (WH if dark else NAVY),"l",a=.25+.75*p);x+=wd+sp
+                for w,wd,sg in zip(c,ws,c[1:]+[None]):
+                    on=w[1]-.04<=T<(max(w[2],w[1]+.12) if sg is None else min(max(w[2],w[1]+.12),sg[1]-.04));g.tx(w[3],x,985+(1-p)*12,z,(hx("#FF9A4D") if dark else hx("#E85D04")) if on else (WH if dark else NAVY),"l",a=.25+.75*p);x+=wd+sp
                 break
     dk=lambda k:not SC[k][2]
     if q<1 and i>0 and dk(i)!=dk(i-1):
