@@ -175,3 +175,57 @@ def fono_agenda(g, x, y, z, at, fill, press=None, send=None):
             with g.at(0, 0, 1, 0, ap(g, send)): g.rr(-172, -350, 344, 700, 36, PAP); g.tx("¡Agendada!", 0, 90, 48, NAVY); g.tick(0, -60, send + .1, 80, GREEN)
 def estrellitas(g, x, y, r, at, n=5, paso=.08):
     for i in range(n): star(g, x + (i - (n - 1) / 2) * r * 2.5, y, r, at + i * paso, hx("#F59E0B"))
+# ---------- Patricio dibujado: 1,80 m, polera polo, chaleco naranja abierto, algo de barriga, piernas delgadas. Sin casco ni barba (así va a terreno)
+PELO = hx("#2B2320"); CAM = hx("#22395F"); PIEL = hx("#E9BE98"); JEAN = hx("#33517E"); CHALECO = [1]
+def _rollo(g, m):
+    with g.at(m[0] + 1, m[1] - 3, 1, .35): g.rr(-3, -17, 6, 30, 2, WH, 1, AZ, 4); g.ln([(-3, -1), (3, -1)], 0, 0, c=OR, w=6)
+def _tabla(g, m):
+    with g.at(m[0] + 2, m[1] - 5, 1, -.12): g.rr(-8, -11, 17, 22, 1.5, WH, 1, AZ, 4); [g.ln([(-5, -5 + i * 5), (6, -5 + i * 5)], 0, 0, c=hx("#A9C2E0"), w=4) for i in range(3)]
+def _brazo(g, a, e, b):
+    q = lambda t: tuple((1 - t) ** 2 * a[k] + 2 * t * (1 - t) * e[k] + t * t * b[k] for k in (0, 1))
+    limb(g, [a, e, b], 4.3, PIEL); limb(g, [a, lerpp(a, e, .5), q(.42)], 6.2, CAM)
+def arq(g, x, h=410, at=0, flip=False, face=1.2, la=(-16, -46), ra=(16, -46), walk=0, sit=False, look=0, hold=None, y=GY):
+    p = eo(P(g.t, at, .35)); h *= 1.05
+    if p <= 0: return
+    if sit: silla(g, x, y, h, flip)
+    hold = {"rollo": _rollo, "tabla": _tabla}.get(hold); bob = abs(math.sin(walk)) * 1.6 if walk else math.sin(g.T * 1.7 + x) * .35; c = g.c
+    with g.at(x, y + (1 - p) * 30, h / 100, 0, p):
+        if flip: c.scale(-1, 1)
+        c.translate(0, -bob); sk = math.sin(walk) * 11 if walk else 0
+        if sit: pies = ((16, -3.4), (24, -3.4)); limb(g, [(-3, -36), (14, -37), pies[0]], 4.4, JEAN); limb(g, [(4, -36), (22, -37), pies[1]], 4.4, JEAN)
+        else: pies = ((-5 - sk, -3.4), (5 + sk, -3.4)); limb(g, [(-4.6, -43), (-5 - sk * .4, -22), pies[0]], 4.4, JEAN); limb(g, [(4.6, -43), (5 + sk * .4, -22), pies[1]], 4.4, JEAN)
+        for k, (a, b) in enumerate(pies): d = 1 if sit or walk or k else -1; shape(g, [(a - 2.8 * d, b - .6), (a + 1.2 * d, b - 1.2), (a + 5.6 * d, b + 1.5), (a + 5.4 * d, b + 3.2), (a - 2.9 * d, b + 3.2)], PELO, 3.5)
+        e = lambda a, s: ((a[0] * .62 + s * 13) * .62 + s * 4, (a[1] - 70) * .5 + 5)
+        _brazo(g, (-9.6, -70.5), e(la, -1), la)
+        # polera polo con algo de barriga
+        shape(g, [(-12, -73), (0, -76), (12, -73), (12.2, -62), (13.4, -51), (12.4, -42), (7, -38.6), (0, -37.4), (-7, -38.6), (-12.4, -42), (-13.4, -51), (-12.2, -62)], CAM)
+        g.ln([(-7, -44), (0, -41.8), (7, -44)], 0, 0, w=3, smooth=True)
+        if CHALECO[0]:
+            for s in (-1, 1):
+                shape(g, [(s * 5.2, -75.6), (s * 12, -72.8), (s * 12.6, -61), (s * 13.9, -51), (s * 13, -40.6), (s * 8.4, -39.4), (s * 8.2, -52), (s * 6.4, -64)], OR, 4)
+                g.ln([(s * 8.6, -50.5), (s * 13.2, -50.5)], 0, 0, c=WARM, w=9)
+        else: g.ln([(-10, -44.5), (0, -42.6), (10, -44.5)], 0, 0, w=2.5, smooth=True)
+        shape(g, [(-3.4, -79), (3.4, -79), (3.6, -75), (0, -71), (-3.6, -75)], PIEL, 3)
+        for s in (-1, 1): shape(g, [(s * 4.2, -77.2), (s * 6.4, -74.4), (s * 3.6, -70.8), (s * .4, -72.2)], CAM, 3)
+        g.ln([(0, -71.5), (0, -64.5)], 0, 0, w=3); [(c.new_path(), c.arc(1.1, yy, .45, 0, 6.3), c.set_source_rgba(1, 1, 1, g.a), c.fill()) for yy in (-69.4, -66.4)]
+        # cabeza: pelo corto y oscuro, entradas suaves
+        for s in (-1, 1): shape(g, [(s * 8.2, -90.6), (s * 10, -91), (s * 9.9, -87.4), (s * 8.3, -86)], PIEL, 3)
+        shape(g, [(-9.1, -89.5), (-9.3, -97), (-6.4, -101.8), (0, -103.4), (6.6, -102), (9.4, -97), (9.1, -89.5)], PELO, 3)
+        shape(g, [(-7.4, -96), (-4.6, -98.6), (0, -97.4), (4.8, -98.6), (7.5, -96), (8.6, -88.6), (6.4, -80.4), (0, -77.2), (-6.4, -80.4), (-8.6, -88.6)], PIEL)
+        c.set_line_cap(1); bl = .15 if (g.T * .37 + x * .013) % 1 > .965 else 1
+        for ex in (-3.2, 3.6): c.save(); c.translate(ex + look * 1.5, -89.4); c.scale(1, bl); c.new_path(); c.arc(0, 0, 1.05, 0, 6.3); c.set_source_rgba(*NAVY, g.a); c.fill(); c.restore()
+        c.set_source_rgba(*PELO, g.a); c.set_line_width(1.3); c.move_to(-5.2 + look, -92.3); c.line_to(-1.7 + look, -92.6); c.move_to(2 + look, -92.6); c.line_to(5.5 + look, -92.3); c.stroke()
+        c.set_source_rgba(*hx("#B98660"), g.a); c.set_line_width(.9); c.move_to(.3 + look, -89.6); c.line_to(1.4 + look, -86.4); c.line_to(-.2 + look, -86.1); c.stroke()
+        m = face * 1.7; c.set_source_rgba(*NAVY, g.a); c.set_line_width(1.1); c.move_to(-3 + look, -82.8 - m * .32); c.curve_to(-1.4 + look, -82.8 + m, 1.9 + look, -82.8 + m, 3.4 + look, -82.8 - m * .32); c.stroke()
+        if hold: hold(g, ra)
+        _brazo(g, (9.6, -70.5), e(ra, 1), ra)
+        for q in (la, ra): c.new_path(); c.arc(q[0], q[1], 2.8, 0, 6.3); c.set_source_rgba(*PIEL, g.a); c.fill_preserve(); c.set_source_rgba(*g.ink, g.a); c.set_line_width(4 / g.k); c.stroke()
+def marca(g, x, y, r, at=0):
+    """marcador de mapa con una casita (sin foto)"""
+    p = eo(P(g.t, at, .45))
+    if p <= 0: return
+    yy = y - (1 - p) * 260; cy = yy - r * 1.62 + 5 * math.sin(g.T * 2.2); c = g.c
+    c.new_path(); c.arc(x, y, r * .34, 0, 6.3); c.set_source_rgba(*NAVY, .22 * p); c.fill(); c.move_to(x - r * .82, cy + r * .62); c.line_to(x, yy); c.line_to(x + r * .82, cy + r * .62); c.close_path(); c.set_source_rgba(*OR, p * g.a); c.fill()
+    for k, q in ((1.09, OR), (.86, WH)): c.new_path(); c.arc(x, cy, r * k, 0, 6.3); c.set_source_rgba(*q, p * g.a); c.fill()
+    with g.at(x, cy + r * .44, r / 105, 0, p): g.ln([(-46, 0), (-46, -46), (0, -88), (46, -46), (46, 0)], 0, 0, close=True, c=AZ, w=9, fill=CEL); g.re(-13, -34, 26, 34, 0, 0, c=AZ, w=6, fill=OR)
+def saluda(g, v=6): return (22, -94) if math.sin(g.t * v) > 0 else (18, -98)

@@ -57,7 +57,7 @@ def a3(g, s, e):
 @sc(Q("Si esa persona es usted"), paper=True)
 def a4(g, s, e):
     q = Q("quédese conmigo"); g.title("¿Esa persona *es usted*?", s + .1, 160, 88, out=q - .15); g.title("Quédese *conmigo*", q, 160, 96)
-    glow(g, 960, 560, 480, .5); foto(g, PORT[0], 960, 570, 205, s); clock(g, 1460, 560, 118, Q("unos minutos", 1), sp=3); enredo(g, 450, 560, 170, s + .2, 1.2)
+    glow(g, 960, 560, 480, .5); ground(g, GY, at=s); arq(g, 960, 480, s, face=1.4, ra=saluda(g)); clock(g, 1460, 560, 118, Q("unos minutos", 1), sp=3); enredo(g, 450, 560, 170, s + .2, 1.2)
 # ================= 2 PROBLEMA
 @sc(Q("En la cabeza la idea"))
 def b1(g, s, e):
@@ -175,17 +175,17 @@ def c9(g, s, e):
 def d1(g, s, e):
     g.title("Asesoría de Arquitectura|*en Terreno*", s + .2, 190, 96)
     with g.at(960, 640, 1): g.ln([(-640, 90), (-300, -60), (330, -90), (660, 60), (270, 190), (-330, 200)], s, .7, close=True, fill=mix(WH, PASTO, .3), w=8); g.ln([(-440, 30), (-80, 80), (60, 200)], s + .3, .4, w=5, smooth=True); g.ln([(-80, 80), (240, 20), (560, 20)], s + .35, .4, w=5, smooth=True); mini(g, -250, 20, .7, MID, s + .4); mini(g, 330, 80, .7, MID, s + .5); mini(g, 80, -10, .7, MID, s + .55)
-    pin(g, 965, 700, 104, s + .9)
+    marca(g, 965, 700, 104, s + .9)
 @sc(Q("Yo voy a su propiedad"))
 def d2(g, s, e):
     r = Q("la recorremos juntos"); o = Q("y le ordeno la idea"); g.title("Voy *a su propiedad*", s + .05, 150, 88, out=r - .15); g.title("La recorremos *juntos*", r, 150, 88, out=o - .15); g.title("Y le ordeno *la idea*", o, 150, 92)
     ground(g, GY, at=s); k = eio(P(g.t, o - .3, .7))
     if k < 1:
         with g.at(0, 0, 1, 0, 1 - k):
-            house(g, 1130, GY, 1.6, s - .5, lit=.8); tree(g, 1830, GY, 200, s); u = eio(P(g.t, s, r - s)); x = lerp(180, 760, u) + 260 * P(g.t, r, o - r); pin(g, x, GY, 96, s - .5)
+            house(g, 1130, GY, 1.6, s - .5, lit=.8); tree(g, 1830, GY, 200, s); u = eio(P(g.t, s, r - s)); x = lerp(180, 760, u) + 260 * P(g.t, r, o - r); arq(g, x, 400, s - .5, walk=g.t * 7 if g.t < r - .1 or g.t > r + .1 else 0, hold="rollo")
             who(g, 930 + 210 * P(g.t, r, o - r), GY, 370, "w", s - .2, face=1.3, flip=g.t < r, walk=g.t * 7 if g.t > r else 0, ra=(22, -92) if g.t < r else (15, -46)); g.ln([(180, GY - 14), (720, GY - 14)], s, 1, c=ORL, w=7, dash=(6, 24)) if g.t < r + .3 else 0
     if k > 0:
-        with g.at(0, 0, 1, 0, k): glow(g, 960, 520, 520, .4); enredo(g, 960, 520, 300, o - 1, .1, q=P(g.t, o + .15, 1.1), w=10); pin(g, 370, GY, 100, o - .5); who(g, 1560, GY, 400, "w", o - .6, flip=True, face=1.4 if g.t > o + .7 else .2, ra=(20, -96) if g.t > o + .8 else (15, -46), la=(-20, -96) if g.t > o + .8 else (-15, -46))
+        with g.at(0, 0, 1, 0, k): glow(g, 960, 520, 520, .4); enredo(g, 960, 520, 300, o - 1, .1, q=P(g.t, o + .15, 1.1), w=10); arq(g, 370, 430, o - .5, ra=(27, -74), face=1.3); who(g, 1560, GY, 400, "w", o - .6, flip=True, face=1.4 if g.t > o + .7 else .2, ra=(20, -96) if g.t > o + .8 else (15, -46), la=(-20, -96) if g.t > o + .8 else (-15, -46))
 def tres(g, ts, ls, dib_, y=530, tic=None):
     for i, (t, l) in enumerate(zip(ts, ls)):
         p = ap(g, t)
@@ -202,7 +202,7 @@ def d3(g, s, e):
     tres(g, [t - .15 for t in T], (["Qué se", "puede hacer"], ["Qué le", "conviene"], ["El primer", "paso"]), (_q1, _q2, _q3), tic=[t + .5 for t in T]); glow(g, 960, 540, 560, .5 * (1 - P(g.t, T[0] - .3, .3))) if g.t < T[0] else 0
     if g.t < T[0] - .1: ampolleta(g, 960, 610, 1.4, s + .2)
 @sc(Q("Me pongo en sus zapatos"), paper=True)
-def d4(g, s, e): g.title("Me pongo *en sus zapatos*", s + .05, 150, 90); ground(g, GY - 60, at=s); zapatos(g, 960, GY - 72, 2.1, s + .05); foto(g, PORT[0], 960, 380, 105, s + .3)
+def d4(g, s, e): g.title("Me pongo *en sus zapatos*", s + .05, 150, 90); ground(g, GY - 60, at=s); arq(g, 930, 400, s + .3, y=GY - 150, face=1.4, la=(-22, -60), ra=(22, -60)); zapatos(g, 960, GY - 72, 2.1, s + .05)
 @sc(Q("En la Asesoría de Arquitectura en Terreno", 4))
 def d5(g, s, e):
     n = Q("no le mando a nadie"); v = Q("Voy yo mismo"); u = Q("usted habla directamente"); i_ = Q("sin intermediarios"); g.title("No le mando *a nadie*", n - .05, 150, 90, out=v - .12); g.title("*Voy yo*", v, 150, 110, out=u - .15); g.title("Usted habla *conmigo*", u, 150, 90)
@@ -211,9 +211,9 @@ def d5(g, s, e):
         for i in range(3):
             who(g, 560 + i * 400, GY, 390, "mbf"[i], s + i * .08, face=.2)
             if g.t > n: g.crs(560 + i * 400, 600, 250, n + .15 + i * .12, hx("#FF7A70"), 24)
-    elif g.t < u - .1: glow(g, 960, 540, 520, .5); pin(g, 960, GY, 190, v - .1)
+    elif g.t < u - .1: glow(g, 960, 540, 520, .5); arq(g, 960, 560, v - .1, face=1.4, la=(-14, -46), ra=(5, -62))
     else:
-        who(g, 470, GY, 430, "w", u - .2, face=1.4, ra=(26, -64)); foto(g, PORT[0], 1450, 560, 175, u - .2); g.ln([(640, 560), (950, 540), (1230, 560)], u, .5, c=NAR, w=13, smooth=True)
+        who(g, 470, GY, 430, "w", u - .2, face=1.4, ra=(26, -64)); arq(g, 1450, 430, u - .2, flip=True, face=1.3, ra=(24, -60)); g.ln([(640, 560), (950, 540), (1230, 560)], u, .5, c=NAR, w=13, smooth=True)
         for q in range(3): a = lerp(650, 1220, (g.t * .7 + q / 3) % 1); g.c.new_path(); g.c.arc(a, 550, 13, 0, 6.3); g.c.set_source_rgba(1, 1, 1, 1); g.c.fill()
         if g.t > i_: who(g, 935, GY, 300, "f", i_, face=-.2); g.crs(935, 660, 220, i_ + .25, hx("#FF7A70"), 22)
 # ================= 5 QUIÉN LE HABLA
@@ -223,14 +223,15 @@ def e1(g, s, e):
     g.tx("Patricio Becar", 800, 430, 100, NAVY, "l", at=s + .15); g.tx("Elissegaray", 800, 535, 100, OR, "l", at=s + .3); g.tx("Arquitecto, Universidad de Chile", 804, 632, 50, AZ, "l", "Inter SemiBold", at=u); g.tx("Desde el año 1999", 804, 712, 60, NAVY, "l", at=d); g.ln([(804, 735), (1330, 732)], d + .3, .4, c=OR, w=9)
 @sc(Q("Trabajé en las Direcciones de Obras"))
 def e2(g, s, e):
-    T = [Q("Peñalolén", 5), Q("Santiago", 5), Q("La Florida", 5)]; g.title("Trabajé en *Direcciones de Obras*", s + .05, 150, 78); ground(g, GY, at=s); foto(g, PORT[0], 220, 330, 92, s)
+    T = [Q("Peñalolén", 5), Q("Santiago", 5), Q("La Florida", 5)]; g.title("Trabajé en *Direcciones de Obras*", s + .05, 150, 78); ground(g, GY, at=s); X = 150 + sum(eio(P(g.t, t - .35, .5)) * d for t, d in zip(T, (90, 540, 540)))
     for i, (t, l) in enumerate(zip(T, ("PEÑALOLÉN", "SANTIAGO", "LA FLORIDA"))): bank(g, 420 + i * 540, GY, 1.12, s + i * .12, l, lit=1 if g.t > t else .1, c=OR if g.t > t else None); g.tick(420 + i * 540, 390, t + .1, 40, GREEN)
+    arq(g, X, 330, s, y=GY + 34, walk=g.t * 9 if any(t - .35 < g.t < t + .15 for t in T) else 0, hold="rollo")
 @sc(Q("Conozco los dos lados del mesón"), paper=True)
 def e3(g, s, e):
     p = Q("el de la persona que llega"); m = Q("y el de la municipalidad que revisa"); g.title("Los *dos lados* del mesón", s + .05, 150, 86); ground(g, GY, at=s)
-    who(g, 1290, GY - 20, 440, "f", s, flip=True, face=.5, ra=(22, -60), la=(15, -46), tie=True); who(g, 500, GY, 430, "w", s, face=.8, ra=(26, -62)); hoja(g, 690, 470, .52, .08, s + .3)
+    arq(g, lerp(960, 250, eio(P(g.t, p - .3, .6))) if g.t < m - .3 else lerp(250, 1640, eio(P(g.t, m - .3, .9))), 420, s + .1, walk=g.t * 9 if p - .3 < g.t < p + .3 or m - .3 < g.t < m + .6 else 0, flip=g.t > m + .5 or p - .3 < g.t < p + .3, hold="rollo"); who(g, 1290, GY - 20, 440, "f", s, flip=True, face=.5, ra=(22, -60), la=(15, -46), tie=True); who(g, 500, GY, 430, "w", s, face=.8, ra=(26, -62)); hoja(g, 690, 470, .52, .08, s + .3)
     g.rr(840, GY - 200, 330, 200, 10, WH, 1, AZ, 6); g.rr(810, GY - 226, 390, 34, 8, CEL, 1, AZ, 6); g.tx("DIRECCIÓN", 1005, GY - 108, 40, NAVY); g.tx("DE OBRAS", 1005, GY - 60, 40, NAVY)
-    lens(g, 1100, 470, 62, m) if g.t > m else 0; foto(g, PORT[0], lerp(960, 230, eio(P(g.t, p - .3, .6))) if g.t < m - .3 else lerp(230, 1650, eio(P(g.t, m - .3, .8))), 420, 98, s + .1)
+    lens(g, 1100, 470, 62, m) if g.t > m else 0
 # ================= 6 CÓMO LE AYUDO
 @sc(Q("Me llaman por cosas"))
 def f0(g, s, e):
@@ -244,7 +245,7 @@ def f1(g, s, e):
     c = Q("dónde poner la escalera"); d = Q("y cómo se podrían distribuir"); g.title("¿Su casa *quedó chica*?", s + .05, 150, 86, out=c - .15); g.title("Dónde va *la escalera*", c, 150, 86, out=d - .15); g.title("Cómo se *distribuyen* los espacios", d, 150, 76); k = eio(P(g.t, d - .3, .7))
     if k < 1:
         with g.at(0, 0, 1, 0, 1 - k):
-            ground(g, GY + 20, at=s - .3); u = P(g.t, s + .5, .7); corte(g, 780, GY + 20, 1.12, s - .5); pin(g, 420, GY + 20, 104, s)
+            ground(g, GY + 20, at=s - .3); u = P(g.t, s + .5, .7); corte(g, 780, GY + 20, 1.12, s - .5); arq(g, 400, 410, s, y=GY + 20, ra=(27, -80) if g.t > c else (15, -46), hold=None if g.t > c else "tabla")
             if g.t > c - .1:
                 with g.at(780, GY + 20, 1.12): escalera(g, 380, 0, 6, 34, 31, c, .8, fill=ORL)
                 g.tick(1360, 380, c + .8, 50, GREEN)
@@ -258,7 +259,7 @@ def f1(g, s, e):
 @sc(Q("Si tiene un terreno vacío o una parcela"))
 def f2(g, s, e):
     c = Q("lo caminamos"); m = Q("Le muestro por dónde"); o = Q("y cómo organizar lo que usted imagina"); g.title("¿Un terreno o *una parcela*?", s + .05, 150, 84, out=c - .15); g.title("*Lo caminamos*", c, 150, 96, out=m - .15); g.title("Por dónde *empezar a construir*", m, 150, 78, out=o - .15); g.title("Y cómo *organizar* lo que imagina", o, 150, 74)
-    parcela(g, s - .5); g.el(1640, 320, 60, s, .3, fill=WARM, c=OR, w=8); ground(g, GY, at=s - .4); tree(g, 230, GY, 230, s); u = P(g.t, c, m - c + .4); x = lerp(330, 760, eio(u)); w_ = g.t * 7 if 0 < u < 1 else 0; pin(g, x, GY, 92, s); who(g, x + 175, GY, 330, "m", s, face=1.2, walk=w_, ra=(15, -46) if g.t < m else (24, -84))
+    parcela(g, s - .5); g.el(1640, 320, 60, s, .3, fill=WARM, c=OR, w=8); ground(g, GY, at=s - .4); tree(g, 230, GY, 230, s); u = P(g.t, c, m - c + .4); x = lerp(330, 760, eio(u)); w_ = g.t * 7 if 0 < u < 1 else 0; arq(g, x, 370, s, walk=w_, ra=(27, -80) if g.t > m else (15, -46)); who(g, x + 190, GY, 330, "m", s, face=1.2, walk=w_, ra=(15, -46) if g.t < m else (24, -84))
     if g.t > m: g.re(1090, GY - 16, 520, 20, m, .3, c=NAR, w=8, fill=OR, fa=.4); g.arr(1350, 440, 1350, GY - 50, m + .2, .4, w=15, h=38) if g.t < o else 0
     if g.t > o: fantasma(g, 1100, GY - 16, 1.35) if g.t < o + .8 else house(g, 1100, GY - 16, 1.35, o + .7, d=.8)
 @sc(Q("Si quiere subdividir"), paper=True)
@@ -266,7 +267,7 @@ def f3(g, s, e):
     m = Q("o sacarle el mejor partido"); r = Q("Revisamos qué tan factible"); a = Q("y qué alternativas tiene") - .55; g.title("¿Quiere *subdividir*?", s + .05, 150, 88, out=m - .15); g.title("¿O sacarle *el mejor partido*?", m, 150, 80, out=r - .15); g.title("Vemos si *es factible*", r, 150, 86, out=a - .15); g.title("Y qué *alternativas* tiene", a, 150, 84)
     k = eio(P(g.t, a - .3, .7))
     if k < 1:
-        with g.at(0, 0, 1, 0, 1 - k): lote_planta(g, 900, 540, 1000, 520, s - .4, div=s + .5); mini(g, 640, 540, 1.3, MID, m) if g.t > m else 0; mini(g, 1150, 420, 1.1, OR, m + .2) if g.t > m else 0; mini(g, 1150, 660, 1.1, OR, m + .35) if g.t > m else 0; pin(g, 200, GY, 96, s); lens(g, lerp(640, 1160, .5 + .5 * math.sin((g.t - r) * 1.8 - 1.5)), 540, 125, r) if g.t > r else 0
+        with g.at(0, 0, 1, 0, 1 - k): lote_planta(g, 900, 540, 1000, 520, s - .4, div=s + .5); mini(g, 640, 540, 1.3, MID, m) if g.t > m else 0; mini(g, 1150, 420, 1.1, OR, m + .2) if g.t > m else 0; mini(g, 1150, 660, 1.1, OR, m + .35) if g.t > m else 0; lens(g, lerp(640, 1160, .5 + .5 * math.sin((g.t - r) * 1.8 - 1.5)), 540, 125, r) if g.t > r else 0
     if k > 0:
         with g.at(0, 0, 1, 0, k):
             for i, l in enumerate("ABC"):
@@ -278,17 +279,17 @@ def f3(g, s, e):
 @sc(Q("Si tiene un local comercial"))
 def f4(g, s, e):
     i_ = Q("o una industria"); n = Q("miramos qué necesita su negocio"); x = Q("y qué le va a exigir la norma"); g.title("¿Un *local* o una *industria*?", s + .05, 150, 82, out=n - .15); g.title("Qué necesita *su negocio*", n, 150, 86, out=x - .15); g.title("Y qué le exige *la norma*", x, 150, 86)
-    ground(g, GY, at=s - .3); local(g, 130, GY, 1.45, s, "SU LOCAL"); galpon(g, 1130, GY, 1.45, i_ - .2) if g.t > i_ - .2 else 0; pin(g, 965, GY, 96, s + .2)
+    ground(g, GY, at=s - .3); local(g, 130, GY, 1.45, s, "SU LOCAL"); galpon(g, 1130, GY, 1.45, i_ - .2) if g.t > i_ - .2 else 0; arq(g, 975, 330, s + .2, ra=(24, -88) if g.t > x else (15, -46), hold=None if g.t > x else "tabla", look=math.sin(g.t * 1.6) if g.t < x else 0)
     if g.t > n:
         for j, l in enumerate(("Espacio", "Accesos", "Bodega")): p = ap(g, n + .15 + j * .2); (g.rr(150 + j * 210, 300, 196, 70, 35, WH, p), g.tx(l, 248 + j * 210, 348, 40, NAVY, a=p)) if p > 0 else 0
-    libro(g, 1590 if 0 else 1000, 370 if 0 else 360, .72, x, ("NORMA", "OGUC")) if g.t > x else 0
+    libro(g, 1085, 300, .5, x, ("NORMA", "OGUC")) if g.t > x else 0
 @sc(Q("Y si tiene un problema con el vecino"), paper=True)
 def f5(g, s, e):
     x = Q("le explico qué dice la normativa"); a = Q("Así usted conversa con argumentos"); r = Q("y no con rabia"); g.title("¿Un problema *con el vecino*?", s + .05, 150, 80, out=x - .15); g.title("Le explico *la normativa*", x, 150, 86, out=a - .15); g.title("Conversa con *argumentos*…", a, 150, 84, out=r - .12); g.title("…y *no con rabia*", r, 150, 88)
     ground(g, GY, at=s - .3); cerca(g, 860, 1060, GY, 230, s); cal_ = g.t > a - .1; who(g, 600, GY, 420, "w", s, face=1.2 if cal_ else -1.5, ra=(24, -64) if cal_ else (22, -90), la=(-15, -46) if cal_ else (-22, -90)); who(g, 1320, GY, 430, "b", s, flip=True, face=1.1 if g.t > a + .6 else -1.5, ra=(15, -46) if cal_ else (22, -88), la=(-15, -46) if cal_ else (-22, -88))
     if not cal_:
         for q, xx in enumerate((600, 1320)): g.ln([(xx - 34, 330), (xx - 10, 296), (xx + 6, 330), (xx + 34, 292)], s + .3, .2, c=RED, w=11)
-    if x < g.t < a - .1: pin(g, 250, GY, 96, x - .2); libro(g, 430 if 0 else 960, 420, .9, x, ("NORMA", "OGUC"))
+    if x < g.t < a - .1: arq(g, 230, 400, x - .2, ra=(26, -74)); libro(g, 430 if 0 else 960, 420, .9, x, ("NORMA", "OGUC"))
     if cal_: g.bub(560, 215, 520, 120, ["“La norma dice que…”"], a + .1, (640, 390), 44)
 @sc(Q("La visita es sencilla"))
 def f6(g, s, e):
@@ -296,10 +297,10 @@ def f6(g, s, e):
     ground(g, GY, at=s - .3); k = eio(P(g.t, r - .2, .5)) * (1 - eio(P(g.t, a - .25, .4)))
     if k < .99:
         with g.at(0, 0, 1, 0, 1 - k):
-            sentado(g, 470, GY, 420, "w", face=1.2, ra=(30, -60 + 3 * math.sin(g.t * 5)), la=(24, -56)); mesa(g, 560, 1170, GY, 196, s - .3); taza(g, 700, GY - 219, .95); taza(g, 1030, GY - 219, .95); hoja(g, 865, GY - 232, .3, 1.45, s) if 0 else 0; foto(g, PORT[0], 1370, 560, 165, s)
+            sentado(g, 470, GY, 420, "w", face=1.2, ra=(30, -60 + 3 * math.sin(g.t * 5)), la=(24, -56)); mesa(g, 560, 1170, GY, 196, s - .3); taza(g, 700, GY - 219, .95); taza(g, 1030, GY - 219, .95); hoja(g, 865, GY - 232, .3, 1.45, s) if 0 else 0; arq(g, 1290, 420, s, flip=True, sit=True, face=1.3, la=(20, -52), ra=(26, -56) if g.t < y or g.t > r else (11, -80))
             if g.t < y: g.bub(560, 240, 420, 130, ["“Mire, lo que", "yo quiero es…”"], c, (540, 440), 44) if g.t > c else 0
             elif g.t < r:
-                for j in range(3): rr = 205 + j * 42 + 8 * math.sin(g.t * 5); g.c.new_path(); g.c.arc(1370, 560, rr, 2.6, 3.7); g.c.set_line_width(10); g.c.set_source_rgba(*NAR, ap(g, y + j * .12) * (.95 - j * .2)); g.c.stroke()
+                for j in range(3): rr = 105 + j * 38 + 8 * math.sin(g.t * 5); g.c.new_path(); g.c.arc(1290, 430, rr, 2.6, 3.7); g.c.set_line_width(10); g.c.set_source_rgba(*NAR, ap(g, y + j * .12) * (.95 - j * .2)); g.c.stroke()
             elif q > g.t > a - .1: clock(g, 865, 400, 105, a - .1, sp=.25)
             elif g.t >= q:
                 for j in range(4):
@@ -307,24 +308,24 @@ def f6(g, s, e):
                     if g.t > t:
                         with pop(g, 640 + j * 150, 420, t): g.rr(-62, -80, 124, 150, 18, WH); g.tx("?", 0, 34, 116, OR); g.tick(44, 62, t + .45, 27, GREEN)
     if k > .01:
-        with g.at(0, 0, 1, 0, k): house(g, 1040, GY, 1.55, r - 2, lit=.8); w = P(g.t, r - .2, 2); pin(g, 330 + 200 * w, GY, 96, r - 2); who(g, 520 + 200 * w, GY, 380, "w", r - 2, face=1.3, walk=g.t * 7)
+        with g.at(0, 0, 1, 0, k): house(g, 1040, GY, 1.55, r - 2, lit=.8); w = P(g.t, r - .2, 2); arq(g, 330 + 200 * w, 400, r - 2, walk=g.t * 7, hold="rollo"); who(g, 540 + 200 * w, GY, 380, "w", r - 2, face=1.3, walk=g.t * 7)
 @sc(Q("Si tiene planos o certificados"), paper=True)
 def f7(g, s, e):
     n = Q("Si no los tiene"); i_ = Q("la visita se hace igual"); g.title("¿Tiene *planos* o certificados?", s + .05, 150, 78, out=n - .15); g.title("¿No los tiene? *No se preocupe*", n, 150, 76, out=i_ - .12); g.title("La visita *se hace igual*", i_, 150, 88)
-    k = eio(P(g.t, n - .1, .8)); mesa(g, 240, 1680, GY, 180, s - .3); ground(g, GY, at=s - .3)
+    k = eio(P(g.t, n - .1, .8)); arq(g, 960, 420, n + .1, face=1.4, la=(-24, -62), ra=(24, -62)); mesa(g, 240, 1680, GY, 180, s - .3); ground(g, GY, at=s - .3)
     if k < 1:
         with g.at(0, -500 * k, 1, 0, 1 - k): plano(g, 560, 440, 1.35, -.08); doc(g, 960, 420, 270, 340, s + .15, ("CERTIFICADO",), rot=.04, z=32, n=4, seal=s + .8); plano(g, 1360, 440, 1.35, .07)
-    if k > 0: g.tx("Sin papeles", 620, 480, 76, GRIS, at=n); g.ln([(400, 456), (850, 452)], n + .4, .3, c=OR, w=9) if 0 else 0; pin(g, 960, GY - 202, 96, n + .1); taza(g, 1260, GY - 204, 1.2); g.tick(1420, 440, i_ + .3, 72, GREEN)
+    if k > 0: g.tx("Sin papeles", 620, 480, 76, GRIS, at=n); g.ln([(400, 456), (850, 452)], n + .4, .3, c=OR, w=9) if 0 else 0; taza(g, 1260, GY - 204, 1.2); g.tick(1420, 440, i_ + .3, 72, GREEN)
 @sc(Q("Y si para responderle algo"))
 def f8(g, s, e):
-    d = Q("se lo digo"); p = Q("dónde pedirlo"); g.title("¿Falta *un documento*?", s + .05, 150, 86, out=d - .12); g.title("Se lo digo, y *dónde pedirlo*", d, 150, 82); ground(g, GY, at=s - .3); foto(g, PORT[0], 300, 560, 135, s); doc(g, 760, 500, 300, 390, s + .2, ("CERTIFICADO",), rot=-.04, n=4, z=36) ; g.tx("?", 800, 690, 200, OR, at=s + .7) if g.t < p else g.tick(840, 640, p + .4, 56, GREEN)
+    d = Q("se lo digo"); p = Q("dónde pedirlo"); g.title("¿Falta *un documento*?", s + .05, 150, 86, out=d - .12); g.title("Se lo digo, y *dónde pedirlo*", d, 150, 82); ground(g, GY, at=s - .3); arq(g, 330, 420, s, ra=(26, -72) if g.t < d else (28, -82)); doc(g, 760, 500, 300, 390, s + .2, ("CERTIFICADO",), rot=-.04, n=4, z=36) ; g.tx("?", 800, 690, 200, OR, at=s + .7) if g.t < p else g.tick(840, 640, p + .4, 56, GREEN)
     bank(g, 1500, GY, 1.35, d, "MUNICIPALIDAD", c=OR) if g.t > d else 0; g.arr(960, 540, 1190, 590, d + .5, .5, w=16, h=40, bend=-.15)
 @sc(Q("A veces siento que llego"), paper=True)
 def f9(g, s, e):
     p = Q("un poco como un psicólogo"); o = Q("porque lo primero que hay que ordenar"); i_ = Q("es la idea del propietario"); g.title("Llego como *arquitecto*…", s + .05, 150, 84, out=p - .2); g.title("…y termino *un poco psicólogo*", p - .1, 150, 78, out=o - .1); g.title("Lo primero que hay que *ordenar*…", o, 150, 74, out=i_ - .12); g.title("…es *la idea*", i_, 150, 104)
     ground(g, GY, at=s - .3); sofa(g, 640, GY, 1.1, s - .2)
     with g.at(640, GY - 168, 1, -1.42): who(g, 0, 190, 400, "m", s, face=.6, la=(-9, -58), ra=(9, -58))
-    foto(g, PORT[0], 1370, 520, 140, s); g.ln([(1300, GY), (1300, 700), (1450, 700), (1450, GY)], s, .3, w=9) ; g.re(1280, 672, 190, 28, s, .3, fill=OR)
+    arq(g, 1370, 430, s, flip=True, sit=True, la=(16, -50), ra=(20, -54), hold="tabla")
     enredo(g, 720, 380, 170, p - .3, 1.1, q=P(g.t, i_ - .1, 1.1), w=9, c=OR)
 @sc(Q("Y a veces basta con"))
 def f10(g, s, e):
@@ -344,7 +345,7 @@ def f10(g, s, e):
 @sc(Q("Más de una persona me ha dicho"), paper=True)
 def f11(g, s, e):
     c = Q("Ha sido muy clarificadora"); p = Q("Para eso voy"); g.title("Lo que me dicen *al despedirse*", s + .05, 150, 76, out=c - .15); g.title("*Para eso voy*", p, 150, 104)
-    ground(g, GY, at=s - .3); house(g, 90, GY, 1.15, s - .3); who(g, 620, GY, 410, "w", s, face=1.5, ra=(24, -92) if math.sin(g.t * 6) > 0 else (20, -96)); who(g, 780, GY, 425, "m", s, face=1.4, ra=(15, -46)); pin(g, 1610, GY, 120, s)
+    ground(g, GY, at=s - .3); house(g, 90, GY, 1.15, s - .3); who(g, 620, GY, 410, "w", s, face=1.5, ra=(24, -92) if math.sin(g.t * 6) > 0 else (20, -96)); who(g, 780, GY, 425, "m", s, face=1.4, ra=(15, -46)); arq(g, 1700, 420, s, flip=True, face=1.4, ra=saluda(g, 5))
     g.bub(880, 215, 700, 190, ["“Ha sido muy", "clarificadora su visita”"], c - .05, (850, 420), 54, fill=OR, c=WH)
 @sc(Q("Y no me crea solo a mí"), tr="up")
 def f12(g, s, e):
@@ -364,7 +365,7 @@ def f13(g, s, e):
         g.re(340, 420, 200, GY - 420, s + .3, .5, c=OR, w=9, dash=(22, 16), fill=WH if g.t > d else None)
         if g.t > d: g.re(290, 370, 300, 52, d, .3, fill=OR, w=7); g.re(290, 420, 50, GY - 420, d + .15, .3, fill=OR, w=7); g.re(540, 420, 50, GY - 420, d + .15, .3, fill=OR, w=7)
         g.tx("?", 440, 660, 190, OR, at=n) if n < g.t < d else 0; lens(g, 440 + 390 * math.sin((g.t - r) * 1.6 - 1.4), 330, 95, r) if r < g.t < d else 0
-    if g.t < m - .2: who(g, 330, GY, 360, "o", s, face=-.4 if g.t < d else 1.3, ra=(24, -64)); pin(g, 1600, GY, 100, Q("Fui") - .1)
+    if g.t < m - .2: who(g, 330, GY, 360, "o", s, face=-.4 if g.t < d else 1.3, ra=(24, -64)); arq(g, 1590, 400, Q("Fui") - .1, flip=True, ra=(27, -80), hold=None)
     else: [(g.tick(1180, 400 + i * 130, t, 38, GREEN), g.tx(l, 1250, 422 + i * 130, 62, NAVY, "l", at=t)) for i, (t, l) in enumerate(((m, "Materiales"), (et, "Etapas"), (p, "Riesgos de no hacerlo")))]
 @sc(Q("En otro caso una clienta"))
 def f14(g, s, e):
@@ -372,7 +373,7 @@ def f14(g, s, e):
     ground(g, GY, at=s - .3); k = eio(P(g.t, a - .4, .7)); X = lerp(330, 640, k); house(g, X, GY, lerp(1.45, 1.75, k), s - .3, lit=lerp(.4, 1, k), smk=k > .5); abrigo(g, X, GY, 1.75, a + .3)
     if k < 1:
         with g.at(700 * k, 0, 1, 0, 1 - k): obra(g, 940, GY, 2.1); g.ln([(880, GY), (880, 320)], s + .3, .4, c=NAR, w=9, dash=(20, 16)); lens(g, 880, 540 + 60 * math.sin(g.t * 2), 105, v) if g.t > v else 0
-    who(g, lerp(190, 440, k), GY, 370, "w", s, face=lerp(-1.1, 1.5, k), ra=(15, -46) if k < 1 else (20, -96), la=(-15, -46) if k < 1 else (-20, -96)); pin(g, lerp(700, 1500, k), GY, lerp(1, 100, ap(g, v - .5)) if g.t < v + .2 else 100, v - .5) if g.t > v - .5 and k == 1 else 0
+    who(g, lerp(190, 440, k), GY, 370, "w", s, face=lerp(-1.1, 1.5, k), ra=(15, -46) if k < 1 else (20, -96), la=(-15, -46) if k < 1 else (-20, -96)); arq(g, 1480, 400, a + .3, flip=True, ra=(27, -78))
 @sc(Q("En otro caso otro cliente"), paper=True)
 def f15(g, s, e):
     c = Q("Vimos cómo se podía hacer"); r = Q("qué resultado podía esperar"); p = Q("y cuáles eran los pasos") - .3; caso(g, 3, s); g.title("Ampliar y *cambiar la fachada*", s + .05, 150, 78, out=c - .15); g.title("*Cómo* se podía hacer", c, 150, 86, out=r - .12); g.title("Qué *resultado* esperar", r, 150, 86, out=p - .12); g.title("Y cuáles eran *los pasos*", p, 150, 84)
@@ -386,7 +387,7 @@ def f16(g, s, e):
 @sc(Q("Y después"), paper=True)
 def f17(g, s, e):
     n = Q("si lo suyo"); d = Q("En los días siguientes"); c = Q("y como ya conozco el lugar"); a = Q("no es un número al aire"); g.title("¿Y *después*?", s + .05, 150, 92, out=n - .1); g.title("Si necesita *proyecto o trámite*…", n, 150, 74, out=d - .15); g.title("Le envío *mi presupuesto*", d, 150, 84, out=c - .15); g.title("Ya *conozco el lugar*", c, 150, 86, out=a - .12); g.title("No es un *número al aire*", a, 150, 84)
-    ground(g, GY, at=s - .3); foto(g, PORT[0], 300, 560, 130, s)
+    ground(g, GY, at=s - .3); arq(g, 300, 410, s, ra=(26, -66) if d - .1 < g.t < c else (15, -46), hold=None if g.t > d - .1 else "rollo")
     if g.t < d - .1: plano(g, 860, 520, 1.6, -.04); carpeta(g, 1360, 530, 1.4, .05, "TRÁMITE")
     elif g.t < c - .1: u = eio(P(g.t, Q("le envío mi presupuesto") - .1, 1.2)); cal(g, 700 if 0 else 1000, 330, .0001, d, "", "", "") if 0 else 0; sobre(g, lerp(520, 1180, u), 520 - 120 * math.sin(math.pi * u), 1.25, d); who(g, 1560, GY, 410, "w", d - .5, flip=True, face=1.3, ra=(24, -66)); g.tx("PRESUPUESTO", lerp(520, 1180, u), 694 - 120 * math.sin(math.pi * u), 40, NAVY, at=d + .2)
     else:
@@ -407,7 +408,7 @@ def h2(g, s, e):
         with g.at(0, 200 * k, 1, 0, 1 - k): boton(g, s)
     if g.t > c - .3:
         fono_agenda(g, lerp(960, 560, eio(P(g.t, r - .3, .6))), 556, .86, c - .4, cl((g.t - c) / (p - c)), press=p + .1, send=p + .7)
-        if g.t > r - .2: ground(g, GY + 30, 860, 1880, at=r - .2); house(g, 1290, GY + 30, 1.2, r - .2, d=.5); pin(g, lerp(960, 1190, eio(P(g.t, r, .9))), GY + 30, 96, r - .2)
+        if g.t > r - .2: ground(g, GY + 30, 860, 1880, at=r - .2); house(g, 1290, GY + 30, 1.2, r - .2, d=.5); arq(g, lerp(960, 1190, eio(P(g.t, r, .9))), 340, r - .2, y=GY + 30, walk=g.t * 9 if g.t < r + .9 else 0, hold="rollo")
 # ================= 8 POR QUÉ ES PAGADA
 @sc(Q("las cuentas claras"), paper=True)
 def i1(g, s, e):
@@ -419,27 +420,27 @@ def i2(g, s, e):
         for i in range(3):
             with g.at(0, 0, 1, 0, 1 - k): who(g, 480 + i * 480, GY, 380, "mbo"[i], s + i * .1, face=.8, ra=(24, -72)); g.bub(360 + i * 480, 250, 260, 120, ["$0"], s + .2 + i * .18, (490 + i * 480, 415), 66)
     if k > 0:
-        with g.at(0, 0, 1, 0, k): glow(g, 960, 540, 520, .45); pin(g, 960, GY, 170, l - .3); plano(g, 480, 560, 1.4, -.08); libro(g, 1440, 550, 1, l, ("NORMA", "OGUC"))
+        with g.at(0, 0, 1, 0, k): glow(g, 960, 540, 520, .45); arq(g, 960, 520, l - .3, face=1.4, la=(-26, -66), ra=(26, -66)); plano(g, 480, 560, 1.4, -.08); libro(g, 1440, 550, 1, l, ("NORMA", "OGUC"))
 @sc(Q("Le dedico entre"), paper=True)
 def i3(g, s, e):
     p = Q("en su propiedad", 8); t = Q("y pongo todo lo que sé"); g.title("*45 minutos a 1 hora*", s + .05, 150, 90, out=t - .15); g.title("*Todo lo que sé*, para su idea", t, 150, 78); ground(g, GY, at=s - .2)
     if g.t < t - .1:
-        clock(g, 620, 510, 215, s, sp=0); u = P(g.t, s + .4, 2.2); g.c.new_path(); g.c.move_to(620, 510); g.c.arc(620, 510, 178, -1.57, -1.57 + 6.28 * lerp(0, .97, eio(u))); g.c.close_path(); g.c.set_source_rgba(*OR, .35); g.c.fill(); house(g, 1100, GY, 1.4, s); pin(g, 1000, GY, 92, p - .2) if g.t > p - .2 else 0
+        clock(g, 620, 510, 215, s, sp=0); u = P(g.t, s + .4, 2.2); g.c.new_path(); g.c.move_to(620, 510); g.c.arc(620, 510, 178, -1.57, -1.57 + 6.28 * lerp(0, .97, eio(u))); g.c.close_path(); g.c.set_source_rgba(*OR, .35); g.c.fill(); house(g, 1100, GY, 1.4, s); arq(g, 960, 370, p - .2, ra=saluda(g)) if g.t > p - .2 else 0
     else:
-        enredo(g, 1330, 500, 230, t - .3, .3, q=P(g.t, t + .6, 1.4), w=10, c=OR); foto(g, PORT[0], 420, 560, 150, t - .4); g.arr(640, 540, 950, 520, t, .5, w=18, h=46)
+        enredo(g, 1330, 500, 230, t - .3, .3, q=P(g.t, t + .6, 1.4), w=10, c=OR); arq(g, 420, 440, t - .4, face=1.3, ra=(26, -72)); g.arr(640, 540, 950, 520, t, .5, w=18, h=46)
 @sc(Q("Mi tiempo vale"))
 def i4(g, s, e):
-    y = Q("y el suyo también"); n = Q("Por eso ninguno de los dos"); g.title("Mi tiempo *vale*", s + .05, 150, 96, out=y - .12); g.title("Y el suyo *también*", y, 150, 96, out=n - .15); g.title("Ninguno *lo va a perder*", n, 150, 86); foto(g, PORT[0], 560, 420, 100, s); clock(g, 560, 670, 120, s, sp=1); ground(g, GY + 40, at=s) if 0 else 0
+    y = Q("y el suyo también"); n = Q("Por eso ninguno de los dos"); g.title("Mi tiempo *vale*", s + .05, 150, 96, out=y - .12); g.title("Y el suyo *también*", y, 150, 96, out=n - .15); g.title("Ninguno *lo va a perder*", n, 150, 86); arq(g, 560, 260, s, y=545, face=1.3); clock(g, 560, 670, 120, s, sp=1); ground(g, GY + 40, at=s) if 0 else 0
     if g.t > y - .1: who(g, 1360, 545, 260, "w", y - .1, face=1.3); clock(g, 1360, 670, 120, y, sp=1)
     if g.t > n: g.tx("=", 960, 700, 190, NAR, at=n); g.tick(960, 420, n + .4, 66, GREEN)
 @sc(Q("el valor se le confirma"), paper=True)
 def i5(g, s, e):
     n = Q("no lo obliga a contratarme"); g.title("El valor *se confirma al agendar*", s + .05, 150, 74, out=n - .4); g.title("*No lo obliga* a contratarme", n - .3, 150, 80)
     if g.t < n - .4: fono_agenda(g, 960, 556, .86, s - .2, 1, send=s + .8)
-    else: ground(g, GY, at=n - .4); foto(g, PORT[0], 420, 560, 150, n - .4); who(g, 1420, GY, 430, "m", n - .4, face=1.4, la=(-20, -92), ra=(20, -92)); doc(g, 920, 510, 320, 420, n - .3, ("CONTRATO",), n=5, z=42); g.stamp("SIN COMPROMISO", 920, 560, n + .5, 58, GREEN, -.12)
+    else: ground(g, GY, at=n - .4); arq(g, 420, 430, n - .4, face=1.4, la=(-24, -64), ra=(24, -64)); who(g, 1420, GY, 430, "m", n - .4, face=1.4, la=(-20, -92), ra=(20, -92)); doc(g, 920, 510, 320, 420, n - .3, ("CONTRATO",), n=5, z=42); g.stamp("SIN COMPROMISO", 920, 560, n + .5, 58, GREEN, -.12)
 @sc(Q("Si lo que tiene en mente"))
 def i6(g, s, e):
-    d = Q("se lo voy a decir"); a = Q("aunque yo me quede"); g.title("¿Y si *no le conviene*?", s + .05, 150, 88, out=d - .12); g.title("*Se lo voy a decir*", d, 150, 96, out=a - .15); g.title("Aunque me quede *sin el proyecto*", a, 150, 74); ground(g, GY, at=s); foto(g, PORT[0], 430, 560, 145, s); who(g, 1480, GY, 420, "w", s, flip=True, face=.1 if g.t < d + .5 else 1.1, ra=(24, -60)); hoja(g, 1290, 520, .5, -.08, s + .2)
+    d = Q("se lo voy a decir"); a = Q("aunque yo me quede"); g.title("¿Y si *no le conviene*?", s + .05, 150, 88, out=d - .12); g.title("*Se lo voy a decir*", d, 150, 96, out=a - .15); g.title("Aunque me quede *sin el proyecto*", a, 150, 74); ground(g, GY, at=s); arq(g, 430, 430, s, face=.5, ra=(24, -62)); who(g, 1480, GY, 420, "w", s, flip=True, face=.1 if g.t < d + .5 else 1.1, ra=(24, -60)); hoja(g, 1290, 520, .5, -.08, s + .2)
     g.bub(610, 250, 560, 150, ["Guarde su plata:", "así no le conviene."], d + .1, (560, 480), 46); k = eio(P(g.t, a + .1, 1.6)); carpeta(g, lerp(860, 990, k), 610 + 112 * k * k, 1.0, .55 * k, "PROYECTO") if g.t > a - .1 else 0
 # ================= 9 IMAGÍNESE
 @sc(Q("Imagínese el día siguiente"), paper=True)
@@ -489,13 +490,13 @@ def l1(g, s, e):
 @sc(Q("Las hago yo mismo"))
 def l2(g, s, e):
     c = Q("así que caben pocas"); g.title("Las hago *yo mismo*", s + .05, 150, 92, out=c - .12); g.title("Caben *pocas a la semana*", c, 150, 82)
-    if g.t < c - .15: glow(g, 960, 540, 500, .45); pin(g, 960, GY, 175, s - .1)
+    if g.t < c - .15: glow(g, 960, 540, 500, .45); arq(g, 960, 540, s - .1, face=1.4, la=(-16, -46), ra=(5, -62))
     else: semana(g, 960, 540, c - .2, {(0, 0): c + .5, (1, 1): c + .65, (2, 0): c + .8, (4, 1): c + .95, (3, 0): c + 1.1, (5, 0): c + 1.25, (0, 1): c + 1.4})
 @sc(Q("y si su propiedad queda"), paper=True)
 def l3(g, s, e):
-    v = Q("vemos la opción de una videollamada"); g.title("¿Queda *muy lejos*?", s + .05, 150, 92, out=v - .12); g.title("Lo vemos por *videollamada*", v, 150, 80); ground(g, GY, at=s); cordillera(g, 690, 900, 1980, s - .3); house(g, 1500, GY - 6, .72, s); g.ln([(420, GY - 20), (1000, GY - 60), (1480, GY - 20)], s + .2, .7, c=OR, w=9, smooth=True, dash=(8, 26)); foto(g, PORT[0], 300, 600, 125, s) if g.t < v - .1 else 0
+    v = Q("vemos la opción de una videollamada"); g.title("¿Queda *muy lejos*?", s + .05, 150, 92, out=v - .12); g.title("Lo vemos por *videollamada*", v, 150, 80); ground(g, GY, at=s); cordillera(g, 690, 900, 1980, s - .3); house(g, 1500, GY - 6, .72, s); g.ln([(420, GY - 20), (1000, GY - 60), (1480, GY - 20)], s + .2, .7, c=OR, w=9, smooth=True, dash=(8, 26)); arq(g, 300, 400, s, look=.6) if g.t < v - .1 else 0
     if g.t > v - .15:
-        with pop(g, 760, 505, v - .1): g.sh(-430, -270, 860, 520, 24); g.rr(-430, -270, 860, 520, 26, NAVY, 1, AZ, 6); g.rr(-404, -244, 808, 468, 14, MID); foto(g, PORT[0], -130, 0, 165, 0); g.rr(150, 20, 230, 180, 12, DEEP, 1, WH, 4); g.c.save(); g.c.rectangle(150, 20, 230, 180); g.c.clip(); who(g, 265, 330, 300, "w", 0, face=1.3); g.c.restore()
+        with pop(g, 760, 505, v - .1): g.sh(-430, -270, 860, 520, 24); g.rr(-430, -270, 860, 520, 26, NAVY, 1, AZ, 6); g.rr(-404, -244, 808, 468, 14, MID); g.c.save(); g.c.rectangle(-404, -244, 808, 468); g.c.clip(); arq(g, -130, 640, 0, y=470, face=1.4, ra=saluda(g, 4)); g.c.restore(); g.rr(150, 20, 230, 180, 12, DEEP, 1, WH, 4); g.c.save(); g.c.rectangle(150, 20, 230, 180); g.c.clip(); who(g, 265, 330, 300, "w", 0, face=1.3); g.c.restore()
 @sc(Q("El botón está aquí abajo"), lead=.2, tr="up")
 def l4(g, s, e): g.title("El botón está *aquí abajo*", s + .05, 170, 88); boton(g, s)
 # ================= 12 RESEÑAS Y DESPEDIDA
@@ -509,7 +510,7 @@ def m1(g, s, e):
             else: g.ln([(-190, 20), (190, 20)], s + .4, .3, c=hx("#C6D6EA"), w=12); g.ln([(-190, 62), (90, 62)], s + .5, .3, c=hx("#C6D6EA"), w=12)
 @sc(Q("Soy Patricio Becar", 12), paper=True, tr="up")
 def m2(g, s, e):
-    u = Q("Usted muéstreme el lugar"); y = Q("y yo le ayudo a ordenar"); n = Q("Nos vemos en su terreno"); L = PORT[1]; p = ap(g, s + .1, .5); z = 420 / L.get_width(); k = eio(P(g.t, u - .3, .7))
+    u = Q("Usted muéstreme el lugar"); y = Q("y yo le ayudo a ordenar"); n = Q("Nos vemos en su domicilio"); L = PORT[1]; p = ap(g, s + .1, .5); z = 420 / L.get_width(); k = eio(P(g.t, u - .3, .7))
     g.c.save(); g.c.translate(960 - 210, lerp(210, 185, k)); g.c.scale(z, z); g.c.set_source_surface(L, 0, 0); g.c.paint_with_alpha(p); g.c.restore()
     ground(g, GY + 40, at=s); foto(g, PORT[0], 620, 600, 92, s + .2); g.tx("Patricio Becar Elissegaray", 745, 585, 60, NAVY, "l", at=s + .3); g.tx("Arquitecto, Universidad de Chile, desde el año 1999", 747, 638, 36, AZ, "l", "Inter SemiBold", at=s + .4)
     g.btn(960, 765, "Agendar mi visita", at=u, z=56, press=n + .5) if g.t > u else 0

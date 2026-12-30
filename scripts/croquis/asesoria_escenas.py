@@ -26,10 +26,10 @@ def peor(g):
     g.stamp("AQUÍ NO", 1370, 560, -9, 66, RED, -.1); who(g, 640, 640, 210, "m", -9, face=-1.3, la=(-9, -88), ra=(9, -88))
 P_ = ((400, 230, 1520, 860), (720, 405))
 def p1(g): fono_agenda(g, 960, 548, .78, -9, .3); cal(g, 620, 520, 1.0, -9, "ENERO", "12", "10:00"); g.tick(1300, 520, -9, 74, GREEN)
-def p2(g): ground(g, GY, -60, 1980, at=-9); house(g, 1010, GY, 1.35, -9, lit=.8); pin(g, 600, GY, 118, -9); who(g, 862, GY, 380, "w", -9, flip=True, face=1.3, ra=(24, -72))
+def p2(g): ground(g, GY, -60, 1980, at=-9); house(g, 1010, GY, 1.35, -9, lit=.8); arq(g, 640, 400, -9, ra=(24, -66)); who(g, 830, GY, 380, "w", -9, flip=True, face=1.3, ra=(24, -72))
 def p3(g):
-    ground(g, GY, -60, 1980, at=-9); glow(g, 1090, 500, 380, .5); enredo(g, 1100, 500, 215, -9, .1, q=1, w=11); pin(g, 620, GY, 118, -9)
-def p4(g): foto(g, PORT[0], 640, 560, 118, -9); sobre(g, 1040, 520, 1.5, -9); g.tx("PRESUPUESTO", 1040, 720, 52, WH if not g.paper else NAVY); g.tick(1290, 420, -9, 52, GREEN)
+    ground(g, GY, -60, 1980, at=-9); glow(g, 1090, 500, 380, .5); enredo(g, 1100, 500, 215, -9, .1, q=1, w=11); arq(g, 620, 420, -9, ra=(27, -74))
+def p4(g): ground(g, GY, -60, 1980, at=-9); arq(g, 640, 420, -9, ra=(27, -70)); sobre(g, 1040, 520, 1.5, -9); g.tx("PRESUPUESTO", 1040, 720, 52, WH if not g.paper else NAVY); g.tick(1290, 420, -9, 52, GREEN)
 C_ = ((560, 330, 1360, 780), (480, 270))
 def caso(k, z=2.0):
     def f(g): ico(g, k, 960, 575, z)
