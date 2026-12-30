@@ -31,7 +31,6 @@ import AvisoLegal from "@/pages/aviso-legal";
 import PoliticaPrivacidad from "@/pages/politica-privacidad";
 import PoliticaCookies from "@/pages/politica-cookies";
 import Gracias from "@/pages/gracias";
-import AsesoriaArquitectonicaTerreno from "@/pages/asesoria-arquitectonica-terreno";
 import Contacto from "@/pages/contacto";
 import ObrasMenoresEmpresas from "@/pages/obras-menores-empresas";
 import CasosDeExito from "@/pages/casos-de-exito";
@@ -108,7 +107,7 @@ function Router() {
       </Route>
       <Route path="/portal-cliente" component={ClientPortal} />
       <Route path="/servicios-a-domicilio" component={ServiciosADomicilio} />
-      <Route path="/asesoria-arquitectonica-terreno" component={AsesoriaArquitectonicaTerreno} />
+      <Route path="/asesoria-arquitectonica-terreno">{() => irAPaginaEstatica("/asesoria-arquitectonica-terreno")}</Route>
       {/* Regularización: página de venta estática (public/regularizacion-inmuebles.html) */}
       <Route path="/regularizacion-inmuebles">{() => irAPaginaEstatica("/regularizacion-inmuebles")}</Route>
       <Route path="/colaboradores" component={Colaboradores} />

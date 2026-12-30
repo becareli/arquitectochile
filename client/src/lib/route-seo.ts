@@ -16,9 +16,9 @@ export const routeSeoFallbacks: Record<string, SEOOptions> = {
     path: "/servicios-a-domicilio",
   },
   "/asesoria-arquitectonica-terreno": {
-    title: "Asesoría Arquitectónica en Terreno - Arquitecto a Domicilio | ArquitectoChile",
+    title: "Asesoría de Arquitectura en Terreno | Arquitecto a Domicilio en Santiago",
     description:
-      "Arquitecto a domicilio. Asesoría profesional en tu terreno con análisis de factibilidad, recomendaciones expertas y presupuesto de arquitectura detallado.",
+      "¿Tiene un terreno, una casa, un local o un problema con el vecino y no sabe por dónde empezar? Voy a su propiedad, la recorremos juntos y le ordeno la idea.",
     path: "/asesoria-arquitectonica-terreno",
   },
   "/regularizacion-inmuebles": {

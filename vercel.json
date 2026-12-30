@@ -202,6 +202,10 @@
       "destination": "/diseno-arquitectura.html"
     },
     {
+      "source": "/asesoria-arquitectonica-terreno",
+      "destination": "/asesoria-arquitectonica-terreno.html"
+    },
+    {
       "source": "/permiso-edificacion-recepcion-final",
       "destination": "/permiso-edificacion-recepcion-final.html"
     },
