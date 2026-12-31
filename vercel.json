@@ -194,6 +194,10 @@
   ],
   "rewrites": [
     {
+      "source": "/plan-de-obra",
+      "destination": "/plan-de-obra.html"
+    },
+    {
       "source": "/tasacion-viviendas-urbanas",
       "destination": "/tasacion-viviendas-urbanas.html"
     },
