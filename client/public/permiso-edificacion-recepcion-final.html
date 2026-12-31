@@ -196,6 +196,9 @@
   .opt input{width:18px;height:18px;accent-color:var(--orange)}
   label.f{display:block;font-weight:600;color:var(--navy);font-size:15px;margin:14px 0 6px}
   .hint{font-weight:400;color:var(--muted);font-size:13px}
+  .nose{display:flex;gap:8px;align-items:center;margin:8px 0 0;font-size:15px;color:var(--muted);min-height:28px;cursor:pointer}
+  .nose input{width:18px;height:18px;margin:0;flex:none}
+  .row[hidden]{display:none}
   .fhelp{font-size:13px;color:var(--muted);margin:6px 0 0}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   input[type=text],input[type=email],input[type=tel],select{width:100%;padding:13px 14px;border:1px solid #CBD5E1;border-radius:10px;font:inherit;font-size:16px;background:#fff}
@@ -707,9 +710,16 @@
       <div><label class="f" for="obra">¿Qué tipo de obra es?</label>
         <select id="obra" name="obra" required><option value="">Elija una opción</option><option>Casa nueva</option><option>Ampliación o remodelación de una casa</option><option>Local, bodega u oficina</option><option>Edificio o condominio</option><option>Otra obra</option></select></div>
     </div>
+    <div class="row" id="viv" hidden>
+      <div><label class="f" for="dorm" id="dormL">¿Cuántos dormitorios necesita?</label>
+        <select id="dorm" name="dorm"></select></div>
+      <div><label class="f" for="banos" id="banosL">¿Y cuántos baños?</label>
+        <select id="banos" name="banos"></select></div>
+    </div>
     <div class="row">
-      <div><label class="f" for="m2">¿Cuántos m² son, más o menos?</label>
-        <select id="m2" name="m2" required><option value="">Elija una opción</option><option>Hasta 100 m²</option><option>Entre 100 y 200 m²</option><option>Más de 200 m²</option><option>No lo sé</option></select></div>
+      <div><label class="f" for="m2" id="m2L">¿Cuántos m² son, más o menos?</label>
+        <input id="m2" name="m2" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Ej.: 60">
+        <label class="nose"><input type="checkbox" id="m2no"><span>No lo sé todavía</span></label></div>
       <div><label class="f" for="planos">¿Tiene los planos?</label>
         <select id="planos" name="planos" required><option value="">Elija una opción</option><option>Sí, ya están hechos</option><option>Tengo un croquis o una idea dibujada</option><option>Todavía no</option></select></div>
     </div>
@@ -870,7 +880,7 @@
     p.querySelectorAll('.opt2').forEach(x => x.setAttribute('aria-pressed', x === b));
     const k = p.dataset.k, v = b.dataset.v, txt = b.textContent.trim();
     R[k] = v;
-    if (k === 'etapa') { delete R.planos; delete R.cambios; R.txt = ''; $('#etapa').value = etapaVal[v]; $('#obra').value = obraVal[v] || ''; $('#planos').value = v === 'obra' || v === 'termine' ? 'Sí, ya están hechos' : '';
+    if (k === 'etapa') { delete R.planos; delete R.cambios; R.txt = ''; $('#etapa').value = etapaVal[v]; $('#obra').value = obraVal[v] || ''; $('#planos').value = v === 'obra' || v === 'termine' ? 'Sí, ya están hechos' : ''; $('#etapa').dispatchEvent(new Event('change'));
       document.querySelectorAll('.preg:not([data-k=etapa]) .opt2').forEach(x => x.removeAttribute('aria-pressed')); }
     if (k === 'planos') $('#planos').value = txt;
     if (k === 'cambios') R.txt = txt;
@@ -887,6 +897,26 @@
   }
   // Envío del formulario
   const f = $('#f'), warn = $('#warn');
+  // Dormitorios y baños: solo cuando todavía hay que diseñar una vivienda
+  const viv = $('#viv'), m2 = $('#m2'), m2no = $('#m2no');
+  let modo = '';
+  function vivienda() {
+    const o = $('#obra').value, e = $('#etapa').value, ampl = o.startsWith('Ampliación');
+    const disenar = e === '' || e === 'Voy a construir o ampliar' || e === 'No estoy seguro';
+    const nuevo = disenar && ampl ? 'ampl' : disenar && o === 'Casa nueva' ? 'casa' : '';
+    $('#m2L').textContent = nuevo === 'ampl' ? '¿Cuántos m² quiere agregar?' : '¿Cuántos m² son, más o menos?';
+    viv.hidden = !nuevo;
+    if (nuevo === modo) return;
+    modo = nuevo;
+    const op = l => ['', ...l, 'Aún no lo sé'].map(x => `<option value="${x}">${x || 'Elija una opción'}</option>`).join('');
+    $('#dormL').textContent = ampl ? '¿Cuántos dormitorios quiere agregar?' : '¿Cuántos dormitorios necesita?';
+    $('#banosL').textContent = ampl ? '¿Y cuántos baños más?' : '¿Y cuántos baños?';
+    $('#dorm').innerHTML = op(ampl ? ['Ninguno', '1', '2', '3 o más'] : ['1', '2', '3', '4', '5 o más']);
+    $('#banos').innerHTML = op(ampl ? ['Ninguno', '1', '2 o más'] : ['1', '2', '3', '4 o más']);
+  }
+  $('#obra').addEventListener('change', vivienda); $('#etapa').addEventListener('change', vivienda);
+  m2no.addEventListener('change', () => { m2.disabled = m2no.checked; if (m2no.checked) m2.value = ''; });
+  vivienda();
   f.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     warn.style.display = 'none';
@@ -898,7 +928,10 @@
     if (!v('direccion')) falta.push('la dirección');
     if (!v('etapa')) falta.push('en qué está hoy');
     if (!v('obra')) falta.push('el tipo de obra');
-    if (!v('m2')) falta.push('los m²');
+    const metros = Math.round(parseFloat((v('m2').match(/\d[\d.,]*/) || [''])[0].replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.'))) || 0;
+    if (!viv.hidden && !v('dorm')) falta.push('los dormitorios');
+    if (!viv.hidden && !v('banos')) falta.push('los baños');
+    if (!m2no.checked && !metros) falta.push('los m² (o marque que no lo sabe)');
     if (!v('planos')) falta.push('si tiene los planos');
     if (!$('#ok').checked) falta.push('la aceptación de datos');
     if (falta.length) { warn.textContent = 'Falta: ' + falta.join(', ') + '.'; warn.style.display = 'block'; return; }
@@ -913,7 +946,9 @@
             { p: 'Dirección de la propiedad o terreno', r: v('direccion') },
             { p: 'Etapa', r: v('etapa') },
             { p: 'Tipo de obra', r: v('obra') },
-            { p: 'Superficie aproximada', r: v('m2') },
+            ...(viv.hidden ? [] : [{ p: modo === 'ampl' ? 'Dormitorios que quiere agregar' : 'Dormitorios', r: v('dorm') },
+              { p: modo === 'ampl' ? 'Baños que quiere agregar' : 'Baños', r: v('banos') }]),
+            { p: modo === 'ampl' ? 'Superficie que quiere agregar' : 'Superficie aproximada', r: m2no.checked ? 'No lo sé' : metros + ' m²' },
             { p: '¿Tiene los planos?', r: v('planos') },
             ...(R.txt ? [{ p: '¿La obra quedó igual a los planos aprobados?', r: R.txt }] : []),
             { p: 'Origen', r: 'Página /permiso-edificacion-recepcion-final (embudo)' }
