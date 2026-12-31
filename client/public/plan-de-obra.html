@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan de Obra: vea su casa y su costo antes de construir | ArquitectoChile.com</title>
+<meta name="description" content="¿Tiene una parcela y quiere construir? En 3 semanas recibe su casa en 3D, la planta con medidas y el presupuesto por partidas. A distancia y con garantía.">
+<link rel="canonical" href="https://arquitectochile.com/plan-de-obra">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arquitectochile.com/plan-de-obra">
+<meta property="og:title" content="Vea su casa, y cuánto cuesta, antes de construirla">
+<meta property="og:description" content="Su casa en 3D, la planta con medidas y el presupuesto por partidas. En 3 semanas, sin moverse de su casa.">
+<meta property="og:image" content="https://arquitectochile.com/images/plan-de-obra-og.jpg">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Plan de Obra", "serviceType": "Diseño preliminar de vivienda con vistas 3D, planta, presupuesto estimado por partidas y ruta legal", "areaServed": {"@type": "Country", "name": "Chile"}, "provider": {"@type": "ProfessionalService", "name": "ArquitectoChile.com", "url": "https://arquitectochile.com"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto vale el Plan de Obra?", "acceptedAnswer": {"@type": "Answer", "text": "Menos que un metro y medio de la casa que quiere construir. Es un valor cerrado, en pesos, y se lo digo apenas reviso su caso, antes de que pague nada."}}, {"@type": "Question", "name": "¿Puedo pagarlo en cuotas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Se paga completo al partir, con Mercado Pago, y ahí usted elige las cuotas de su tarjeta de crédito."}}, {"@type": "Question", "name": "¿Y si no me gusta?", "acceptedAnswer": {"@type": "Answer", "text": "Tiene dos resguardos. Si después de la primera reunión no le convence, le devuelvo el 100%. Y si seguimos, la primera versión es para corregirla: usted anota sus observaciones, las conversamos en la segunda reunión y recién ahí hago la versión definitiva."}}, {"@type": "Question", "name": "¿Me sirve para pedir el Permiso de Edificación?", "acceptedAnswer": {"@type": "Answer", "text": "Por sí solo, no. Es un diseño preliminar para decidir y cotizar; no se presenta a la municipalidad. Si después me encarga el proyecto completo, lo que pagó por el plan se descuenta. Vea cómo se pide el permiso."}}, {"@type": "Question", "name": "¿Con el plan ya puedo empezar a construir?", "acceptedAnswer": {"@type": "Answer", "text": "No. Para construir se necesita Permiso de Edificación, también en una parcela. El plan le dice qué trámite le corresponde y qué papeles juntar, para que parta en orden."}}, {"@type": "Question", "name": "¿Qué tan exacto es el presupuesto?", "acceptedAnswer": {"@type": "Answer", "text": "Es un estimado por partidas, con materiales y mano de obra separados. Le sirve para saber si su idea cabe en su bolsillo y para que todos le coticen la misma casa. El precio final lo pone quien construya."}}, {"@type": "Question", "name": "¿Tiene que venir a mi terreno?", "acceptedAnswer": {"@type": "Answer", "text": "No. Trabajo a distancia, con sus fotos, sus medidas y el plano del terreno si lo tiene. Si prefiere que nos veamos en persona, existe la asesoría en terreno."}}, {"@type": "Question", "name": "¿Qué necesito para partir?", "acceptedAnswer": {"@type": "Answer", "text": "Una idea de lo que quiere y fotos del terreno. Si tiene el plano y el Certificado de Informaciones Previas (CIP), mucho mejor: así se pide."}}, {"@type": "Question", "name": "¿Sirve si voy a construir en la ciudad o a ampliar?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. La página habla de parcelas porque ahí aparecen más gastos de sorpresa, pero el plan sirve para cualquier casa. Cuénteme su caso en el formulario."}}, {"@type": "Question", "name": "¿Ustedes construyen la casa?", "acceptedAnswer": {"@type": "Answer", "text": "No. Usted construye con quien elija. Nosotros le entregamos el plan para que cotice y controle con la información en la mano."}}]}]}
+</script>
+<style>
+  /* Marca: navy #0F172A, naranja #F97316, Inter. Fusión: acento plano azul (blueprint) */
+  :root{--navy:#0F172A;--orange:#F97316;--orange-d:#EA580C;--ink:#1F2937;--muted:#64748B;--line:#E2E8F0;--bg:#F8FAFC;--soft:#FFF7ED;--ok:#16A34A;--bp:#1E4E86;--bp-d:#163B66;--bp-l:#E8F0FA}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;font-size:17px}
+  a{color:var(--orange-d)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  html{scroll-padding-top:140px}
+  /* barra de navegación del sitio (igual a la del resto de arquitectochile.com) */
+  .sitehead{position:sticky;top:0;z-index:60;background:#fff}
+  .topbar{background:#0f172a;height:36px;display:flex;justify-content:flex-end;align-items:center;gap:20px;padding:0 40px}
+  .topbar a{color:#9ca3af;font-size:11px;font-weight:500;letter-spacing:.03em;text-decoration:none}
+  .topbar a:hover{color:#fff}
+  .nav{border-bottom:1px solid #e5e7eb;height:96px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 40px}
+  .nav .brand{display:flex;align-items:center;gap:14px;text-decoration:none;flex-shrink:0}
+  .nav .brand img{height:62px;width:auto}
+  .nav .brand span{font-size:18px;font-weight:600;color:#0f172a;white-space:nowrap}
+  .nav .brand span i{font-style:normal;color:#9ca3af}
+  .nav .links{display:flex;align-items:center;gap:40px}
+  .nav .dd{position:relative}
+  .nav .dd>button,.nav .links>a{background:none;border:0;font:inherit;font-size:18px;font-weight:600;color:#4b5563;cursor:pointer;text-decoration:none;white-space:nowrap;padding:8px 0}
+  .nav .dd>button:hover,.nav .links>a:hover{color:#0f172a}
+  .nav .dd>button:after{content:"";display:inline-block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 0 4px 8px}
+  .nav .menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:12px;width:320px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 20px 40px rgba(15,23,42,.15);padding:8px 0}
+  .nav .dd.open .menu{display:block}
+  .nav .menu a{display:block;padding:12px 20px;font-size:14px;color:#4b5563;text-decoration:none}
+  .nav .menu a:hover{background:#f9fafb;color:#0f172a}
+  .nav .menu a.act{color:#f97316;font-weight:700}
+  .nav .right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .nav .cta{background:#f97316;color:#fff;border-radius:8px;font-weight:800;text-decoration:none;padding:16px 20px;min-width:220px;text-align:center;box-shadow:0 10px 20px rgba(249,115,22,.2);white-space:nowrap}
+  .nav .cta .s{display:none}
+  .nav .burger{display:none;background:none;border:0;padding:6px;cursor:pointer}
+  .nav .burger i{display:block;width:24px;height:2px;background:#0f172a;margin:5px 0;border-radius:2px}
+  .drawer{display:none;border-bottom:1px solid #e5e7eb;background:#fff;padding:8px 16px 16px;max-height:75vh;overflow-y:auto}
+  .drawer.open{display:block}
+  .drawer b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9ca3af;margin:14px 0 4px}
+  .drawer a{display:block;padding:10px 4px;color:#0f172a;text-decoration:none;font-size:15px;border-bottom:1px solid #f3f4f6}
+  .drawer a.act{color:#f97316;font-weight:700}
+  .back{border-bottom:1px solid #f3f4f6;padding:8px 40px}
+  .back a{color:#6b7280;font-size:14px;font-weight:500;text-decoration:none}
+  .back a:hover{color:#f97316}
+  @media (max-width:1023px){
+    .topbar{padding:0 12px;gap:16px}
+    .nav{height:72px;padding:0 16px}
+    .nav .brand img{height:50px}
+    .nav .brand span,.nav .links .hide-m{display:none}
+    .nav .links{gap:16px}
+    .nav .dd>button,.nav .links>a{font-size:16px;font-weight:700;color:#0f172a}
+    .nav .menu{left:0;transform:none;width:280px;max-height:60vh;overflow-y:auto}
+    .nav .cta{min-width:0;padding:12px 16px;font-size:14px}
+    .nav .burger{display:block}
+    .back{padding:8px 12px}
+  }
+  @media (max-width:639px){
+    .topbar{display:none}
+    .nav{height:60px;padding:0 8px;gap:6px}
+    .nav .brand img{height:42px}
+    .nav .links .dd.ddcalc{display:none}
+    .nav .cta{padding:10px 12px}
+    .nav .cta .l{display:none}.nav .cta .s{display:inline}
+  }
+  /* Portada en plano azul */
+  .hero{background:var(--bp);color:#fff;padding:40px 0 44px;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px}
+  .hero{text-align:center}
+  .hero h1{font-size:clamp(27px,3.7vw,42px);margin:0 auto 10px;max-width:900px;text-wrap:balance}
+  .hero .sub{max-width:700px;margin:0 auto 20px;font-size:clamp(16px,1.6vw,18px);text-wrap:balance}
+  .vid{position:relative;max-width:720px;margin:0 auto 24px;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 70%,#3a6ea6,#1E4E86 65%);box-shadow:0 0 0 5px rgba(255,255,255,.95),0 24px 54px rgba(8,20,40,.45)}
+  .vid img{position:absolute;left:0;bottom:0;width:100%;height:auto;display:block;-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}
+  .vid video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#17406f}
+  .vposter{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:pointer;font-family:inherit;background:radial-gradient(circle at 50% 70%,#3a6ea6,#1E4E86 65%)}
+  .vposter:focus-visible{outline:4px solid #FDBA74;outline-offset:-8px}
+  .vposter[hidden]{display:none}
+  .vplay{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;width:92px;height:92px;border-radius:50%;background:var(--orange);color:#fff;border:4px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.35);animation:late 2s ease-out infinite;transition:background .2s}
+  .vplay svg{width:46px;height:46px;margin-left:4px}
+  .vposter:hover .vplay{background:var(--orange-d)}
+  @keyframes late{0%{box-shadow:0 0 0 0 rgba(249,115,22,.55),0 10px 24px rgba(0,0,0,.35)}70%,100%{box-shadow:0 0 0 26px rgba(249,115,22,0),0 10px 24px rgba(0,0,0,.35)}}
+  @media (max-width:560px){.vplay{width:66px;height:66px}.vplay svg{width:32px;height:32px}}
+  @media (prefers-reduced-motion:reduce){.vplay{animation:none}}
+  .vid .t{position:absolute;left:0;right:0;top:0;margin:0;padding:7% 8px 0;line-height:1.1;font-weight:800;font-size:clamp(16px,2.8vw,34px);color:#fff;text-shadow:0 2px 8px #0b2747}
+  .vid .t em{font-style:normal;color:#FDBA74}
+  .kicker{display:inline-block;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;letter-spacing:.02em;border:1px solid rgba(255,255,255,.25)}
+  h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:16px 0 12px;font-weight:800;letter-spacing:-.02em}
+  h1 em{font-style:normal;color:var(--orange)}
+  .sub{font-size:clamp(17px,2.2vw,20px);color:#DCE7F5;margin:0 0 24px}
+  .btn{display:inline-block;background:var(--orange);color:#fff;font-weight:800;font-size:19px;padding:17px 30px;border-radius:14px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 10px 24px rgba(249,115,22,.35);font-family:inherit}
+  .btn:hover{background:var(--orange-d)}
+  .btn.ghost{background:#fff;color:var(--navy);box-shadow:none;border:1.5px solid var(--line)}
+  .note{font-size:14px;color:var(--muted)}
+  .hero .note{color:#C7D6EA;margin-top:12px}
+  /* Dibujo: la línea que se borra */
+  .plan svg{width:100%;height:auto;display:block}
+  .plan .divide{animation:borrar 4.5s ease-in-out infinite}
+  .plan .volumen{animation:crecer 4.5s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}
+  .plan .mas{animation:aparecer 4.5s ease-in-out infinite}
+  @keyframes borrar{0%,20%{opacity:1}45%,85%{opacity:0}100%{opacity:1}}
+  @keyframes crecer{0%,40%{transform:scaleY(.77)}60%,85%{transform:scaleY(1)}100%{transform:scaleY(.77)}}
+  @keyframes aparecer{0%,50%{opacity:0}62%,85%{opacity:1}100%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.plan .divide,.plan .volumen,.plan .mas{animation:none}.plan .divide{opacity:.35}}
+  section{padding:52px 0}
+  h2{font-size:clamp(24px,3.4vw,32px);color:var(--navy);margin:0 0 18px;line-height:1.2;letter-spacing:-.01em}
+  .center{text-align:center}
+  .lead{color:var(--muted);max-width:720px;margin:-6px auto 26px}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card b{color:var(--navy)}
+  .num{width:38px;height:38px;border-radius:50%;background:var(--bp);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+  .bg{background:var(--bg)}
+  /* Tres puertas */
+  .doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .door{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:22px;cursor:pointer;font:inherit;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+  .door:hover,.door[aria-pressed=true]{border-color:var(--orange);box-shadow:0 10px 26px rgba(249,115,22,.15)}
+  .door .ico{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:12px;background:#FFF1E6;color:#F97316}
+  .door .ico svg{width:28px;height:28px}
+  .door b{display:block;color:var(--navy);font-size:19px;margin:8px 0 6px}
+  .door span{color:var(--muted);font-size:15px}
+  .door .go{display:block;margin-top:auto;padding-top:12px;color:var(--orange-d);font-weight:700;font-size:15px}
+  /* Calculadora */
+  .calc{background:var(--bp);color:#fff;border-radius:20px;padding:28px;max-width:820px;margin:0 auto}
+  .calc h2{color:#fff}
+  .calc p{color:#DCE7F5}
+  .lots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+  .calc label{color:#fff}
+  .calc input{width:100%;padding:13px 14px;border:0;border-radius:10px;font:inherit;font-size:16px}
+  .calc .row2{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+  .calc .row2>div{flex:1 1 200px}
+  .link{background:none;border:0;color:#FFD3B0;font:inherit;font-weight:700;cursor:pointer;padding:6px 0;text-decoration:underline}
+  .result{display:none;background:#fff;color:var(--ink);border-radius:14px;padding:22px;margin-top:18px}
+  .calc .result p{color:var(--ink)}
+  .calc .result .note{color:var(--muted)}
+  .bars{display:grid;gap:10px;margin:12px 0}
+  .bar{display:grid;grid-template-columns:130px 1fr 90px;gap:10px;align-items:center;font-size:15px}
+  .bar .track{background:var(--bp-l);border-radius:8px;height:22px;overflow:hidden}
+  .bar .fill{height:100%;border-radius:8px;background:var(--bp)}
+  .bar.after .fill{background:var(--orange)}
+  .bar b{text-align:right;color:var(--navy)}
+  @media (max-width:520px){.bar{grid-template-columns:96px 1fr 76px;font-size:14px}}
+  .big{font-size:26px;font-weight:800;color:var(--orange-d)}
+  .mail{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .mail input{flex:1 1 220px;padding:13px 14px;border:1px solid #CBD5E1;border-radius:10px;font:inherit;font-size:16px}
+  .mail button{font-size:16px;padding:13px 20px}
+  /* Sí / No */
+  .yesno{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:700px){.yesno{grid-template-columns:1fr}}
+  .yesno ul{margin:0;padding-left:0;list-style:none}
+  .yesno li{padding:8px 0 8px 32px;position:relative;border-bottom:1px solid var(--line)}
+  .yesno li:last-child{border-bottom:0}
+  .yesno .si li:before{content:"✓";position:absolute;left:4px;color:var(--ok);font-weight:800}
+  .yesno .no li:before{content:"✗";position:absolute;left:4px;color:#DC2626;font-weight:800}
+  .yesno h3{margin:0 0 8px;color:var(--navy)}
+  /* Caso real */
+  .case{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+  @media (max-width:820px){.case{grid-template-columns:1fr}}
+  .case svg{width:100%;height:auto;border-radius:16px;background:var(--bp)}
+  .facts{list-style:none;padding:0;margin:14px 0 0}
+  .facts li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .facts li span{color:var(--muted)}
+  .facts li b{color:var(--navy);text-align:right}
+  .video{position:relative;max-width:880px;margin:0 auto;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--bp-d);box-shadow:0 20px 50px rgba(15,23,42,.18)}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .author{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .author img{width:132px;height:auto;flex-shrink:0;display:block}
+  .guarantee{display:flex;gap:18px;align-items:flex-start}
+  .shield{flex:0 0 84px;width:84px;height:84px;transform:rotate(-8deg)}
+  .shield svg{display:block;width:100%;height:100%}
+  /* Formulario por pasos */
+  form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;max-width:760px;margin:0 auto;box-shadow:0 12px 34px rgba(15,23,42,.08)}
+  @media (max-width:640px){form{padding:20px}}
+  .progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:6px}
+  .progress i{display:block;height:100%;width:16%;background:var(--orange);transition:width .25s}
+  .stepn{font-size:13px;color:var(--muted);margin-bottom:6px}
+  .step{display:none}
+  .step.on{display:block}
+  .step h3{color:var(--navy);font-size:21px;margin:8px 0 14px}
+  .opts{display:grid;gap:10px}
+  .opt{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;font-weight:500}
+  .opt:has(input:checked){border-color:var(--orange);background:var(--soft)}
+  .opt input{width:18px;height:18px;accent-color:var(--orange)}
+  label.f{display:block;font-weight:600;color:var(--navy);font-size:15px;margin:14px 0 6px}
+  .hint{font-weight:400;color:var(--muted);font-size:13px}
+  .fhelp{font-size:13px;color:var(--muted);margin:6px 0 0}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  input[type=text],input[type=email],input[type=tel],select{width:100%;padding:13px 14px;border:1px solid #CBD5E1;border-radius:10px;font:inherit;font-size:16px;background:#fff}
+  input[type=file]{width:100%;padding:12px;border:1.5px dashed #CBD5E1;border-radius:10px;background:var(--bg);font-size:15px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:640px){.row{grid-template-columns:1fr}}
+  .warn{display:none;background:var(--soft);border-left:4px solid var(--orange);border-radius:10px;padding:14px 16px;margin-top:14px;font-size:15px}
+  .nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+  .nav .btn{font-size:17px;padding:14px 24px}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--muted);margin-top:18px}
+  .check input{margin-top:3px}
+  .ok{display:none;scroll-margin-top:-50px;text-align:center;padding:30px;max-width:760px;margin:0 auto}
+  .ok h3{color:var(--ok);font-size:26px;margin:0 0 10px}
+  .upsell{background:var(--bp-l);border-radius:14px;padding:18px 20px;margin-top:18px;text-align:left}
+  /* Preguntas frecuentes */
+  details{border-bottom:1px solid var(--line);padding:14px 0}
+  summary{font-weight:700;color:var(--navy);cursor:pointer;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";float:right;color:var(--orange-d);font-weight:800}
+  details[open] summary:after{content:"–"}
+  details p{margin:10px 0 0;color:var(--ink)}
+  .faq{max-width:820px;margin:0 auto}
+  /* pie de página del sitio (igual al resto de arquitectochile.com) */
+  .sitefoot{background:#0f172a;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:20px 20px;color:#fff;padding:64px 0 28px}
+  .sitefoot .fw{max-width:1152px;margin:0 auto;padding:0 24px}
+  .sitefoot .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+  .sitefoot h4{font-size:12px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#9ca3af;margin:0 0 20px}
+  .sitefoot h4.mt{margin-top:32px}
+  .sitefoot ul{list-style:none;margin:0;padding:0}
+  .sitefoot li{margin-bottom:10px}
+  .sitefoot a{color:#9ca3af;text-decoration:none;font-size:14px}
+  .sitefoot a:hover{color:#fff}
+  /* La casa del logo se asoma sobre la línea superior del pie: la línea del suelo está a 110 px del borde superior de la imagen */
+  .sitefoot{position:relative;z-index:1}
+  .sitefoot .logo{display:block;width:301px;max-width:none;height:auto;margin:-174px 0 2px -19px}
+  :has(+ .sitefoot):not(.stick)::after,:has(+ .stick + .sitefoot)::after{content:"";display:block;height:76px}
+  .sitefoot .who{display:block;color:#fff;font-size:14px;font-weight:600;margin:0 0 4px}
+  .sitefoot .cred{font-size:12px;color:#9ca3af;line-height:1.6;margin:0 0 16px}
+  .sitefoot .soc a{font-size:12px;color:#6b7280}.sitefoot .soc span{color:#374151;margin:0 6px}
+  .sitefoot .ct a,.sitefoot .ct div{display:block;margin-bottom:12px;font-size:14px;color:#9ca3af;line-height:1.6}
+  .sitefoot .ct .btnf{display:inline-block;margin-top:8px;background:#F97316;color:#fff;font-weight:700;padding:10px 16px;border-radius:8px}
+  .sitefoot .bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:48px;padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .sitefoot .bottom img{width:138px;height:auto;margin:-8px}
+  .sitefoot .bottom p{font-size:12px;color:#6b7280;margin:0}
+  @media (max-width:1023px){.sitefoot .cols{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:639px){.sitefoot .cols{grid-template-columns:1fr}.sitefoot .bottom{flex-direction:column;text-align:center}}
+
+  /* Tres pasos: cajas ordenadas y flecha verde que cruza entre ellas */
+  .flow{position:relative;grid-template-columns:repeat(3,1fr);gap:40px;align-items:stretch}
+  .flow .card{position:relative;border:1.5px solid #cbd5e1;padding:24px 24px 24px}
+  .flow .hd{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .flow .hd .num{margin:0;flex:0 0 38px}
+  .flow .hd b{font-size:18px;line-height:1.25;color:var(--navy)}
+  .flow .card p{margin:0;color:var(--muted);font-size:16px;line-height:1.55}
+  .flow .card:not(:last-child)::before{content:"";position:absolute;top:50%;right:-28px;width:24px;height:9px;margin-top:-4.5px;background:#DC2626;border-radius:4px 0 0 4px;z-index:3}
+  .flow .card:not(:last-child)::after{content:"";position:absolute;top:50%;right:-48px;margin-top:-15px;border-left:22px solid #DC2626;border-top:15px solid transparent;border-bottom:15px solid transparent;z-index:3}
+  .flow .card:last-child{border-color:#F97316}
+  .flow .card:last-child .num{background:var(--orange)}
+  @media (max-width:760px){
+    .flow{grid-template-columns:1fr;gap:46px}
+    .flow .card{padding-bottom:22px}
+    .flow .card:not(:last-child)::before{top:auto;right:auto;bottom:-26px;left:50%;width:9px;height:22px;margin:0 0 0 -4.5px;border-radius:4px 4px 0 0}
+    .flow .card:not(:last-child)::after{top:auto;right:auto;bottom:-44px;left:50%;margin:0 0 0 -15px;border-left:15px solid transparent;border-right:15px solid transparent;border-top:20px solid #DC2626;border-bottom:0}
+  }
+  .fx{color:#0f172a;font-weight:800}
+  .hero .fx{color:#fff}
+  a.lk{color:inherit;text-decoration:underline;text-decoration-color:#F97316;text-underline-offset:3px;font-weight:600}
+  a.lk:hover{color:#F97316}
+
+  /* Regularización */
+  .proof{background:var(--bp-l);padding:18px 0}
+  .proof .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center}
+  .proof a,.proof div{display:block;text-decoration:none;color:var(--navy)}
+  .proof b{display:block;font-size:19px;color:var(--navy)}
+  .proof span{display:block;font-size:13px;color:var(--muted)}
+  @media (max-width:760px){.proof .wrap{grid-template-columns:1fr 1fr}}
+  .pi{display:flex;justify-content:center;margin-bottom:6px}
+  .pi svg{width:26px;height:26px;color:var(--orange)}
+  .yi{display:inline-flex;vertical-align:-5px;margin-right:8px}
+  .yi svg{width:26px;height:26px}
+  .yesno .si .yi{color:var(--ok)}
+  .yesno .no .yi{color:var(--orange)}
+  .when{background:var(--bp);color:#fff;border-radius:20px;padding:26px;max-width:820px;margin:26px auto 0}
+  .when h3{margin:0 0 14px;font-size:20px;color:#fff}
+  .when .opts{grid-template-columns:1fr;gap:12px}
+  .when .hint{margin:-6px 0 16px;color:#cfe0f5;font-size:15px}
+  .opt2{display:flex;align-items:center;gap:14px;width:100%;font:inherit;font-weight:700;font-size:17px;line-height:1.25;text-align:left;background:#fff;color:var(--navy);border:0;border-radius:999px;padding:15px 20px 15px 16px;cursor:pointer;box-shadow:0 4px 0 rgba(8,27,56,.45);transition:transform .12s,box-shadow .12s,background .12s}
+  .opt2::before{content:"";flex:0 0 24px;height:24px;border-radius:50%;border:2.5px solid var(--bp);background:#fff;box-sizing:border-box}
+  .opt2::after{content:"→";margin-left:auto;font-size:22px;color:var(--orange);font-weight:800}
+  .opt2:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(8,27,56,.45)}
+  .opt2:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(8,27,56,.45)}
+  .opt2:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+  .opt2[aria-pressed=true]{background:var(--orange);color:#fff;box-shadow:0 4px 0 #b9500a}
+  .opt2[aria-pressed=true]::before{border-color:#fff;background:radial-gradient(circle,#fff 0 45%,transparent 50%)}
+  .opt2[aria-pressed=true]::after{color:#fff;content:"✓"}
+  .out{display:none;background:#fff;color:var(--ink);border-radius:14px;padding:20px;margin-top:16px}
+  .out p{margin:0 0 14px}
+  .steps4{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr 44px 1fr;gap:0;align-items:stretch}
+  .steps4 .card.stp{border:1.5px solid #cbd5e1;text-align:center;display:flex;flex-direction:column;align-items:center;padding:24px 16px 22px}
+  .steps4 .card.stp.last{border-color:var(--orange)}
+  .si-ico{display:flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;background:var(--orange);color:#fff;margin-bottom:14px;box-shadow:0 8px 18px rgba(249,115,22,.28)}
+  .si-ico svg{width:46px;height:46px}
+  .paso{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .steps4 .card.stp b{font-size:19px;color:var(--navy);display:block;margin-bottom:8px;line-height:1.25}
+  .steps4 .card.stp p{margin:0;color:var(--muted);font-size:16px}
+  .steps4 .arr{display:flex;align-items:center;justify-content:center;color:#DC2626}
+  .steps4 .arr svg{width:44px;height:28px}
+  @media (max-width:860px){
+    .steps4{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+    .steps4 .arr{height:46px}
+    .steps4 .arr svg{transform:rotate(90deg);width:44px;height:28px}
+  }
+  .reviews{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px;margin:0 auto}
+  @media (max-width:760px){.reviews{grid-template-columns:1fr}}
+  .reviews figure{margin:0}
+  .reviews .stars{color:#F59E0B;font-size:20px;letter-spacing:2px;margin-bottom:8px}
+  .reviews blockquote{margin:0 0 12px;font-size:16px;color:var(--ink)}
+  .reviews figcaption{font-size:14px;color:var(--muted)}
+  .opt input{flex:0 0 18px}
+  .gbox{display:grid;grid-template-columns:230px 1fr;gap:40px;align-items:center;background:var(--bp-l);border-radius:16px;padding:32px 36px;max-width:900px;margin:0 auto}
+  .gbox img{width:100%;height:auto;border-radius:10px;box-shadow:0 16px 36px rgba(15,23,42,.25);transform:rotate(-2deg);display:block}
+  .gbox h2{margin:8px 0 10px}.gbox p{margin:0 0 18px}.kicker2{color:var(--bp);font-weight:700;font-size:14px}
+  @media (max-width:760px){.gbox{grid-template-columns:1fr;gap:22px;padding:24px 20px;text-align:center}.gbox img{max-width:190px;margin:0 auto}}
+  .stick{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:var(--orange);color:#fff;text-align:center;font-weight:800;text-decoration:none;padding:15px;border-radius:12px;box-shadow:0 10px 24px rgba(15,23,42,.3)}
+  @media (max-width:760px){.stick.on{display:block}body{padding-bottom:0}}
+
+  h2{text-wrap:balance}
+  .out .btn{text-align:center}
+  @media (max-width:560px){.out{padding:20px 18px}.out .btn{display:block;padding:16px 12px}}
+  /* Dolor: tres escenas */
+  .dolor h2{font-size:clamp(28px,4.4vw,44px);letter-spacing:-.02em;text-wrap:balance}
+  .dolor h2 em,.remate em{font-style:normal;color:var(--orange-d)}
+  .dolor .lead{margin-top:-4px;font-size:18px}
+  .escs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .esc .dib{position:relative}
+  .esc img{display:block;width:100%;height:auto;border-radius:14px}
+  .esc .n{position:absolute;left:14px;bottom:-19px;width:40px;height:40px;border-radius:50%;background:var(--orange);color:#fff;border:4px solid #fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+  .esc h3{margin:28px 0 6px;font-size:22px;line-height:1.2;color:var(--navy);letter-spacing:-.01em}
+  .esc p{margin:0;font-size:17px;color:#475569}
+  .remate{margin:34px 0 0;text-align:center;font-weight:800;font-size:clamp(21px,3vw,28px);line-height:1.25;color:var(--navy)}
+  @media (max-width:760px){.escs{grid-template-columns:1fr;gap:34px;max-width:440px;margin:0 auto}}
+  /* Franja de trayectoria, más baja */
+  .proof{padding:12px 0}.proof b{font-size:16px;line-height:1.3}.proof span{font-size:12.5px}.pi{margin-bottom:2px}.pi svg{width:20px;height:20px}
+  /* Cuestionario */
+  .when{margin-top:0;scroll-margin-top:130px;padding:28px}
+  .pasoq{display:flex;justify-content:space-between;align-items:center;min-height:32px;font-weight:700;font-size:15px;color:#cfe0f5}
+  .volver{background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+  .barq{height:8px;border-radius:99px;background:rgba(255,255,255,.2);margin:8px 0 22px;overflow:hidden}
+  .barq i{display:block;height:100%;width:25%;border-radius:99px;background:var(--orange);transition:width .3s}
+  .when h3{font-size:clamp(21px,2.8vw,26px);line-height:1.2;outline:0}
+  .when .hint{font-size:16px}
+  .preg[hidden]{display:none}
+  .out{margin-top:0;padding:24px;outline:0;border-left:8px solid var(--orange)}
+  .out[data-k=bien]{border-left-color:var(--ok)}.out[data-k=otra]{border-left-color:#DC2626}
+  .out h3{color:var(--navy);margin:12px 0 8px}
+  .out p{font-size:17px}.out .note{margin:12px 0 0;font-size:14px}
+  .sello{display:inline-block;font-weight:800;font-size:14px;padding:5px 12px;border-radius:99px;background:#FFEDD5;color:#9A3412}
+  .out[data-k=bien] .sello{background:#DCFCE7;color:#166534}.out[data-k=otra] .sello{background:#FEE2E2;color:#991B1B}
+  /* Pasos: el azul avanza hasta el verde */
+  .steps4{grid-template-columns:1fr 58px 1fr 58px 1fr 58px 1fr}
+  .steps4 .arr svg{width:46px;height:34px}
+  .steps4 .p1 .si-ico{background:#4F93D2;box-shadow:0 8px 18px rgba(79,147,210,.3)}
+  .steps4 .p2 .si-ico{background:#2C6CB0;box-shadow:0 8px 18px rgba(44,108,176,.3)}
+  .steps4 .p3 .si-ico{background:#163B66;box-shadow:0 8px 18px rgba(22,59,102,.3)}
+  .steps4 .p4 .si-ico{background:var(--ok);box-shadow:0 8px 18px rgba(22,163,74,.3)}
+  .steps4 .card.stp.last{border-color:var(--ok);background:#F0FDF4}
+  @media (max-width:860px){.steps4{grid-template-columns:1fr}.steps4 .arr{height:60px}.steps4 .arr svg{width:46px;height:34px}}
+  /* Sí / No */
+  .yesno .card{padding:28px;border-width:2px}
+  .yesno .card.si{background:#F0FDF4;border-color:#86EFAC}
+  .yesno .card.no{background:#FEF2F2;border-color:#FCA5A5}
+  .yesno h3{font-size:24px;line-height:1.2;margin-bottom:12px}
+  .yesno .yi svg{width:32px;height:32px}.yesno .yi{vertical-align:-8px}.yesno .no .yi{color:#DC2626}
+  .yesno li{font-size:18px;line-height:1.45;padding:12px 0 12px 38px;color:var(--navy)}
+  .yesno .si li{border-color:#BBF7D0}.yesno .no li{border-color:#FECACA}
+  .yesno li:before{font-size:22px;line-height:1.2}
+  .otra{margin:22px 0 0;text-align:center;font-size:19px;font-weight:600;color:var(--navy)}
+  /* Permiso y Recepción Final */
+  .hero h1{max-width:820px}
+  .vposter.quieto{cursor:default}.vposter.quieto .vplay{display:none}
+  .opt2 small{display:block;font-weight:500;font-size:14px;color:var(--muted);margin-top:2px}
+  .opt2[aria-pressed=true] small{color:#fff}
+  /* Camino del punto A al punto B */
+  .camino{background:var(--bp);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px;color:#fff}
+  .camino h2{color:#fff;font-size:clamp(27px,3.8vw,38px)}.camino h2 em{font-style:normal;color:#FDBA74}
+  .camino .lead{color:#DCE7F5;text-wrap:balance}
+  .ley{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:-6px 0 26px;padding:0;list-style:none;font-size:15px;font-weight:600}
+  .ley li{display:flex;align-items:center;gap:8px}.ley i{width:16px;height:16px;border-radius:50%;background:#fff}
+  .ley .nos i{background:var(--orange)}.ley .ust i{background:#7DB3E8}.ley .mun i{background:#CBD5E1}
+  .punto{display:flex;align-items:center;gap:14px;font-weight:800;font-size:20px}
+  .punto>span{flex:0 0 52px;height:52px;border-radius:50%;background:var(--orange);color:#fff;border:4px solid #fff;display:flex;align-items:center;justify-content:center;font-size:24px}
+  .camino .wrap{max-width:1200px}
+  .tramo{margin:26px 0 0}
+  .tramo h3{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin:0 0 16px;font-size:22px;line-height:1.2;color:#fff}
+  .tramo h3 i{font-style:normal;background:#fff;color:var(--bp);border-radius:99px;padding:5px 14px;font-size:15px}
+  .tramo h3 span{font-weight:500;font-size:16.5px;color:#DCE7F5}
+  .ruta{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:54px}
+  .ruta li{position:relative;background:#fff;color:var(--ink);border-radius:16px;border:4px solid #CBD5E1;box-shadow:0 12px 26px rgba(8,20,40,.28)}
+  .ruta .nos{border-color:var(--orange)}.ruta .ust{border-color:#7DB3E8}.ruta .hito{border-color:var(--ok)}
+  .ruta li:not(:last-child)::after,.puente::after{content:"";position:absolute;width:42px;height:46px;background:var(--orange);clip-path:polygon(0 30%,46% 30%,46% 0,100% 50%,46% 100%,46% 70%,0 70%)}
+  .ruta li:not(:last-child)::after{right:-52px;top:50%;margin-top:-23px}
+  .ruta img{display:block;width:100%;height:auto;border-radius:11px 11px 0 0}
+  .ruta .tx{padding:26px 16px 18px;position:relative}
+  .ruta .tx>b{position:absolute;left:14px;top:-22px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;font-size:20px;border:4px solid #fff}
+  .ruta .nos .tx>b{background:var(--orange)}
+  .ruta .q{position:absolute;right:14px;top:8px;font-size:13px;font-weight:700;color:#475569}
+  .ruta .nos .q{color:#9A3412}
+  .ruta strong{display:block;font-size:19px;line-height:1.2;color:var(--navy);margin:6px 0 6px}
+  .ruta p{margin:0;font-size:16px;line-height:1.45;color:#475569}
+  .ruta .vuelve{margin-top:10px;background:var(--soft);border-radius:8px;padding:8px 10px;font-size:15px;font-weight:600;color:#9A3412}
+  .puente{position:relative;width:max-content;max-width:100%;margin:28px auto 0;padding:11px 24px;border-radius:99px;background:rgba(15,23,42,.45);border:2px solid var(--orange);font-weight:700;font-size:17px;text-align:center;text-wrap:balance}
+  .puente::after{left:50%;bottom:-48px;margin-left:-21px;transform:rotate(90deg)}
+  .puente+.tramo{margin-top:58px}
+  .meta{display:flex;align-items:center;gap:20px;margin-top:58px;background:var(--ok);border-radius:16px;padding:20px 24px;color:#fff}
+  .meta .punto>span{background:#fff;color:var(--ok);border-color:#BBF7D0}
+  .meta b{display:block;font-size:22px;line-height:1.2}.meta p{margin:4px 0 0;font-size:17px}
+  .meta svg{flex:0 0 74px;width:74px;height:74px;margin-left:auto}
+  .camino .fin{text-align:center;margin:28px 0 0}.camino .fin p{margin:12px 0 0;color:#DCE7F5;font-size:16px}
+  @media (max-width:1080px) and (min-width:861px){.ruta{gap:44px}.ruta li:not(:last-child)::after{right:-44px;width:34px;height:38px;margin-top:-19px}}
+  @media (max-width:860px){
+    .ruta{grid-template-columns:1fr;gap:56px;max-width:460px;margin:0 auto}.tramo h3{max-width:460px;margin-left:auto;margin-right:auto}
+    .ruta li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-52px;margin:0 0 0 -21px;transform:rotate(90deg)}
+    .ruta li{display:grid;grid-template-columns:128px 1fr}
+    .ruta picture{position:relative}.ruta img{position:absolute;inset:0;height:100%;object-fit:cover;border-radius:11px 0 0 11px}.ruta li{min-height:166px}
+    .puente{font-size:16px;padding:10px 20px}
+    .ruta .tx{padding:14px 14px 16px 30px}.ruta .tx>b{left:-22px;top:12px}
+    .ruta .q{position:static;display:block}.ruta strong{margin-top:2px}
+    .punto.ini,.meta{max-width:460px;margin-left:auto;margin-right:auto}.meta{padding:18px;gap:14px}.meta svg{display:none}
+  }
+  /* Quién hace qué */
+  .hace{display:grid;grid-template-columns:1fr 1fr;border-radius:20px;overflow:hidden;box-shadow:0 18px 44px rgba(15,23,42,.14);border:1px solid var(--line)}
+  .hace>div{padding:34px 36px;background:#fff}
+  .hace .nh{background:var(--bp);background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:28px 28px;color:#fff}
+  .hace h3{margin:0 0 14px;font-size:25px;line-height:1.2;color:var(--navy)}.hace .nh h3{color:#fff}
+  .hace ul{list-style:none;margin:0;padding:0}
+  .hace li{position:relative;padding:13px 0 13px 44px;font-size:18px;line-height:1.4;border-top:1px solid var(--line);color:var(--navy)}
+  .hace li:first-child{border-top:0}
+  .hace .nh li{border-color:rgba(255,255,255,.2);color:#fff;font-weight:600}
+  .hace li::before{position:absolute;left:0;top:13px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+  .hace .nh li::before{content:"✓";background:var(--orange);color:#fff}
+  .hace .ot li::before{content:"→";background:#E2E8F0;color:#334155}
+  .hace .ot li b{display:block}.hace .ot li span{color:#475569;font-size:16.5px}
+  @media (max-width:760px){.hace{grid-template-columns:1fr}.hace>div{padding:26px 22px}}
+  /* El cuñado */
+  .dichos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .dicho{display:flex;flex-direction:column}
+  .dicho blockquote{position:relative;margin:0 0 24px;background:var(--bp-l);border-radius:16px;padding:20px;font-size:20px;line-height:1.3;font-weight:800;color:var(--navy);flex:0 0 auto}
+  .dicho blockquote::after{content:"";position:absolute;left:28px;bottom:-16px;border-top:18px solid var(--bp-l);border-right:22px solid transparent}
+  .dicho p{margin:0;font-size:17px;color:#475569}
+  .dicho p b{color:var(--navy)}
+  @media (min-width:861px){.dicho blockquote{min-height:118px;display:flex;align-items:center}}
+  @media (max-width:860px){.dichos{grid-template-columns:1fr;gap:32px;max-width:460px;margin:0 auto}}
+  /* Oferta junto al formulario */
+  .pide{display:grid;grid-template-columns:350px 1fr;gap:36px;align-items:start}
+  .pide form,.pide .ok{margin:0;max-width:none;width:100%}
+  .recibe h3{margin:6px 0 16px;font-size:22px;line-height:1.2;color:var(--navy)}
+  .recibe ul{list-style:none;margin:0;padding:0}
+  .recibe li{position:relative;padding:0 0 18px 42px;font-size:16.5px;line-height:1.45;color:#475569}
+  .recibe li b{display:block;color:var(--navy);font-size:18px}
+  .recibe li::before{content:"✓";position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--ok);color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center}
+  .recibe .trato{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin:4px 0 0;font-size:16.5px}
+  .recibe .trato b{color:var(--navy)}
+  @media (max-width:860px){.pide{grid-template-columns:1fr;gap:26px}}
+  .pd{max-width:640px;margin:26px auto 0;font-size:18px;text-align:left;color:#475569}.pd b{color:var(--navy)}
+  .gbox.lista{grid-template-columns:340px 1fr;max-width:960px}
+  .gbox.lista img{transform:none}
+  .gbox.lista .mas{margin:16px 0 0;font-size:16px}
+  @media (max-width:760px){.gbox.lista{grid-template-columns:1fr}.gbox.lista img{max-width:100%}}
+
+  /* Plan de Obra */
+  .hero .dibujo{display:block;max-width:960px;margin:0 auto 22px}
+  .hero .dibujo img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 0 0 4px rgba(255,255,255,.95),0 20px 44px rgba(8,20,40,.4)}
+  /* Cuánto cuesta */
+  .cuanto{background:var(--bp);color:#fff;border-radius:20px;padding:30px;max-width:860px;margin:0 auto}
+  .cuanto label,.cuanto .lb{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700;font-size:18px;color:#fff}
+  .cuanto output{font-size:26px;font-weight:800;white-space:nowrap}
+  .cuanto input[type=range]{width:100%;height:36px;margin:6px 0 20px;accent-color:var(--orange);cursor:pointer}
+  .term{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 24px}
+  .term button{font:inherit;font-weight:700;font-size:17px;padding:13px 8px;border-radius:12px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+  .term button[aria-pressed=true]{background:#fff;color:var(--navy)}
+  .term button:focus-visible,.cuanto input:focus-visible{outline:3px solid #FDBA74;outline-offset:3px}
+  .saldo{background:#fff;color:var(--ink);border-radius:16px;padding:24px;text-align:center}
+  .saldo .de{margin:0;font-size:16px;color:#475569}
+  .saldo .mon{margin:4px 0 14px;font-size:clamp(27px,5vw,42px);line-height:1.1;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+  .saldo .dif{margin:0 auto;max-width:600px;font-size:18px;line-height:1.5}
+  .saldo .dif b{color:var(--orange-d)}
+  .cuanto .fuente{margin:16px 0 0;font-size:14px;line-height:1.5;color:#DCE7F5}
+  .cuanto .fuente a{color:#fff}
+  /* Lo que recibe */
+  .lleva{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .lleva li{background:#fff;color:var(--ink);border-radius:16px;overflow:hidden;box-shadow:0 12px 26px rgba(8,20,40,.28);border:4px solid #fff}
+  .lleva img{display:block;width:100%;height:auto}
+  .lleva div{padding:18px 18px 20px}
+  .lleva strong{display:block;font-size:20px;line-height:1.2;color:var(--navy);margin-bottom:6px}
+  .lleva p{margin:0;font-size:16.5px;line-height:1.45;color:#475569}
+  @media (max-width:900px){.lleva{grid-template-columns:1fr 1fr}}
+  @media (max-width:600px){.lleva{grid-template-columns:1fr;max-width:440px;margin:0 auto}}
+  .vuelve-pago{display:flex;align-items:center;gap:20px;max-width:860px;margin:30px auto 0;background:var(--orange);color:#fff;border-radius:16px;padding:22px 26px}
+  .vuelve-pago svg{flex:0 0 52px;width:52px;height:52px}
+  .vuelve-pago b{display:block;font-size:22px;line-height:1.2}
+  .vuelve-pago span{display:block;margin-top:4px;font-size:17px;font-weight:600}
+  @media (max-width:560px){.cuanto{padding:22px 18px}.saldo{padding:20px 16px}.term button{font-size:16px}.vuelve-pago{padding:20px;gap:14px;align-items:flex-start}}
+  textarea{width:100%;padding:13px 14px;border:1px solid #CBD5E1;border-radius:10px;font:inherit;font-size:16px;min-height:92px;resize:vertical}
+
+  /* Plan de Obra v2: oferta para parcelas */
+  .hero{padding-top:30px}
+  .hero h1{font-size:clamp(30px,4.6vw,50px);max-width:900px;margin-top:14px}
+  .hero h1 em{color:#FDBA74}
+  .hero .sub{max-width:720px;font-size:clamp(17px,1.8vw,20px)}
+  .hero .acc{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 22px}
+  .hero .acc .wa{color:#fff;font-weight:700;font-size:17px;text-underline-offset:4px}
+  .hero .dibujo{max-width:1000px;margin:26px auto 0}
+  .tri{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;list-style:none;margin:18px 0 0;padding:0;font-weight:600;font-size:16px}
+  .tri li::before{content:"✓";color:#FDBA74;font-weight:800;margin-right:7px}
+  /* Dos órdenes */
+  .orden{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:920px;margin:0 auto}
+  .orden>div{border-radius:16px;padding:26px;border:2px solid var(--line);background:#fff}
+  .orden h3{margin:0 0 14px;font-size:21px;line-height:1.2;color:var(--navy)}
+  .orden ol{margin:0;padding:0;list-style:none;counter-reset:o}
+  .orden li{counter-increment:o;position:relative;padding:10px 0 10px 44px;font-size:18px;line-height:1.35;color:#475569}
+  .orden li::before{content:counter(o);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;background:#E2E8F0;color:#334155;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+  .orden .bien{border-color:var(--orange)}.orden .bien li{color:var(--navy);font-weight:600}.orden .bien li::before{background:var(--orange);color:#fff}
+  @media (max-width:700px){.orden{grid-template-columns:1fr}}
+  /* Oferta */
+  .pieza{display:grid;grid-template-columns:1.25fr 1fr;gap:0;background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(8,20,40,.3);margin-bottom:22px}
+  .pieza img{display:block;width:100%;height:100%;object-fit:cover}
+  .pieza div{padding:30px;align-self:center}
+  .pieza strong{display:block;font-size:26px;line-height:1.15;color:var(--navy);margin-bottom:10px}
+  .pieza p{margin:0;font-size:18px;color:#475569}
+  .lleva li>b{display:none}
+  @media (max-width:760px){.pieza{grid-template-columns:1fr}.pieza div{padding:22px 20px 24px}}
+  .ancla{max-width:860px;margin:34px auto 0;text-align:center}
+  .ancla p.g{font-size:clamp(27px,4.4vw,42px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:0 0 12px!important;color:#fff!important;text-wrap:balance}
+  .ancla .g em{font-style:normal;color:#FDBA74}
+  .ancla .g{max-width:none!important}.ancla p{margin:0 auto;max-width:640px;color:#DCE7F5;font-size:18px}
+  /* Casas */
+  .casas{display:grid;gap:26px}
+  .casa{display:grid;grid-template-columns:1.5fr 1fr;border-radius:18px;overflow:hidden;background:var(--navy);color:#fff}
+  .casa:nth-child(even){grid-template-columns:1fr 1.5fr}.casa:nth-child(even) img{order:2}
+  .casa img{display:block;width:100%;height:auto}
+  .casa>div{padding:28px 30px;align-self:center}
+  .casa h3{margin:0 0 8px;font-size:30px;line-height:1.1;letter-spacing:-.01em}
+  .casa p{margin:0 0 16px;font-size:17.5px;color:#CBD5E1}
+  .casa ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .casa li{border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:6px 14px;font-size:15px;font-weight:600}
+  .casa .desde{margin:18px 0 0;font-weight:800;font-size:20px;color:#FDBA74}
+  @media (max-width:760px){.casa,.casa:nth-child(even){grid-template-columns:1fr}.casa:nth-child(even) img{order:0}.casa>div{padding:20px 20px 24px}}
+  /* Costo: dos maneras */
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .dos>div{background:#fff;color:var(--ink);border-radius:16px;padding:22px}
+  .dos h3{margin:0 0 4px;font-size:18px;line-height:1.25;color:var(--navy)}
+  .dos .mon{margin:6px 0 8px;font-size:clamp(25px,3.6vw,34px);line-height:1.1;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+  .dos p{margin:0;font-size:16px;color:#475569}
+  @media (max-width:640px){.dos{grid-template-columns:1fr}}
+  .aparte{max-width:860px;margin:26px auto 0}
+  .aparte h3{margin:0 0 6px;font-size:22px;color:var(--navy)}
+  .aparte p{margin:0 0 14px;color:#475569}
+  .aparte ul{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;list-style:none;margin:0;padding:0}
+  .aparte li{background:#fff;border:1.5px solid var(--line);border-left:5px solid var(--orange);border-radius:10px;padding:12px 14px;font-weight:600;color:var(--navy);font-size:16.5px}
+  @media (max-width:640px){.aparte ul{grid-template-columns:1fr 1fr}}
+  /* Método */
+  .metodo{list-style:none;margin:0 auto;padding:0;max-width:760px}
+  .metodo li{position:relative;padding:0 0 30px 74px}
+  .metodo li::before{content:"";position:absolute;left:24px;top:46px;bottom:-4px;width:4px;background:var(--orange)}
+  .metodo li:last-child::before{display:none}.metodo li:last-child{padding-bottom:0}
+  .metodo .n{position:absolute;left:0;top:0;width:52px;height:52px;border-radius:50%;background:var(--bp);color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;z-index:1}
+  .metodo li:last-child .n{background:var(--ok)}
+  .metodo b{display:block;font-size:21px;line-height:1.25;color:var(--navy);padding-top:4px}
+  .metodo p{margin:6px 0 0;font-size:17.5px;color:#475569}
+  .metodo .t{display:inline-block;margin-top:8px;background:var(--bp-l);color:var(--bp-d);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:700}
+  /* Garantía */
+  .garantia{display:grid;grid-template-columns:150px 1fr;gap:34px;align-items:center;max-width:900px;margin:0 auto;background:var(--soft);border:3px solid var(--orange);border-radius:20px;padding:34px 38px}
+  .garantia svg{width:150px;height:auto;display:block}
+  .garantia h2{margin:0 0 10px}.garantia p{margin:0 0 10px;font-size:18px}.garantia .note{margin:0;font-size:15px}
+  @media (max-width:700px){.garantia{grid-template-columns:1fr;gap:16px;padding:26px 22px;text-align:center}.garantia svg{width:104px;margin:0 auto}}
+  /* Cupos */
+  .cupos{max-width:760px;margin:0 auto 30px;text-align:center}
+  .cupos .sil{display:flex;justify-content:center;gap:16px;margin:0 0 14px}
+  .cupos svg{width:64px;height:58px;color:var(--orange)}
+  .cupos p{margin:0 auto;font-size:18px;color:#475569;max-width:620px}
+  .entiendo{border:2px solid var(--orange);background:var(--soft);border-radius:12px;padding:16px;margin-top:20px}
+  .entiendo .check{margin:0;font-size:15.5px;line-height:1.5;color:var(--navy)}
+  .entiendo .check input{flex:0 0 22px;width:22px;height:22px;margin:1px 0 0;accent-color:var(--orange)}
+</style>
+</head>
+<body>
+<div class="sitehead">
+  <div class="topbar">
+    <a href="/portal-cliente">Portal de Clientes</a><a href="/colaboradores">Red de Colaboradores</a><a href="/casos-de-exito">Casos de Éxito</a><a href="/revista">Revista Técnica</a><a href="/contacto">Contacto</a>
+  </div>
+  <nav class="nav">
+    <a class="brand" href="/"><img src="/images/logo-recortado.webp" alt="ArquitectoChile.com"><span>ArquitectoChile<i>.com</i></span></a>
+    <div class="links">
+      <div class="dd"><button type="button" aria-expanded="false">Servicios</button><div class="menu">
+      <a href="/asesoria-arquitectonica-terreno">Asesoría de Arquitectura a Domicilio</a>
+      <a href="/diseno-arquitectura">Diseño de Arquitectura</a>
+      <a href="/obras-menores-empresas">Obras Menores para Empresas</a>
+      <a href="/regularizacion-inmuebles">Regularización de Inmuebles</a>
+      <a href="/permiso-edificacion-recepcion-final">Permiso de Edificación y Recepción Final</a>
+      <a href="/revisor-independiente-de-arquitectura">Revisor Independiente de Arquitectura</a>
+      <a href="/subdivision">Subdivisión de Terrenos Urbanos</a>
+      <a href="/fusion-de-terrenos">Fusión de Terrenos Urbanos</a>
+      <a href="/tasacion-viviendas-urbanas">Tasación de Viviendas Urbanas</a>
+      </div></div>
+      <div class="dd ddcalc"><button type="button" aria-expanded="false">Calculadoras</button><div class="menu" style="width:260px">
+      <a href="/calculadora-costos">Calculadora de Costos</a>
+      <a href="/calculadora-carga-de-ocupacion">Carga de Ocupación (OGUC)</a>
+      </div></div>
+      <a class="hide-m" href="/blog">Blog</a>
+    </div>
+    <div class="right">
+      <a class="cta" href="/asesoria-arquitectonica-terreno"><span class="l">Arquitecto a Domicilio</span><span class="s">Asesoría</span></a>
+      <button class="burger" type="button" aria-label="Abrir menú"><i></i><i></i><i></i></button>
+    </div>
+  </nav>
+  <div class="drawer">
+    <b>Servicios</b>
+      <a href="/asesoria-arquitectonica-terreno">Asesoría de Arquitectura a Domicilio</a>
+      <a href="/diseno-arquitectura">Diseño de Arquitectura</a>
+      <a href="/obras-menores-empresas">Obras Menores para Empresas</a>
+      <a href="/regularizacion-inmuebles">Regularización de Inmuebles</a>
+      <a href="/permiso-edificacion-recepcion-final">Permiso de Edificación y Recepción Final</a>
+      <a href="/revisor-independiente-de-arquitectura">Revisor Independiente de Arquitectura</a>
+      <a href="/subdivision">Subdivisión de Terrenos Urbanos</a>
+      <a href="/fusion-de-terrenos">Fusión de Terrenos Urbanos</a>
+      <a href="/tasacion-viviendas-urbanas">Tasación de Viviendas Urbanas</a>
+    <b>Herramientas</b>
+      <a href="/calculadora-costos">Calculadora de Costos</a>
+      <a href="/calculadora-carga-de-ocupacion">Carga de Ocupación (OGUC)</a>
+    <b>ArquitectoChile.com</b>
+      <a href="/blog">Blog</a>
+      <a href="/revista">Revista Técnica</a>
+      <a href="/casos-de-exito">Casos de Éxito</a>
+      <a href="/colaboradores">Red de Colaboradores</a>
+      <a href="/portal-cliente">Portal de Clientes</a>
+      <a href="/contacto">Contacto</a>
+  </div>
+</div>
+<div class="back"><a href="/" onclick="if(history.length>1&&document.referrer.indexOf(location.host)>-1){history.back();return false}">← Volver</a></div>
+
+<!-- PORTADA -->
+<div class="hero"><div class="wrap">
+  <span class="kicker">¿Ya tiene su parcela?</span>
+  <h1>Vea su casa, y sepa cuánto cuesta, <em>antes de poner el primer ladrillo</em></h1>
+  <p class="sub">En 3 semanas recibe su casa en 3D, la planta con medidas y el presupuesto por partidas. Todo a distancia, sin moverse de su casa.</p>
+  <div class="acc"><a class="btn" href="#pedir">Quiero mi Plan de Obra</a><a class="wa" href="https://wa.me/56950286387?text=Hola%2C%20quiero%20mi%20Plan%20de%20Obra" target="_blank" rel="noopener">Prefiero escribir por WhatsApp</a></div>
+  <ul class="tri"><li>Reviso su caso sin costo</li><li>Devolución del 100% tras la primera reunión</li><li>3 clientes al mes</li></ul>
+  <picture class="dibujo"><source media="(max-width:640px)" srcset="/images/plan-de-obra-hero-m.webp" width="900" height="720"><img src="/images/plan-de-obra-hero.webp" width="1600" height="683" alt="Una familia frente a su casa dibujada, con las ventanas encendidas" fetchpriority="high"></picture>
+</div></div>
+
+<!-- CONFIANZA -->
+<div class="proof"><div class="wrap">
+  <a href="https://www.google.com/maps/search/ArquitectoChile.com+Patricio+Becar+La+Florida" target="_blank" rel="noopener"><i class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></i><b>4,8 ★</b><span>39 reseñas en Google</span></a>
+  <div><i class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><b>Desde 1999</b><span>arquitecto, U. de Chile</span></div>
+  <div><i class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/><path d="M10 11h4"/></svg></i><b>Ex Dirección de Obras</b><span>Peñalolén, Santiago y La Florida</span></div>
+  <div><i class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><b>Respuesta personal</b><span>le escribe el arquitecto</span></div>
+</div></div>
+
+<!-- EL PROBLEMA -->
+<section class="dolor"><div class="wrap">
+  <h2 class="center">Un número en una hoja de cuaderno.<br><em>Y los ahorros de toda la vida.</em></h2>
+  <p class="lead center">Usted seguro conoce a alguien a quien le pasó. Casi siempre empieza igual.</p>
+  <ol class="escs">
+    <li class="esc"><div class="dib"><img src="/images/plan-de-obra-dolor-1-hoja.webp" width="900" height="540" loading="lazy" alt="Un maestro le entrega a una pareja una hoja de cuaderno con un precio"><span class="n">1</span></div><h3>Le dan un precio</h3><p>«Está todo incluido», le dicen. Usted confía, porque quiere empezar luego. Pero nadie escribió qué es todo.</p></li>
+    <li class="esc"><div class="dib"><img src="/images/plan-de-obra-dolor-2-aparece.webp" width="900" height="540" loading="lazy" alt="Con la obra a medias aparecen el IVA, las ventanas, el agua y el permiso"><span class="n">2</span></div><h3>Aparece lo que faltaba</h3><p>El IVA. Las ventanas. El agua. El permiso. Y en una parcela, también la fosa y la luz. Nada de eso estaba en la hoja.</p></li>
+    <li class="esc"><div class="dib"><img src="/images/plan-de-obra-dolor-3-detenida.webp" width="900" height="540" loading="lazy" alt="De noche, una familia mira su casa a medio construir"><span class="n">3</span></div><h3>La plata se acaba antes que la obra</h3><p>Con los muros arriba y sin ventanas, la casa queda esperando. Y la familia también.</p></li>
+  </ol>
+  <p class="remate">No salió cara la casa. <em>Salió cara la hoja.</em></p>
+</div></section>
+
+<!-- EL ORDEN -->
+<section class="bg"><div class="wrap">
+  <h2 class="center">El problema no es el maestro.<br>Es el orden.</h2>
+  <p class="lead center">Un buen maestro también se equivoca si nadie le dibujó la casa. Le pone precio a lo que imagina, y usted imagina otra cosa.</p>
+  <div class="orden">
+    <div><h3>Como se hace casi siempre</h3><ol><li>Busca un maestro</li><li>Le pide un precio</li><li>Empieza la obra</li><li>Descubre cuánto costaba</li></ol></div>
+    <div class="bien"><h3>Como conviene hacerlo</h3><ol><li>Ve su casa dibujada</li><li>Sabe cuánto cuesta</li><li>Pide precios por la misma casa</li><li>Hace los trámites y construye</li></ol></div>
+  </div>
+</div></section>
+
+<!-- LO QUE RECIBE -->
+<section class="camino" id="incluye"><div class="wrap">
+  <h2 class="center">Lo que recibe <em>en su Plan de Obra</em></h2>
+  <p class="lead center">Todo lo que conviene tener en la mano antes de contratar a nadie.</p>
+  <div class="pieza"><img src="/images/plan-de-obra-por-dentro.webp" width="1200" height="675" loading="lazy" alt="Una casa vista desde arriba, sin techo, con sus dormitorios, el living y la terraza"><div><strong>Su casa en 3D, por fuera y por dentro</strong><p>Le sacamos el techo para que la recorra con la vista: dónde duerme cada uno, dónde pega el sol, dónde cabe la mesa. Cambiar un dibujo es barato. Cambiar un muro, no.</p></div></div>
+  <ul class="lleva">
+    <li><img src="/images/plan-de-obra-planta.webp" width="640" height="360" loading="lazy" alt="La planta de la casa con sus cotas"><div><strong>La planta con medidas</strong><p>Cada recinto con su tamaño real. Así todos los que coticen, cotizan la misma casa.</p></div></li>
+    <li><img src="/images/plan-de-obra-presupuesto.webp" width="640" height="360" loading="lazy" alt="Una lista de partidas con su total"><div><strong>El presupuesto por partidas</strong><p>Fundaciones, muros, techo, ventanas, agua y luz. Los materiales por un lado y la mano de obra por otro.</p></div></li>
+    <li><img src="/images/plan-de-obra-manual.webp" width="640" height="360" loading="lazy" alt="Un manual con lista de revisión y un casco"><div><strong>El manual de su obra</strong><p>Qué se hace primero, qué viene después y qué mirar antes de pagar cada etapa.</p></div></li>
+    <li><img src="/images/plan-de-obra-terreno.webp" width="640" height="360" loading="lazy" alt="Una casa dentro del volumen que permite la norma"><div><strong>Lo que permite su terreno</strong><p>Cuánto puede construir, hasta qué altura, y qué revisar en una parcela: rol, agua y acceso.</p></div></li>
+    <li><img src="/images/plan-de-obra-ruta-legal.webp" width="640" height="360" loading="lazy" alt="Una persona frente a un letrero con tres caminos"><div><strong>La ruta legal</strong><p>Si le corresponde Permiso de Edificación, obra menor o Regularización, y qué papeles juntar.</p></div></li>
+    <li><img src="/images/plan-de-obra-casa-3d.webp" width="640" height="360" loading="lazy" alt="Una casa dibujada en 3D con una terraza naranja"><div><strong>Sus correcciones incluidas</strong><p>La primera versión es para rayarla. La conversamos y recién ahí hago la definitiva.</p></div></li>
+  </ul>
+  <div class="vuelve-pago"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20h24a10 10 0 010 20H16"/><path d="M16 10L6 20l10 10"/></svg><div><b>Lo que paga por el plan, se descuenta</b><span>Si después me encarga el proyecto completo, el valor del Plan de Obra se resta entero.</span></div></div>
+  <div class="ancla"><p class="g">Todo por menos de lo que cuesta <em>un metro y medio de su casa</em></p><p>Es un valor cerrado, en pesos. Se lo digo antes de que pague nada, y puede pagarlo en cuotas con su tarjeta de crédito.</p></div>
+  <div class="fin"><a class="btn" href="#pedir">Quiero saber el valor de mi plan</a></div>
+</div></section>
+
+<!-- CASAS -->
+<section id="casas"><div class="wrap">
+  <h2 class="center">Tres casas que ya dibujé</h2>
+  <p class="lead center">No son un catálogo: cada una nació de una familia y de un terreno. Mírelas como punto de partida: la suya va a ser distinta.</p>
+  <div class="casas">
+    <article class="casa"><img src="/images/plan-de-obra-casa-antonia.webp" width="1200" height="675" loading="lazy" alt="Casa Antonia: un piso, con un gran muro de piedra en el acceso"><div><h3>Casa Antonia</h3><p>Un piso y un muro de piedra que se ve desde el camino. Se entra, y toda la casa se abre hacia el patio.</p><ul><li>125 m²</li><li>1 piso</li><li>3 dormitorios</li></ul><p class="desde">Construirla: desde $125 millones</p></div></article>
+    <article class="casa"><img src="/images/plan-de-obra-casa-amalia.webp" width="1200" height="675" loading="lazy" alt="Casa Amalia: un piso largo con grandes ventanales y corredor"><div><h3>Casa Amalia</h3><p>Larga y simple. Cada pieza tiene su ventanal, y un corredor techado las une a todas.</p><ul><li>138 m²</li><li>1 piso</li><li>3 dormitorios</li></ul><p class="desde">Construirla: desde $138 millones</p></div></article>
+    <article class="casa"><img src="/images/plan-de-obra-casa-anastasia.webp" width="1200" height="675" loading="lazy" alt="Casa Anastasia: dos pisos de madera con el dormitorio principal arriba"><div><h3>Casa Anastasia</h3><p>Madera, y un segundo piso solo para el dormitorio principal. Pensada para mirar lejos.</p><ul><li>146 m²</li><li>2 pisos</li><li>3 dormitorios</li></ul><p class="desde">Construirla: desde $146 millones</p></div></article>
+  </div>
+  <p class="note center" style="margin:18px auto 0;max-width:760px">Diseños de Patricio Becar Elissegaray, dibujados a partir de sus proyectos. Imágenes referenciales. Los valores suponen terminaciones sencillas y una obra administrada por el dueño, con IVA incluido.</p>
+</div></section>
+
+<!-- CUÁNTO CUESTA -->
+<section class="bg" id="cuanto"><div class="wrap">
+  <h2 class="center">¿Cuánto cuesta una casa como la suya?</h2>
+  <p class="lead center">Mueva la barra. La misma casa cambia de precio según quién administre la obra.</p>
+  <div class="cuanto">
+    <label for="cm"><span>Superficie</span><output id="cmo" for="cm">120 m²</output></label>
+    <input id="cm" type="range" min="60" max="200" step="10" value="120">
+    <div class="dos" aria-live="polite">
+      <div><h3>Si la administra usted</h3><p class="mon" id="c1">desde $120 millones</p><p>Usted compra los materiales, contrata al maestro y responde por la obra.</p></div>
+      <div><h3>Con una constructora</h3><p class="mon" id="c2">cerca de $167 millones</p><p>Ella compra, coordina y se hace cargo de los atrasos y las pérdidas.</p></div>
+    </div>
+    <p style="margin:22px 0 0;text-align:center"><a class="btn" href="#pedir">Quiero saber mi número</a></p>
+    <p class="fuente">Estimación para casa nueva en la zona central, IVA incluido, con la UF del 31 de diciembre de 2026: 24 UF por m² con terminaciones sencillas y administración propia, y 28 UF más IVA con constructora. <a href="/blog/cuanto-cuesta-construir-una-casa-en-chile">De dónde salen estos valores</a>.</p>
+  </div>
+  <div class="aparte"><h3>Y esto casi nunca viene en el precio</h3><p>En una parcela hay gastos que están fuera de la casa. Su plan los pone en la lista desde el primer día.</p>
+    <ul><li>Fosa séptica y drenes</li><li>Agua o pozo</li><li>Empalme eléctrico</li><li>Camino de acceso</li><li>Cierros</li><li>Permiso y proyectos</li></ul></div>
+</div></section>
+
+<!-- CÓMO TRABAJAMOS -->
+<section id="como"><div class="wrap">
+  <h2 class="center">Cómo vamos a trabajar</h2>
+  <p class="lead center">Dos reuniones por video y cinco pasos. Usted siempre sabe qué viene después.</p>
+  <ol class="metodo">
+    <li><span class="n">1</span><b>Me cuenta su idea y yo reviso su caso</b><p>Por formulario o por WhatsApp. Le digo si el plan le sirve y cuánto vale. Si le conviene otro camino, también se lo digo.</p><span class="t">Sin costo</span></li>
+    <li><span class="n">2</span><b>Reserva su cupo</b><p>Paga con Mercado Pago, en las cuotas que elija con su tarjeta, y agendamos.</p></li>
+    <li><span class="n">3</span><b>Primera reunión: lo escucho a usted</b><p>Cómo viven, quién cocina, si van a llegar los nietos. Vemos su terreno, sus fotos y su presupuesto. Desde aquí corren las 3 semanas.</p><span class="t">60 minutos por video</span></li>
+    <li><span class="n">4</span><b>Ve la primera versión y la corrige</b><p>Le mando su casa dibujada. Usted anota todo lo que quiere cambiar y lo conversamos en la segunda reunión.</p><span class="t">45 minutos por video</span></li>
+    <li><span class="n">5</span><b>Recibe su plan definitivo</b><p>Con los cambios hechos y el presupuesto ajustado. Listo para salir a cotizar.</p><span class="t">Máximo 3 semanas</span></li>
+  </ol>
+</div></section>
+
+<!-- GARANTÍA -->
+<section style="padding-top:10px"><div class="wrap">
+  <div class="garantia"><svg viewBox="0 0 150 170" fill="none" aria-hidden="true"><path d="M75 6l62 22v48c0 44-27 74-62 88C40 150 13 120 13 76V28z" fill="#1E4E86" stroke="#F97316" stroke-width="7" stroke-linejoin="round"/><text x="75" y="84" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="36" fill="#fff">100%</text><path d="M54 108l15 15 28-31" stroke="#FDBA74" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div><h2>Si la primera reunión no le convence, le devuelvo todo</h2><p>El 100%. No tiene que darme explicaciones ni convencerme de nada. Prefiero devolverle su plata que dibujar una casa que usted no va a sentir suya.</p><p class="note">Me avisa por escrito dentro de las 48 horas siguientes a la primera reunión, antes de que empiece a dibujar.</p></div></div>
+</div></section>
+
+<!-- QUÉ ES Y QUÉ NO ES -->
+<section class="bg"><div class="wrap">
+  <h2 class="center">Lo que este plan no es</h2>
+  <p class="lead center">Mejor leerlo ahora que a mitad de camino.</p>
+  <div class="hace">
+    <div class="nh"><h3>Es para decidir</h3><ul>
+      <li>Un diseño preliminar en 3D, hecho para su terreno y su familia</li>
+      <li>Un presupuesto estimado, partida por partida</li>
+      <li>Una sola base para cotizar con dos o tres maestros</li>
+      <li>El mapa de los trámites que le corresponden</li>
+    </ul></div>
+    <div class="ot"><h3>No es para construir</h3><ul>
+      <li><b>No incluye Permiso de Edificación ni Recepción Final</b><span>No se presenta a la municipalidad y no autoriza a construir.</span></li>
+      <li><b>No incluye cálculo estructural</b><span>Lo hace y lo firma un ingeniero.</span></li>
+      <li><b>No incluye visitas a terreno</b><span>Trabajo con sus fotos, sus medidas y su plano.</span></li>
+      <li><b>No es una cotización cerrada</b><span>El precio final lo pone quien construya.</span></li>
+    </ul></div>
+  </div>
+  <p class="otra">¿Quiere que siga con el proyecto y el permiso? Lo que pagó por el plan se descuenta.</p>
+</div></section>
+
+<!-- RESEÑAS -->
+<section><div class="wrap">
+  <h2 class="center">Lo que dicen nuestros clientes en Google</h2>
+  <p class="lead center">4,8 de 5 con 39 reseñas.</p>
+  <div class="reviews">
+    <figure class="card"><div class="stars" aria-label="5 estrellas">★★★★★</div><blockquote>Muy amable y claro. Tengo un proyecto de ampliación en mi casa y Patricio lo entendió muy bien, nos explicó cómo se podía llevar a cabo, qué resultados podíamos esperar y los pasos a seguir.</blockquote><figcaption><b>Denisse O.</b> · proyecto de ampliación</figcaption></figure>
+    <figure class="card"><div class="stars" aria-label="5 estrellas">★★★★★</div><blockquote>Muy buena experiencia con el Sr. Patricio Becar, contraté sus servicios para regularización de una ampliación, cumplió con todo el proceso desde el principio hasta el final. Buen profesional.</blockquote><figcaption><b>Cristian S.</b> · regularización de una ampliación</figcaption></figure>
+  </div>
+  <p class="center" style="margin-top:18px"><a class="lk" href="https://www.google.com/maps/search/ArquitectoChile.com+Patricio+Becar+La+Florida" target="_blank" rel="noopener">Ver las 39 reseñas en Google Maps →</a></p>
+</div></section>
+
+<!-- FORMULARIO -->
+<section class="bg" id="pedir"><div class="wrap">
+  <div class="cupos"><div class="sil" aria-hidden="true"><svg viewBox="0 0 64 58" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 30L32 6l27 24"/><path d="M12 25v28h40V25"/><path d="M26 53V37h12v16"/></svg><svg viewBox="0 0 64 58" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 30L32 6l27 24"/><path d="M12 25v28h40V25"/><path d="M26 53V37h12v16"/></svg><svg viewBox="0 0 64 58" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 30L32 6l27 24"/><path d="M12 25v28h40V25"/><path d="M26 53V37h12v16"/></svg></div>
+  <h2>Tres casas al mes. No más.</h2><p>Las dibujo yo. Con más de tres, alguna quedaría a medias, y ninguna familia merece ser esa.</p></div>
+  <div class="pide"><div class="recibe">
+    <h3>Qué pasa después</h3>
+    <ul>
+      <li><b>Leo su caso</b>Su idea, su terreno y lo que quiere lograr. Sin costo.</li>
+      <li><b>Le digo el valor del plan</b>Cerrado y en pesos, antes de partir.</li>
+      <li><b>Usted decide</b>Si reserva, agendamos la primera reunión. Si no, no me debe nada.</li>
+    </ul>
+    <p class="trato"><b>Ayuda mucho, pero no es obligación:</b> el plano del terreno, fotos y el Certificado de Informaciones Previas (CIP). <a class="lk" href="/como-pedir-cip" target="_blank" rel="noopener">Cómo se pide</a></p>
+  </div><div>
+  <form id="f" novalidate>
+    <label class="f" for="nombre">Su nombre</label>
+    <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+    <div class="row">
+      <div><label class="f" for="tel">Teléfono o WhatsApp</label><input id="tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required></div>
+      <div><label class="f" for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="email" required></div>
+    </div>
+    <label class="f" for="dir">¿Dónde está el terreno?</label>
+    <input id="dir" name="direccion" type="text" placeholder="Ej.: Parcela 12, camino El Rosario, Curacaví" required>
+    <div class="row">
+      <div><label class="f" for="obra">¿Qué quiere hacer?</label>
+        <select id="obra" name="obra" required><option value="">Elija una opción</option><option>Casa nueva en una parcela</option><option>Casa nueva en la ciudad</option><option>Ampliar la casa que tengo</option><option>Otra obra</option></select></div>
+      <div><label class="f" for="m2">¿Cuántos m², más o menos?</label>
+        <select id="m2" name="m2" required><option value="">Elija una opción</option><option>Hasta 90 m²</option><option>Entre 90 y 140 m²</option><option>Entre 140 y 200 m²</option><option>Más de 200 m²</option><option>No lo sé</option></select></div>
+    </div>
+    <div class="row">
+      <div><label class="f" for="terreno">¿El terreno tiene rol propio?</label>
+        <select id="terreno" name="terreno" required><option value="">Elija una opción</option><option>Sí, tiene rol propio</option><option>No, tengo derechos o una cesión</option><option>Todavía no lo compro</option><option>No lo sé</option></select></div>
+      <div><label class="f" for="pendiente">¿Tiene pendiente?</label>
+        <select id="pendiente" name="pendiente" required><option value="">Elija una opción</option><option>Es plano</option><option>Pendiente suave</option><option>Pendiente fuerte</option><option>No lo sé</option></select></div>
+    </div>
+    <label class="f" for="idea">Cuénteme su idea <span class="hint">· opcional</span></label>
+    <textarea id="idea" name="idea" placeholder="Ej.: tres dormitorios, cocina abierta y una terraza para el asado"></textarea>
+    <div class="hp" aria-hidden="true"><label>Empresa web<input type="text" name="empresa_web" tabindex="-1" autocomplete="off"></label></div>
+    <div class="entiendo"><label class="check"><input type="checkbox" id="alcance" required><span><b>Entiendo que es un diseño preliminar en 3D.</b> No incluye Permiso de Edificación, Recepción Final, cálculo estructural, visitas a terreno ni trámites municipales, y no me autoriza a construir.</span></label></div>
+    <label class="check"><input type="checkbox" id="ok" required><span>Acepto que ArquitectoChile.com use estos datos para responderme. <a class="lk" href="/politica-privacidad" target="_blank" rel="noopener">Política de privacidad</a></span></label>
+    <div class="warn" id="warn" role="alert"></div>
+    <p style="margin:22px 0 0"><button class="btn" type="submit" id="send" style="width:100%">Quiero que revise mi caso</button></p>
+    <p class="note" style="text-align:center;margin:12px 0 0">Sin costo y sin compromiso. Todavía no paga nada.</p>
+  </form>
+  <div class="ok" id="done">
+    <h3>¡Recibido! Ya tengo su caso.</h3>
+    <p>Lo voy a leer yo mismo. Le escribiré con el valor de su Plan de Obra y lo que necesito para partir.</p>
+    <p style="margin:24px 0 6px;font-size:21px;font-weight:800;color:var(--navy);line-height:1.25">¿Quiere ir adelantando?</p>
+    <p>Tome fotos del terreno desde las esquinas y busque cualquier dibujo de su idea. Me los puede mandar por WhatsApp.</p>
+    <p><a class="btn" href="https://wa.me/56950286387?text=Hola%2C%20acabo%20de%20enviar%20el%20formulario%20del%20Plan%20de%20Obra" target="_blank" rel="noopener">Escribirme por WhatsApp</a></p>
+  </div>
+  <p class="center" style="margin:18px 0 0">¿Prefiere conversar? <a class="lk" href="https://wa.me/56950286387?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Plan%20de%20Obra" target="_blank" rel="noopener">Escríbame por WhatsApp →</a></p>
+  </div></div>
+</div></section>
+
+<!-- QUIÉN LO HACE -->
+<section><div class="wrap">
+  <div class="author">
+    <img src="/images/patricio-circulo.png" alt="Patricio Becar Elissegaray, arquitecto">
+    <div><h2 style="margin-bottom:6px">Patricio Becar Elissegaray</h2>
+    <p style="margin:0">Arquitecto de la Universidad de Chile desde 1999 y revisor independiente de arquitectura. Trabajó en las Direcciones de Obras de Peñalolén, Santiago y La Florida. Por eso mira su casa desde los dos lados: cómo va a vivir usted y qué le van a pedir para construirla.</p></div>
+  </div>
+</div></section>
+
+<!-- PREGUNTAS FRECUENTES -->
+<section class="bg"><div class="wrap faq">
+  <h2 class="center">Preguntas frecuentes</h2>
+  <details><summary>¿Cuánto vale el Plan de Obra?</summary><p>Menos que un metro y medio de la casa que quiere construir. Es un valor cerrado, en pesos, y se lo digo apenas reviso su caso, antes de que pague nada.</p></details>
+  <details><summary>¿Puedo pagarlo en cuotas?</summary><p>Sí. Se paga completo al partir, con Mercado Pago, y ahí usted elige las cuotas de su tarjeta de crédito.</p></details>
+  <details><summary>¿Y si no me gusta?</summary><p>Tiene dos resguardos. Si después de la primera reunión no le convence, le devuelvo el 100%. Y si seguimos, la primera versión es para corregirla: usted anota sus observaciones, las conversamos en la segunda reunión y recién ahí hago la versión definitiva.</p></details>
+  <details><summary>¿Me sirve para pedir el Permiso de Edificación?</summary><p>Por sí solo, no. Es un diseño preliminar para decidir y cotizar; no se presenta a la municipalidad. Si después me encarga el proyecto completo, lo que pagó por el plan se descuenta. Vea <a class="lk" href="/permiso-edificacion-recepcion-final">cómo se pide el permiso</a>.</p></details>
+  <details><summary>¿Con el plan ya puedo empezar a construir?</summary><p>No. Para construir se necesita Permiso de Edificación, también en una parcela. El plan le dice qué trámite le corresponde y qué papeles juntar, para que parta en orden.</p></details>
+  <details><summary>¿Qué tan exacto es el presupuesto?</summary><p>Es un estimado por partidas, con materiales y mano de obra separados. Le sirve para saber si su idea cabe en su bolsillo y para que todos le coticen la misma casa. El precio final lo pone quien construya.</p></details>
+  <details><summary>¿Tiene que venir a mi terreno?</summary><p>No. Trabajo a distancia, con sus fotos, sus medidas y el plano del terreno si lo tiene. Si prefiere que nos veamos en persona, existe la <a class="lk" href="/asesoria-arquitectonica-terreno">asesoría en terreno</a>.</p></details>
+  <details><summary>¿Qué necesito para partir?</summary><p>Una idea de lo que quiere y fotos del terreno. Si tiene el plano y el Certificado de Informaciones Previas (CIP), mucho mejor: <a class="lk" href="/como-pedir-cip">así se pide</a>.</p></details>
+  <details><summary>¿Sirve si voy a construir en la ciudad o a ampliar?</summary><p>Sí. La página habla de parcelas porque ahí aparecen más gastos de sorpresa, pero el plan sirve para cualquier casa. Cuénteme su caso en el formulario.</p></details>
+  <details><summary>¿Ustedes construyen la casa?</summary><p>No. Usted construye con quien elija. Nosotros le entregamos el plan para que cotice y controle con la información en la mano.</p></details>
+</div></section>
+
+<!-- CIERRE -->
+<section class="center"><div class="wrap">
+  <h2>La parcela ya la tiene. Falta verla con su casa puesta.</h2>
+  <p class="lead">Si el plan le muestra que no le alcanza, también le sirvió: lo supo en un dibujo, y no con los muros arriba.</p>
+  <a class="btn" href="#pedir">Quiero mi Plan de Obra</a>
+  <p style="margin:16px 0 0"><a class="lk" href="https://wa.me/56950286387?text=Hola%2C%20quiero%20mi%20Plan%20de%20Obra" target="_blank" rel="noopener">O escríbame por WhatsApp →</a></p>
+  <p class="pd"><b>P. D.:</b> Si leyó hasta aquí de un salto, esto es lo importante: en 3 semanas ve su casa en 3D y sabe cuánto cuesta. Si la primera reunión no le convence, le devuelvo el 100%. Y si después me encarga el proyecto, lo que pagó se descuenta. ¿Ya le dieron un precio en una hoja? Tráigalo a la primera reunión.</p>
+</div></section>
+
+<a class="stick" id="stick" href="#pedir">Quiero mi Plan de Obra</a>
+
+<footer class="sitefoot"><div class="fw">
+  <div class="cols">
+    <div>
+      <a href="/"><img class="logo" src="/images/logo-nocturno-casa.webp" width="895" height="606" loading="lazy" alt="ArquitectoChile.com"></a>
+      <p class="who">Arq. Patricio Becar Elissegaray</p>
+      <p class="cred">Universidad de Chile · Revisor independiente de arquitectura MINVU · MBA · Desde 1999</p>
+      <div class="soc"><a href="https://www.instagram.com/patricio.becar.elissegaray/" target="_blank" rel="noopener">Instagram</a><span>·</span><a href="https://www.linkedin.com/in/patriciobecar/" target="_blank" rel="noopener">LinkedIn</a><span>·</span><a href="https://www.facebook.com/arquitectoconstructor" target="_blank" rel="noopener">Facebook</a></div>
+    </div>
+    <div>
+      <h4>Servicios</h4>
+      <ul>
+          <li><a href="/asesoria-arquitectonica-terreno">Asesoría a Domicilio</a></li>
+          <li><a href="/diseno-arquitectura">Diseño de Arquitectura</a></li>
+          <li><a href="/regularizacion-inmuebles">Regularización de Inmuebles</a></li>
+          <li><a href="/fusion-de-terrenos">Fusión de Terrenos</a></li>
+          <li><a href="/subdivision">Subdivisión de Terrenos</a></li>
+          <li><a href="/revisor-independiente-de-arquitectura">Revisor Independiente de Arquitectura</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Recursos</h4>
+      <ul>
+          <li><a href="/antes-de-construir">Antes de Construir</a></li>
+          <li><a href="/calculadora-costos">Calculadora de Costos</a></li>
+          <li><a href="/calculadora-carga-de-ocupacion">Calculadora Carga de Ocupación</a></li>
+          <li><a href="/#ebook">Ebook Gratuito</a></li>
+          <li><a href="/revista">Revista</a></li>
+          <li><a href="/portal-cliente">Portal del Cliente</a></li>
+          <li><a href="/colaboradores">Colaboradores</a></li>
+      </ul>
+      <h4 class="mt">Legal</h4>
+      <ul>
+          <li><a href="/aviso-legal">Aviso Legal</a></li>
+          <li><a href="/politica-privacidad">Política de Privacidad</a></li>
+          <li><a href="/politica-cookies">Cookies</a></li>
+      </ul>
+    </div>
+    <div class="ct">
+      <h4>Contacto</h4>
+      <a href="mailto:contacto@arquitectochile.com">contacto@arquitectochile.com</a>
+      <a href="https://wa.me/56950286387?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Plan%20de%20Obra" target="_blank" rel="noopener">WhatsApp +56 9 5028 6387</a>
+      <a href="tel:+56979316827">Llamar +56 9 7931 6827</a>
+      <div>Av. Vicuña Mackenna Pte. 7735<br>La Florida, Santiago<br>Región Metropolitana</div>
+      <a href="https://maps.app.goo.gl/2xs5GE5gcr3R5ouf9" target="_blank" rel="noopener">Ver en Google Maps →</a>
+      <a class="btnf" href="/contacto">Solicitar Asesoría →</a>
+    </div>
+  </div>
+  <div class="bottom">
+    <img src="/images/logo-nocturno.webp" width="895" height="606" loading="lazy" alt="ArquitectoChile.com">
+    <p>&copy; 2026 ArquitectoChile.com · Todos los derechos reservados</p>
+  </div>
+</div></footer>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  // Cuánto cuesta: 24 UF/m² con IVA (administración propia) y 28 UF/m² + IVA (constructora)
+  const UF = 41678.5, cm = $('#cm');
+  const calc = () => {
+    const m = +cm.value, v = u => Math.round(m * u * UF / 1e6);
+    $('#cmo').textContent = m + ' m²';
+    $('#c1').textContent = 'desde $' + v(24) + ' millones';
+    $('#c2').textContent = 'cerca de $' + v(28 * 1.19) + ' millones';
+  };
+  cm.addEventListener('input', calc);
+  calc();
+  // Barra fija en celular
+  const stick = $('#stick'), form = $('#pedir'), hero = $('.hero');
+  if ('IntersectionObserver' in window) {
+    let heroOut = false, formIn = false;
+    const upd = () => stick.classList.toggle('on', heroOut && !formIn);
+    new IntersectionObserver(e => { heroOut = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; upd(); }).observe(hero);
+    new IntersectionObserver(e => { formIn = e[0].isIntersecting; upd(); }, { threshold: 0.15 }).observe(form);
+  }
+  // Envío del formulario
+  const f = $('#f'), warn = $('#warn');
+  f.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    warn.style.display = 'none';
+    const v = n => (f.elements[n].value || '').trim();
+    const falta = [];
+    if (!v('nombre')) falta.push('su nombre');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('correo'))) falta.push('un correo válido');
+    if (v('telefono').replace(/\D/g, '').length < 8) falta.push('su teléfono o WhatsApp');
+    if (!v('direccion')) falta.push('dónde está el terreno');
+    if (!v('obra')) falta.push('qué quiere hacer');
+    if (!v('m2')) falta.push('los m²');
+    if (!v('terreno')) falta.push('el rol del terreno');
+    if (!v('pendiente')) falta.push('la pendiente');
+    if (!$('#alcance').checked) falta.push('marcar que entiende qué no incluye');
+    if (!$('#ok').checked) falta.push('la aceptación de datos');
+    if (falta.length) { warn.textContent = 'Falta: ' + falta.join(', ') + '.'; warn.style.display = 'block'; return; }
+    const btn = $('#send'); btn.disabled = true; btn.textContent = 'Enviando…';
+    try {
+      const r = await fetch('/api/formulario', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          servicio: 'plan-de-obra', nombre: v('nombre'), correo: v('correo'), telefono: v('telefono'),
+          empresa_web: v('empresa_web'),
+          respuestas: [
+            { p: 'Dónde está el terreno', r: v('direccion') },
+            { p: 'Qué quiere hacer', r: v('obra') },
+            { p: 'Superficie aproximada', r: v('m2') },
+            { p: '¿Rol propio?', r: v('terreno') },
+            { p: 'Pendiente', r: v('pendiente') },
+            { p: 'Su idea', r: v('idea') },
+            { p: 'Alcance', r: 'Marcó que entiende que es un diseño preliminar, sin permiso ni visitas, y que no autoriza a construir' },
+            { p: 'Origen', r: 'Página /plan-de-obra' }
+          ]
+        })
+      });
+      if (!r.ok) throw new Error('http ' + r.status);
+      f.style.display = 'none'; $('#done').style.display = 'block'; $('#done').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (e) {
+      warn.textContent = 'No pudimos enviarlo. Escríbanos por WhatsApp al +56 9 5028 6387 o a contacto@arquitectochile.com.'; warn.style.display = 'block';
+      btn.disabled = false; btn.textContent = 'Quiero que revise mi caso';
+    }
+  });
+})();
+</script>
+<script>
+(function(){
+  var dds=document.querySelectorAll('.nav .dd');
+  dds.forEach(function(d){d.querySelector('button').addEventListener('click',function(e){e.stopPropagation();var o=d.classList.contains('open');dds.forEach(function(x){x.classList.remove('open')});if(!o)d.classList.add('open')})});
+  document.addEventListener('click',function(){dds.forEach(function(x){x.classList.remove('open')})});
+  var dr=document.querySelector('.drawer');document.querySelector('.burger').addEventListener('click',function(){dr.classList.toggle('open')});
+  dr.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){dr.classList.remove('open')})});
+})();
+</script>
+</body>
+</html>
