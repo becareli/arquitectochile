@@ -4,7 +4,10 @@
 //   TELEGRAM_CHAT_ID   = id numérico de la cuenta de Patricio
 // Si faltan, no hace nada (no rompe la entrada de leads). Nunca lanza errores hacia afuera.
 
+import { tipoDe } from "@shared/contactos";
+
 interface LeadAviso {
+  kind?: string | null;
   name: string;
   email?: string | null;
   phone?: string | null;
@@ -20,8 +23,12 @@ export const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<
 export function avisarLeadTelegram(lead: LeadAviso, repetido = false): void {
   const tel = (lead.phone ?? "").replace(/[^\d]/g, "");
   const linea = (k: string, v?: string | null) => (v && v.trim() ? `${k}: ${esc(v.trim().slice(0, 300))}` : null);
+  const tipo = tipoDe(lead);
+  const titulo = tipo === "colaborador" ? "👷 <b>Postulante a la red</b> · queda en Oficina"
+    : tipo === "proveedor" ? "🧰 <b>Proveedor ofrece sus servicios</b> · queda en Oficina"
+    : repetido ? "🔁 <b>Lead existente actualizado</b>" : "🔔 <b>Nuevo lead</b> · responder en menos de 5 minutos";
   const texto = [
-    repetido ? "🔁 <b>Lead existente actualizado</b>" : "🔔 <b>Nuevo lead</b> · responder en menos de 5 minutos",
+    titulo,
     linea("Nombre", lead.name),
     linea("Servicio", lead.helpType),
     linea("Origen", lead.source),

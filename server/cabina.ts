@@ -1,17 +1,18 @@
 import crypto from "node:crypto";
 import { avisarLeadTelegram } from "./aviso-telegram";
 import type { Express, RequestHandler } from "express";
-import { asc, desc, eq, sql } from "drizzle-orm";
+import { asc, desc, eq, notInArray, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "./db";
 import {
-  clientFeedback, clientPayments, clientProjects, clientReferrals, collaborators, leads,
+  clientFeedback, clientMeetings, clientPayments, clientProjects, clientReferrals, collaborators, leads,
   officeQuotes, officeRfqs, officeTasks, permitEvents, planTasks, projectLedger,
 } from "@shared/schema";
 import { domReviews, type PermitRow } from "./office-dashboard";
 import { loadFollowTheMoney } from "./obra";
 import { listarPresupuestos } from "./presupuestos";
 import { proximoPaso } from "@shared/presupuestos";
+import { TIPOS, completaFicha, mismaPersona, sinServicio, tipoDe } from "@shared/contactos";
 
 /**
  * Cabina de mando: una sola respuesta con todo lo que la página única necesita.
@@ -73,12 +74,18 @@ const leadPatch = z.object({
   email: z.string().max(160).optional(),
   comuna: z.string().max(80).optional(),
   helpType: z.string().max(80).optional(),
-  message: z.string().max(4000).optional(), // notas del lead
+  message: z.string().max(20000).optional(), // notas del lead
+  kind: z.enum(TIPOS).optional(),
 });
 
 /** Hook que la sincronización con Trello reemplaza al activarse. */
 export let onLeadChanged: (leadId: number) => void = () => {};
 export function setLeadHook(fn: (leadId: number) => void) { onLeadChanged = fn; }
+
+/** Igual, para cuando una ficha se elimina o se une con otra. */
+type LeadRow = typeof leads.$inferSelect;
+export let onLeadDeleted: (lead: LeadRow) => void = () => {};
+export function setLeadDeletedHook(fn: (lead: LeadRow) => void) { onLeadDeleted = fn; }
 
 export const stageOf = (s: string | null) => (s === "new" || !s ? "nuevo" : s === "contacted" ? "contactado" : s);
 const monthKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
@@ -90,6 +97,17 @@ async function ensurePlanSeed() {
   await db.insert(planTasks).values(PLAN_SEED.map((t) => ({ axis: t.axis, text: t.text, urgent: !!t.urgent, done: !!t.done, doneAt: t.done ? new Date() : null })));
 }
 
+class ErrorUnir extends Error { constructor(public status: number, message: string) { super(message); } }
+const esReferencia = (e: unknown) => [e, (e as { cause?: unknown })?.cause].some((x) => (x as { code?: string } | undefined)?.code === "23503");
+
+/** Otra ficha abierta de la misma persona, para ofrecer unirlas. */
+function duplicadoDe(l: LeadRow, filas: LeadRow[]) {
+  const abierta = (x: LeadRow) => !["ganado", "perdido"].includes(stageOf(x.status));
+  if (!abierta(l)) return null;
+  const otra = filas.find((x) => x.id !== l.id && abierta(x) && tipoDe(x) === tipoDe(l) && mismaPersona(l, x));
+  return otra ? { id: otra.id, name: otra.name } : null;
+}
+
 export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
   app.get("/api/office/admin/cabina", isAdmin, async (_req, res) => {
     await ensurePlanSeed();
@@ -98,7 +116,7 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
     const monthStart = new Date(today.getFullYear(), today.getMonth(), 1);
     const yearStart = new Date(today.getFullYear(), 0, 1);
 
-    const [payments, projects, tasks, collabs, events, rfqs, quotes, feedback, leadRows, referrals, plan, ledger] = await Promise.all([
+    const [payments, projects, tasks, collabs, events, rfqs, quotes, feedback, contactRows, referrals, plan, ledger] = await Promise.all([
       db.select({ p: clientPayments, line: clientProjects.serviceLine, code: clientProjects.code, name: clientProjects.name }).from(clientPayments).innerJoin(clientProjects, eq(clientProjects.id, clientPayments.projectId)),
       db.select().from(clientProjects),
       db.select({ t: officeTasks, discipline: collaborators.discipline, who: collaborators.name }).from(officeTasks).leftJoin(collaborators, eq(collaborators.id, officeTasks.collaboratorId)),
@@ -142,7 +160,9 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
     const lines = Array.from(byLine.entries()).map(([k, v]) => ({ key: k, name: SERVICE_LINES[k] ?? "Sin clasificar", amount: v })).sort((a, b) => b.amount - a.amount);
 
     // ---------- Leads ----------
-    const live = leadRows.filter((l) => stageOf(l.status) !== "perdido" || now - new Date(l.createdAt).getTime() < 30 * DAY);
+    // Solo clientes: postulantes y proveedores se ven en Oficina y no cuentan en estas cifras
+    const leadRows = contactRows.filter((l) => tipoDe(l) === "cliente");
+    const live = leadRows;
     // Dirección de la propiedad: la calle guardada o la línea "Dirección…: …" del mensaje del formulario
     const direccionDe = (l: typeof live[number]) => (l.calle || /^Direcci[oó]n[^:\n]*:\s*(.+)$/mi.exec(l.message ?? "")?.[1] || "").trim() || null;
     const leadCards = live.map((l) => ({
@@ -150,6 +170,7 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
       value: l.estimatedValue ? Number(l.estimatedValue) : null, nextAction: l.nextAction,
       days: Math.floor((now - new Date(l.stageChangedAt ?? l.createdAt).getTime()) / DAY), phone: l.phone,
       email: l.email, notes: l.message, createdAt: l.createdAt,
+      duplicateOf: duplicadoDe(l, leadRows),
       presupuesto: (l.conversionData as { presupuesto?: unknown } | null)?.presupuesto ?? null, // folio, total y cuotas del presupuesto respondido
       // Ficha completa = contacto, ubicación, motivo y documentos.
       missing: [
@@ -214,6 +235,9 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
     leadCards.filter((l) => l.stage === "nuevo" && l.days >= 1).forEach((l) => briefing.push({ tone: "orange", axis: "Ventas", title: `Lead sin contactar: ${l.address || l.name}`, detail: `Llegó hace ${l.days} días${l.service ? ` · ${l.service}` : ""}`, action: "Ver lead", href: "#leads" }));
     rfqs.forEach((q) => briefing.push({ tone: "blue", axis: "Colaboradores", title: `Cotización abierta: ${q.title}`, detail: "Revise las ofertas de los colaboradores", action: "Comparar", href: "oficina" }));
 
+    const redSinResponder = contactRows.filter((l) => tipoDe(l) !== "cliente" && stageOf(l.status) === "nuevo").length;
+    if (redSinResponder) briefing.push({ tone: "blue", axis: "Colaboradores", title: redSinResponder === 1 ? "1 postulante o proveedor sin responder" : `${redSinResponder} postulantes o proveedores sin responder`, detail: "Escribieron para trabajar con la oficina", action: "Ver en Oficina", href: "oficina" });
+
     // Presupuestos a mano que toca seguir (si la tabla aún no existe, la cabina igual carga)
     (await listarPresupuestos().catch(() => [])).filter((b) => !b.automatic && b.status === "enviado" && proximoPaso(b).atrasado)
       .forEach((b) => briefing.push({ tone: "orange", axis: "Ventas", title: `${proximoPaso(b).accion}: ${b.address}`, detail: `Presupuesto de ${b.clientName} enviado el ${b.sentDate.split("-").reverse().join("-")}`, action: "Ver presupuesto", href: "#presupuestos" }));
@@ -270,27 +294,27 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
     const d = parsed.data;
     // Asesoría a domicilio: la reserva se confirma por WhatsApp, junto con los datos de pago.
     const accion = /domicilio/i.test(d.source) ? "WhatsApp: confirmar visita y enviar datos de pago" : "Contactar dentro de 24 h";
-    // Una sola ficha por cliente: si ya existe un lead abierto con el mismo correo, se completa ese.
-    const correo = (d.email ?? "").trim().toLowerCase();
-    if (correo) {
-      const [prev] = await db.select().from(leads)
-        .where(sql`lower(${leads.email}) = ${correo} and ${leads.status} not in ('ganado','perdido')`)
-        .orderBy(desc(leads.createdAt)).limit(1);
+    // Una sola ficha por persona: si ya existe una abierta con el mismo correo o teléfono, se completa esa.
+    {
+      const abiertas = await db.select().from(leads).where(notInArray(leads.status, ["ganado", "perdido"])).orderBy(desc(leads.createdAt));
+      const prev = abiertas.find((l) => completaFicha(l, d));
       if (prev) {
         const adj = [...((prev.attachments as unknown[]) ?? []), ...(d.attachments ?? [])];
         const fecha = new Date().toLocaleDateString("es-CL");
         const [merged] = await db.update(leads).set({
+          email: prev.email || d.email || "",
           phone: prev.phone || d.phone || "",
           calle: prev.calle || d.address || null,
           comuna: prev.comuna || d.comuna || null,
-          helpType: prev.helpType || d.helpType || null,
+          helpType: (sinServicio(prev.helpType) ? d.helpType : prev.helpType) || prev.helpType || null,
+          ...(tipoDe(d) !== "cliente" && tipoDe(prev) === "cliente" ? { kind: tipoDe(d) } : {}), // recién ahora se supo quién es
           message: [prev.message, d.message ? `— ${d.source} (${fecha}) —\n${d.message}` : null].filter(Boolean).join("\n\n"),
           attachments: adj.length ? adj : null,
           nextAction: !prev.nextAction || prev.nextAction === "Contactar dentro de 24 h" ? accion : prev.nextAction,
           lastActivity: new Date(),
         }).where(eq(leads.id, prev.id)).returning();
         onLeadChanged(merged.id);
-        avisarLeadTelegram({ name: d.name, email: d.email, phone: merged.phone, comuna: merged.comuna, helpType: d.helpType, source: d.source, address: merged.calle, message: d.message }, true);
+        avisarLeadTelegram({ kind: tipoDe(merged), name: d.name, email: d.email, phone: merged.phone, comuna: merged.comuna, helpType: d.helpType, source: d.source, address: merged.calle, message: d.message }, true);
         return res.status(200).json({ ok: true, id: merged.id, merged: true });
       }
     }
@@ -329,9 +353,10 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
     const d = parsed.data;
     const correo = d.email.trim().toLowerCase();
     const nota = d.note ? `— ${new Date().toLocaleDateString("es-CL")} —\n${d.note}` : null;
-    const [prev] = await db.select().from(leads)
+    const abiertos = await db.select().from(leads)
       .where(sql`lower(${leads.email}) = ${correo} and ${leads.status} not in ('ganado','perdido')`)
-      .orderBy(desc(leads.createdAt)).limit(1);
+      .orderBy(desc(leads.createdAt)).limit(20);
+    const prev = abiertos.find((l) => tipoDe(l) === "cliente"); // los presupuestos son solo de clientes
     if (prev) {
       const [upd] = await db.update(leads).set({
         status: d.status,
@@ -384,10 +409,80 @@ export function registerCabinaRoutes(app: Express, isAdmin: RequestHandler) {
       ...(d.comuna !== undefined ? { comuna: d.comuna } : {}),
       ...(d.helpType !== undefined ? { helpType: d.helpType } : {}),
       ...(d.message !== undefined ? { message: d.message } : {}),
+      ...(d.kind ? { kind: d.kind } : {}),
     }).where(eq(leads.id, id)).returning();
     if (!updated) return res.status(404).json({ error: "Lead no encontrado." });
     onLeadChanged(id);
     res.json(updated);
+  });
+
+  // Oficina: postulantes a la red y proveedores
+  app.get("/api/office/admin/contactos", isAdmin, async (_req, res) => {
+    const rows = (await db.select().from(leads).orderBy(desc(leads.createdAt))).filter((l) => tipoDe(l) !== "cliente");
+    const perfiles = new Set((await db.select({ email: collaborators.email }).from(collaborators)).map((c) => c.email.toLowerCase()));
+    res.json(rows.map((l) => ({
+      id: l.id, kind: tipoDe(l), name: l.name, phone: l.phone, email: l.email, comuna: l.comuna, service: l.helpType, source: l.source,
+      stage: stageOf(l.status), notes: l.message, createdAt: l.createdAt, attachments: l.attachments ?? [],
+      hasProfile: !!l.email && perfiles.has(l.email.trim().toLowerCase()), duplicateOf: duplicadoDe(l, rows),
+    })));
+  });
+
+  // Elimina la ficha de verdad. "Perdido" es para ventas que no resultaron; esto es para pruebas y registros muertos.
+  app.delete("/api/office/admin/leads/:id", isAdmin, async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id)) return res.status(400).json({ error: "Datos inválidos." });
+    const [lead] = await db.select().from(leads).where(eq(leads.id, id)).limit(1);
+    if (!lead) return res.status(404).json({ error: "Lead no encontrado." });
+    if (stageOf(lead.status) === "ganado") return res.status(409).json({ error: "Este lead ya es un trabajo ganado y no se puede eliminar." });
+    try {
+      await db.transaction(async (tx) => {
+        await tx.update(clientMeetings).set({ leadId: null }).where(eq(clientMeetings.leadId, id));
+        await tx.delete(leads).where(eq(leads.id, id));
+      });
+    } catch (e) {
+      if (esReferencia(e)) return res.status(409).json({ error: "Tiene cotizaciones u otros registros asociados. Márquelo como perdido." });
+      console.error("eliminar lead:", e);
+      return res.status(500).json({ error: "No se pudo eliminar." });
+    }
+    onLeadDeleted(lead);
+    res.json({ ok: true });
+  });
+
+  // Une dos fichas de la misma persona: la primera se completa con la segunda, y la segunda se elimina
+  app.post("/api/office/admin/leads/:id/unir", isAdmin, async (req, res) => {
+    const id = Number(req.params.id);
+    const parsed = z.object({ con: z.number().int() }).safeParse(req.body);
+    if (!Number.isInteger(id) || !parsed.success || parsed.data.con === id) return res.status(400).json({ error: "Datos inválidos." });
+    try {
+      const { queda, sale } = await db.transaction(async (tx) => {
+        const [a] = await tx.select().from(leads).where(eq(leads.id, id)).for("update").limit(1);
+        const [b] = await tx.select().from(leads).where(eq(leads.id, parsed.data.con)).for("update").limit(1);
+        if (!a || !b) throw new ErrorUnir(404, "Lead no encontrado.");
+        if (tipoDe(a) !== tipoDe(b) || !mismaPersona(a, b)) throw new ErrorUnir(409, "Las fichas no son de la misma persona.");
+        if ([a, b].some((l) => ["ganado", "perdido"].includes(stageOf(l.status)))) throw new ErrorUnir(409, "Solo se unen fichas abiertas.");
+        const adj = [...((a.attachments as unknown[]) ?? []), ...((b.attachments as unknown[]) ?? [])];
+        const masAvanzada = LEAD_STAGES.indexOf(stageOf(b.status) as typeof LEAD_STAGES[number]) > LEAD_STAGES.indexOf(stageOf(a.status) as typeof LEAD_STAGES[number]);
+        const notaB = b.message?.replace(/\[trello:[0-9a-f]{24}\]/g, "").trim();
+        const [queda] = await tx.update(leads).set({
+          email: a.email || b.email, phone: a.phone || b.phone, calle: a.calle || b.calle, comuna: a.comuna || b.comuna,
+          helpType: (sinServicio(a.helpType) ? b.helpType : a.helpType) || a.helpType, estimatedValue: a.estimatedValue ?? b.estimatedValue, nextAction: a.nextAction || b.nextAction,
+          kind: tipoDe(a), conversionData: a.conversionData ?? b.conversionData, attachments: adj.length ? adj : null,
+          message: [a.message, notaB ? `— ${b.source} (${new Date(b.createdAt).toLocaleDateString("es-CL")}) —\n${notaB}` : null].filter(Boolean).join("\n\n") || null,
+          ...(masAvanzada ? { status: b.status, stageChangedAt: b.stageChangedAt } : {}), lastActivity: new Date(),
+        }).where(eq(leads.id, a.id)).returning();
+        await tx.update(clientMeetings).set({ leadId: a.id }).where(eq(clientMeetings.leadId, b.id));
+        await tx.delete(leads).where(eq(leads.id, b.id));
+        return { queda, sale: b };
+      });
+      onLeadDeleted(sale);
+      onLeadChanged(queda.id);
+      res.json({ ok: true, id: queda.id });
+    } catch (e) {
+      if (e instanceof ErrorUnir) return res.status(e.status).json({ error: e.message });
+      if (esReferencia(e)) return res.status(409).json({ error: "La ficha repetida tiene cotizaciones u otros registros asociados." });
+      console.error("unir leads:", e);
+      return res.status(500).json({ error: "No se pudieron unir." });
+    }
   });
 
   // Plan: marcar pendientes como hechos y agregar nuevos

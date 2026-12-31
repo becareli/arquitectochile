@@ -4,6 +4,7 @@ import { desc, eq, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "./db";
 import { clientPayments, clientProjects, clientTimeline, clients, leads } from "@shared/schema";
+import { tipoDe } from "@shared/contactos";
 import { enviarTelegram, esc } from "./aviso-telegram";
 import { assignProjectCode } from "./classification";
 import { clp, comprobanteDePago } from "./comprobante";
@@ -85,12 +86,13 @@ export function registerReservaRoutes(app: Express, isAdmin: RequestHandler) {
     const correo = d.email.trim().toLowerCase();
     const presupuesto = { folio: d.folio, servicio: d.servicio, total: d.total ?? null, pagos: d.pagos ?? null };
     const nota = `— ${new Date().toLocaleDateString("es-CL", { timeZone: "America/Santiago" })} · respondió el presupuesto ${d.folio} —\n${d.respuesta || "(sin texto)"}`;
-    const [prev] = await db.select().from(leads)
+    const abiertos = await db.select().from(leads)
       .where(sql`lower(${leads.email}) = ${correo} and ${leads.status} not in ('ganado','perdido')`)
-      .orderBy(desc(leads.createdAt)).limit(1);
+      .orderBy(desc(leads.createdAt)).limit(20);
+    const prev = abiertos.find((l) => tipoDe(l) === "cliente");
     const datos = (prev?.conversionData ?? {}) as Record<string, unknown>;
     // n8n reintenta si no alcanzó a marcar la planilla: el mismo folio avisa una sola vez
-    if ((datos.presupuesto as { folio?: string } | undefined)?.folio === d.folio) return res.json({ ok: true, id: prev.id, repetido: true });
+    if ((datos.presupuesto as { folio?: string } | undefined)?.folio === d.folio) return res.json({ ok: true, id: prev!.id, repetido: true });
     const comun = { status: "negociacion", stageChangedAt: new Date(), lastActivity: new Date(), nextAction: `Contestar y pedir la reserva de ${clp(RESERVA)}`, conversionData: { ...datos, presupuesto } };
     const [lead] = prev
       ? await db.update(leads).set({ ...comun, message: [prev.message, nota].filter(Boolean).join("\n\n"), phone: prev.phone || d.telefono, calle: prev.calle || d.direccion || null, comuna: prev.comuna || d.comuna || null, ...(d.total ? { estimatedValue: String(d.total) } : {}) }).where(eq(leads.id, prev.id)).returning()
