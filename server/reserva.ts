@@ -22,10 +22,10 @@ import { marcarPresupuesto } from "./presupuestos";
 
 export const RESERVA = 200_000;
 const DAY = 86_400_000;
-const SERVICIOS = ["subdivision", "fusion", "regularizacion", "revisor", "otro"] as const;
+const SERVICIOS = ["subdivision", "fusion", "regularizacion", "permiso", "revisor", "otro"] as const;
 type Servicio = (typeof SERVICIOS)[number];
-const NOMBRE: Record<Servicio, string> = { subdivision: "Subdivisión de terreno", fusion: "Fusión de terrenos", regularizacion: "Regularización de inmueble", revisor: "Revisión independiente de arquitectura", otro: "Proyecto" };
-const LINEA: Record<Servicio, string> = { subdivision: "subdivision", fusion: "subdivision", regularizacion: "otro", revisor: "revisor", otro: "otro" };
+const NOMBRE: Record<Servicio, string> = { subdivision: "Subdivisión de terreno", fusion: "Fusión de terrenos", regularizacion: "Regularización de inmueble", permiso: "Permiso de Edificación", revisor: "Revisión independiente de arquitectura", otro: "Proyecto" };
+const LINEA: Record<Servicio, string> = { subdivision: "subdivision", fusion: "subdivision", regularizacion: "otro", permiso: "permiso", revisor: "revisor", otro: "otro" };
 
 const pago = z.object({ clave: z.string().max(20), nombre: z.string().min(2).max(60), cuando: z.string().max(120), monto: z.number().int().positive() });
 const pagosInput = z.array(pago).min(1).max(8);
@@ -62,16 +62,17 @@ const ETAPAS: Record<Servicio, [titulo: string, detalle: string, dias: number, c
   subdivision: [["Preparación del expediente", "Planos y documentos listos para ingresar.", 25, "design"], ["Ingreso a la DOM", "Presentamos el expediente en la Dirección de Obras.", 30, "permits"], ["Resolución de aprobación", "El plazo depende de la Dirección de Obras.", 140, "delivery"]],
   fusion: [["Preparación del expediente", "Planos y documentos listos para ingresar.", 20, "design"], ["Ingreso a la DOM", "Presentamos el expediente en la Dirección de Obras.", 25, "permits"], ["Resolución de fusión", "El plazo depende de la Dirección de Obras.", 135, "delivery"]],
   regularizacion: [["Levantamiento y planos", "Medimos lo construido y armamos el expediente.", 25, "design"], ["Ingreso a la DOM", "Presentamos el expediente en la Dirección de Obras.", 30, "permits"], ["Certificado de regularización", "El plazo depende de la Dirección de Obras.", 140, "delivery"]],
+  permiso: [["Diseño de arquitectura", "Diseñamos su proyecto y lo ajustamos con usted.", 40, "design"], ["Ingreso a la DOM", "Presentamos la carpeta en la Dirección de Obras.", 50, "permits"], ["Aprobación", "El plazo depende de la Dirección de Obras.", 150, "delivery"]],
   revisor: [["Revisión del expediente", "Le entregamos todas las observaciones de una sola vez.", 16, "design"], ["Informe favorable", "Se emite una vez subsanadas las observaciones.", 30, "delivery"]],
   otro: [["Desarrollo del proyecto", "Le avisaremos cada avance.", 30, "design"], ["Entrega", "Entrega final de su proyecto.", 60, "delivery"]],
 };
 
 /** Días estimados de la Cuota 2 en adelante: los mismos de las etapas que las activan. */
-const DIAS_CUOTAS: Record<Servicio, number[]> = { subdivision: [30, 140], fusion: [25, 135], regularizacion: [30, 140], revisor: [30], otro: [30, 60] };
+const DIAS_CUOTAS: Record<Servicio, number[]> = { subdivision: [30, 140], fusion: [25, 135], regularizacion: [30, 140], permiso: [50, 150], revisor: [30], otro: [30, 60] };
 
 /** Etapa del proyecto que activa el cobro de cada cuota (la Cuota 1 se cobra por fecha). */
 function etapaDe(servicio: Servicio, clave: string): string | null {
-  if (servicio === "subdivision" || servicio === "fusion" || servicio === "regularizacion") return clave === "cuota2" ? "dom" : clave === "cuota3" ? "aprobado" : null;
+  if (servicio === "subdivision" || servicio === "fusion" || servicio === "regularizacion" || servicio === "permiso") return clave === "cuota2" ? "dom" : clave === "cuota3" ? "aprobado" : null;
   if (servicio === "revisor") return clave === "cuota2" ? "ejecutado" : null;
   return null;
 }
@@ -142,7 +143,9 @@ export function registerReservaRoutes(app: Express, isAdmin: RequestHandler) {
         ? await tx.update(clients).set({ status: "active", phone: existe.phone || lead.phone || null }).where(eq(clients.id, existe.id)).returning()
         : await tx.insert(clients).values({ name: lead.name, email, phone: lead.phone || null, password: crypto.randomBytes(32).toString("hex"), status: "active", referralCode: newReferralCode() }).returning();
 
-      const cuota1 = d.pagos[1];
+      // Presupuesto chico sin reserva (Recepción Final): lo recibido ya es la Cuota 1 y el resto se paga con el certificado
+      const sinReserva = d.pagos[0].clave !== "reserva";
+      const cuota1 = sinReserva ? undefined : d.pagos[1];
       const [project] = await tx.insert(clientProjects).values({
         clientId: client.id, name: d.projectName, description: d.folio ? `Presupuesto ${d.folio}` : null, status: "planning", progress: 0, startDate: d.paidDate,
         totalValue: String(total), address: [lead.calle, lead.numero].filter(Boolean).join(" ") || null, comuna: lead.comuna, serviceLine: LINEA[d.servicio], budgetApprovedAt: d.paidDate,
@@ -156,8 +159,8 @@ export function registerReservaRoutes(app: Express, isAdmin: RequestHandler) {
         projectId: project.id,
         description: p.cuando ? `${p.nombre} · ${p.cuando.charAt(0).toLowerCase()}${p.cuando.slice(1)}` : p.nombre,
         amount: String(p.monto),
-        dueDate: i === 0 ? d.paidDate : new Date(d.paidDate.getTime() + (i === 1 ? 5 : DIAS_CUOTAS[d.servicio][i - 2] ?? 60) * DAY),
-        ...(i === 0 ? { status: "paid", paidDate: d.paidDate, paymentMethod: "transfer" } : { status: "pending", triggerStage: etapaDe(d.servicio, p.clave) }),
+        dueDate: i === 0 ? d.paidDate : new Date(d.paidDate.getTime() + (sinReserva ? DIAS_CUOTAS[d.servicio].at(-1) ?? 60 : i === 1 ? 5 : DIAS_CUOTAS[d.servicio][i - 2] ?? 60) * DAY),
+        ...(i === 0 ? { status: "paid", paidDate: d.paidDate, paymentMethod: "transfer" } : { status: "pending", triggerStage: sinReserva && d.servicio === "permiso" ? "aprobado" : etapaDe(d.servicio, p.clave) }),
       }))).returning();
       const enDias = (n: number) => new Date(d.paidDate.getTime() + n * DAY);
       await tx.insert(clientTimeline).values([

@@ -169,10 +169,11 @@ export default async function handler(req, res) {
         }).then((r) => { if (!r.ok) throw new Error(`n8n respondió ${r.status}`); }),
       );
     }
-    // Regularización: n8n arma el borrador de presupuesto por tramo y se lo envía a Patricio para aprobar.
-    if (body.servicio === "regularizacion" && process.env.LEADS_INTAKE_KEY) {
+    // Regularización y permiso: n8n arma el borrador de presupuesto y se lo envía a Patricio para aprobar.
+    const embudo = { regularizacion: "regularizacion", "permiso-recepcion": "permiso" }[body.servicio];
+    if (embudo && process.env.LEADS_INTAKE_KEY) {
       tareas.push(
-        fetch("https://n8n.arquitectochile.com/webhook/regularizacion", {
+        fetch(`https://n8n.arquitectochile.com/webhook/${embudo}`, {
           method: "POST",
           headers: { "Content-Type": "application/json", "x-intake-key": process.env.LEADS_INTAKE_KEY },
           body: JSON.stringify({ nombre, correo, telefono, respuestas }),
