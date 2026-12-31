@@ -207,7 +207,7 @@
   .nav .btn{font-size:17px;padding:14px 24px}
   .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--muted);margin-top:18px}
   .check input{margin-top:3px}
-  .ok{display:none;text-align:center;padding:30px;max-width:760px;margin:0 auto}
+  .ok{display:none;scroll-margin-top:-50px;text-align:center;padding:30px;max-width:760px;margin:0 auto}
   .ok h3{color:var(--ok);font-size:26px;margin:0 0 10px}
   .upsell{background:var(--bp-l);border-radius:14px;padding:18px 20px;margin-top:18px;text-align:left}
   /* Preguntas frecuentes */
@@ -792,7 +792,7 @@
         })
       });
       if (!r.ok) throw new Error('http ' + r.status);
-      f.style.display = 'none'; $('#done').style.display = 'block'; $('#done').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      f.style.display = 'none'; $('#done').style.display = 'block'; $('#done').scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (e) {
       warn.textContent = 'No pudimos enviarlo. Escríbanos por WhatsApp al +56 9 5028 6387 o a contacto@arquitectochile.com.'; warn.style.display = 'block';
       btn.disabled = false; btn.textContent = 'Quiero mi diagnóstico sin costo';
