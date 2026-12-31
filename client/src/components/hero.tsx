@@ -18,7 +18,7 @@ export default function Hero() {
             </p>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 leading-tight text-white">
-              Diseño, permisos y construcción con respaldo profesional de la Universidad de Chile.
+              Arquitecto en Santiago: diseño en 3D, permisos y construcción con respaldo de la Universidad de Chile.
             </h1>
 
             <p className="text-lg mb-8 text-blue-50/90 leading-relaxed max-w-lg">

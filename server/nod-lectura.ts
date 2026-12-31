@@ -12,6 +12,7 @@ import type { Express } from "express";
 import { desc, gte, or } from "drizzle-orm";
 import { db } from "./db";
 import { leads } from "@shared/schema";
+import { tipoDe } from "@shared/contactos";
 
 const HORA = 3_600_000;
 
@@ -44,6 +45,7 @@ export function registerNodReadRoutes(app: Express) {
       total: filas.length,
       leads: filas.map((l) => ({
         id: l.id,
+        tipo: tipoDe(l), // cliente, colaborador o proveedor
         nombre: l.name,
         correo: l.email,
         telefono: l.phone,

@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { apiRequest } from "@/lib/queryClient";
 import { DISCIPLINES, guessDiscipline } from "@shared/classification";
 import Cotizaciones from "@/pages/admin-cotizaciones";
+import ContactosRed from "@/components/contactos-red";
 
 type Collab = { id: number; name: string; email: string; phone: string | null; specialty: string; roleCode: string | null; active: boolean; onboarded: boolean; discipline: string | null; canDo3d: boolean; isCoordinator: boolean; showOnWebsite: boolean; linkedinUrl: string | null; hasCv: boolean; hasTitle: boolean; titleVerified: boolean; hasPhoto: boolean; publishConsent: boolean; open: number; review: number; feePending: string };
 type Task = { id: number; title: string; status: string; dueDate: string | null; collaborator: string; project: string | null; fee: string | null; feeStatus: string; collaboratorId: number; deliverableFormat: string; revision: number; kickoffRequired?: boolean; acceptedAt?: string | null; advancePercent?: number; advancePaidAt?: string | null; kickoffAt?: string | null; kickoffLink?: string | null; kickoffDoneAt?: string | null };
@@ -249,6 +250,7 @@ export default function OfficeTab() {
   return (
     <div className="space-y-6">
       {msg && <p className="text-sm text-gray-600">{msg}</p>}
+      <ContactosRed />
       <div className="grid lg:grid-cols-2 gap-4">
         <Card>
           <CardHeader><CardTitle className="text-base">Colaboradores</CardTitle></CardHeader>

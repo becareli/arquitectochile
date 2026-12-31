@@ -207,7 +207,7 @@
   .nav .btn{font-size:17px;padding:14px 24px}
   .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--muted);margin-top:18px}
   .check input{margin-top:3px}
-  .ok{display:none;scroll-margin-top:-50px;text-align:center;padding:30px;max-width:760px;margin:0 auto}
+  .ok{display:none;text-align:center;padding:30px;max-width:760px;margin:0 auto}
   .ok h3{color:var(--ok);font-size:26px;margin:0 0 10px}
   .upsell{background:var(--bp-l);border-radius:14px;padding:18px 20px;margin-top:18px;text-align:left}
   /* Preguntas frecuentes */
@@ -599,13 +599,9 @@
     <p class="note" style="text-align:center;margin:12px 0 0">Reviso su caso y le envío a su correo el diagnóstico con su presupuesto. Después le pediré el certificado de avalúo; le explico cómo sacarlo.</p>
   </form>
   <div class="ok" id="done">
-    <h3>¡Recibido! Ya tengo su caso.</h3>
-    <p>Lo revisaré y le enviaré a su correo el diagnóstico con su presupuesto, sin costo.</p>
-    <p style="margin:26px 0 6px;font-size:21px;font-weight:800;color:var(--navy);line-height:1.25">¿Prefiere que lo veamos antes en persona?</p>
-    <p>Voy a su propiedad, revisamos lo construido y le respondo sus dudas ahí mismo.</p>
-    <p><a class="btn ghost" href="/asesoria-arquitectonica-terreno#agendar">Agendar mi visita</a></p>
-    <p class="note" style="margin:12px auto 0;max-width:460px">La visita es una asesoría pagada. El valor depende de su comuna y lo ve antes de confirmar. No lo obliga a contratarme.</p>
-    <p style="margin:18px 0 0"><a class="lk" href="https://wa.me/56950286387?text=Hola%2C%20acabo%20de%20enviar%20el%20formulario%20de%20regularizaci%C3%B3n" target="_blank" rel="noopener">Escribirme por WhatsApp →</a></p>
+    <h3>¡Recibido!</h3>
+    <p>Revisaré su caso y le enviaré a su correo el diagnóstico con su presupuesto. Si es urgente, escríbame ahora por WhatsApp.</p>
+    <p><a class="btn" href="https://wa.me/56950286387?text=Hola%2C%20acabo%20de%20enviar%20el%20formulario%20de%20regularizaci%C3%B3n" target="_blank" rel="noopener">Escribir por WhatsApp</a></p>
   </div>
 </div></section>
 
@@ -792,7 +788,7 @@
         })
       });
       if (!r.ok) throw new Error('http ' + r.status);
-      f.style.display = 'none'; $('#done').style.display = 'block'; $('#done').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      f.style.display = 'none'; $('#done').style.display = 'block'; $('#done').scrollIntoView({ behavior: 'smooth', block: 'center' });
     } catch (e) {
       warn.textContent = 'No pudimos enviarlo. Escríbanos por WhatsApp al +56 9 5028 6387 o a contacto@arquitectochile.com.'; warn.style.display = 'block';
       btn.disabled = false; btn.textContent = 'Quiero mi diagnóstico sin costo';

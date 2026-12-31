@@ -59,6 +59,7 @@ export const leads = pgTable("leads", {
   estimatedValue: decimal("estimated_value", { precision: 12, scale: 2 }),
   nextAction: text("next_action"),
   trelloCardId: text("trello_card_id"),
+  kind: text("kind"), // cliente, colaborador, proveedor; vacío = se deduce (shared/contactos.ts)
   stageChangedAt: timestamp("stage_changed_at"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });

@@ -2,6 +2,7 @@ import { useState, type CSSProperties, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { Drawer } from "@/components/BrandUI";
+import { TIPOS, TIPO_LABEL, type Tipo } from "@shared/contactos";
 import ReservaForm, { type PresupuestoLead } from "@/components/reserva-form";
 import Presupuestos from "@/components/presupuestos";
 import TableroObra, { waLink as waText } from "@/pages/admin-obra";
@@ -13,7 +14,7 @@ import TableroObra, { waLink as waText } from "@/pages/admin-obra";
  * Solo muestra datos reales; lo que aún no tiene fuente dice "Por conectar".
  */
 
-type Lead = { presupuesto?: PresupuestoLead | null; id: number; name: string; address?: string | null; stage: string; service: string | null; comuna: string | null; source: string; value: number | null; nextAction: string | null; days: number; phone: string | null; email: string | null; notes: string | null; createdAt: string; missing?: string[] };
+type Lead = { presupuesto?: PresupuestoLead | null; id: number; name: string; address?: string | null; stage: string; service: string | null; comuna: string | null; source: string; value: number | null; nextAction: string | null; days: number; phone: string | null; email: string | null; notes: string | null; createdAt: string; missing?: string[]; duplicateOf?: { id: number; name: string } | null };
 type Cabina = {
   generatedAt: string;
   health: { total: number | null; finanzas: number | null; ventas: number | null; operaciones: number | null; marketing: number | null };
@@ -47,7 +48,7 @@ const LOST = { key: "perdido", label: "Perdido", color: K.red };
 const RESENA_URL = "https://g.page/r/CaKadtGO3qN9EBM/review";
 const waResena = (phone: string, name: string) => { const p = waLink(phone); const n = (name || "").trim().split(/\s+/)[0]; return `${p}?text=${encodeURIComponent(`Hola${n ? " " + n : ""}, ¿sería tan amable de dejarme una breve reseña en Google? Me sirve bastante: ${RESENA_URL} ¡Muchas gracias! Patricio Becar, ArquitectoChile.com`)}`; };
 const waLink = (phone: string) => { let d = phone.replace(/\D/g, ""); if (d.length === 9 && d.startsWith("9")) d = `56${d}`; return `https://wa.me/${d}`; };
-type LeadEdit = { name: string; phone: string; email: string; comuna: string; helpType: string; value: string; nextAction: string; notes: string; stage: string };
+type LeadEdit = { name: string; phone: string; email: string; comuna: string; helpType: string; value: string; nextAction: string; notes: string; stage: string; kind: Tipo };
 const HEALTH_COLOR = { ok: K.blue, riesgo: K.orange, atrasado: K.red } as const;
 const TONE = { red: { bg: "#FEF2F2", dot: K.red }, orange: { bg: "#FFF7ED", dot: K.orange }, blue: { bg: "#F4F7FA", dot: K.blue } } as const;
 
@@ -148,11 +149,14 @@ export default function AdminCabina({ go }: { go: (tab: string) => void }) {
   const [showLost, setShowLost] = useState(false);
   const [openLead, setOpenLead] = useState<Lead | null>(null);
   const [edit, setEdit] = useState<LeadEdit | null>(null);
-  const openCard = (l: Lead) => { setOpenLead(l); setEdit({ name: l.name, phone: l.phone ?? "", email: l.email ?? "", comuna: l.comuna ?? "", helpType: l.service ?? "", value: l.value ? String(Math.round(l.value)) : "", nextAction: l.nextAction ?? "", notes: l.notes ?? "", stage: l.stage }); };
+  const openCard = (l: Lead) => { setOpenLead(l); setEdit({ name: l.name, phone: l.phone ?? "", email: l.email ?? "", comuna: l.comuna ?? "", helpType: l.service ?? "", value: l.value ? String(Math.round(l.value)) : "", nextAction: l.nextAction ?? "", notes: l.notes ?? "", stage: l.stage, kind: "cliente" }); setErrorLead(null); };
+  const [errorLead, setErrorLead] = useState<string | null>(null);
+  // Acciones que el servidor puede rechazar (eliminar, unir): el motivo se muestra en la ficha
+  const intentar = (method: string, url: string, body?: unknown) => send(method, url, body).then(closeCard).catch((e) => setErrorLead(/"error":"([^"]+)"/.exec((e as Error).message)?.[1] ?? "No se pudo completar. Intente de nuevo."));
   const closeCard = () => { setOpenLead(null); setEdit(null); };
   const moveLead = (id: number, stage: string) => send("PATCH", `/api/office/admin/leads/${id}`, { status: stage });
   const refresh = () => qc.invalidateQueries({ queryKey: ["cabina"] });
-  const send = async (method: string, url: string, body: unknown) => { await apiRequest(method, url, body); refresh(); };
+  const send = async (method: string, url: string, body?: unknown) => { await apiRequest(method, url, body); refresh(); };
   const jump = (href: string) => (href.startsWith("#") ? document.getElementById(href.slice(1))?.scrollIntoView({ behavior: "smooth" }) : go(href));
 
   if (isError) return <div style={card}><b>No se pudo cargar la cabina.</b> El servidor no respondió. Si acaba de publicar cambios, actualice el servidor y recargue la página.</div>;
@@ -372,7 +376,7 @@ export default function AdminCabina({ go }: { go: (tab: string) => void }) {
                     style={{ background: isOver ? "#E8F2FA" : K.surface, outline: isOver ? `2px dashed ${K.blue}` : "none", borderRadius: 12, padding: 12, display: "flex", flexDirection: "column", gap: 10, minHeight: 160, transition: "background .15s" }}>
                     <div style={{ borderTop: `4px solid ${st.color}`, paddingTop: 8, display: "flex", justifyContent: "space-between" }}><b style={{ fontSize: 14, color: K.navy }}>{st.label}</b><span style={{ fontSize: 12, color: K.muted }}>{items.length} · {plata(items.reduce((a, l) => a + (l.value ?? 0), 0))}</span></div>
                     {items.length === 0 && <div style={{ fontSize: 12, color: K.muted }}>{isOver ? "Suelte aquí" : "Sin leads"}</div>}
-                    {items.slice(0, 20).map((l) => (
+                    {(st.key === "perdido" ? items : items.slice(0, 20)).map((l) => (
                       <div key={l.id} draggable
                         onDragStart={(e) => { setDragId(l.id); e.dataTransfer.effectAllowed = "move"; }}
                         onDragEnd={() => { setDragId(null); setOverStage(null); }}
@@ -381,7 +385,7 @@ export default function AdminCabina({ go }: { go: (tab: string) => void }) {
                           <span style={{ fontSize: 13, fontWeight: 700, color: K.navy }}>{l.address || l.name}</span>
                           {l.address && <span style={{ fontSize: 12, fontWeight: 600, color: K.ink }}>{l.name}</span>}
                           <span style={{ fontSize: 12, color: K.muted }}>{[l.service, l.comuna, l.value ? plata(l.value) : null].filter(Boolean).join(" · ") || "Sin detalle"}</span>
-                          <span style={{ display: "flex", gap: 6, flexWrap: "wrap" }}><Chip bg="#E8F2FA" fg="#155E9A">{l.source}</Chip><Chip bg={l.days >= 5 ? "#FEF2F2" : l.days >= 3 ? "#FFF1E6" : K.soft} fg={l.days >= 5 ? "#991B1B" : l.days >= 3 ? "#9A3412" : K.navy}>{l.days === 0 ? "hoy" : `${l.days} d`}</Chip>{l.notes ? <Chip>notas</Chip> : null}</span>
+                          <span style={{ display: "flex", gap: 6, flexWrap: "wrap" }}><Chip bg="#E8F2FA" fg="#155E9A">{l.source}</Chip><Chip bg={l.days >= 5 ? "#FEF2F2" : l.days >= 3 ? "#FFF1E6" : K.soft} fg={l.days >= 5 ? "#991B1B" : l.days >= 3 ? "#9A3412" : K.navy}>{l.days === 0 ? "hoy" : `${l.days} d`}</Chip>{l.notes ? <Chip>notas</Chip> : null}{l.duplicateOf ? <Chip bg="#FFF1E6" fg="#9A3412">repetido</Chip> : null}</span>
                           {l.missing && (() => { const done = 4 - l.missing.length; const c = done === 4 ? "#15803D" : done >= 2 ? "#B45309" : "#B91C1C"; return (
                             <span title={l.missing.length ? `Falta: ${l.missing.join(", ")}` : "Ficha completa"} style={{ fontSize: 12, color: c, display: "flex", gap: 6, alignItems: "center" }}>
                               <span aria-hidden="true" style={{ letterSpacing: 1 }}>{"●".repeat(done)}{"○".repeat(4 - done)}</span>
@@ -413,6 +417,12 @@ export default function AdminCabina({ go }: { go: (tab: string) => void }) {
                 {edit.email && <a href={`mailto:${edit.email}`} style={{ ...ghost, textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 44 }}>Correo</a>}
               </div>
               <div style={{ fontSize: 12, color: K.muted }}>Origen: {openLead.source} · llegó el {new Date(openLead.createdAt).toLocaleDateString("es-CL")} · {openLead.days} días en esta etapa</div>
+              {openLead.duplicateOf && (
+                <div style={{ background: "#FFF7ED", borderRadius: 12, padding: 12, fontSize: 13, color: K.ink, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+                  <span>Hay otra ficha de la misma persona: <b>{openLead.duplicateOf.name}</b>.</span>
+                  <button type="button" style={ghost} onClick={() => intentar("POST", `/api/office/admin/leads/${openLead.id}/unir`, { con: openLead.duplicateOf!.id })}>Unir en esta ficha</button>
+                </div>
+              )}
               {openLead.stage !== "perdido" && <ReservaForm key={openLead.id} lead={openLead} btn={btn} ghost={ghost} input={input} onDone={() => { setOpenLead({ ...openLead, stage: "ganado" }); setEdit({ ...edit, stage: "ganado", nextAction: "Cobrar la Cuota 1" }); refresh(); }} />}
               <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: 10 }}>
                 {([["name", "Nombre"], ["phone", "Teléfono"], ["email", "Correo"], ["comuna", "Comuna"], ["helpType", "Servicio"], ["value", "Valor estimado ($)"]] as [keyof LeadEdit, string][]).map(([f, label]) => (
@@ -421,6 +431,10 @@ export default function AdminCabina({ go }: { go: (tab: string) => void }) {
                   </label>
                 ))}
               </div>
+              <label style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 12, fontWeight: 600, color: K.muted }}>Quién es
+                <select style={input} value={edit.kind} onChange={(e) => setEdit({ ...edit, kind: e.target.value as Tipo })}>{TIPOS.map((x) => <option key={x} value={x}>{TIPO_LABEL[x]}</option>)}</select>
+                {edit.kind !== "cliente" && <span style={{ fontWeight: 400 }}>Al guardar pasa a Oficina y deja de contar como lead.</span>}
+              </label>
               <label style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 12, fontWeight: 600, color: K.muted }}>Etapa
                 <select style={input} value={edit.stage} onChange={(e) => setEdit({ ...edit, stage: e.target.value })}>{[...STAGES, LOST].map((x) => <option key={x.key} value={x.key}>{x.label}</option>)}</select>
               </label>
@@ -430,11 +444,15 @@ export default function AdminCabina({ go }: { go: (tab: string) => void }) {
               <label style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 12, fontWeight: 600, color: K.muted }}>Notas
                 <textarea style={{ ...input, minHeight: 140, resize: "vertical" }} placeholder="Lo conversado, documentos pendientes, objeciones…" value={edit.notes} onChange={(e) => setEdit({ ...edit, notes: e.target.value })} />
               </label>
+              {errorLead && <p role="alert" style={{ margin: 0, fontSize: 13, color: K.red }}>{errorLead}</p>}
               <div style={{ display: "flex", gap: 8, justifyContent: "space-between", flexWrap: "wrap" }}>
-                <button type="button" style={{ ...ghost, color: K.red, minHeight: 44 }} onClick={() => { if (window.confirm("¿Marcar este lead como perdido?")) moveLead(openLead.id, "perdido").then(closeCard); }}>Marcar como perdido</button>
+                <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                  {openLead.stage !== "perdido" && <button type="button" style={{ ...ghost, minHeight: 44 }} onClick={() => { if (window.confirm("¿Marcar este lead como perdido? Cuenta en la tasa de cierre.")) moveLead(openLead.id, "perdido").then(closeCard); }}>Marcar como perdido</button>}
+                  {openLead.stage !== "ganado" && <button type="button" style={{ ...ghost, color: K.red, minHeight: 44 }} onClick={() => { if (window.confirm(`¿Eliminar definitivamente a ${openLead.name}? No se puede deshacer.`)) intentar("DELETE", `/api/office/admin/leads/${openLead.id}`); }}>Eliminar</button>}
+                </span>
                 <button type="button" style={btn} disabled={edit.name.length < 2} onClick={() => send("PATCH", `/api/office/admin/leads/${openLead.id}`, {
                   name: edit.name, phone: edit.phone, email: edit.email, comuna: edit.comuna, helpType: edit.helpType, nextAction: edit.nextAction, message: edit.notes,
-                  ...(edit.value ? { estimatedValue: Number(edit.value) } : {}), ...(edit.stage !== openLead.stage ? { status: edit.stage } : {}),
+                  ...(edit.value ? { estimatedValue: Number(edit.value) } : {}), ...(edit.stage !== openLead.stage ? { status: edit.stage } : {}), ...(edit.kind !== "cliente" ? { kind: edit.kind } : {}),
                 }).then(closeCard)}>Guardar cambios</button>
               </div>
             </div>

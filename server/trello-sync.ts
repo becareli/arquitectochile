@@ -4,7 +4,8 @@ import { and, desc, eq, inArray, like, or } from "drizzle-orm";
 import { db } from "./db";
 import { clientProjects, clients, leads, permitEvents } from "@shared/schema";
 import { DEFAULT_DOM_DAYS, addDays, inferStage, moveProjectStage, setObraHooks, type StageKey } from "./obra";
-import { setLeadHook, stageOf } from "./cabina";
+import { setLeadDeletedHook, setLeadHook, stageOf } from "./cabina";
+import { tipoDe } from "@shared/contactos";
 import { recordLedger } from "./ledger";
 
 /**
@@ -77,11 +78,14 @@ async function pushProject(id: number) {
     await db.update(clientProjects).set({ trelloCardId: c.id }).where(eq(clientProjects.id, id));
   }
 }
+/** Tarjeta de una ficha eliminada o que no es cliente: se archiva (en Trello se puede recuperar). */
+const archiveCard = (cardId: string) => api("PUT", `/cards/${cardId}`, { closed: true });
 async function pushLead(id: number) {
   const [l] = await db.select().from(leads).where(eq(leads.id, id)).limit(1);
   if (!l) return;
   const stage = stageOf(l.status);
   const cardId = l.trelloCardId ?? cardIdFromText(l.message);
+  if (tipoDe(l) !== "cliente") { if (cardId) await archiveCard(cardId); return; } // postulantes y proveedores no van al tablero de ventas
   if (stage === "ganado") { if (cardId) await api("PUT", `/cards/${cardId}`, { closed: true }); return; } // el trabajo sigue como proyecto
   const listId = (await lists()).byName.get(LEAD_LISTS[stage]);
   if (!listId) return;
@@ -159,6 +163,7 @@ function validSignature(raw: Buffer, header: string | undefined) {
 export function registerTrelloSync(app: Express, isAdmin: RequestHandler) {
   setObraHooks({ changed: (id) => safe(() => pushProject(id)), note: (id, t) => safe(() => pushNote(id, t)) });
   setLeadHook((id) => safe(() => pushLead(id)));
+  setLeadDeletedHook((l) => safe(async () => { const c = l.trelloCardId ?? cardIdFromText(l.message); if (c) await archiveCard(c); }));
 
   app.head("/api/webhooks/trello", (_req, res) => res.sendStatus(200)); // Trello comprueba la dirección antes de crear el aviso
   app.post("/api/webhooks/trello", async (req, res) => {
