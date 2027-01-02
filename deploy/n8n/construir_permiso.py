@@ -17,8 +17,8 @@ import uuid
 from construir_fusion import F, FIRMA
 from construir_regularizacion import BOTON, CARPETA_REG, SHEET_REG
 
-SHEET_PER = "12r3BisBOA4C63nTnpyiTRsYpI04_W-TUTlhe8_D_qDs"   # Permiso de Edificación · Presupuestos
-CARPETA_PER = "1E_06Uy6GKJsUwi04u8WpfIokiOZbM5u7"
+SHEET_PER = "1YftjMwYhvC7nr41lroKJXO2ioVgDgw1Z_YkW18r1nYg"   # Permiso de Edificación · Presupuestos
+CARPETA_PER = "1kn7j9_X3xN-Urn4sWL2cfW4vusO0zZrf"
 LISTA = "https://arquitectochile.com/blog/solicitud-de-permiso-de-edificacion"
 
 ARCHIVOS = [("1", "18-regularizacion-diagnostico.json", "23-permiso-diagnostico.json", "Permiso 1 · Diagnóstico y borrador"),
