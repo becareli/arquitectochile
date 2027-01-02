@@ -1,0 +1,1230 @@
+{
+ "name": "Permiso 4 · Modificar o rechazar",
+ "nodes": [
+  {
+   "id": "20bf7e48-871d-5b03-aa5b-d795a350dac9",
+   "name": "Modificar (abrir)",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "path": "permiso-modificar",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "webhookId": "62e5d4f6-3bec-5291-9758-2fbbdcac81a5"
+  },
+  {
+   "id": "f19c2773-d850-5bbe-ad81-d7ca6e1c59fd",
+   "name": "Leer planilla (abrir)",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    220,
+    0
+   ],
+   "parameters": {
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1YftjMwYhvC7nr41lroKJXO2ioVgDgw1Z_YkW18r1nYg/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Presupuestos"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "33db2ef6-d9e9-559f-998e-8603f6a837e1",
+   "name": "Validar (abrir)",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    0
+   ],
+   "parameters": {
+    "jsCode": "const q = $('Modificar (abrir)').first().json.query;\nconst row = $input.all().map(i => i.json).find(r => r.folio === q.folio);\nif (!row || row.token !== q.t) throw new Error('Folio o token inválido');\nreturn [{ json: row }];"
+   }
+  },
+  {
+   "id": "e885f441-1a44-5770-8fce-14df55d572ff",
+   "name": "Leer datos (abrir)",
+   "type": "n8n-nodes-base.readWriteFile",
+   "typeVersion": 1,
+   "position": [
+    660,
+    0
+   ],
+   "parameters": {
+    "operation": "read",
+    "fileSelector": "=/opt/n8n/datos/permiso/{{ $json.tmp }}.json",
+    "options": {
+     "dataPropertyName": "data"
+    }
+   }
+  },
+  {
+   "id": "78e0a94e-fe60-5953-a715-e9effe9785de",
+   "name": "Formulario HTML",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    880,
+    0
+   ],
+   "parameters": {
+    "jsCode": "const pagina = (titulo, cuerpo) => `<!doctype html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>${titulo}</title></head><body style=\"font-family:Arial,Helvetica,sans-serif;background:#f1f5f9;margin:0;padding:24px;color:#1f2937\"><div style=\"max-width:540px;margin:auto;background:#fff;padding:24px;border-radius:10px\">${cuerpo}</div></body></html>`;\nconst esc = x => x == null ? '' : String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\"/g, '&quot;');\nconst row = $('Validar (abrir)').first().json;\nconst d = JSON.parse((await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8'));\nconst campo = (lab, name, val, tipo = 'text', extra = '') => `<label style=\"display:block;margin:14px 0 4px;font-weight:bold\">${lab}</label><input name=\"${name}\" type=\"${tipo}\" value=\"${esc(val)}\" ${extra} style=\"width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:6px;font-size:16px\">`;\nconst sel = (lab, name, val, ops) => `<label style=\"display:block;margin:14px 0 4px;font-weight:bold\">${lab}</label><select name=\"${name}\" style=\"width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:6px;font-size:16px\">${ops.map(([v, t]) => `<option value=\"${v}\" ${v === val ? 'selected' : ''}>${t}</option>`).join('')}</select>`;\nconst pide = [d.obra, d.dormitorios && d.dormitorios + ' dormitorios', d.banos && d.banos + ' baños'].filter(Boolean).join(' · ');\nconst cuerpo = `<h2 style=\"margin:0;color:#0F172A\">Modificar presupuesto de permiso</h2>\n<p style=\"color:#64748b;margin:4px 0 6px\">${esc(row.folio)} · ${esc(d.direccion)}${d.comuna ? ', ' + esc(d.comuna) : ''} · ${esc(d.nombre)}<br>Pidió: ${esc(pide)}</p>\n<form method=\"POST\" action=\"https://n8n.arquitectochile.com/webhook/permiso-modificar-guardar\">\n<input type=\"hidden\" name=\"folio\" value=\"${esc(row.folio)}\"><input type=\"hidden\" name=\"t\" value=\"${esc(row.token)}\">\n${sel('Cotizar como', 'tramo', row.tramo, [['ampliacion', 'Ampliación de una casa (0,5 UF/m², mínimo $990.000)'], ['nueva', 'Casa nueva (0,5 UF/m², mínimo $1.490.000)'], ['recepcion', 'Solo Recepción Final ($500.000)'], ['manual', 'Otra obra: fijo el valor a mano']])}\n${campo('Superficie, en m²', 'm2', d.m2, 'number', 'step=\"1\" min=\"0\" inputmode=\"numeric\"')}\n${campo('Honorarios líquidos a mano, en pesos', 'total_clp', d.total_clp_manual, 'number', 'step=\"1000\" min=\"0\" inputmode=\"numeric\"')}\n<p style=\"color:#64748b;font-size:13px;margin:4px 0 0\">Déjelo vacío para que se calcule solo con los m². Sobre 200 m², o en locales y oficinas, escríbalo usted.</p>\n${campo('Dirección (calle y número)', 'direccion', d.direccion)}\n${campo('Comuna', 'comuna', d.comuna)}\n<label style=\"display:block;margin:14px 0 4px;font-weight:bold\">Nota para usted (el cliente no la ve)</label>\n<textarea name=\"nota\" rows=\"3\" style=\"width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:6px;font-size:16px\"></textarea>\n<button style=\"margin-top:18px;width:100%;background:#F97316;color:#fff;border:0;padding:13px;border-radius:6px;font-size:16px;font-weight:bold;cursor:pointer\">Recalcular y enviarme el nuevo borrador</button>\n<p style=\"color:#64748b;font-size:13px\">No se envía nada al cliente: le llegará un correo nuevo para aprobar.</p></form>`;\nreturn [{ json: { html: pagina('Modificar ' + row.folio, cuerpo) } }];"
+   }
+  },
+  {
+   "id": "c1e187b4-46b3-577a-8d8f-9aef0b4326ac",
+   "name": "Mostrar formulario",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    1100,
+    0
+   ],
+   "parameters": {
+    "respondWith": "text",
+    "responseBody": "={{ $json.html }}",
+    "options": {
+     "responseHeaders": {
+      "entries": [
+       {
+        "name": "Content-Type",
+        "value": "text/html; charset=utf-8"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "d1a34c29-c771-5b62-b011-fc8775585402",
+   "name": "Modificar (guardar)",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    260
+   ],
+   "parameters": {
+    "path": "permiso-modificar-guardar",
+    "responseMode": "responseNode",
+    "options": {},
+    "httpMethod": "POST"
+   },
+   "webhookId": "f4cd7dd8-6cbe-5f54-8eec-1a0af0ddf33e"
+  },
+  {
+   "id": "d5c7b923-a284-5bf1-b612-346cdaa58c41",
+   "name": "Leer planilla (guardar)",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    220,
+    260
+   ],
+   "parameters": {
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1YftjMwYhvC7nr41lroKJXO2ioVgDgw1Z_YkW18r1nYg/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Presupuestos"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "9dbd8c82-32b0-52ee-9f80-008a4cd1159c",
+   "name": "Validar (guardar)",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    260
+   ],
+   "parameters": {
+    "jsCode": "const b = $('Modificar (guardar)').first().json.body || {};\nconst row = $input.all().map(i => i.json).find(r => r.folio === b.folio);\nif (!row || row.token !== b.t) throw new Error('Folio o token inválido');\nreturn [{ json: { row, b, tmp: row.tmp } }];"
+   }
+  },
+  {
+   "id": "3068701c-1577-5a0b-9867-33ce8dcd0fdd",
+   "name": "Leer datos (guardar)",
+   "type": "n8n-nodes-base.readWriteFile",
+   "typeVersion": 1,
+   "position": [
+    660,
+    260
+   ],
+   "parameters": {
+    "operation": "read",
+    "fileSelector": "=/opt/n8n/datos/permiso/{{ $json.tmp }}.json",
+    "options": {
+     "dataPropertyName": "data"
+    }
+   }
+  },
+  {
+   "id": "58ecac41-ba0b-5ad0-97bb-7a69a6fc6bbf",
+   "name": "Nuevos datos",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    880,
+    260
+   ],
+   "parameters": {
+    "jsCode": "const { row, b } = $('Validar (guardar)').first().json;\nconst d = JSON.parse((await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8'));\nObject.assign(d, {\n  folio: row.folio, fecha: new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10), tramo: b.tramo || row.tramo,\n  m2: parseInt(b.m2, 10) || null, total_clp_manual: Number(b.total_clp) || null,\n  direccion: b.direccion || d.direccion, comuna: b.comuna || d.comuna,\n});\nreturn [{ json: { d, row, nota: b.nota || '', b64: Buffer.from(JSON.stringify(d)).toString('base64') } }];"
+   }
+  },
+  {
+   "id": "cfa48b76-2c45-5c6a-a1df-d43538930bc6",
+   "name": "Cotizador (recalcular)",
+   "type": "n8n-nodes-base.executeCommand",
+   "typeVersion": 1,
+   "position": [
+    1100,
+    260
+   ],
+   "parameters": {
+    "command": "=echo {{ $json.b64 }} | base64 -d > /opt/n8n/datos/permiso/{{ $json.row.tmp }}.json && python3 /opt/cotizador/cotizador_permiso.py /opt/n8n/datos/permiso/{{ $json.row.tmp }}.json /opt/n8n/datos/permiso/{{ $json.row.tmp }}.pdf"
+   }
+  },
+  {
+   "id": "f0827dbf-f14b-5300-89b2-b0cc9f143795",
+   "name": "Resultado",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1320,
+    260
+   ],
+   "parameters": {
+    "jsCode": "const r = JSON.parse($json.stdout);\nconst p = $('Nuevos datos').first().json;\nreturn [{ json: { ...p.d, ...r, motivo: p.d.etapa, token: p.row.token, tmp: p.row.tmp, carpeta_id: p.row.carpeta_id, nota: p.nota, rev: true } }];"
+   }
+  },
+  {
+   "id": "1ebf3623-e140-5c60-a9fe-a11deb311690",
+   "name": "Leer PDF (nuevo)",
+   "type": "n8n-nodes-base.readWriteFile",
+   "typeVersion": 1,
+   "position": [
+    1540,
+    260
+   ],
+   "parameters": {
+    "operation": "read",
+    "fileSelector": "=/opt/n8n/datos/permiso/{{ $json.tmp }}.pdf",
+    "options": {
+     "dataPropertyName": "presupuesto"
+    }
+   }
+  },
+  {
+   "id": "6d26a0ab-4220-53fb-8713-b6d9d157d9d9",
+   "name": "Subir presupuesto (nuevo)",
+   "type": "n8n-nodes-base.googleDrive",
+   "typeVersion": 3,
+   "position": [
+    1760,
+    260
+   ],
+   "parameters": {
+    "name": "=Presupuesto {{ $('Resultado').first().json.folio }} (modificado {{ $now.toFormat('dd-MM HH.mm') }}).pdf",
+    "driveId": {
+     "__rl": true,
+     "mode": "list",
+     "value": "My Drive"
+    },
+    "folderId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "={{ $('Resultado').first().json.carpeta_id || '1kn7j9_X3xN-Urn4sWL2cfW4vusO0zZrf' }}"
+    },
+    "inputDataFieldName": "presupuesto",
+    "options": {}
+   }
+  },
+  {
+   "id": "76e5bb8d-5beb-50de-95f9-4b9a0b950e0e",
+   "name": "Actualizar planilla",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1980,
+    260
+   ],
+   "parameters": {
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1YftjMwYhvC7nr41lroKJXO2ioVgDgw1Z_YkW18r1nYg/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Presupuestos"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "matchingColumns": [
+      "folio"
+     ],
+     "value": {
+      "folio": "={{ $('Resultado').first().json.folio }}",
+      "uf_total": "={{ $('Resultado').first().json.uf_total }}",
+      "derechos": "={{ $('Resultado').first().json.derechos }}",
+      "huella": "={{ $('Resultado').first().json.huella }}",
+      "pdf_id": "={{ $json.id }}",
+      "estado": "por_aprobar",
+      "tramo": "={{ $('Resultado').first().json.tramo }}",
+      "motivo": "={{ $('Resultado').first().json.motivo }}",
+      "direccion": "={{ $('Resultado').first().json.direccion }}",
+      "comuna": "={{ $('Resultado').first().json.comuna }}"
+     },
+     "schema": [
+      {
+       "id": "folio",
+       "displayName": "folio",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "fecha",
+       "displayName": "fecha",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "nombre",
+       "displayName": "nombre",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "correo",
+       "displayName": "correo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "telefono",
+       "displayName": "telefono",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "comuna",
+       "displayName": "comuna",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "tramo",
+       "displayName": "tramo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "motivo",
+       "displayName": "motivo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "uf_total",
+       "displayName": "uf_total",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "derechos",
+       "displayName": "derechos",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "huella",
+       "displayName": "huella",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "token",
+       "displayName": "token",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "pdf_id",
+       "displayName": "pdf_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "estado",
+       "displayName": "estado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "paso",
+       "displayName": "paso",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "thread_id",
+       "displayName": "thread_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "fecha_envio",
+       "displayName": "fecha_envio",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "direccion",
+       "displayName": "direccion",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "tmp",
+       "displayName": "tmp",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "carpeta_id",
+       "displayName": "carpeta_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {
+     "cellFormat": "RAW"
+    }
+   }
+  },
+  {
+   "id": "a107bfae-9d34-506e-b035-2cf43608f1f9",
+   "name": "Armar aviso (nuevo)",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2200,
+    260
+   ],
+   "parameters": {
+    "jsCode": "function aviso(d) {\n  const base = 'https://n8n.arquitectochile.com/webhook/';\n  const q = `folio=${encodeURIComponent(d.folio)}&t=${d.token}`;\n  const lugar = [d.direccion, d.comuna].filter(Boolean).join(', ');\n  const al = d.alertas || [];\n  const conPrecio = Number(d.clp_neto) > 0;\n  const esc = x => String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;');\n  const clp = n => '$' + Math.round(Number(n) || 0).toLocaleString('es-CL');\n  const btn = (h, t, bg) => `<a href=\"${h}\" style=\"display:inline-block;background:${bg};color:#ffffff;text-decoration:none;font-weight:bold;padding:11px 18px;border-radius:6px;margin:0 8px 8px 0\">${t}</a>`;\n  const fila = (k, v) => `<tr><td style=\"padding:4px 14px 4px 0;color:#64748b;vertical-align:top\">${k}</td><td style=\"padding:4px 0\"><b>${v}</b></td></tr>`;\n  const caja = al.length\n    ? `<div style=\"background:#FEF2F2;border-left:4px solid #DC2626;padding:10px 14px;margin:0 0 14px\"><b style=\"color:#B91C1C\">⚠ ${conPrecio ? 'Revisar antes de aprobar' : 'Falta que usted fije el precio'}</b><br>${al.map(a => '• ' + esc(a)).join('<br>')}</div>`\n    : `<div style=\"background:#F0FDF4;border-left:4px solid #16A34A;padding:10px 14px;margin:0 0 14px\"><b style=\"color:#15803D\">Sin alertas automáticas.</b> Igual confirme los m² y el tipo de obra.</div>`;\n  const html = `<div style=\"font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#1f2937;max-width:640px\">\n<h2 style=\"margin:0 0 2px;color:#0F172A\">${esc(lugar)}</h2>\n<div style=\"color:#64748b;margin:0 0 14px\">Folio ${esc(d.folio)} · Permiso de Edificación · ${d.rev ? 'Presupuesto modificado' : 'Solicitud nueva'}</div>\n${caja}\n<table style=\"border-collapse:collapse;margin:0 0 14px\">${fila('Cliente', esc(d.nombre))}${fila('Correo', esc(d.correo))}${fila('WhatsApp', esc(d.telefono || '—'))}${fila('Etapa', esc(d.etapa || '—'))}${fila('Tipo de obra', esc(d.obra || '—'))}${d.dormitorios ? fila('Dormitorios', esc(d.dormitorios)) : ''}${d.banos ? fila('Baños', esc(d.banos)) : ''}${fila('Superficie', d.m2 ? esc(d.m2) + ' m²' : 'No la sabe')}${fila('Planos', esc(d.planos || '—'))}${d.cambios ? fila('¿Quedó igual a los planos?', esc(d.cambios)) : ''}${fila('Se cotizó como', esc(d.tramo_titulo))}${fila('Honorarios líquidos', conPrecio ? clp(d.clp_neto) : 'POR DEFINIR')}</table>\n${d.nota ? `<p><b>Su nota:</b> ${esc(d.nota)}</p>` : ''}\n<p>📎 ${conPrecio ? 'Adjunto el presupuesto tal como lo recibirá el cliente.' : 'Adjunto el borrador, todavía sin precio.'}${d.carpeta_id ? ` <a href=\"https://drive.google.com/drive/folders/${d.carpeta_id}\">Abrir la carpeta en Drive</a>` : ''}</p>\n<div style=\"margin-top:16px\">${conPrecio ? btn(base + 'permiso-aprobar?' + q, '✅ Aprobar y enviar', '#16A34A') : ''}${btn(base + 'permiso-modificar?' + q, conPrecio ? '✏️ Modificar' : '✏️ Fijar el precio', '#F97316')}${btn(base + 'permiso-rechazar?' + q, '✖ Rechazar', '#64748B')}</div>\n</div>`;\n  const asunto = `[Por aprobar · Permiso${!conPrecio ? ' · FIJAR PRECIO' : al.length ? ' · ⚠ REVISAR' : ''}] ${lugar} · ${d.telefono || ''} · ${d.nombre}`;\n  return { html, asunto };\n}\n\nconst { html, asunto } = aviso($('Resultado').first().json);\nreturn [{ json: { html, asunto }, binary: { presupuesto: $('Leer PDF (nuevo)').first().binary.presupuesto } }];"
+   }
+  },
+  {
+   "id": "2db41efc-1143-5832-8dde-48a94978ea42",
+   "name": "Aviso (nuevo)",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    2420,
+    260
+   ],
+   "parameters": {
+    "sendTo": "contacto@arquitectochile.com",
+    "subject": "={{ $json.asunto }}",
+    "message": "={{ $json.html }}",
+    "options": {
+     "appendAttribution": false,
+     "attachmentsUi": {
+      "attachmentsBinary": [
+       {
+        "property": "={{ Object.keys($binary || {}).join(',') }}"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "d5f4e132-7c71-5841-8789-7cd8fdd497d3",
+   "name": "Confirmar cambio",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    2640,
+    260
+   ],
+   "parameters": {
+    "respondWith": "text",
+    "responseBody": "=<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><div style='font-family:Arial,sans-serif;max-width:540px;margin:40px auto;padding:24px;background:#fff;border-radius:10px'><h2 style='color:#0F172A'>✅ Presupuesto recalculado: {{ $('Resultado').first().json.uf_total }} UF</h2><p>Le envié un correo nuevo con el PDF para revisarlo y aprobarlo. Al cliente no se le envió nada.</p></div>",
+    "options": {
+     "responseHeaders": {
+      "entries": [
+       {
+        "name": "Content-Type",
+        "value": "text/html; charset=utf-8"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "281c4ab7-e176-55db-bc4a-352ca5dd6f5c",
+   "name": "Etiquetas Gmail (nuevo)",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    2640,
+    420
+   ],
+   "parameters": {
+    "resource": "label",
+    "operation": "getAll",
+    "returnAll": true
+   }
+  },
+  {
+   "id": "09c12597-c864-5473-b015-aa0629565a60",
+   "name": "Buscar etiqueta (nuevo)",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2860,
+    420
+   ],
+   "parameters": {
+    "jsCode": "const l = $input.all().map(i => i.json).find(l => l.name === 'Presupuestos Permiso');\nif (!l) return [];\nreturn [{ json: { labelId: l.id, messageId: $('Aviso (nuevo)').first().json.id } }];"
+   }
+  },
+  {
+   "id": "e15423c8-2f9d-5c84-9575-427e6a623161",
+   "name": "Poner etiqueta (nuevo)",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    3080,
+    420
+   ],
+   "parameters": {
+    "resource": "message",
+    "operation": "addLabels",
+    "messageId": "={{ $json.messageId }}",
+    "labelIds": "={{ [$json.labelId] }}"
+   }
+  },
+  {
+   "id": "a17f96e7-9abb-5139-b247-4a7fa3836028",
+   "name": "Rechazar (abrir)",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    560
+   ],
+   "parameters": {
+    "path": "permiso-rechazar",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "webhookId": "14d62da1-92b7-56b8-96f3-f5284ca94ab0"
+  },
+  {
+   "id": "e08ce80f-cbeb-5a95-ac9d-fadb7e9cd211",
+   "name": "Página rechazo",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    560
+   ],
+   "parameters": {
+    "jsCode": "const pagina = (titulo, cuerpo) => `<!doctype html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>${titulo}</title></head><body style=\"font-family:Arial,Helvetica,sans-serif;background:#f1f5f9;margin:0;padding:24px;color:#1f2937\"><div style=\"max-width:540px;margin:auto;background:#fff;padding:24px;border-radius:10px\">${cuerpo}</div></body></html>`;\nconst esc = x => x == null ? '' : String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\"/g, '&quot;');\nconst q = $json.query || {};\nconst cuerpo = `<h2 style=\"margin:0 0 8px;color:#0F172A\">¿Rechazar el presupuesto ${esc(q.folio)}?</h2>\n<p>Queda marcado como rechazado en la planilla y no se envía nada al cliente. Si quiere explicarle el motivo, escríbale usted.</p>\n<form method=\"POST\" action=\"https://n8n.arquitectochile.com/webhook/permiso-rechazar-confirmar\">\n<input type=\"hidden\" name=\"folio\" value=\"${esc(q.folio)}\"><input type=\"hidden\" name=\"t\" value=\"${esc(q.t)}\">\n<button style=\"background:#DC2626;color:#fff;border:0;padding:12px 18px;border-radius:6px;font-size:15px;font-weight:bold;cursor:pointer\">Sí, rechazar</button></form>`;\nreturn [{ json: { html: pagina('Rechazar ' + q.folio, cuerpo) } }];"
+   }
+  },
+  {
+   "id": "a6ccc2f2-934e-50f1-8c94-d2bdd49b5254",
+   "name": "Mostrar confirmación",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    440,
+    560
+   ],
+   "parameters": {
+    "respondWith": "text",
+    "responseBody": "={{ $json.html }}",
+    "options": {
+     "responseHeaders": {
+      "entries": [
+       {
+        "name": "Content-Type",
+        "value": "text/html; charset=utf-8"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "7826e43e-6bff-559f-bb58-a09c545d30b7",
+   "name": "Rechazar (confirmar)",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    740
+   ],
+   "parameters": {
+    "path": "permiso-rechazar-confirmar",
+    "responseMode": "responseNode",
+    "options": {},
+    "httpMethod": "POST"
+   },
+   "webhookId": "9e83be53-6fba-5f2c-b9d1-a31fbb93e4ac"
+  },
+  {
+   "id": "bc77ff12-1796-5059-ad56-ed916f11dda3",
+   "name": "Leer planilla (rechazo)",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    220,
+    740
+   ],
+   "parameters": {
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1YftjMwYhvC7nr41lroKJXO2ioVgDgw1Z_YkW18r1nYg/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Presupuestos"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "a4025fab-981b-508e-801d-4abdefc2a37d",
+   "name": "Validar (rechazo)",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    740
+   ],
+   "parameters": {
+    "jsCode": "const b = $('Rechazar (confirmar)').first().json.body || {};\nconst row = $input.all().map(i => i.json).find(r => r.folio === b.folio);\nif (!row || row.token !== b.t) throw new Error('Folio o token inválido');\nreturn [{ json: row }];"
+   }
+  },
+  {
+   "id": "f27b2be1-16ff-5afa-872d-e14a2e6a58b4",
+   "name": "Marcar rechazado",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    660,
+    740
+   ],
+   "parameters": {
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1YftjMwYhvC7nr41lroKJXO2ioVgDgw1Z_YkW18r1nYg/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Presupuestos"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "matchingColumns": [
+      "folio"
+     ],
+     "value": {
+      "folio": "={{ $json.folio }}",
+      "estado": "rechazado"
+     },
+     "schema": [
+      {
+       "id": "folio",
+       "displayName": "folio",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "fecha",
+       "displayName": "fecha",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "nombre",
+       "displayName": "nombre",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "correo",
+       "displayName": "correo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "telefono",
+       "displayName": "telefono",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "comuna",
+       "displayName": "comuna",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "tramo",
+       "displayName": "tramo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "motivo",
+       "displayName": "motivo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "uf_total",
+       "displayName": "uf_total",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "derechos",
+       "displayName": "derechos",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "huella",
+       "displayName": "huella",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "token",
+       "displayName": "token",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "pdf_id",
+       "displayName": "pdf_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "estado",
+       "displayName": "estado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "paso",
+       "displayName": "paso",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "thread_id",
+       "displayName": "thread_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "fecha_envio",
+       "displayName": "fecha_envio",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "direccion",
+       "displayName": "direccion",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "tmp",
+       "displayName": "tmp",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "carpeta_id",
+       "displayName": "carpeta_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {
+     "cellFormat": "RAW"
+    }
+   }
+  },
+  {
+   "id": "a0ea4e53-5b12-5077-8d4c-11d1d1e98e15",
+   "name": "Rechazo listo",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    880,
+    740
+   ],
+   "parameters": {
+    "respondWith": "text",
+    "responseBody": "=<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><div style='font-family:Arial,sans-serif;max-width:540px;margin:40px auto;padding:24px;background:#fff;border-radius:10px'><h2 style='color:#0F172A'>Presupuesto {{ $('Validar (rechazo)').first().json.folio }} rechazado</h2><p>Quedó marcado en la planilla. Al cliente no se le envió nada.</p></div>",
+    "options": {
+     "responseHeaders": {
+      "entries": [
+       {
+        "name": "Content-Type",
+        "value": "text/html; charset=utf-8"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Modificar (abrir)": {
+   "main": [
+    [
+     {
+      "node": "Leer planilla (abrir)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer planilla (abrir)": {
+   "main": [
+    [
+     {
+      "node": "Validar (abrir)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Validar (abrir)": {
+   "main": [
+    [
+     {
+      "node": "Leer datos (abrir)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer datos (abrir)": {
+   "main": [
+    [
+     {
+      "node": "Formulario HTML",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Formulario HTML": {
+   "main": [
+    [
+     {
+      "node": "Mostrar formulario",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Modificar (guardar)": {
+   "main": [
+    [
+     {
+      "node": "Leer planilla (guardar)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer planilla (guardar)": {
+   "main": [
+    [
+     {
+      "node": "Validar (guardar)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Validar (guardar)": {
+   "main": [
+    [
+     {
+      "node": "Leer datos (guardar)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer datos (guardar)": {
+   "main": [
+    [
+     {
+      "node": "Nuevos datos",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Nuevos datos": {
+   "main": [
+    [
+     {
+      "node": "Cotizador (recalcular)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Cotizador (recalcular)": {
+   "main": [
+    [
+     {
+      "node": "Resultado",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Resultado": {
+   "main": [
+    [
+     {
+      "node": "Leer PDF (nuevo)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer PDF (nuevo)": {
+   "main": [
+    [
+     {
+      "node": "Subir presupuesto (nuevo)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Subir presupuesto (nuevo)": {
+   "main": [
+    [
+     {
+      "node": "Actualizar planilla",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Actualizar planilla": {
+   "main": [
+    [
+     {
+      "node": "Armar aviso (nuevo)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Armar aviso (nuevo)": {
+   "main": [
+    [
+     {
+      "node": "Aviso (nuevo)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Aviso (nuevo)": {
+   "main": [
+    [
+     {
+      "node": "Confirmar cambio",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Etiquetas Gmail (nuevo)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Etiquetas Gmail (nuevo)": {
+   "main": [
+    [
+     {
+      "node": "Buscar etiqueta (nuevo)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Buscar etiqueta (nuevo)": {
+   "main": [
+    [
+     {
+      "node": "Poner etiqueta (nuevo)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Rechazar (abrir)": {
+   "main": [
+    [
+     {
+      "node": "Página rechazo",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Página rechazo": {
+   "main": [
+    [
+     {
+      "node": "Mostrar confirmación",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Rechazar (confirmar)": {
+   "main": [
+    [
+     {
+      "node": "Leer planilla (rechazo)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer planilla (rechazo)": {
+   "main": [
+    [
+     {
+      "node": "Validar (rechazo)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Validar (rechazo)": {
+   "main": [
+    [
+     {
+      "node": "Marcar rechazado",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Marcar rechazado": {
+   "main": [
+    [
+     {
+      "node": "Rechazo listo",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "America/Santiago"
+ },
+ "pinData": {}
+}

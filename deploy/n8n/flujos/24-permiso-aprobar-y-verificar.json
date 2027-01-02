@@ -1,0 +1,698 @@
+{
+ "name": "Permiso 2 · Aprobar, enviar y verificar",
+ "nodes": [
+  {
+   "parameters": {
+    "path": "permiso-aprobar",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "id": "d1695b7c-469a-5740-b67a-9f0d9c995410",
+   "name": "Aprobar (enlace)",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    200
+   ],
+   "webhookId": "a102cacb-9d74-5e6d-8fd6-aebc89b06e39"
+  },
+  {
+   "parameters": {
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1YftjMwYhvC7nr41lroKJXO2ioVgDgw1Z_YkW18r1nYg/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Presupuestos"
+    },
+    "options": {}
+   },
+   "id": "0a3fa670-a98e-5372-82d9-72bd2122b2ad",
+   "name": "Leer planilla",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    220,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const q = $('Aprobar (enlace)').first().json.query;\nconst row = $input.all().map(i => i.json).find(r => r.folio === q.folio);\nif (!row || row.token !== q.t) throw new Error('Folio o token inválido');\nif (row.estado !== 'por_aprobar') return [{ json: { ...row, ya: true } }];\nif (!(parseFloat(String(row.uf_total).replace(',', '.')) > 0)) throw new Error('Falta fijar el precio en «Modificar»');\nconst validez = new Date(Date.now() + 15 * 864e5).toLocaleDateString('es-CL');\nconst lugar = [row.direccion, row.comuna].filter(Boolean).join(', ');\nconst rec = row.tramo === 'recepcion';\nconst FIRMA = `<table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin-top:18px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#334155;line-height:1.55\"><tr><td style=\"padding-right:14px;vertical-align:middle\"><img src=\"https://arquitectochile.com/images/firma-patricio.png\" width=\"92\" height=\"105\" alt=\"Patricio Becar\" style=\"display:block;border:0\"></td><td style=\"border-left:3px solid #4CAF50;padding-left:14px;vertical-align:middle\"><b style=\"font-size:15px;color:#0F172A\">Patricio Becar Elissegaray</b><br>Arquitecto U. de Chile · desde 1999<br><b style=\"color:#1d6fa5\">Revisor Independiente de Arquitectura</b> · MINVU N° 237-13<br><a href=\"tel:+56979316827\" style=\"color:#334155;text-decoration:none\">+56 9 7931 6827</a> · <a href=\"https://www.arquitectochile.com/\" style=\"color:#1d6fa5;font-weight:bold;text-decoration:none\">ArquitectoChile.com</a><br><a href=\"https://maps.google.com/?q=Vicu%C3%B1a+Mackenna+Poniente+7735,+La+Florida,+Santiago,+Chile\" style=\"color:#64748b;text-decoration:none\">Vicuña Mackenna Poniente N° 7735, Santiago, Chile</a></td></tr></table>`;\nconst html = `<p>Estimado propietario:</p>\n<p>Junto con saludar. Le comento que revisé los antecedentes que me envió${lugar ? ' de ' + lugar : ''}, y le adjunto su diagnóstico y presupuesto para ${rec ? 'obtener la Recepción Final' : 'el diseño y el Permiso de Edificación'}.</p>\n<p>${rec ? 'Ahí verá qué necesito de usted, qué incluye mi trabajo y cómo se paga.' : 'Ahí verá qué trámite le corresponde, qué papeles le faltan, cuánto cobra aproximadamente la municipalidad y qué incluye mi trabajo. La Recepción Final va aparte y se paga recién cuando la obra esté terminada.'} El presupuesto es válido hasta el ${validez}.</p>\n<p><b>Para aceptar, responda este correo.</b> ${rec ? 'Le enviaré los datos para el primer pago y agendamos la visita.' : 'Le enviaré los datos para apartar su cupo con una reserva de $200.000, que ya está descontada de la Cuota 1.'}</p>\n<p>${rec ? 'Mientras tanto, busque el permiso y los planos aprobados: con ellos avanzamos más rápido.' : 'Mientras tanto, un papel nos hace avanzar más rápido: el Certificado de Informaciones Previas (CIP). Se pide en la Dirección de Obras de su comuna. Si ya lo tiene, respóndame adjuntándolo.'}</p>\n<p>Si tiene dudas, lo conversamos por WhatsApp o respóndame aquí mismo.</p>\n<p>Saludos cordiales,</p>${FIRMA}`;\nconst asunto = `Su diagnóstico y presupuesto de ${rec ? 'Recepción Final' : 'Permiso de Edificación'}` + (lugar ? ' para ' + lugar : '');\nreturn [{ json: { ...row, html, asunto, validez } }];"
+   },
+   "id": "2c57da27-0913-5f25-a8c5-d70c48112654",
+   "name": "Validar y armar correo",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "download",
+    "fileId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "={{ $json.pdf_id }}"
+    },
+    "options": {
+     "binaryPropertyName": "presupuesto"
+    }
+   },
+   "id": "6d4dc1a5-df65-5b2c-8571-676c5a08610d",
+   "name": "Descargar PDF",
+   "type": "n8n-nodes-base.googleDrive",
+   "typeVersion": 3,
+   "position": [
+    660,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "sendTo": "={{ $('Validar y armar correo').first().json.correo }}",
+    "subject": "={{ $('Validar y armar correo').first().json.asunto }}",
+    "message": "={{ $('Validar y armar correo').first().json.html }}",
+    "options": {
+     "appendAttribution": false,
+     "attachmentsUi": {
+      "attachmentsBinary": [
+       {
+        "property": "presupuesto"
+       }
+      ]
+     }
+    }
+   },
+   "id": "a2b1f61a-31fc-5618-95ca-c5f54f954de5",
+   "name": "Enviar al cliente",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    880,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1YftjMwYhvC7nr41lroKJXO2ioVgDgw1Z_YkW18r1nYg/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Presupuestos"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "matchingColumns": [
+      "folio"
+     ],
+     "value": {
+      "folio": "={{ $('Validar y armar correo').first().json.folio }}",
+      "estado": "enviado",
+      "paso": 0,
+      "thread_id": "={{ $json.threadId }}",
+      "fecha_envio": "={{ $now.toISODate() }}"
+     },
+     "schema": [
+      {
+       "id": "folio",
+       "displayName": "folio",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "fecha",
+       "displayName": "fecha",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "nombre",
+       "displayName": "nombre",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "correo",
+       "displayName": "correo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "telefono",
+       "displayName": "telefono",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "comuna",
+       "displayName": "comuna",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "tramo",
+       "displayName": "tramo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "motivo",
+       "displayName": "motivo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "uf_total",
+       "displayName": "uf_total",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "derechos",
+       "displayName": "derechos",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "huella",
+       "displayName": "huella",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "token",
+       "displayName": "token",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "pdf_id",
+       "displayName": "pdf_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "estado",
+       "displayName": "estado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "paso",
+       "displayName": "paso",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "thread_id",
+       "displayName": "thread_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "fecha_envio",
+       "displayName": "fecha_envio",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "direccion",
+       "displayName": "direccion",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "tmp",
+       "displayName": "tmp",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "carpeta_id",
+       "displayName": "carpeta_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {
+     "cellFormat": "RAW"
+    }
+   },
+   "id": "3b6ba100-f8a5-5c2a-8f7b-867f22cc6f53",
+   "name": "Marcar enviado",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1100,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "respondWith": "text",
+    "responseBody": "=<h2 style='font-family:Inter,sans-serif'>✅ Presupuesto {{ $('Validar y armar correo').first().json.folio }} enviado a {{ $('Validar y armar correo').first().json.correo }}</h2>",
+    "options": {
+     "responseHeaders": {
+      "entries": [
+       {
+        "name": "Content-Type",
+        "value": "text/html; charset=utf-8"
+       }
+      ]
+     }
+    }
+   },
+   "id": "c41cf8fb-106a-5df5-b121-3487e7f5d3c9",
+   "name": "Respuesta",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    1320,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "path": "permiso-verificar",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "id": "8659bef1-b877-50de-b055-b7ab535c1204",
+   "name": "Verificar (QR)",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    480
+   ],
+   "webhookId": "5113e57b-2072-5ed3-8a39-f4c4d7d7bb2c"
+  },
+  {
+   "parameters": {
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1YftjMwYhvC7nr41lroKJXO2ioVgDgw1Z_YkW18r1nYg/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Presupuestos"
+    },
+    "options": {}
+   },
+   "id": "f56eb808-191c-5d59-a991-45fad97ba546",
+   "name": "Leer planilla (verificar)",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    220,
+    480
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const q = $('Verificar (QR)').first().json.query;\nconst row = $input.all().map(i => i.json).find(r => r.folio === q.folio && r.huella === q.h);\nif (!row) return [{ json: { valido: false } }];\nconst ini = String(row.nombre).split(' ').map(p => p[0] + '.').join(' ');\nreturn [{ json: { valido: true, folio: row.folio, fecha: row.fecha, mandante: ini, comuna: row.comuna, uf_total: row.uf_total } }];"
+   },
+   "id": "c8d43a2d-1f3c-57ce-bc0a-3731092669e4",
+   "name": "Buscar folio",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    480
+   ]
+  },
+  {
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ $json }}",
+    "options": {
+     "responseHeaders": {
+      "entries": [
+       {
+        "name": "Access-Control-Allow-Origin",
+        "value": "https://arquitectochile.com"
+       }
+      ]
+     }
+    }
+   },
+   "id": "bc0ac7d1-e302-542e-95c3-76aeb38b7b8d",
+   "name": "Responder verificación",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    660,
+    480
+   ]
+  },
+  {
+   "id": "218c79e7-5f69-5b3d-8b67-838c50a94549",
+   "name": "¿Ya enviado?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    550,
+    360
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "typeValidation": "loose"
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "leftValue": "={{ $json.ya === true }}",
+       "rightValue": true,
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ]
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "f329eb21-fced-5e1b-93b5-fa72b17edb9a",
+   "name": "Respuesta (ya enviado)",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    770,
+    460
+   ],
+   "parameters": {
+    "respondWith": "text",
+    "responseBody": "=<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><div style='font-family:Arial,sans-serif;max-width:540px;margin:40px auto;padding:24px;background:#fff;border-radius:10px'><h2 style='color:#0F172A'>Este presupuesto ya estaba {{ $json.estado === 'rechazado' ? 'rechazado' : 'enviado' }}</h2><p>Folio {{ $json.folio }}. No se envió nada de nuevo al cliente.</p></div>",
+    "options": {
+     "responseHeaders": {
+      "entries": [
+       {
+        "name": "Content-Type",
+        "value": "text/html; charset=utf-8"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "parameters": {
+    "command": "=cat \"/opt/n8n/datos/permiso/{{ String($('Validar y armar correo').first().json.folio).replace(/[^A-Za-z0-9_-]/g, '') }}.res.json\" 2>/dev/null || echo '{}'"
+   },
+   "id": "aa158f36-1195-5e28-988c-2f45f629161f",
+   "name": "Cabina: monto",
+   "type": "n8n-nodes-base.executeCommand",
+   "typeVersion": 1,
+   "position": [
+    1160,
+    380
+   ],
+   "onError": "continueRegularOutput",
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "method": "POST",
+    "url": "https://portal.arquitectochile.com/api/office/intake/presupuesto",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ folio: $('Validar y armar correo').first().json.folio, servicio: 'permiso', nombre: $('Validar y armar correo').first().json.nombre, email: $('Validar y armar correo').first().json.correo, telefono: $('Validar y armar correo').first().json.telefono || '', direccion: $('Validar y armar correo').first().json.direccion || '', comuna: $('Validar y armar correo').first().json.comuna || '', total: (() => { try { return JSON.parse($json.stdout || '{}').clp_neto; } catch (e) { return undefined; } })() }) }}",
+    "options": {
+     "timeout": 10000
+    }
+   },
+   "id": "47a24304-a9ba-525a-93f7-c1467b0c5a0f",
+   "name": "Cabina: presupuesto",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1380,
+    380
+   ],
+   "credentials": {
+    "httpHeaderAuth": {
+     "name": "Cabina (x-intake-key)"
+    }
+   },
+   "onError": "continueRegularOutput",
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "method": "PUT",
+    "url": "=https://portal.arquitectochile.com/api/office/intake/presupuesto/{{ encodeURIComponent($('Validar y armar correo').first().json.folio) }}/pdf",
+    "sendBody": true,
+    "contentType": "binaryData",
+    "inputDataFieldName": "presupuesto",
+    "options": {
+     "timeout": 20000
+    }
+   },
+   "id": "8a90cb95-409d-5368-a21f-5894fb424e22",
+   "name": "Cabina: PDF",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    880,
+    520
+   ],
+   "credentials": {
+    "httpHeaderAuth": {
+     "name": "Cabina (x-intake-key)"
+    }
+   },
+   "onError": "continueRegularOutput",
+   "alwaysOutputData": true
+  }
+ ],
+ "connections": {
+  "Aprobar (enlace)": {
+   "main": [
+    [
+     {
+      "node": "Leer planilla",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer planilla": {
+   "main": [
+    [
+     {
+      "node": "Validar y armar correo",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Validar y armar correo": {
+   "main": [
+    [
+     {
+      "node": "¿Ya enviado?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Descargar PDF": {
+   "main": [
+    [
+     {
+      "node": "Enviar al cliente",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Cabina: PDF",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Enviar al cliente": {
+   "main": [
+    [
+     {
+      "node": "Marcar enviado",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Marcar enviado": {
+   "main": [
+    [
+     {
+      "node": "Respuesta",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Cabina: monto",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Verificar (QR)": {
+   "main": [
+    [
+     {
+      "node": "Leer planilla (verificar)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer planilla (verificar)": {
+   "main": [
+    [
+     {
+      "node": "Buscar folio",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Buscar folio": {
+   "main": [
+    [
+     {
+      "node": "Responder verificación",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Ya enviado?": {
+   "main": [
+    [
+     {
+      "node": "Respuesta (ya enviado)",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Descargar PDF",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Cabina: monto": {
+   "main": [
+    [
+     {
+      "node": "Cabina: presupuesto",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "America/Santiago"
+ },
+ "pinData": {}
+}

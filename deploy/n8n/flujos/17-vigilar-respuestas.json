@@ -556,13 +556,191 @@
    }
   },
   {
+   "id": "69911886-a2ed-5271-81c1-34ae73a289ac",
+   "name": "Permiso: leer planilla",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    220,
+    780
+   ],
+   "parameters": {
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1YftjMwYhvC7nr41lroKJXO2ioVgDgw1Z_YkW18r1nYg/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Presupuestos"
+    },
+    "options": {}
+   },
+   "onError": "continueRegularOutput",
+   "alwaysOutputData": false
+  },
+  {
+   "id": "0b601657-75a6-53ce-ab68-164675cd713d",
+   "name": "Permiso: enviados",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    780
+   ],
+   "parameters": {
+    "jsCode": "// Presupuestos enviados que aún no tienen respuesta\nreturn $input.all().map((i) => i.json).filter((r) => r.estado === 'enviado' && r.thread_id).map((r) => ({ json: r }));"
+   }
+  },
+  {
+   "id": "66b7a290-f362-5d22-a388-0c95952d6f0d",
+   "name": "Permiso: leer hilo",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    660,
+    780
+   ],
+   "parameters": {
+    "resource": "thread",
+    "operation": "get",
+    "threadId": "={{ $json.thread_id }}",
+    "options": {}
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "66bf7020-f5f9-5a83-8d29-c406f423571e",
+   "name": "Permiso: ¿respondió?",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    880,
+    780
+   ],
+   "parameters": {
+    "jsCode": "// ¿Hay un mensaje del cliente en el hilo? (los nuestros salen de @arquitectochile.com)\nconst filas = $('Permiso: enviados').all();\nconst de = (m) => String(m.from?.value?.[0]?.address || m.From || m.from || '').toLowerCase();\nconst limpio = (t) => String(t || '').replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&quot;/g, '\"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\\s+/g, ' ').trim();\nconst out = [];\n$input.all().forEach((it, i) => {\n  const r = filas[i]?.json;\n  const suyos = (it.json.messages || []).filter((m) => de(m) && !de(m).includes('@arquitectochile.com') && !/mailer-daemon|postmaster/.test(de(m)));\n  if (r && suyos.length) out.push({ json: { ...r, respuesta: limpio(suyos[suyos.length - 1].snippet || suyos[suyos.length - 1].text).slice(0, 600) }, pairedItem: { item: i } });\n});\nreturn out;"
+   }
+  },
+  {
+   "id": "54f799ea-27e8-5b01-b8fb-ce70c4451a6f",
+   "name": "Permiso: leer cuotas",
+   "type": "n8n-nodes-base.executeCommand",
+   "typeVersion": 1,
+   "position": [
+    1100,
+    780
+   ],
+   "parameters": {
+    "executeOnce": false,
+    "command": "=cat \"/opt/n8n/datos/permiso/{{ String($json.folio).replace(/[^A-Za-z0-9_-]/g, '') }}.res.json\" 2>/dev/null || echo '{}'"
+   }
+  },
+  {
+   "id": "05aa5aca-1a6a-5af6-8b17-a53173c0841d",
+   "name": "Permiso: armar aviso",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1320,
+    780
+   ],
+   "parameters": {
+    "jsCode": "// Cuotas exactas del presupuesto que recibió el cliente (las guardó el cotizador)\nreturn $input.all().map((it, i) => {\n  const r = $('Permiso: ¿respondió?').all()[i].json;\n  let c = {}; try { c = JSON.parse(it.json.stdout || '{}'); } catch (e) { /* presupuesto anterior a la reserva */ }\n  return { json: { fila: r.folio, aviso: { servicio: 'permiso', folio: String(r.folio), nombre: String(r.nombre || ''), email: String(r.correo || ''), telefono: String(r.telefono || ''),\n    direccion: String(r.direccion || ''), comuna: String(r.comuna || ''), respuesta: r.respuesta, ...(c.pagos ? { total: c.clp_neto, pagos: c.pagos } : {}) } }, pairedItem: { item: i } };\n});"
+   }
+  },
+  {
+   "id": "63f10dab-6c2d-54a6-82d4-3a54d7717e49",
+   "name": "Permiso: avisar (Telegram y cabina)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1540,
+    780
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://portal.arquitectochile.com/api/office/intake/respuesta",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.aviso) }}",
+    "options": {
+     "timeout": 10000
+    }
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "name": "Cabina (x-intake-key)"
+    }
+   }
+  },
+  {
+   "id": "ebe57a3c-216b-58c8-8b5a-59b32ccc758f",
+   "name": "Permiso: marcar respondió",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1760,
+    780
+   ],
+   "parameters": {
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/1YftjMwYhvC7nr41lroKJXO2ioVgDgw1Z_YkW18r1nYg/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Presupuestos"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "matchingColumns": [
+      "folio"
+     ],
+     "value": {
+      "folio": "={{ $('Permiso: armar aviso').item.json.fila }}",
+      "estado": "respondio"
+     },
+     "schema": [
+      {
+       "id": "folio",
+       "displayName": "folio",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "estado",
+       "displayName": "estado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {
+     "cellFormat": "RAW"
+    }
+   }
+  },
+  {
    "id": "53565cd8-a23f-586d-b7d8-0071c3447b8f",
    "name": "Revisor: leer planilla",
    "type": "n8n-nodes-base.googleSheets",
    "typeVersion": 4.5,
    "position": [
     220,
-    780
+    1040
    ],
    "parameters": {
     "documentId": {
@@ -587,7 +765,7 @@
    "typeVersion": 2,
    "position": [
     440,
-    780
+    1040
    ],
    "parameters": {
     "jsCode": "// Presupuestos enviados que aún no tienen respuesta\nreturn $input.all().map((i) => i.json).filter((r) => r.estado === 'enviado' && r.thread_id).map((r) => ({ json: r }));"
@@ -600,7 +778,7 @@
    "typeVersion": 2.1,
    "position": [
     660,
-    780
+    1040
    ],
    "parameters": {
     "resource": "thread",
@@ -617,7 +795,7 @@
    "typeVersion": 2,
    "position": [
     880,
-    780
+    1040
    ],
    "parameters": {
     "jsCode": "// ¿Hay un mensaje del cliente en el hilo? (los nuestros salen de @arquitectochile.com)\nconst filas = $('Revisor: enviados').all();\nconst de = (m) => String(m.from?.value?.[0]?.address || m.From || m.from || '').toLowerCase();\nconst limpio = (t) => String(t || '').replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&quot;/g, '\"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\\s+/g, ' ').trim();\nconst out = [];\n$input.all().forEach((it, i) => {\n  const r = filas[i]?.json;\n  const suyos = (it.json.messages || []).filter((m) => de(m) && !de(m).includes('@arquitectochile.com') && !/mailer-daemon|postmaster/.test(de(m)));\n  if (r && suyos.length) out.push({ json: { ...r, respuesta: limpio(suyos[suyos.length - 1].snippet || suyos[suyos.length - 1].text).slice(0, 600) }, pairedItem: { item: i } });\n});\nreturn out;"
@@ -630,7 +808,7 @@
    "typeVersion": 2,
    "position": [
     1320,
-    780
+    1040
    ],
    "parameters": {
     "jsCode": "// Mismas reglas del PDF: reserva $200.000, Cuota 1 = mitad (mínimo $500.000) menos la reserva, Cuota 2 contra informe\nconst RESERVA = 200000;\nreturn $input.all().map((it, i) => {\n  const r = it.json;\n  const total = Math.round(Number(r.total_final || r.total));\n  const inicial = total > 500000 ? Math.max(500000, Math.ceil(total / 2000) * 1000) : total;\n  const pagos = inicial > RESERVA\n    ? [{ clave: 'reserva', nombre: 'Reserva', cuando: 'Al aceptar el presupuesto', monto: RESERVA }, { clave: 'cuota1', nombre: 'Cuota 1', cuando: 'Antes de comenzar la revisión', monto: inicial - RESERVA }]\n    : [{ clave: 'cuota1', nombre: 'Cuota 1', cuando: 'Al aceptar el presupuesto', monto: inicial }];\n  if (total > inicial) pagos.push({ clave: 'cuota2', nombre: 'Cuota 2', cuando: 'Contra el informe favorable', monto: total - inicial });\n  return { json: { fila: r.id, aviso: { servicio: 'revisor', folio: String(r.id), nombre: String(r.nombre || ''), email: String(r.correo || ''), telefono: String(r.telefono || ''),\n    direccion: String(r.direccion || ''), comuna: String(r.comuna || ''), respuesta: r.respuesta, ...(total > 0 ? { total, pagos } : {}) } }, pairedItem: { item: i } };\n});"
@@ -643,7 +821,7 @@
    "typeVersion": 4.2,
    "position": [
     1540,
-    780
+    1040
    ],
    "parameters": {
     "method": "POST",
@@ -670,7 +848,7 @@
    "typeVersion": 4.5,
    "position": [
     1760,
-    780
+    1040
    ],
    "parameters": {
     "operation": "update",
@@ -736,6 +914,11 @@
      },
      {
       "node": "Regularización: leer planilla",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Permiso: leer planilla",
       "type": "main",
       "index": 0
      },
@@ -972,6 +1155,83 @@
     [
      {
       "node": "Regularización: marcar respondió",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Permiso: leer planilla": {
+   "main": [
+    [
+     {
+      "node": "Permiso: enviados",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Permiso: enviados": {
+   "main": [
+    [
+     {
+      "node": "Permiso: leer hilo",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Permiso: leer hilo": {
+   "main": [
+    [
+     {
+      "node": "Permiso: ¿respondió?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Permiso: ¿respondió?": {
+   "main": [
+    [
+     {
+      "node": "Permiso: leer cuotas",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Permiso: leer cuotas": {
+   "main": [
+    [
+     {
+      "node": "Permiso: armar aviso",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Permiso: armar aviso": {
+   "main": [
+    [
+     {
+      "node": "Permiso: avisar (Telegram y cabina)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Permiso: avisar (Telegram y cabina)": {
+   "main": [
+    [
+     {
+      "node": "Permiso: marcar respondió",
       "type": "main",
       "index": 0
      }
